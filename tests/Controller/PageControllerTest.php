@@ -185,6 +185,16 @@ class PageControllerTest extends TestCase
         $this->assertSame('@c975LSite/pages/page.html.twig:Home', $response->getContent());
     }
 
+    // A home page kept for members sends an anonymous visitor to the login form, through the firewall's answer to the denial
+    public function testHomeDeniesAMembersOnlyHomePageToAnAnonymousVisitor(): void
+    {
+        $page = new Page()->setTitle('Home')->setSlug('home')->setIsPublished(true)->setIsMembersOnly(true);
+        $controller = $this->createController($this->createPageService(bySlug: $page), $this->createConfigService(), isGranted: false);
+
+        $this->expectException(AccessDeniedException::class);
+        $controller->home(new Request());
+    }
+
     // No 'home' page exists yet (fresh install): a 404 is thrown rather than an error
     public function testHomeThrows404WhenPageNotFound(): void
     {

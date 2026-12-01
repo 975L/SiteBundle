@@ -27,6 +27,7 @@ use c975L\SiteBundle\Repository\PageRepository;
 use c975L\SiteBundle\Service\PagePublicUrlResolver;
 use c975L\SiteBundle\Service\PageSlugs;
 use c975L\SiteBundle\Service\PageTranslator;
+use c975L\SiteBundle\Service\PageTrash;
 use c975L\UiBundle\Contract\SocialContentStatusProviderInterface;
 use c975L\UiBundle\Entity\Block;
 use c975L\UiBundle\Entity\Media;
@@ -164,12 +165,15 @@ class PageCrudControllerTest extends TestCase
     {
         $services += $this->createControllerServices($services);
 
+        // The real ones, on the very repositories and languages the test hands over, so the slugs and redirects they write are those the test asserts on
+        $pageSlugs = new PageSlugs($services['pageRepository'], $services['redirectRepository'], $services['slugger'], $services['siteLocales'], $services['pageTranslator']);
+
         return new PageCrudController(
             $services['security'],
             $services['configService'],
             $services['adminUrlGenerator'],
             $services['translator'],
-            $services['redirectRepository'],
+            new PageTrash($pageSlugs, $services['redirectRepository'], $services['pageRepository']),
             $services['pageRepository'],
             $services['adminContextProvider'],
             $services['requestStack'],
@@ -185,8 +189,7 @@ class PageCrudControllerTest extends TestCase
             $services['translationCopier'],
             // Built on the very request stack, url generator and languages the test hands over, so a screen opened on a language reads it off the same request
             $services['contentLocaleScreen'] ?? new ContentLocaleScreen($services['requestStack'], $services['adminUrlGenerator'], $services['siteLocales']),
-            // The real one, on the very repositories and languages the test hands over, so the slugs and redirects it writes are those the test asserts on
-            new PageSlugs($services['pageRepository'], $services['redirectRepository'], $services['slugger'], $services['siteLocales'], $services['pageTranslator']),
+            $pageSlugs,
             // Null as on a site without SocialBundle, but in the tests about the social column
             $services['socialStatuses'] ?? null,
             // Null as on a construction that leaves it out, but in the tests about the share image of a language
@@ -1955,8 +1958,8 @@ class PageCrudControllerTest extends TestCase
         $this->assertFalse($this->findFieldByProperty($fields, 'isIndexable')->getAsDto()->isDisplayedOn(Crud::PAGE_INDEX));
     }
 
-    // The site root stays open to everyone, so the home page's form offers no way to keep it for members
-    public function testConfigureFieldsOffersNoMembersOnlyBoxOnTheHomePage(): void
+    // A private site may close its root, so the home page's form offers the members-only box as any other
+    public function testConfigureFieldsOffersTheMembersOnlyBoxOnTheHomePage(): void
     {
         $page = new Page()->setTitle('Accueil')->setSlug('home');
 
@@ -1966,7 +1969,7 @@ class PageCrudControllerTest extends TestCase
         $controller->setContainer($this->createContainer([]));
         $fields = $controller->configureFields(Crud::PAGE_EDIT);
 
-        $this->assertFalse($this->findFieldByProperty($fields, 'isMembersOnly')->getAsDto()->isDisplayedOn(Crud::PAGE_EDIT));
+        $this->assertTrue($this->findFieldByProperty($fields, 'isMembersOnly')->getAsDto()->isDisplayedOn(Crud::PAGE_EDIT));
     }
 
     public function testCreateIndexQueryBuilderFiltersOutDeletedPagesByDefault(): void

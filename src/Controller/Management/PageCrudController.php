@@ -12,11 +12,9 @@ namespace c975L\SiteBundle\Controller\Management;
 
 use c975L\ConfigBundle\Contract\UserInterface;
 use c975L\ConfigBundle\Controller\Management\Trait\TrashBatchDeleteTrait;
-use c975L\ConfigBundle\Entity\Redirect;
 use c975L\ConfigBundle\Management\ContentLocaleScreen;
 use c975L\ConfigBundle\Management\ContentQualityAnalyzer;
 use c975L\ConfigBundle\Management\EasyAdminActionHelper;
-use c975L\ConfigBundle\Repository\RedirectRepository;
 use c975L\ConfigBundle\Service\ConfigServiceInterface;
 use c975L\ConfigBundle\Service\Export\ContentExporter;
 use c975L\ConfigBundle\Service\Export\ExportFormat;
@@ -32,6 +30,7 @@ use c975L\SiteBundle\Repository\PageRepository;
 use c975L\SiteBundle\Service\PagePublicUrlResolver;
 use c975L\SiteBundle\Service\PageSlugs;
 use c975L\SiteBundle\Service\PageTranslator;
+use c975L\SiteBundle\Service\PageTrash;
 use c975L\UiBundle\Contract\SocialContentStatusProviderInterface;
 use c975L\UiBundle\Controller\Management\Trait\SocialStatusCrudTrait;
 use c975L\UiBundle\Entity\Block;
@@ -133,7 +132,7 @@ class PageCrudController extends AbstractCrudController
         private readonly ConfigServiceInterface $configService,
         private readonly AdminUrlGenerator $adminUrlGenerator,
         private readonly TranslatorInterface $translator,
-        private readonly RedirectRepository $redirectRepository,
+        private readonly PageTrash $pageTrash,
         private readonly PageRepository $pageRepository,
         private readonly AdminContextProvider $adminContextProvider,
         private readonly RequestStack $requestStack,
@@ -361,11 +360,6 @@ class PageCrudController extends AbstractCrudController
         $isMembersOnlyField = BooleanField::new('isMembersOnly')
             ->setLabel(t('label.is_members_only', [], 'site'))
             ->setHelp(t('label.is_members_only_help', [], 'site'));
-
-        // The site root stays open to everyone (see Page::unreferenceWhenUnpublished())
-        if ($isHomePage) {
-            $isMembersOnlyField->hideOnForm();
-        }
 
         // Sitemaps. Unchecking it drops the page from the sitemap and locks the two fields below, read-only rather than disabled so both keep their value. Unchecking "isPublished" above unchecks and locks it in turn, keeping the page for members locks it as it stands, the "sitemap-fields" controller mirroring what Page::unreferenceWhenUnpublished() enforces server-side anyway. Set on the row: EasyAdmin's Switch component drops "attr" entirely, and the event bubbles up anyway
         $isIndexableField = BooleanField::new('isIndexable')
@@ -882,15 +876,12 @@ class PageCrudController extends AbstractCrudController
         // From the trash, at the admin role like its row button - TrashBatchDeleteTrait checked it before the first row and says once what went, this holds EasyAdmin's single delete to the same bar
         if ($page->isDeleted()) {
             $this->denyAccessUnlessGranted((string) $this->configService->get('site-role-admin'));
-            $this->removeForGood($entityManager, $page);
+            $this->pageTrash->purge($entityManager, $page);
 
             return;
         }
 
-        $page->setIsDeleted(true);
-        $page->setIsPublished(false);
-        $page->setModification(new \DateTimeImmutable());
-        $entityManager->flush();
+        $this->pageTrash->trash($entityManager, $page);
     }
 
     // The url of a trash row button, its csrf token in the query string - the action is a GET, which an <img> on a third-party page would otherwise fire on a logged-in admin
@@ -925,35 +916,11 @@ class PageCrudController extends AbstractCrudController
             return $this->redirect($this->trashIndexUrl());
         }
 
-        $this->removeForGood($entityManager, $context->getEntity()->getInstance());
+        $this->pageTrash->purge($entityManager, $context->getEntity()->getInstance());
 
         $this->addFlash('success', $this->translator->trans('flash.page_deleted_permanently', [], 'site'));
 
         return $this->redirect($this->trashIndexUrl());
-    }
-
-    // What removing a page for good takes, whether from its row button or from the batch action of the trash: its url and those pointing at it left answering 410, then the row and its blocks dropped
-    private function removeForGood(EntityManagerInterface $entityManager, Page $page): void
-    {
-        // Each url of the page, the one of every language it is translated in too, read before the row and its translations go
-        foreach ($this->pageSlugs->paths($page, (string) $page->getSlug()) as $path) {
-            $this->markGone($entityManager, $page, $path);
-        }
-
-        $entityManager->remove($page);
-        $entityManager->flush();
-    }
-
-    // Redirects pointing to this url would otherwise dangle once the page is gone: turned into "gone" rows, their own urls having led to content now just as removed. The url itself would fall back to a plain 404 - the 410 the trash served (see PageController::display()) only lasts as long as the page can still be restored - so a "gone" Redirect keeps answering 410 for good, which search engines act on far faster. Skipped for "home", served at the site root that RedirectSubscriber leaves alone by design, and whenever a Redirect already covers that path: a target the admin set up deliberately says more than a dead end
-    private function markGone(EntityManagerInterface $entityManager, Page $page, string $path): void
-    {
-        foreach ($this->redirectRepository->findByToUrl($path) as $redirect) {
-            $redirect->setGone(true)->setToUrl(null);
-        }
-
-        if ('home' !== $page->getSlug() && null === $this->redirectRepository->findOneByFromPath($path)) {
-            $entityManager->persist(new Redirect()->setFromPath($path)->setGone(true));
-        }
     }
 
     // Restores a page out of the trash - keeps its content untouched. If it was archived by publishAsReplacement(), tries to reclaim its real slug (free unless something else has since taken it), otherwise keeps the technical one and warns the admin to rename it manually.
@@ -968,19 +935,11 @@ class PageCrudController extends AbstractCrudController
 
         $page = $context->getEntity()->getInstance();
 
+        // Back on its archived slug when still free, the admin told otherwise (see PageTrash::restore)
         $archivedSlug = $page->getArchivedSlug();
-        if (null !== $archivedSlug) {
-            if (null === $this->pageRepository->findOneBy(['slug' => $archivedSlug])) {
-                $page->setSlug($archivedSlug);
-            } else {
-                $this->addFlash('warning', $this->translator->trans('flash.page_restored_slug_taken', ['%slug%' => $archivedSlug], 'site'));
-            }
-            $page->setArchivedSlug(null);
+        if (!$this->pageTrash->restore($entityManager, $page)) {
+            $this->addFlash('warning', $this->translator->trans('flash.page_restored_slug_taken', ['%slug%' => $archivedSlug], 'site'));
         }
-
-        $page->setIsDeleted(false);
-        $page->setModification(new \DateTimeImmutable());
-        $entityManager->flush();
 
         $this->addFlash('success', $this->translator->trans('flash.page_restored', [], 'site'));
 

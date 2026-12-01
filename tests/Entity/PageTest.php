@@ -95,8 +95,8 @@ class PageTest extends TestCase
         $this->assertTrue($page->isReferenced());
     }
 
-    // The site root stays open to everyone, whatever ticked the box
-    public function testHomePageIsNeverMembersOnly(): void
+    // A private site keeps its home page for members, the flush leaving the box as ticked
+    public function testHomePageKeepsMembersOnly(): void
     {
         $page = new Page()
             ->setSlug('home')
@@ -105,7 +105,7 @@ class PageTest extends TestCase
 
         $page->unreferenceWhenUnpublished();
 
-        $this->assertFalse($page->isMembersOnly());
+        $this->assertTrue($page->isMembersOnly());
     }
 
     public function testPublishedPageKeepsItsIndexableValue(): void

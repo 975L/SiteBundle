@@ -41,6 +41,7 @@ class SiteMcpProvider implements McpToolProviderInterface
         private readonly PageSlugs $pageSlugs,
         private readonly PagePublicUrlResolver $pagePublicUrlResolver,
         private readonly BlockTextCollector $blockTextCollector,
+        private readonly SiteAdminTools $adminTools,
     ) {
     }
 
@@ -51,7 +52,7 @@ class SiteMcpProvider implements McpToolProviderInterface
 
     public function getMcpInstructions(): string
     {
-        return 'Pages are the content of the site, made of blocks, read here in the language the site is written in. A page added by an agent is a draft, unpublished: a human composes its blocks and publishes it from the back office. An edit of a page already published shows on the site at once, a new title moving its address with a redirect. Collections hold ready-made items (title, description, link, image) shown by the collection blocks of the pages; items have no draft state, so an item added or edited by an agent shows at once, its image and its order left to the back office.';
+        return 'Pages are the content of the site, made of blocks, read here in the language the site is written in. A page added by an agent is a draft, unpublished: its blocks are composed with the ui_block tools (owner type page), and an administrator publishes it (site_page_publish), opens it to members only or puts it in the recycle bin. An edit of a page already published shows on the site at once, a new title moving its address with a redirect. Collections hold ready-made items (title, description, link, image) shown by the collection blocks of the pages; items have no draft state, so an item added or edited by an agent shows at once; its order is set by site_collection_item_move, its image uploaded on the back office, and deleting a collection or an item is an administrator\'s. The menus of each location (site_menus) hold their links as blocks, composed with the ui_block tools (owner type menu).';
     }
 
     public function getMcpTools(): iterable
@@ -61,6 +62,7 @@ class SiteMcpProvider implements McpToolProviderInterface
         yield new McpTool('site_page_create', 'Add a draft page', 'Adds an unpublished page with its title and an optional SEO description, without blocks.', $this->create(...), true);
         yield new McpTool('site_page_edit', 'Write a page', 'Changes only the title or SEO description given of a page; a page already published shows the change at once, a new title renaming its slug as the back office does and redirecting its old url to the new one.', $this->edit(...), true);
         yield from $this->collectionTools->getMcpTools();
+        yield from $this->adminTools->getMcpTools();
     }
 
     // The pages whose title holds the words, every one without them, the trash left aside

@@ -1,5 +1,15 @@
 [
     {
+        "date": "2026-11-30",
+        "description": [
+            {
+                "en": "Pages: an AI agent connected to the site now writes a page's settings, creates the menus and styles them, adds, renames and orders the collections. With an administrator's token, it publishes pages, keeps them for members, uses the recycle bin and deletes collections. The home page can now be kept for members too, for a private site.",
+                "fr": "Pages : un agent IA connecté au site écrit désormais les réglages d'une page, crée les menus et choisit leur style, ajoute, renomme et ordonne les collections. Avec le jeton d'un administrateur, il publie les pages, les réserve aux membres, utilise la corbeille et supprime des collections. La page d'accueil peut désormais, elle aussi, être réservée aux membres, pour un site privé.",
+                "es": "Páginas: un agente de IA conectado al sitio escribe ahora los ajustes de una página, crea los menús y elige su estilo, añade, renombra y ordena las colecciones. Con el token de un administrador, publica las páginas, las reserva a los miembros, usa la papelera y elimina colecciones. La página de inicio también puede reservarse ahora a los miembros, para un sitio privado."
+            }
+        ]
+    },
+    {
         "date": "2026-11-26",
         "description": [
             {

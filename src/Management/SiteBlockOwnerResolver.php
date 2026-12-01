@@ -10,13 +10,17 @@
 
 namespace c975L\SiteBundle\Management;
 
+use c975L\SiteBundle\Entity\Menu;
 use c975L\SiteBundle\Repository\MenuRepository;
 use c975L\SiteBundle\Repository\PageRepository;
+use c975L\SiteBundle\Service\MenuLocations;
 use c975L\UiBundle\Contract\BlockOwnerResolverInterface;
+use c975L\UiBundle\Contract\BlockOwnerScreenInterface;
 use c975L\UiBundle\Contract\HasBlocksInterface;
+use c975L\UiBundle\Registry\BlockRegistry;
 
-// Lets BlockMoveController relocate a Page's or a Menu's Block without depending on either class
-class SiteBlockOwnerResolver implements BlockOwnerResolverInterface
+// Lets BlockMoveController relocate a Page's or a Menu's Block without depending on either class, and tells the MCP block tools the role and the picker context their screens use
+class SiteBlockOwnerResolver implements BlockOwnerResolverInterface, BlockOwnerScreenInterface
 {
     // Shared with PageCrudController/MenuCrudController's own blockMoveRowAttr() calls, so the owner-type strings only ever exist in one place
     public const TYPE_PAGE = 'page';
@@ -42,5 +46,21 @@ class SiteBlockOwnerResolver implements BlockOwnerResolverInterface
             self::TYPE_MENU => $this->menuRepository->find($ownerId),
             default => null,
         };
+    }
+
+    // The pages and the menus are the editor's, as on their screens
+    public function getBlockRoleKey(string $ownerType): string
+    {
+        return 'site-role-editor';
+    }
+
+    // A page's picker is built with "page", a navbar's (a variant's one included) with its exclusive context, any other menu's with the menu context (see PageCrudController and MenuCrudController)
+    public function getBlockContext(string $ownerType, HasBlocksInterface $owner): ?string
+    {
+        if (!$owner instanceof Menu) {
+            return 'page';
+        }
+
+        return Menu::LOCATION_NAVBAR === MenuLocations::base((string) $owner->getLocation()) ? BlockRegistry::MENU_NAVBAR_CONTEXT : BlockRegistry::MENU_CONTEXT;
     }
 }

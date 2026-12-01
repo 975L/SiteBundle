@@ -87,7 +87,7 @@ class Page implements HasBlocksInterface, \Stringable
     #[ORM\Column(type: Types::BOOLEAN, options: ['default' => false])]
     private bool $isDeleted = false;
 
-    // Only for signed-in visitors: an anonymous one is sent to the login form (see PageController::gate()), and the page is left unreferenced while it is (see isReferenced()) - isIndexable itself is kept, so opening the page again puts it back in the sitemap with no other step. Never on "home", the site root staying open to everyone (see unreferenceWhenUnpublished()). A column rather than an option: what the sitemap and the smoke test leave out is filtered on it
+    // Only for signed-in visitors: an anonymous one is sent to the login form (see PageController::gate()), and the page is left unreferenced while it is (see isReferenced()) - isIndexable itself is kept, so opening the page again puts it back in the sitemap with no other step. "home" too, a private site closing its root that way. A column rather than an option: what the sitemap and the smoke test leave out is filtered on it
     #[ORM\Column(type: Types::BOOLEAN, options: ['default' => false])]
     private bool $isMembersOnly = false;
 
@@ -208,11 +208,6 @@ class Page implements HasBlocksInterface, \Stringable
     {
         if (!$this->isPublished) {
             $this->isIndexable = false;
-        }
-
-        // The site root stays open to everyone, whatever ticked the box (the index switch, an import, an older row)
-        if ('home' === $this->slug) {
-            $this->isMembersOnly = false;
         }
     }
 

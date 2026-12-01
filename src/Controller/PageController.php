@@ -126,6 +126,11 @@ class PageController extends AbstractController
             // No "page" route parameter on "/" (unlike page_display's "/pages/{page}") - set it manually so a "collection" block rendered on the home page can still resolve its own items' detail links (see UiBundle's CollectionExtension::buildDetailUrl())
             $request->attributes->set('page', 'home');
 
+            // A home page kept for members sends an anonymous visitor to the login form, as any other page does: on a private site, the first thing a visitor meets
+            if ($homePage->isMembersOnly() && !$this->isGranted('IS_AUTHENTICATED')) {
+                throw $this->createAccessDeniedException();
+            }
+
             $this->requireTranslated($request, $homePage);
 
             $otherLanguage = $this->writingLanguage($request, $homePage, 'page_home');

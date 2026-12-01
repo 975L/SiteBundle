@@ -1,5 +1,15 @@
 # Changelog
 
+## v8.45.0
+
+Members-only home page, MCP tools for every page, menu and collection
+
+- The home page can be kept for members, an anonymous visitor sent to the login form as on any other page (01/12/2026)
+- Added `Service\PageTrash`, the recycle bin of the pages shared by their screen and the MCP tools (30/11/2026)
+- Added `site_page_settings`, `site_page_publish`, `site_page_trashed`, `site_page_trash`, `site_page_restore`, `site_page_purge`, `site_menus`, `site_menu_save`, `site_collection_save`, `site_collection_item_move` and `site_collection_delete` (`Mcp\SiteAdminTools`) (30/11/2026)
+- `SiteBlockOwnerResolver` tells the MCP block tools the editor's role and the picker context of pages, navbars and other menus (`BlockOwnerScreenInterface`) (30/11/2026)
+- Requires `c975l/core-bundle` ^1.108 for `McpGuard` and `BlockOwnerScreenInterface` (30/11/2026)
+
 ## v8.44.1
 
 Navbar hover underline in the colour of its label

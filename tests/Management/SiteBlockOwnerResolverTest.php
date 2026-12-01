@@ -15,6 +15,7 @@ use c975L\SiteBundle\Entity\Page;
 use c975L\SiteBundle\Management\SiteBlockOwnerResolver;
 use c975L\SiteBundle\Repository\MenuRepository;
 use c975L\SiteBundle\Repository\PageRepository;
+use c975L\UiBundle\Registry\BlockRegistry;
 use PHPUnit\Framework\TestCase;
 
 class SiteBlockOwnerResolverTest extends TestCase
@@ -65,5 +66,16 @@ class SiteBlockOwnerResolverTest extends TestCase
         );
 
         $this->assertNull($resolver->find('book', 1));
+    }
+
+    // The editor composes both, a page in the "page" context, a navbar and its variants in theirs, any other menu in the menu context
+    public function testScreen(): void
+    {
+        $resolver = new SiteBlockOwnerResolver($this->createStub(PageRepository::class), $this->createStub(MenuRepository::class));
+
+        $this->assertSame('site-role-editor', $resolver->getBlockRoleKey('menu'));
+        $this->assertSame('page', $resolver->getBlockContext('page', new Page()));
+        $this->assertSame(BlockRegistry::MENU_NAVBAR_CONTEXT, $resolver->getBlockContext('menu', new Menu()->setLocation(Menu::LOCATION_NAVBAR)));
+        $this->assertSame(BlockRegistry::MENU_CONTEXT, $resolver->getBlockContext('menu', new Menu()->setLocation(Menu::LOCATION_FOOTER)));
     }
 }

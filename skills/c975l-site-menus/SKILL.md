@@ -289,6 +289,10 @@ Only the controller's `trigger` target counts: the "©" a copyright `menu_link` 
 (`menu-item--copyright`), or the footer's fallback copyright line. The rest of the footer is left to text
 selection.
 
+## From an AI agent
+
+`site_menus` lists every location of `MenuLocations` (variants included) with its menu and style, `site_menu_save` creates a location's menu when missing and sets its `style` (`Mcp\SiteAdminTools`, `site-role-editor` as on the Menus screen). The links themselves are blocks, composed with the `ui_block_*` tools of c975l/core-bundle on owner type `menu`: `SiteBlockOwnerResolver` (`BlockOwnerScreenInterface`) gives them the navbar context on a navbar or a variant's navbar, the menu context elsewhere, as `MenuCrudController` does.
+
 ## Do not
 
 - **Do not add a dependency on SiteBundle to expose a route in a menu.** Implement
