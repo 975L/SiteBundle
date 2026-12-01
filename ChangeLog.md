@@ -1,5 +1,11 @@
 # Changelog
 
+## v8.45.1
+
+CSS health check excuses a value written with unresolved variables
+
+- A value the CSS validator rejects for its property while written with a `var()` of a sheet whose variables it declared unresolved counts as benign, no longer as an actionable error (01/12/2026)
+
 ## v8.45.0
 
 Members-only home page, MCP tools for every page, menu and collection

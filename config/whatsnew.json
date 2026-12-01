@@ -1,5 +1,15 @@
 [
     {
+        "date": "2026-12-01",
+        "description": [
+            {
+                "en": "The CSS check of the health dashboard no longer reports as errors the values written with the site's theme variables, which its validator cannot read",
+                "fr": "La vérification CSS du tableau de santé ne signale plus comme erreurs les valeurs écrites avec les variables du thème du site, que son validateur ne sait pas lire",
+                "es": "La verificación CSS del panel de salud ya no señala como errores los valores escritos con las variables del tema del sitio, que su validador no sabe leer"
+            }
+        ]
+    },
+    {
         "date": "2026-11-30",
         "description": [
             {

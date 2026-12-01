@@ -222,6 +222,31 @@ class W3cValidatorClientTest extends TestCase
         $this->assertSame(['line 14: Invalid type: “100% - var(--gap)”'], $result['benignErrors']);
     }
 
+    // The real case behind this: one error on every page of a site for a font-size written min(var(...), calc(var(...) / ...)) - a value rejected for its property is excused only when written with a variable of a sheet declared unresolved
+    public function testAValueVerdictOnAVariableIsExcusedOnlyOnASheetTheValidatorDidNotResolve(): void
+    {
+        $httpClient = new MockHttpClient(
+            fn (string $method, string $url, array $options) => str_starts_with($url, 'https://example.com/css/')
+                ? new MockResponse('', ['http_code' => 404])
+                : new MockResponse(json_encode([
+                    'cssvalidation' => [
+                        'errors' => [
+                            ['line' => 18, 'type' => 'value', 'source' => 'https://example.com/css/theme.css', 'message' => '“min(var(--title-size), calc(var(--room) / 0.8))” is not a “font-size” value : '],
+                            ['line' => 9, 'type' => 'value', 'source' => 'https://example.com/css/theme.css', 'message' => '“bold” is not a “font-size” value : '],
+                            ['line' => 4, 'type' => 'value', 'source' => 'https://example.com/css/print.css', 'message' => '“var(--size)” is not a “width” value : '],
+                        ],
+                        'warnings' => [['line' => 3, 'source' => 'https://example.com/css/theme.css', 'message' => 'Due to their dynamic nature, CSS variables are currently not statically checked']],
+                    ],
+                ]), ['http_code' => 200])
+        );
+
+        $result = new W3cValidatorClient($httpClient)->validateCss('https://example.com/pages/home/');
+
+        // A value without a variable stays an error, and so does one on a sheet whose variables were resolved
+        $this->assertSame(['line 9: “bold” is not a “font-size” value : ', 'line 4: “var(--size)” is not a “width” value : '], $result['errors']);
+        $this->assertSame(['line 18: “min(var(--title-size), calc(var(--room) / 0.8))” is not a “font-size” value : '], $result['benignErrors']);
+    }
+
     // The validator sometimes splits a message into several parts - both errors and warnings have to join them, or the row reads "line 9: Array"
     public function testValidateCssJoinsAMessageReturnedAsAnArray(): void
     {

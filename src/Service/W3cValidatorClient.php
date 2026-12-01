@@ -106,7 +106,13 @@ class W3cValidatorClient implements ResetInterface
     {
         $text = $message['message'] ?? $fallback;
 
-        return sprintf('line %d: %s', $message[$lineKey] ?? 0, is_array($text) ? implode(' ', $text) : $text);
+        return sprintf('line %d: %s', $message[$lineKey] ?? 0, self::messageText($text));
+    }
+
+    // A validator message as one string, its parts joined back when it is returned split
+    private static function messageText(array | string $text): string
+    {
+        return \is_array($text) ? implode(' ', $text) : $text;
     }
 
     // Convenience for a single-URL validation - returns the same shape as readHtml(), or throws on a network/API error
@@ -173,7 +179,7 @@ class W3cValidatorClient implements ResetInterface
         return array_any(self::BENIGN_CSS_WARNING_PATTERNS, fn ($pattern) => str_contains($message, $pattern));
     }
 
-    // An error the validator's own profile is not in a position to raise, matched on the machine-readable "type" rather than on wording: a property this profile predates is excused by name only, so a typo stays an error, an unknown unit or a value rejected for it only on a line writing one of the units it predates, and a type verdict is excused only on a stylesheet the validator has just declared it did not resolve the variables of
+    // An error the validator's own profile is not in a position to raise, matched on the machine-readable "type" rather than on wording: a property this profile predates is excused by name only, so a typo stays an error, an unknown unit or a value rejected for it only on a line writing one of the units it predates, and a type verdict, or a value written with var(), is excused only on a stylesheet the validator has just declared it did not resolve the variables of
     /** @param array<string, true> $uncheckedSources stylesheets the validator declared unresolved, keyed by the "source" it reports */
     private function isBenignCssError(array $error, array $uncheckedSources, string $pageHost): bool
     {
@@ -182,6 +188,8 @@ class W3cValidatorClient implements ResetInterface
 
         return match (true) {
             self::TYPE_PROPERTY_UNKNOWN === $type => $this->isPropertyNewerThanProfile($error['message'] ?? ''),
+            // A value rejected for its property while it is written with a variable the validator has just declared it did not resolve, as a type verdict on one
+            self::TYPE_VALUE === $type && isset($uncheckedSources[$source]) && $this->valueHoldsVariable($error['message'] ?? '') => true,
             \in_array($type, [self::TYPE_UNKNOWN_DIMENSION, self::TYPE_VALUE], true) => $this->lineHasUnitNewerThanProfile($source, (int) ($error['line'] ?? 0), $pageHost),
             default => isset($uncheckedSources[$source]) && \in_array($type, self::CSS_TYPE_VERDICTS, true),
         };
@@ -190,12 +198,18 @@ class W3cValidatorClient implements ResetInterface
     // Whether the property the validator says does not exist is one of those named in CSS_PROPERTIES_NEWER_THAN_PROFILE
     private function isPropertyNewerThanProfile(array | string $message): bool
     {
-        $message = \is_array($message) ? implode(' ', $message) : $message;
+        $message = self::messageText($message);
 
         return array_any(
             self::CSS_PROPERTIES_NEWER_THAN_PROFILE,
             static fn (string $property): bool => str_contains($message, sprintf('“%s”', $property)),
         );
+    }
+
+    // Whether the value the validator quotes in its message is written with a var() it could not resolve
+    private function valueHoldsVariable(array | string $message): bool
+    {
+        return str_contains(self::messageText($message), 'var(');
     }
 
     // Whether the stylesheet line the validator names writes a unit its profile predates - a sheet that cannot be read excuses nothing
