@@ -1,5 +1,12 @@
 # Changelog
 
+## v8.45.2
+
+Security policy, CI actions pinned by SHA
+
+- Added `SECURITY.md`, vulnerabilities reported privately through GitHub (03/12/2026)
+- CI actions pinned by SHA, kept up to date by Dependabot (03/12/2026)
+
 ## v8.45.1
 
 CSS health check excuses a value written with unresolved variables
