@@ -1,5 +1,11 @@
 # Changelog
 
+## v8.45.6
+
+Quality tools updated
+
+- Quality tools updated to PHPStan 2.4.0 and Rector 2.9.3 (04/12/2026)
+
 ## v8.45.5
 
 Rector and PHPStan pinned
