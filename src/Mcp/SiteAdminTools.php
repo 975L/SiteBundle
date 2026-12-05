@@ -20,14 +20,16 @@ use c975L\SiteBundle\Repository\CollectionGroupRepository;
 use c975L\SiteBundle\Repository\MenuRepository;
 use c975L\SiteBundle\Repository\PageRepository;
 use c975L\SiteBundle\Service\MenuLocations;
+use c975L\SiteBundle\Service\PageOgImage;
 use c975L\SiteBundle\Service\PageSlugs;
 use c975L\SiteBundle\Service\PageTrash;
 use c975L\UiBundle\Service\UniqueSlug;
 use Doctrine\ORM\EntityManagerInterface;
 use Mcp\Server\Exception\ToolCallException;
+use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\String\Slugger\SluggerInterface;
 
-// The rest of the site's screens: a page's indexing and display written by an editor, publishing it, opening it to members only and the recycle bin an administrator's; the menus of each location and their style, the collections and their items' order for an editor, deleting one an administrator's
+// The rest of the site's screens: a page's indexing, display and share image written by an editor, publishing it, opening it to members only and the recycle bin an administrator's; the menus of each location and their style, the collections and their items' order for an editor, deleting one an administrator's
 class SiteAdminTools
 {
     // How often a page changes, as the sitemap names it
@@ -43,6 +45,9 @@ class SiteAdminTools
         private readonly CollectionGroupRepository $collectionRepository,
         private readonly SluggerInterface $slugger,
         private readonly EntityManagerInterface $entityManager,
+        private readonly PageOgImage $pageOgImage,
+        #[Autowire(param: 'kernel.project_dir')]
+        private readonly string $projectDir,
     ) {
     }
 
@@ -50,6 +55,7 @@ class SiteAdminTools
     public function getMcpTools(): iterable
     {
         yield new McpTool('site_page_settings', 'Page settings', 'Changes only what is given of a page: indexable by search engines, title displayed, sitemap change frequency and priority (0 to 10), social network summary.', $this->settings(...), true);
+        yield new McpTool('site_page_og_image', 'Page share image', 'Sets the image social networks show for a page, copied from the picture of a collection item (a JPEG, PNG or WebP under 2 MB), or removes it when no item is given; the page then shares the site\'s default image.', $this->ogImage(...), true);
         yield new McpTool('site_page_publish', 'Publish a page', 'For an administrator: publishes a page or takes it back to a draft, and opens it to members only or to everyone.', $this->publish(...), true);
         yield new McpTool('site_page_trashed', 'Recycle bin', 'For an administrator: the pages in the recycle bin.', $this->trashed(...));
         yield new McpTool('site_page_trash', 'Put a page in the bin', 'For an administrator: puts a page in the recycle bin, unpublished, its url answering 410 until restored.', $this->toBin(...), true, true);
@@ -86,6 +92,37 @@ class SiteAdminTools
         }
 
         return $this->save($found);
+    }
+
+    // A page's share image copied from a collection item's picture, each keeping its own file, none removing it
+    /**
+     * @param int  $page id of the page
+     * @param ?int $item id of the collection item whose picture becomes the share image, none to remove it
+     *
+     * @return array{id: ?int, ogImage: ?string}
+     */
+    public function ogImage(int $page, ?int $item = null): array
+    {
+        $found = $this->page($page, 'site-role-editor');
+        $source = null === $item ? null : $this->itemPicture($item);
+        if (!$this->pageOgImage->replace($found, $source, $this->projectDir . '/public')) {
+            throw new ToolCallException(sprintf('The picture of the collection item %d may not be a share image: a JPEG, PNG or WebP under 2 MB.', $item));
+        }
+
+        return $this->save($found) + ['ogImage' => $found->getOgImage()?->getFilename()];
+    }
+
+    // A collection item's picture as BlockDataImporter::buildMedia() reads it, refused when the item has none or its file is missing
+    /** @return array{file: string, alt: ?string} */
+    private function itemPicture(int $item): array
+    {
+        $found = $this->entityManager->find(CollectionItem::class, $item) ?? throw new ToolCallException(sprintf('No collection item %d.', $item));
+        $filename = (string) $found->getFilename();
+        if ('' === $filename || !is_file($this->projectDir . '/public/' . $filename)) {
+            throw new ToolCallException(sprintf('The collection item %d has no picture.', $item));
+        }
+
+        return ['file' => $filename, 'alt' => $found->getTitle()];
     }
 
     // A page published or taken back to a draft, opened to members only or to everyone, its slug and redirects settled as its screen does

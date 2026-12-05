@@ -1531,6 +1531,7 @@ The pages and the collections bring their tools to the site's MCP endpoint, `/ap
 | `site_collection_item_create` | An item added at the end of a `collection` with its `title`, an optional `description` and `url` (an http(s) address or a path of the site, as the form takes it), its slug made from its title; it shows at once, its image added from the back office |
 | `site_collection_item_edit` | Only the `title`, `description` or `url` given of an `item` changed, empty description or url clearing it, live at once; its slug, address, image and place stay |
 | `site_page_settings` | Only the `indexable`, `titleDisplayed`, `changeFrequency`, `priority` or social `summary` given of a `page` changed |
+| `site_page_og_image` | The share image of a `page` copied from the picture of a collection `item` (`Service\PageOgImage`, the og-image rules of the back office: a JPEG, PNG or WebP under 2 MB), the one it held removed; no `item` removes it, the page then sharing the site's default image |
 | `site_page_publish` | Admin: a `page` `published` or taken back to a draft, and opened to members only (`membersOnly`) or to everyone, its slug and redirects settled by `PageSlugs::prepareUpdate()` |
 | `site_page_trashed` | Admin: the pages in the recycle bin |
 | `site_page_trash` | Admin: a `page` put in the bin, unpublished, its url answering 410 until restored |

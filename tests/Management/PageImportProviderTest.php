@@ -13,6 +13,7 @@ namespace c975L\SiteBundle\Tests\Management;
 use c975L\SiteBundle\Entity\Page;
 use c975L\SiteBundle\Management\PageImportProvider;
 use c975L\SiteBundle\Repository\PageRepository;
+use c975L\SiteBundle\Service\PageOgImage;
 use c975L\UiBundle\Entity\Block;
 use c975L\UiBundle\Entity\Media;
 use c975L\UiBundle\Management\BlockDataImporter;
@@ -37,7 +38,7 @@ class PageImportProviderTest extends TestCase
     public function testSupportsImportOnlyMatchesSitePageKind(): void
     {
         $em = $this->createStub(EntityManagerInterface::class);
-        $provider = new PageImportProvider(
+        $provider = $this->provider(
             $em,
             $this->createPageRepository(),
             new BlockDataImporter($em, $this->createStub(FormBlockDependencyRegistry::class), $this->createStub(ValidatorInterface::class)),
@@ -56,7 +57,7 @@ class PageImportProviderTest extends TestCase
             ->with('site_page', $this->isInstanceOf(Page::class), ['en' => ['title' => 'About']]);
 
         $em = $this->createStub(EntityManagerInterface::class);
-        $provider = new PageImportProvider($em, $this->createPageRepository(), new BlockDataImporter($em, $this->createStub(FormBlockDependencyRegistry::class), $this->createStub(ValidatorInterface::class), $copier));
+        $provider = $this->provider($em, $this->createPageRepository(), new BlockDataImporter($em, $this->createStub(FormBlockDependencyRegistry::class), $this->createStub(ValidatorInterface::class), $copier));
 
         $provider->import([['title' => 'À propos', 'slug' => 'about', 'translations' => ['en' => ['title' => 'About']]]]);
     }
@@ -76,7 +77,7 @@ class PageImportProviderTest extends TestCase
             ->method('ensureDependenciesExist')
             ->with(['kind' => 'form', 'position' => 0, 'data' => ['name' => 'contact']]);
 
-        $provider = new PageImportProvider($em, $this->createPageRepository(), new BlockDataImporter($em, $formBlockDependencyRegistry, $this->createStub(ValidatorInterface::class)));
+        $provider = $this->provider($em, $this->createPageRepository(), new BlockDataImporter($em, $formBlockDependencyRegistry, $this->createStub(ValidatorInterface::class)));
 
         $result = $provider->import([[
             'title' => 'Contact',
@@ -114,7 +115,7 @@ class PageImportProviderTest extends TestCase
             $persisted[] = $entity;
         });
 
-        $provider = new PageImportProvider($em, $this->createPageRepository(), new BlockDataImporter($em, $this->createStub(FormBlockDependencyRegistry::class), $this->createStub(ValidatorInterface::class)));
+        $provider = $this->provider($em, $this->createPageRepository(), new BlockDataImporter($em, $this->createStub(FormBlockDependencyRegistry::class), $this->createStub(ValidatorInterface::class)));
 
         $provider->import([
             ['title' => 'Créer un compte', 'slug' => 'creer-un-compte', 'isPublished' => true, 'isIndexable' => false, 'blocks' => []],
@@ -135,7 +136,7 @@ class PageImportProviderTest extends TestCase
             $persisted[] = $entity;
         });
 
-        $provider = new PageImportProvider($em, $this->createPageRepository(), new BlockDataImporter($em, $this->createStub(FormBlockDependencyRegistry::class), $this->createStub(ValidatorInterface::class)));
+        $provider = $this->provider($em, $this->createPageRepository(), new BlockDataImporter($em, $this->createStub(FormBlockDependencyRegistry::class), $this->createStub(ValidatorInterface::class)));
 
         $provider->import([
             ['title' => 'Accueil', 'slug' => 'accueil', 'isPublished' => true, 'options' => ['titleDisplayed' => false], 'blocks' => []],
@@ -159,7 +160,7 @@ class PageImportProviderTest extends TestCase
         $em = $this->createMock(EntityManagerInterface::class);
         $em->expects($this->once())->method('flush');
 
-        $provider = new PageImportProvider(
+        $provider = $this->provider(
             $em,
             $this->createPageRepository($existingPage),
             new BlockDataImporter($em, $this->createStub(FormBlockDependencyRegistry::class), $this->createStub(ValidatorInterface::class)),
@@ -189,7 +190,7 @@ class PageImportProviderTest extends TestCase
         $existingPage = new Page()->setTitle('Old title')->setSlug('about')->setIsDeleted(true);
         $em = $this->createStub(EntityManagerInterface::class);
 
-        $provider = new PageImportProvider(
+        $provider = $this->provider(
             $em,
             $this->createPageRepository($existingPage),
             new BlockDataImporter($em, $this->createStub(FormBlockDependencyRegistry::class), $this->createStub(ValidatorInterface::class)),
@@ -212,7 +213,7 @@ class PageImportProviderTest extends TestCase
             $persisted[] = $entity;
         });
 
-        $provider = new PageImportProvider($em, $this->createPageRepository(), new BlockDataImporter($em, $this->createStub(FormBlockDependencyRegistry::class), $this->createStub(ValidatorInterface::class)));
+        $provider = $this->provider($em, $this->createPageRepository(), new BlockDataImporter($em, $this->createStub(FormBlockDependencyRegistry::class), $this->createStub(ValidatorInterface::class)));
 
         $provider->import([[
             'title' => 'About',
@@ -262,7 +263,7 @@ class PageImportProviderTest extends TestCase
         $em->method('persist')->willReturnCallback(static function (object $entity) use (&$persisted): void {
             $persisted[] = $entity;
         });
-        $provider = new PageImportProvider($em, $this->createPageRepository(), new BlockDataImporter($em, $this->createStub(FormBlockDependencyRegistry::class), $this->createStub(ValidatorInterface::class)));
+        $provider = $this->provider($em, $this->createPageRepository(), new BlockDataImporter($em, $this->createStub(FormBlockDependencyRegistry::class), $this->createStub(ValidatorInterface::class)));
 
         $provider->import([[
             'title' => 'About',
@@ -319,7 +320,7 @@ class PageImportProviderTest extends TestCase
             $persisted[] = $entity;
         });
 
-        $provider = new PageImportProvider($em, $this->createPageRepository(), new BlockDataImporter($em, $this->createStub(FormBlockDependencyRegistry::class), $this->createStub(ValidatorInterface::class)));
+        $provider = $this->provider($em, $this->createPageRepository(), new BlockDataImporter($em, $this->createStub(FormBlockDependencyRegistry::class), $this->createStub(ValidatorInterface::class)));
 
         $provider->import([[
             'title' => 'About',
@@ -361,7 +362,7 @@ class PageImportProviderTest extends TestCase
             $removed[] = $entity;
         });
 
-        $provider = new PageImportProvider($em, $this->createPageRepository($existingPage), new BlockDataImporter($em, $this->createStub(FormBlockDependencyRegistry::class), $this->createStub(ValidatorInterface::class)));
+        $provider = $this->provider($em, $this->createPageRepository($existingPage), new BlockDataImporter($em, $this->createStub(FormBlockDependencyRegistry::class), $this->createStub(ValidatorInterface::class)));
 
         $provider->import([[
             'title' => 'About',
@@ -388,7 +389,7 @@ class PageImportProviderTest extends TestCase
         $validator = $this->createStub(ValidatorInterface::class);
         $validator->method('validate')->willReturn(new ConstraintViolationList([new ConstraintViolation('refused', null, [], null, 'file', null)]));
 
-        $provider = new PageImportProvider($em, $this->createPageRepository($existingPage), new BlockDataImporter($em, $this->createStub(FormBlockDependencyRegistry::class), $validator));
+        $provider = $this->provider($em, $this->createPageRepository($existingPage), new BlockDataImporter($em, $this->createStub(FormBlockDependencyRegistry::class), $validator));
 
         $provider->import([[
             'title' => 'About',
@@ -399,5 +400,11 @@ class PageImportProviderTest extends TestCase
 
         $this->assertSame([], $removed);
         $this->assertSame($existingOgImage, $existingPage->getOgImage());
+    }
+
+    // The provider with its share image replaced through the same entity manager and importer
+    private function provider(EntityManagerInterface $em, PageRepository $pageRepository, BlockDataImporter $blockDataImporter): PageImportProvider
+    {
+        return new PageImportProvider($em, $pageRepository, $blockDataImporter, new PageOgImage($em, $blockDataImporter));
     }
 }

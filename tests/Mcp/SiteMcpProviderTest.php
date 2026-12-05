@@ -28,10 +28,14 @@ use c975L\SiteBundle\Repository\MenuRepository;
 use c975L\SiteBundle\Repository\PageRepository;
 use c975L\SiteBundle\Service\CollectionItemSlugs;
 use c975L\SiteBundle\Service\MenuLocations;
+use c975L\SiteBundle\Service\PageOgImage;
 use c975L\SiteBundle\Service\PagePublicUrlResolver;
 use c975L\SiteBundle\Service\PageSlugs;
 use c975L\SiteBundle\Service\PageTranslator;
 use c975L\SiteBundle\Service\PageTrash;
+use c975L\UiBundle\Entity\Media;
+use c975L\UiBundle\Management\BlockDataImporter;
+use c975L\UiBundle\Registry\FormBlockDependencyRegistry;
 use c975L\UiBundle\Service\BlockTextCollector;
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\ORM\EntityRepository;
@@ -41,6 +45,7 @@ use PHPUnit\Framework\TestCase;
 use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\Clock\MockClock;
 use Symfony\Component\String\Slugger\AsciiSlugger;
+use Symfony\Component\Validator\ConstraintViolation;
 use Symfony\Component\Validator\ConstraintViolationList;
 use Symfony\Component\Validator\Validator\ValidatorInterface;
 
@@ -52,7 +57,7 @@ class SiteMcpProviderTest extends TestCase
         $tools = iterator_to_array($this->provider()->getMcpTools(), false);
 
         $this->assertSame('site', $this->provider()->getMcpKey());
-        $this->assertSame(['site_page_list', 'site_page_get', 'site_page_create', 'site_page_edit', 'site_collection_list', 'site_collection_get', 'site_collection_item_create', 'site_collection_item_edit', 'site_page_settings', 'site_page_publish', 'site_page_trashed', 'site_page_trash', 'site_page_restore', 'site_page_purge', 'site_menus', 'site_menu_save', 'site_collection_save', 'site_collection_item_move', 'site_collection_delete'], array_map(static fn ($tool): string => $tool->name, $tools));
+        $this->assertSame(['site_page_list', 'site_page_get', 'site_page_create', 'site_page_edit', 'site_collection_list', 'site_collection_get', 'site_collection_item_create', 'site_collection_item_edit', 'site_page_settings', 'site_page_og_image', 'site_page_publish', 'site_page_trashed', 'site_page_trash', 'site_page_restore', 'site_page_purge', 'site_menus', 'site_menu_save', 'site_collection_save', 'site_collection_item_move', 'site_collection_delete'], array_map(static fn ($tool): string => $tool->name, $tools));
         $this->assertSame(['site_page_list', 'site_page_get', 'site_collection_list', 'site_collection_get', 'site_page_trashed', 'site_menus'], array_values(array_map(static fn ($tool): string => $tool->name, array_filter($tools, static fn ($tool): bool => !$tool->writes))));
         $this->assertSame(['site_page_trash', 'site_page_purge', 'site_collection_delete'], array_values(array_map(static fn ($tool): string => $tool->name, array_filter($tools, static fn ($tool): bool => $tool->destroys))));
         $this->assertStringContainsString('already published shows on the site at once', $this->provider()->getMcpInstructions());
@@ -188,8 +193,9 @@ class SiteMcpProviderTest extends TestCase
 
     // The tools added for every screen, for an account holding the role entries given
     /** @param list<string> $roles */
-    private function adminTools(array $roles, ?PageRepository $pages = null, ?PageTrash $trash = null, ?EntityManagerInterface $entityManager = null, ?CollectionGroupRepository $collections = null): SiteAdminTools
+    private function adminTools(array $roles, ?PageRepository $pages = null, ?PageTrash $trash = null, ?EntityManagerInterface $entityManager = null, ?CollectionGroupRepository $collections = null, string $projectDir = '/nowhere', ?ValidatorInterface $mediaValidator = null): SiteAdminTools
     {
+        $entityManager ??= $this->createStub(EntityManagerInterface::class);
         $config = $this->createStub(ConfigServiceInterface::class);
         $config->method('get')->willReturnCallback(static fn (string $key): string => 'ROLE_' . $key);
         $security = $this->createStub(Security::class);
@@ -199,7 +205,7 @@ class SiteMcpProviderTest extends TestCase
         $locations = $this->createStub(MenuLocations::class);
         $locations->method('has')->willReturnCallback(static fn (string $location): bool => 'navbar' === $location);
 
-        return new SiteAdminTools(new McpGuard($security, $config, $validator), $pages ?? $this->createStub(PageRepository::class), $this->createStub(PageSlugs::class), $trash ?? $this->createStub(PageTrash::class), $this->createStub(MenuRepository::class), $locations, $collections ?? $this->createStub(CollectionGroupRepository::class), new AsciiSlugger(), $entityManager ?? $this->createStub(EntityManagerInterface::class));
+        return new SiteAdminTools(new McpGuard($security, $config, $validator), $pages ?? $this->createStub(PageRepository::class), $this->createStub(PageSlugs::class), $trash ?? $this->createStub(PageTrash::class), $this->createStub(MenuRepository::class), $locations, $collections ?? $this->createStub(CollectionGroupRepository::class), new AsciiSlugger(), $entityManager, new PageOgImage($entityManager, new BlockDataImporter($entityManager, $this->createStub(FormBlockDependencyRegistry::class), $mediaValidator ?? $validator)), $projectDir);
     }
 
     // An editor writes a page's settings but neither publishes nor deletes it, an account editing nothing is refused
@@ -323,5 +329,97 @@ class SiteMcpProviderTest extends TestCase
         $this->assertSame(['id' => 1], $tools->toBin(1));
         $page->setIsDeleted(true);
         $this->assertSame(['id' => 1, 'slugRestored' => false], $tools->restore(1));
+    }
+
+    // A collection item's picture copied as the page's share image, the one the page held removed, then removed in turn when no item is given
+    public function testOgImageFromCollectionItem(): void
+    {
+        $projectDir = sys_get_temp_dir() . '/site_og_image_' . bin2hex(random_bytes(4));
+        mkdir($projectDir . '/public/medias', 0777, true);
+        file_put_contents($projectDir . '/public/medias/item-1.webp', 'item-1-bytes');
+        $previous = new Media()->setFilename('medias/previous.webp');
+        $page = new Page()->setTitle('item-1')->setSlug('item-1')->setOgImage($previous);
+        $pages = $this->createStub(PageRepository::class);
+        $pages->method('find')->willReturn($page);
+        $removed = [];
+        $entityManager = $this->createStub(EntityManagerInterface::class);
+        $entityManager->method('find')->willReturn(new CollectionItem()->setTitle('Item 1')->setFilename('medias/item-1.webp'));
+        $entityManager->method('remove')->willReturnCallback(static function (object $entity) use (&$removed): void {
+            $removed[] = $entity;
+        });
+        $tools = $this->adminTools(['site-role-editor'], $pages, entityManager: $entityManager, projectDir: $projectDir);
+
+        $tools->ogImage(1, 2);
+        $this->assertSame([$previous], $removed);
+        $this->assertTrue($page->getOgImage()?->isOgImage());
+        $this->assertSame('Item 1', $page->getOgImage()->getAlt());
+        $this->assertSame('item-1-bytes', file_get_contents($page->getOgImage()->getFile()->getPathname()));
+        $this->assertFileExists($projectDir . '/public/medias/item-1.webp');
+
+        $tools->ogImage(1);
+        $this->assertNull($page->getOgImage());
+        $this->assertCount(2, $removed);
+
+        unlink($projectDir . '/public/medias/item-1.webp');
+        rmdir($projectDir . '/public/medias');
+        rmdir($projectDir . '/public');
+        rmdir($projectDir);
+    }
+
+    // An item without picture, or whose file is gone, refused with the page's image left in place
+    public function testOgImageRefusesAnItemWithoutPicture(): void
+    {
+        $previous = new Media()->setFilename('medias/previous.webp');
+        $page = new Page()->setTitle('item-1')->setSlug('item-1')->setOgImage($previous);
+        $pages = $this->createStub(PageRepository::class);
+        $pages->method('find')->willReturn($page);
+        $entityManager = $this->createStub(EntityManagerInterface::class);
+        $entityManager->method('find')->willReturn(new CollectionItem()->setTitle('Item 1')->setFilename('medias/gone.webp'));
+
+        try {
+            $this->adminTools(['site-role-editor'], $pages, entityManager: $entityManager)->ogImage(1, 2);
+            $this->fail('An item without picture was not refused.');
+        } catch (ToolCallException $exception) {
+            $this->assertStringContainsString('has no picture', $exception->getMessage());
+        }
+        $this->assertSame($previous, $page->getOgImage());
+    }
+
+    // A picture the og-image rules refuse, or an unknown item, refused with the page's image left in place
+    public function testOgImageRefusesAPictureOutOfTheRules(): void
+    {
+        $projectDir = sys_get_temp_dir() . '/site_og_image_' . bin2hex(random_bytes(4));
+        mkdir($projectDir . '/public/medias', 0777, true);
+        file_put_contents($projectDir . '/public/medias/item-1.webp', 'item-1-bytes');
+        $previous = new Media()->setFilename('medias/previous.webp');
+        $page = new Page()->setTitle('item-1')->setSlug('item-1')->setOgImage($previous);
+        $pages = $this->createStub(PageRepository::class);
+        $pages->method('find')->willReturn($page);
+        $entityManager = $this->createStub(EntityManagerInterface::class);
+        $entityManager->method('find')->willReturnOnConsecutiveCalls(new CollectionItem()->setTitle('Item 1')->setFilename('medias/item-1.webp'), null);
+        $mediaValidator = $this->createStub(ValidatorInterface::class);
+        $mediaValidator->method('validate')->willReturn(new ConstraintViolationList([new ConstraintViolation('refused', null, [], null, 'file', null)]));
+        $tools = $this->adminTools(['site-role-editor'], $pages, entityManager: $entityManager, projectDir: $projectDir, mediaValidator: $mediaValidator);
+
+        try {
+            $tools->ogImage(1, 2);
+            $this->fail('A picture out of the rules was not refused.');
+        } catch (ToolCallException $exception) {
+            $this->assertStringContainsString('may not be a share image', $exception->getMessage());
+        } finally {
+            unlink($projectDir . '/public/medias/item-1.webp');
+            rmdir($projectDir . '/public/medias');
+            rmdir($projectDir . '/public');
+            rmdir($projectDir);
+        }
+        $this->assertSame($previous, $page->getOgImage());
+
+        try {
+            $tools->ogImage(1, 3);
+            $this->fail('An unknown item was not refused.');
+        } catch (ToolCallException $exception) {
+            $this->assertStringContainsString('No collection item 3', $exception->getMessage());
+        }
+        $this->assertSame($previous, $page->getOgImage());
     }
 }

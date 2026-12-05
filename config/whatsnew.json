@@ -3,6 +3,11 @@
         "date": "2026-12-05",
         "description": [
             {
+                "en": "An AI agent connected to the site can now give a page its share image, the picture social networks show, by copying the picture of a collection item, or remove it",
+                "fr": "Un agent IA connecté au site peut maintenant donner à une page son image de partage, celle que montrent les réseaux sociaux, en copiant l'image d'un élément de collection, ou la retirer",
+                "es": "Un agente de IA conectado al sitio puede ahora dar a una página su imagen para compartir, la que muestran las redes sociales, copiando la imagen de un elemento de colección, o quitarla"
+            },
+            {
                 "en": "Visitors can report a problem on a page, or on a step of a tutorial film, through a discreet link under it: the films are open as soon as reports are turned on in the settings, the pages are opened on the Report settings screen or one by one from their edit screen",
                 "fr": "Les visiteurs peuvent signaler un problème sur une page, ou sur une étape d'un film de tutoriel, par un lien discret placé dessous : les films sont ouverts dès que les signalements sont activés dans les paramètres, les pages s'ouvrent sur l'écran Réglages des signalements ou une à une depuis leur écran d'édition",
                 "es": "Los visitantes pueden informar de un problema en una página, o en un paso de un vídeo tutorial, con un enlace discreto debajo: los vídeos se abren en cuanto los avisos se activan en los ajustes, las páginas se abren en la pantalla de ajustes de avisos o una a una desde su pantalla de edición"

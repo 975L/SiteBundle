@@ -13,6 +13,7 @@ namespace c975L\SiteBundle\Management;
 use c975L\ConfigBundle\Management\ImportProviderInterface;
 use c975L\SiteBundle\Entity\Page;
 use c975L\SiteBundle\Repository\PageRepository;
+use c975L\SiteBundle\Service\PageOgImage;
 use c975L\SiteBundle\Service\PageTranslator;
 use c975L\UiBundle\Management\BlockDataImporter;
 use Doctrine\ORM\EntityManagerInterface;
@@ -26,6 +27,7 @@ class PageImportProvider implements ImportProviderInterface
         private readonly EntityManagerInterface $em,
         private readonly PageRepository $pageRepository,
         private readonly BlockDataImporter $blockDataImporter,
+        private readonly PageOgImage $pageOgImage,
     ) {
     }
 
@@ -58,7 +60,7 @@ class PageImportProvider implements ImportProviderInterface
 
         $this->fillPage($page, $item, $now);
         $this->replaceBlocks($page, $item['blocks'] ?? [], $filesDir);
-        $this->replaceOgImage($page, $item['ogImage'] ?? null, $filesDir);
+        $this->pageOgImage->replace($page, $item['ogImage'] ?? null, $filesDir);
 
         $this->em->persist($page);
         $this->blockDataImporter->importTranslations(PageTranslator::OWNER, $page, $item);
@@ -101,29 +103,5 @@ class PageImportProvider implements ImportProviderInterface
         foreach ($this->blockDataImporter->buildBlocks($blocksData, $filesDir) as $block) {
             $page->addBlock($block);
         }
-    }
-
-    // ogImage is exclusively owned by this Page (see Page::$ogImage's cascade), unlike Block medias there's no listener to orphan-remove it on its own - dropped by hand once its replacement (if any) is known
-    private function replaceOgImage(Page $page, ?array $ogImageData, ?string $filesDir): void
-    {
-        $ogImage = null;
-        if (null !== $ogImageData) {
-            $ogImage = $this->blockDataImporter->buildOgImage($ogImageData, $filesDir);
-
-            // A file the SVG conversion can't handle leaves the current image in place
-            if (null === $ogImage) {
-                return;
-            }
-        }
-
-        $existing = $page->getOgImage();
-        if (null !== $existing) {
-            $this->em->remove($existing);
-        }
-
-        if (null !== $ogImage) {
-            $this->em->persist($ogImage);
-        }
-        $page->setOgImage($ogImage);
     }
 }

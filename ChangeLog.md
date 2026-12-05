@@ -1,5 +1,12 @@
 # Changelog
 
+## v8.48.0
+
+A page's share image set by an agent from a collection item
+
+- `site_page_og_image`, an agent setting a page's share image from a collection item's picture, or removing it (05/12/2026)
+- `PageOgImage` replacing a page's share image, shared by `PageImportProvider` and the MCP tool (05/12/2026)
+
 ## v8.47.2
 
 Tutorial film no longer starts on its own when its dialog opens
