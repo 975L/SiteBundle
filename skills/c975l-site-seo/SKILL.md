@@ -183,6 +183,7 @@ anywhere — AssetMapper's filenames are hashed, so this is what proves `asset-m
 stylesheet cache warmer both ran, and in the right order. Requests go ten at a time (`SmokeTestClient::CONCURRENCY`):
 firing every url at once exhausts a shared host's PHP workers, which then answer 503. A url answering 502, 503, 504 or
 nothing gets a second and last try two seconds later (`SmokeTestClient::TRANSIENT_STATUSES`); a 500 or a 404 is reported at once.
+A run failing only on 429s (the hosting's front proxy throttling the host) exits 0 with a warning.
 
 A site in maintenance answers 503 on every url by construction, so the command checks nothing and exits
 0 — as it does while a deployment's `var/maintenance` flag exists, at the start or by the time a failure would be reported, unless that flag is older than 30 minutes (a killed deployment's leftover, reported). It is deliberately **not** a health-check provider: that one judges quality weekly and persists rows,

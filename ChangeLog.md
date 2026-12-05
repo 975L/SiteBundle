@@ -1,5 +1,11 @@
 # Changelog
 
+## v8.47.1
+
+Smoke test throttled by the hosting's proxy warns rather than fails
+
+- Run whose every failure is a 429 from the hosting's front proxy reported as inconclusive, no longer failing the hourly task (05/12/2026)
+
 ## v8.47.0
 
 Tutorial films located by the app, for a site showing them on pages of its own

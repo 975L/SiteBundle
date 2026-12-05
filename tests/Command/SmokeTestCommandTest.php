@@ -212,6 +212,50 @@ class SmokeTestCommandTest extends TestCase
         $this->assertStringNotContainsString('Aucun asset css/js', $tester->getDisplay());
     }
 
+    // The hosting's front proxy throttling the host answers 429 before Apache, home page included, so no asset is found either: nothing about the site
+    public function testItWarnsRatherThanFailsWhenTheFrontProxyThrottlesEveryUrl(): void
+    {
+        $tester = $this->tester(
+            ['https://example.com/', 'https://example.com/pages/contact'],
+            [],
+            [['https://example.com/' => 429, 'https://example.com/pages/contact' => 429]]
+        );
+
+        $this->assertSame(Command::SUCCESS, $tester->execute([]));
+        $display = $tester->getDisplay();
+        $this->assertStringContainsString('non concluant', $display);
+        $this->assertStringNotContainsString('Aucun asset css/js', $display);
+    }
+
+    // Throttled midway, the pages already checked having answered 200
+    public function testItWarnsWhenOnlyTheAssetsAreThrottled(): void
+    {
+        $tester = $this->tester(
+            ['https://example.com/'],
+            ['https://example.com/assets/app.js'],
+            [['https://example.com/' => 200], ['https://example.com/assets/app.js' => 429]]
+        );
+
+        $this->assertSame(Command::SUCCESS, $tester->execute([]));
+        $this->assertStringContainsString('1 url(s) refusée(s) en 429', $tester->getDisplay());
+    }
+
+    // A single other status among the 429s is a real failure, reported with the rest
+    public function testItStillFailsWhenAThrottledRunAlsoHoldsARealFailure(): void
+    {
+        $tester = $this->tester(
+            ['https://example.com/', 'https://example.com/pages/contact'],
+            ['https://example.com/assets/app.js'],
+            [
+                ['https://example.com/' => 429, 'https://example.com/pages/contact' => 500],
+                ['https://example.com/assets/app.js' => 429],
+            ]
+        );
+
+        $this->assertSame(Command::FAILURE, $tester->execute([]));
+        $this->assertStringContainsString('3 url(s) en échec sur 3', $tester->getDisplay());
+    }
+
     public function testItFailsWhenSiteUrlIsNotConfigured(): void
     {
         $configService = $this->createStub(ConfigServiceInterface::class);

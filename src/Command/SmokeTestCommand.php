@@ -38,6 +38,9 @@ class SmokeTestCommand extends Command
     // Sitemap urls checked per run. Every one of them, every hour, had a site declaring each of its records (1800 urls on resistance-haute-savoie.fr) fire thousands of requests an hour from the host's own address, until the hosting's front proxy answered 429 to every site sharing it
     private const int SITEMAP_SLICE_SIZE = 100;
 
+    // What the hosting's front proxy answers the host's own address once the sites sharing it fired too many requests in a row (a deployment's smoke test right before the hourly one), refused before Apache: nothing about this site, and the application's own limiter lets this run through anyway (see SmokeTestClient::USER_AGENT)
+    private const int THROTTLED = 429;
+
     // Seconds after which a var/maintenance flag is left over by a deployment killed before its trap ran, a whole site answering 503 then being reported rather than skipped
     private const int DEPLOYMENT_FLAG_MAX_AGE = 1800;
 
@@ -106,7 +109,7 @@ class SmokeTestCommand extends Command
         if (!$input->getOption('pages-only')) {
             $assets = $this->smokeTestClient->findAssets($siteUrl, $siteUrl);
             if (!$assets) {
-                if ($this->deploymentStarted($io)) {
+                if ($this->deploymentStarted($io) || $this->throttled($io, $statuses)) {
                     return Command::SUCCESS;
                 }
 
@@ -166,7 +169,7 @@ class SmokeTestCommand extends Command
             return Command::SUCCESS;
         }
 
-        if ($this->deploymentStarted($io)) {
+        if ($this->deploymentStarted($io) || $this->throttled($io, $statuses)) {
             return Command::SUCCESS;
         }
 
@@ -185,6 +188,19 @@ class SmokeTestCommand extends Command
         }
 
         $io->warning('Un déploiement a démarré pendant le smoke test, échecs ignorés (les pages publiques répondent 503 par construction).');
+
+        return true;
+    }
+
+    // Every failure being a 429 means the front proxy throttled the host, the run saying nothing about the site: warned rather than failed, a single other status still reporting the whole run
+    private function throttled(SymfonyStyle $io, array $statuses): bool
+    {
+        $failures = array_filter($statuses, static fn (int $status): bool => 200 !== $status);
+        if (!$failures || array_any($failures, static fn (int $status): bool => self::THROTTLED !== $status)) {
+            return false;
+        }
+
+        $io->warning(sprintf('%d url(s) refusée(s) en 429 par le proxy de l\'hébergeur, qui limite l\'adresse du serveur : smoke test non concluant.', \count($failures)));
 
         return true;
     }
