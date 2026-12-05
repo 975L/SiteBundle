@@ -65,6 +65,12 @@ class W3cValidatorClient implements ResetInterface
     // The container query units of CSS Containment Level 3, the only ones of CSS Values 4 this profile rejects (dvh, lh, vi... all validate). Named one by one, so a typo like "10pz" stays an error
     private const string UNITS_NEWER_THAN_PROFILE = '/\d(?:cqw|cqh|cqi|cqb|cqmin|cqmax)\b/';
 
+    // What the validator answers when it crashes on a value instead of judging it ("Parse Error"), raised by any var() written inside light-dark(), as valid as light-dark(#ffffff, #000000) which passes
+    private const string TYPE_VALIDATOR_CRASH = 'class java.lang.NullPointerException';
+
+    // The constructs the validator is known to crash on, named one by one, so a crash on any other line stays an error
+    private const string VALUES_CRASHING_VALIDATOR = '/light-dark\([^;]*\bvar\(/';
+
     // Stylesheet url => its lines, fetched once per run whatever the number of pages linking it - the sites sit behind an anti-flood firewall
     /** @var array<string, list<string>> */
     private array $stylesheets = [];
@@ -179,7 +185,7 @@ class W3cValidatorClient implements ResetInterface
         return array_any(self::BENIGN_CSS_WARNING_PATTERNS, fn ($pattern) => str_contains($message, $pattern));
     }
 
-    // An error the validator's own profile is not in a position to raise, matched on the machine-readable "type" rather than on wording: a property this profile predates is excused by name only, so a typo stays an error, an unknown unit or a value rejected for it only on a line writing one of the units it predates, and a type verdict, or a value written with var(), is excused only on a stylesheet the validator has just declared it did not resolve the variables of
+    // An error the validator's own profile is not in a position to raise, matched on the machine-readable "type" rather than on wording: a property this profile predates is excused by name only, so a typo stays an error, an unknown unit or a value rejected for it only on a line writing one of the units it predates, a crash only on a line writing a value it is known to crash on, and a type verdict, or a value written with var(), is excused only on a stylesheet the validator has just declared it did not resolve the variables of
     /** @param array<string, true> $uncheckedSources stylesheets the validator declared unresolved, keyed by the "source" it reports */
     private function isBenignCssError(array $error, array $uncheckedSources, string $pageHost): bool
     {
@@ -190,7 +196,8 @@ class W3cValidatorClient implements ResetInterface
             self::TYPE_PROPERTY_UNKNOWN === $type => $this->isPropertyNewerThanProfile($error['message'] ?? ''),
             // A value rejected for its property while it is written with a variable the validator has just declared it did not resolve, as a type verdict on one
             self::TYPE_VALUE === $type && isset($uncheckedSources[$source]) && $this->valueHoldsVariable($error['message'] ?? '') => true,
-            \in_array($type, [self::TYPE_UNKNOWN_DIMENSION, self::TYPE_VALUE], true) => $this->lineHasUnitNewerThanProfile($source, (int) ($error['line'] ?? 0), $pageHost),
+            \in_array($type, [self::TYPE_UNKNOWN_DIMENSION, self::TYPE_VALUE], true) => $this->lineMatches(self::UNITS_NEWER_THAN_PROFILE, $source, (int) ($error['line'] ?? 0), $pageHost),
+            self::TYPE_VALIDATOR_CRASH === $type => $this->lineMatches(self::VALUES_CRASHING_VALIDATOR, $source, (int) ($error['line'] ?? 0), $pageHost),
             default => isset($uncheckedSources[$source]) && \in_array($type, self::CSS_TYPE_VERDICTS, true),
         };
     }
@@ -212,12 +219,12 @@ class W3cValidatorClient implements ResetInterface
         return str_contains(self::messageText($message), 'var(');
     }
 
-    // Whether the stylesheet line the validator names writes a unit its profile predates - a sheet that cannot be read excuses nothing
-    private function lineHasUnitNewerThanProfile(string $source, int $line, string $pageHost): bool
+    // Whether the stylesheet line the validator names writes what the pattern names (a unit its profile predates, a value it crashes on) - a sheet that cannot be read excuses nothing
+    private function lineMatches(string $pattern, string $source, int $line, string $pageHost): bool
     {
         $lines = $this->stylesheetLines($source, $pageHost);
 
-        return isset($lines[$line - 1]) && 1 === preg_match(self::UNITS_NEWER_THAN_PROFILE, $lines[$line - 1]);
+        return isset($lines[$line - 1]) && 1 === preg_match($pattern, $lines[$line - 1]);
     }
 
     // The stylesheet's lines, numbered as the validator numbers them (from 1, so index 0 is line 1)

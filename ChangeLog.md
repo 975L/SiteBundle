@@ -1,5 +1,11 @@
 # Changelog
 
+## v8.46.1
+
+W3C CSS check excuses the validator's crash on light-dark() with var()
+
+- Validator crash on a `var()` inside `light-dark()` counted apart as benign (05/12/2026)
+
 ## v8.46.0
 
 Visitors report a problem on a page or a tutorial film

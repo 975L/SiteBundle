@@ -162,6 +162,33 @@ class W3cValidatorClientTest extends TestCase
         $this->assertSame(1, $sheetRequests);
     }
 
+    // The real case behind this: one "Parse Error" on every page of a site for light-dark(#ffffff, var(--item-bg)) - the validator crashes on any var() inside light-dark(), a crash elsewhere stays an error
+    public function testValidateCssExcusesTheCrashOnAVariableInsideLightDark(): void
+    {
+        $httpClient = new MockHttpClient(
+            function (string $method, string $url, array $options): MockResponse {
+                if (str_starts_with($url, 'https://example.com/css/site.css')) {
+                    return new MockResponse(".item-1 {\n    background: light-dark(#ffffff, var(--item-bg));\n    color: red;\n}\n", ['http_code' => 200]);
+                }
+
+                $source = 'https://example.com/css/site.css?v=1';
+                $crash = ['source' => $source, 'type' => 'class java.lang.NullPointerException', 'message' => 'Parse Error'];
+
+                return new MockResponse(json_encode([
+                    'cssvalidation' => [
+                        'errors' => [['line' => 2, ...$crash], ['line' => 3, ...$crash]],
+                        'warnings' => [],
+                    ],
+                ]), ['http_code' => 200]);
+            }
+        );
+
+        $result = new W3cValidatorClient($httpClient)->validateCss('https://example.com/pages/home/');
+
+        $this->assertSame(['line 3: Parse Error'], $result['errors']);
+        $this->assertSame(['line 2: Parse Error'], $result['benignErrors']);
+    }
+
     // A stylesheet that cannot be read back excuses nothing: the validator's verdict stands
     public function testAnUnknownDimensionStaysAnErrorWhenTheStylesheetCannotBeRead(): void
     {
