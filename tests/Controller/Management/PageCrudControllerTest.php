@@ -1712,7 +1712,7 @@ class PageCrudControllerTest extends TestCase
         $this->assertSame(
             [
                 'id', 'ea_form_tab',
-                'ea_form_fieldset', 'slug', 'isTitleDisplayed', 'isPublished', 'isMembersOnly', 'isIndexable', 'changeFrequency', 'priority', 'ogImage', 'creation', 'modification',
+                'ea_form_fieldset', 'slug', 'isTitleDisplayed', 'isPublished', 'isMembersOnly', 'isIndexable', 'reportState', 'changeFrequency', 'priority', 'ogImage', 'creation', 'modification',
                 'ea_form_fieldset', 'title', 'summarySocialNetwork', 'blocks', 'qrcode',
                 'ea_form_tab', 'healthCheck',
             ],

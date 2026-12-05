@@ -37,5 +37,13 @@
     {% else %}
         {# The whole run as one entry, emptied by UiBundle's OwnedBlocksCacheListener when a block is added, removed or moved #}
         {{ render_owned_blocks(page) }}
+        {# The discreet "report a problem" fold, an empty string wherever the site, the pages or this page keep reports closed; never in preview, the route refusing an unpublished page #}
+        {% if not isPreview|default(false) %}
+            {# Captured rather than set, which keeps the function's is_safe marking #}
+            {% set reportLink %}{{ ui_report('page', page.id) }}{% endset %}
+            {% if reportLink|length %}
+                <div class="container">{{ reportLink }}</div>
+            {% endif %}
+        {% endif %}
     {% endif %}
 {% endblock %}

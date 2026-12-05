@@ -10,7 +10,6 @@
 
 namespace c975L\SiteBundle\Service;
 
-use c975L\SiteBundle\Repository\PageRepository;
 use c975L\UiBundle\Contract\CollectionSourceProviderInterface;
 use c975L\UiBundle\Model\CollectionItem;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
@@ -23,12 +22,8 @@ class TutorialCollectionSourceProvider implements CollectionSourceProviderInterf
 
     public const string ITEM_TEMPLATE = '@c975LSite/collection/TutorialItem.html.twig';
 
-    // The form a report is written in, the one every c975L site seeds (see TutorialController::report())
-    public const string CONTACT_FORM = 'contact';
-
     public function __construct(
         private readonly TutorialCatalog $catalog,
-        private readonly PageRepository $pageRepository,
         private readonly RequestStack $requestStack,
         #[Autowire(param: 'kernel.default_locale')]
         private readonly string $defaultLocale,
@@ -47,7 +42,7 @@ class TutorialCollectionSourceProvider implements CollectionSourceProviderInterf
         ];
     }
 
-    // The films as items, numbered in parcours order, each knowing the one before and after for its dialog's own navigation. Public so an app grouping its films differently (by bundle, by theme) draws them with the very same card, and so does the back office for its own films - which says $public false: no report link to a public form, no VideoObject for a page no search engine reads
+    // The films as items, numbered in parcours order, each knowing the one before and after for its dialog's own navigation. Public so an app grouping its films differently (by bundle, by theme) draws them with the very same card, and so does the back office for its own films - which says $public false: no report link, no VideoObject for a page no search engine reads
     /**
      * @param list<array<string, mixed>> $tutorials
      *
@@ -56,9 +51,6 @@ class TutorialCollectionSourceProvider implements CollectionSourceProviderInterf
     public function items(array $tutorials, ?int $limit = null, bool $public = true): array
     {
         $tutorials = null === $limit ? $tutorials : \array_slice($tutorials, 0, $limit);
-
-        // A report link leads to the contact form: none is drawn on a site that has no page holding it
-        $reportable = $public && null !== $this->pageRepository->findOneByFormBlockName(self::CONTACT_FORM);
 
         $items = [];
         foreach ($tutorials as $index => $tutorial) {
@@ -73,7 +65,6 @@ class TutorialCollectionSourceProvider implements CollectionSourceProviderInterf
                     'number' => $index + 1,
                     'previous' => $tutorials[$index - 1] ?? null,
                     'next' => $tutorials[$index + 1] ?? null,
-                    'reportable' => $reportable,
                     'public' => $public,
                 ],
             );

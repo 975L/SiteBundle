@@ -394,6 +394,10 @@
                 <source>description.guided_step_page_creation_reopen</source>
                 <target>Le glisser-déposer des blocks demande une page déjà enregistrée : ouvrez-la à nouveau pour la remplir. Le bouton mis en évidence est celui de la première ligne : cliquez celui de votre page.</target>
             </trans-unit>
+            <trans-unit id="aWU8xC0">
+                <source>description.guided_step_page_creation_report</source>
+                <target>Les visiteurs peuvent signaler un problème sous la page, une fois les signalements activés dans les paramètres du site. Laissez « Comme le réglage général » pour suivre celui de toutes les pages, ou ouvrez et fermez celle-ci seule.</target>
+            </trans-unit>
             <trans-unit id="Fu7HfYi">
                 <source>description.guided_step_page_creation_save</source>
                 <target>Vous revenez à la liste : la page existe, encore vide et non publiée.</target>
@@ -628,7 +632,7 @@
             </trans-unit>
             <trans-unit id="4dHA5eZ">
                 <source>description.guided_step_tutorials_page_report</source>
-                <target>Chaque étape et chaque film peuvent être signalés dès qu'une page du site contient le formulaire « contact » : il s'ouvre avec son objet déjà rempli.</target>
+                <target>Chaque étape et chaque film proposent alors un lien « Signaler un problème » dès que les signalements sont activés dans les paramètres du site : les signalements reçus arrivent par e-mail et sur l'écran Signalements.</target>
             </trans-unit>
             <trans-unit id="otPWBas">
                 <source>description.guided_step_tutorials_page_source</source>
@@ -1245,6 +1249,10 @@
             <trans-unit id="dUy7BIv">
                 <source>label.guided_step_page_creation_reopen</source>
                 <target>Rouvrir la page</target>
+            </trans-unit>
+            <trans-unit id="c5FT9WR">
+                <source>label.guided_step_page_creation_report</source>
+                <target>Permettre les signalements</target>
             </trans-unit>
             <trans-unit id="i7dHQN_">
                 <source>label.guided_step_page_creation_save</source>
@@ -2070,6 +2078,10 @@
                 <source>label.register</source>
                 <target>S'inscrire</target>
             </trans-unit>
+            <trans-unit id="kV6H8H2">
+                <source>label.report_tutorial_step</source>
+                <target>Étape %number% : %label%</target>
+            </trans-unit>
             <trans-unit id="7sshO_4">
                 <source>label.route</source>
                 <target>Route</target>
@@ -2570,30 +2582,6 @@
                 <source>label.tutorial_narrated</source>
                 <target>avec voix off</target>
             </trans-unit>
-            <trans-unit id="cjtnkuC">
-                <source>label.tutorial_report</source>
-                <target>Signaler</target>
-            </trans-unit>
-            <trans-unit id="Aer_Ts1">
-                <source>label.tutorial_report_problem</source>
-                <target>Signaler un problème</target>
-            </trans-unit>
-            <trans-unit id="k7ICrU8">
-                <source>label.tutorial_report_subject</source>
-                <target>Tutoriel %slug% (%locale%, %date%) : %where%</target>
-            </trans-unit>
-            <trans-unit id="bn2qDGf">
-                <source>label.tutorial_report_subject_step</source>
-                <target>étape %number% « %label% »</target>
-            </trans-unit>
-            <trans-unit id="MlLnVqj">
-                <source>label.tutorial_report_subject_whole</source>
-                <target>tout le film</target>
-            </trans-unit>
-            <trans-unit id="pGMpl5D">
-                <source>label.tutorial_report_whole_film</source>
-                <target>Signaler un problème sur tout le film</target>
-            </trans-unit>
             <trans-unit id="GEDQpZS">
                 <source>label.tutorial_subtitled</source>
                 <target>sous-titré, sans voix</target>
@@ -2717,10 +2705,6 @@
             <trans-unit id="2M5ymSs">
                 <source>text.tutorial_films_none</source>
                 <target>Aucun film n'est encore publié pour vos projets guidés.</target>
-            </trans-unit>
-            <trans-unit id="_AJESXP">
-                <source>text.tutorial_report_help</source>
-                <target>Choisissez l'étape qui ne correspond pas à ce que vous voyez. Cliquer sur son nom y amène le film.</target>
             </trans-unit>
             <trans-unit id=".HCQg7q">
                 <source>text.tutorial_shot_on</source>

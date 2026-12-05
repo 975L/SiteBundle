@@ -13,6 +13,7 @@ namespace c975L\SiteBundle\Tests\Management;
 use c975L\ConfigBundle\Service\ConfigServiceInterface;
 use c975L\SiteBundle\Entity\Menu;
 use c975L\SiteBundle\Management\SiteGuidedProjectProvider;
+use c975L\UiBundle\Field\ReportStateField;
 use c975L\UiBundle\Service\BlockMoveRowAttrBuilder;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Action;
 use EasyCorp\Bundle\EasyAdminBundle\EasyAdminBundle;
@@ -504,6 +505,11 @@ class SiteGuidedProjectProviderTest extends TestCase
         preg_match_all('/(\w*Field)::new\(\s*self::(\w+)/', $this->controllerSource($controller), $constants, PREG_SET_ORDER);
         foreach ($constants as [, $class, $constant]) {
             $declared[\constant('c975L\\SiteBundle\\Controller\\Management\\' . $controller . '::' . $constant)] = $class;
+        }
+
+        // UiBundle's report field names its kind, its property being always the same
+        if (str_contains($this->controllerSource($controller), 'ReportStateField::new(')) {
+            $declared[ReportStateField::PROPERTY] = 'ReportStateField';
         }
 
         return $declared;

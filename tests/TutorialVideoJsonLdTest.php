@@ -46,6 +46,7 @@ class TutorialVideoJsonLdTest extends TestCase
         $twig->addFilter(new TwigFilter('trans', static fn (string $key): string => $key));
         $twig->addFunction(new TwigFunction('path', static fn (string $route): string => '/' . $route));
         $twig->addFunction(new TwigFunction('absolute_url', static fn (string $path): string => 'https://example.test' . $path));
+        $twig->addFunction(new TwigFunction('ui_report', static fn (): string => '', ['is_safe' => ['html']]));
         $twig->addGlobal('app', ['request' => ['baseUrl' => '', 'pathInfo' => '/tutoriels']]);
 
         return $twig->render('collection/TutorialItem.html.twig', [
@@ -64,7 +65,6 @@ class TutorialVideoJsonLdTest extends TestCase
             'number' => 1,
             'previous' => null,
             'next' => null,
-            'reportable' => false,
         ]);
     }
 }

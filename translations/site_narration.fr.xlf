@@ -242,6 +242,10 @@
                 <source>narration.guided_step_page_creation_reopen</source>
                 <target>Rouvrez la page avec le crayon, au bout de sa ligne : le glisser-déposer des blocks demande une page déjà enregistrée.</target>
             </trans-unit>
+            <trans-unit id="Pmw8TnB">
+                <source>narration.guided_step_page_creation_report</source>
+                <target>Choisissez si les visiteurs peuvent signaler un problème sur cette page. Laissé tel quel, elle suit le réglage de toutes les pages, fermé par défaut ; vous pouvez aussi l'ouvrir ou la fermer seule.</target>
+            </trans-unit>
             <trans-unit id="53s_MZT">
                 <source>narration.guided_step_page_creation_save</source>
                 <target>Enregistrez la page. Vous revenez à la liste : la page existe, encore vide et non publiée.</target>
@@ -500,7 +504,7 @@
             </trans-unit>
             <trans-unit id="NQeEYlG">
                 <source>narration.guided_step_tutorials_page_report</source>
-                <target>Enfin, pour que les visiteurs puissent signaler une étape ou un film, une page du site doit contenir le formulaire de contact.</target>
+                <target>Enfin, pour que les visiteurs puissent signaler une étape ou un film, activez les signalements dans les paramètres du site.</target>
             </trans-unit>
             <trans-unit id="GJkppbu">
                 <source>narration.guided_step_tutorials_page_save</source>

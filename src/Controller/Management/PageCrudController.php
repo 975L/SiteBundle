@@ -31,12 +31,14 @@ use c975L\SiteBundle\Service\PagePublicUrlResolver;
 use c975L\SiteBundle\Service\PageSlugs;
 use c975L\SiteBundle\Service\PageTranslator;
 use c975L\SiteBundle\Service\PageTrash;
+use c975L\SiteBundle\Service\SiteReportTargetProvider;
 use c975L\UiBundle\Contract\SocialContentStatusProviderInterface;
 use c975L\UiBundle\Controller\Management\Trait\SocialStatusCrudTrait;
 use c975L\UiBundle\Entity\Block;
 use c975L\UiBundle\Entity\Media;
 use c975L\UiBundle\Entity\Translation;
 use c975L\UiBundle\Field\OgImageField;
+use c975L\UiBundle\Field\ReportStateField;
 use c975L\UiBundle\Form\BlockType;
 use c975L\UiBundle\Form\MediaTranslationType;
 use c975L\UiBundle\Form\Util\CollectionReconciler;
@@ -367,6 +369,9 @@ class PageCrudController extends AbstractCrudController
             ->setHelp(t('label.is_indexable_help', [], 'site'))
             ->setFormTypeOption('row_attr', ['data-controller' => 'sitemap-fields']);
 
+        // Whether visitors may report a problem on this page, as the pages' setting or on its own (see SiteReportTargetProvider)
+        $reportStateField = ReportStateField::new(SiteReportTargetProvider::PAGE);
+
         // Trashed pages are unpublished, so they are never referenced either (see deleteEntity() and Page::unreferenceWhenUnpublished()) - the column holds "false" for every row of that view. Hidden rather than left there: with "isPublished" gone, the "publication-switch" controller has no cell to mount on, and the switch would stay clickable over a value the server sends straight back to false
         if ($this->isTrash()) {
             $isPublishedField->hideOnIndex();
@@ -494,6 +499,7 @@ class PageCrudController extends AbstractCrudController
             $isPublishedField,
             $isMembersOnlyField,
             $isIndexableField,
+            $reportStateField,
             $changeFrequencyField,
             $priorityField,
             $ogImageField,
@@ -523,6 +529,7 @@ class PageCrudController extends AbstractCrudController
                 $isPublishedField,
                 $isMembersOnlyField,
                 $isIndexableField,
+                $reportStateField,
                 $changeFrequencyField,
                 $priorityField,
                 $ogImageField,

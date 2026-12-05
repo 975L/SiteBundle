@@ -242,8 +242,10 @@ in the manifest, as a project without steps; each item carries its film's slug f
 `TutorialController` adds two routes around that page, found through
 `PageRepository::findOneByCollectionSource()`: `site_tutorial_film` (`/tutorials/film/{slug}`, what
 `TutorialFilmUrlProvider` links a filmed guided project with from the dashboard) and
-`site_tutorial_report` (`/tutorials/{slug}/report/{step}`, the page holding the `contact` form with its
-subject prefilled, step 0 being the whole film). `SiteBackupPathProvider` declares `public/medias/films`
+`site_tutorial_report` (`/tutorials/{slug}/report/{step}`, a 301 to CoreBundle's `ui_report_new`, step 0
+being the whole film). `SiteReportTargetProvider` offers `page` (closed by default, keyed by id, a
+`ReportStateField` on the page form) and `tutorial` (open by default, keyed by slug) to visitors' reports;
+`pages/page.html.twig` and `TutorialItem.html.twig` draw `ui_report()` under a page and each step. `SiteBackupPathProvider` declares `public/medias/films`
 to ConfigBundle's backup.
 
 Films only the back office shows go to `private/medias/films/<locale>/` instead (same layout, all three

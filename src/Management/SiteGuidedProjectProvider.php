@@ -249,6 +249,12 @@ class SiteGuidedProjectProvider implements GuidedProjectProviderInterface
                     'highlight' => '#Page_isMembersOnly',
                 ],
                 [
+                    'label' => 'label.guided_step_page_creation_report',
+                    'description' => 'description.guided_step_page_creation_report',
+                    'narration' => 'narration.guided_step_page_creation_report',
+                    'highlight' => '#Page_reportState',
+                ],
+                [
                     'label' => 'label.guided_step_page_creation_save_again',
                     'narration' => 'narration.guided_step_page_creation_save_again',
                     'highlight' => '.action-saveAndReturn',
@@ -398,7 +404,7 @@ class SiteGuidedProjectProvider implements GuidedProjectProviderInterface
                     'highlight' => '.action-viewOnSite',
                 ],
                 [
-                    // Nothing to point at: the contact page lives among the others, and the step only says it has to exist
+                    // Nothing to point at: reports are turned on in the site's settings, and the step only says so
                     'label' => 'label.guided_step_tutorials_page_report',
                     'description' => 'description.guided_step_tutorials_page_report',
                     'narration' => 'narration.guided_step_tutorials_page_report',

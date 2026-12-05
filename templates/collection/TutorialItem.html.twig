@@ -65,13 +65,11 @@
                 </p>
             {% endif %}
 
-            {# The steps, each seeking the film to its start - and, on a site holding a contact form, each reportable on its own. Nothing to unfold for a film without steps (the guided tour) on a site where nothing can be reported #}
-            {% if tutorial.steps is not empty or reportable %}
+            {# The steps, each seeking the film to its start and, on a public page, each with its own "report a problem" fold, drawn only where the site keeps reports open (see SiteReportTargetProvider) #}
+            {% set reportable = public|default(true) %}
+            {% if tutorial.steps is not empty %}
                 <details class="tutorial-report">
-                    <summary>{{ (reportable ? 'label.tutorial_report_problem' : 'label.tutorial_walkthrough')|trans({}, 'site') }}</summary>
-                    {% if reportable %}
-                        <p class="text-muted">{{ 'text.tutorial_report_help'|trans({}, 'site') }}</p>
-                    {% endif %}
+                    <summary>{{ 'label.tutorial_walkthrough'|trans({}, 'site') }}</summary>
                     <ol>
                         {% for step in tutorial.steps %}
                             <li data-tutorial-target="step" data-start="{{ step.start }}">
@@ -81,15 +79,16 @@
                                     {{ step.label }}
                                 {% endif %}
                                 {% if reportable %}
-                                    <a href="{{ path('site_tutorial_report', {slug: tutorial.slug, step: loop.index}) }}" rel="nofollow">{{ 'label.tutorial_report'|trans({}, 'site') }}</a>
+                                    {{ ui_report('tutorial', tutorial.slug, loop.index) }}
                                 {% endif %}
                             </li>
                         {% endfor %}
                     </ol>
-                    {% if reportable %}
-                        <p><a href="{{ path('site_tutorial_report', {slug: tutorial.slug, step: 0}) }}" rel="nofollow">{{ 'label.tutorial_report_whole_film'|trans({}, 'site') }}</a></p>
-                    {% endif %}
                 </details>
+            {% endif %}
+            {# The whole film, for what no single step holds #}
+            {% if reportable %}
+                {{ ui_report('tutorial', tutorial.slug) }}
             {% endif %}
 
             <nav class="tutorial-dialog-nav" aria-label="{{ 'label.tutorial_walkthrough'|trans({}, 'site') }}">

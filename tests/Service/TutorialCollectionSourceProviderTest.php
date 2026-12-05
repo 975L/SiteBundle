@@ -10,8 +10,6 @@
 
 namespace c975L\SiteBundle\Tests\Service;
 
-use c975L\SiteBundle\Entity\Page;
-use c975L\SiteBundle\Repository\PageRepository;
 use c975L\SiteBundle\Service\TutorialCatalog;
 use c975L\SiteBundle\Service\TutorialCollectionSourceProvider;
 use PHPUnit\Framework\TestCase;
@@ -20,7 +18,7 @@ use Symfony\Component\HttpFoundation\RequestStack;
 
 class TutorialCollectionSourceProviderTest extends TestCase
 {
-    private function provider(?Page $contact, ?string &$askedLocale = null): TutorialCollectionSourceProvider
+    private function provider(?string &$askedLocale = null): TutorialCollectionSourceProvider
     {
         $film = static fn (string $slug): array => ['slug' => $slug, 'label' => ucfirst($slug), 'description' => null, 'poster' => '/medias/films/fr/' . $slug . '.jpg'];
 
@@ -31,19 +29,17 @@ class TutorialCollectionSourceProviderTest extends TestCase
             return [$film('one'), $film('two'), $film('three')];
         });
 
-        $pageRepository = $this->createStub(PageRepository::class);
-        $pageRepository->method('findOneByFormBlockName')->willReturn($contact);
         $request = new Request();
         $request->setLocale('en');
         $requestStack = new RequestStack([$request]);
 
-        return new TutorialCollectionSourceProvider($catalog, $pageRepository, $requestStack, 'fr');
+        return new TutorialCollectionSourceProvider($catalog, $requestStack, 'fr');
     }
 
     // One source, labelled in the ui domain CollectionType translates its choices in, drawn by its own card
     public function testItDeclaresTheTutorialsSource(): void
     {
-        $sources = $this->provider(null)->getSources();
+        $sources = $this->provider()->getSources();
 
         $this->assertSame([TutorialCollectionSourceProvider::SOURCE], array_keys($sources));
         $this->assertSame(TutorialCollectionSourceProvider::ITEM_TEMPLATE, $sources[TutorialCollectionSourceProvider::SOURCE]['itemTemplate']);
@@ -53,7 +49,7 @@ class TutorialCollectionSourceProviderTest extends TestCase
     // The films come in the visitor's language, numbered in parcours order, each knowing its neighbours for the dialog's own navigation
     public function testItemsAreNumberedAndKnowTheirNeighbours(): void
     {
-        $items = $this->provider(null, $locale)->getSources()[TutorialCollectionSourceProvider::SOURCE]['items'](null);
+        $items = $this->provider($locale)->getSources()[TutorialCollectionSourceProvider::SOURCE]['items'](null);
 
         $this->assertSame('en', $locale);
         $this->assertSame(['One', 'Two', 'Three'], array_map(static fn ($item): string => $item->title, $items));
@@ -68,18 +64,9 @@ class TutorialCollectionSourceProviderTest extends TestCase
 
     public function testTheLimitCutsTheList(): void
     {
-        $items = $this->provider(null)->getSources()[TutorialCollectionSourceProvider::SOURCE]['items'](2);
+        $items = $this->provider()->getSources()[TutorialCollectionSourceProvider::SOURCE]['items'](2);
 
         $this->assertCount(2, $items);
         $this->assertNull($items[1]->data['next']);
-    }
-
-    // A report is written in the contact form: no page holding it, no report link
-    public function testReportsNeedAContactPage(): void
-    {
-        $source = static fn (TutorialCollectionSourceProvider $provider): array => $provider->getSources()[TutorialCollectionSourceProvider::SOURCE]['items'](null);
-
-        $this->assertFalse($source($this->provider(null))[0]->data['reportable']);
-        $this->assertTrue($source($this->provider(new Page()))[0]->data['reportable']);
     }
 }

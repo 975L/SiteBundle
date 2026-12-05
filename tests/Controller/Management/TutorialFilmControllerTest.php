@@ -12,7 +12,6 @@ namespace c975L\SiteBundle\Tests\Controller\Management;
 
 use c975L\ConfigBundle\Management\GuidedProjectBuilder;
 use c975L\SiteBundle\Controller\Management\TutorialFilmController;
-use c975L\SiteBundle\Repository\PageRepository;
 use c975L\SiteBundle\Service\TutorialCatalog;
 use c975L\SiteBundle\Service\TutorialCollectionSourceProvider;
 use EasyCorp\Bundle\EasyAdminBundle\Contracts\Router\AdminRouteGeneratorInterface;
@@ -53,7 +52,7 @@ class TutorialFilmControllerTest extends TestCase
         $builder->method('getProjects')->willReturn($granted ? [['slug' => 'back-office', 'label' => 'Ajouter un résistant', 'description' => '', 'steps' => [['label' => 'Ouvrir']]]] : []);
 
         $catalog = new TutorialCatalog($builder, $this->createStub(TranslatorInterface::class), sys_get_temp_dir(), 'fr', $this->private);
-        $collectionSource = new TutorialCollectionSourceProvider($catalog, $this->createStub(PageRepository::class), new RequestStack(), 'fr');
+        $collectionSource = new TutorialCollectionSourceProvider($catalog, new RequestStack(), 'fr');
 
         $router = $this->createStub(UrlGeneratorInterface::class);
         $router->method('generate')->willReturnCallback(static fn (string $route, array $parameters = []): string => [] === $parameters ? '/' . $route : sprintf('/%s/%s.%s?v=%d', $route, $parameters['slug'], $parameters['extension'], $parameters['v']));
@@ -84,7 +83,6 @@ class TutorialFilmControllerTest extends TestCase
         $this->assertSame(['back-office'], array_column(array_column($items, 'tutorial'), 'slug'));
         $this->assertSame('/admin_tutorial_film/back-office.webm?v=1759000000', $items[0]['tutorial']['video']);
         $this->assertSame('/admin_guided_projects_index', $guidedProjectsUrl);
-        $this->assertFalse($items[0]['reportable']);
         $this->assertFalse($items[0]['public']);
     }
 

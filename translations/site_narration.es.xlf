@@ -242,6 +242,10 @@
                 <source>narration.guided_step_page_creation_reopen</source>
                 <target>Vuelva a abrir la página con el lápiz, al final de su fila: arrastrar y soltar bloques exige una página ya guardada.</target>
             </trans-unit>
+            <trans-unit id="Pmw8TnB">
+                <source>narration.guided_step_page_creation_report</source>
+                <target>Elija si los visitantes pueden informar de un problema en esta página. Dejada tal cual, sigue el ajuste de todas las páginas, cerrado por defecto; también puede abrirla o cerrarla sola.</target>
+            </trans-unit>
             <trans-unit id="53s_MZT">
                 <source>narration.guided_step_page_creation_save</source>
                 <target>Guarde la página. Vuelve a la lista: la página existe, todavía vacía y sin publicar.</target>
@@ -500,7 +504,7 @@
             </trans-unit>
             <trans-unit id="NQeEYlG">
                 <source>narration.guided_step_tutorials_page_report</source>
-                <target>Por último, para que los visitantes puedan señalar un paso o un vídeo, una página del sitio debe contener el formulario de contacto.</target>
+                <target>Por último, para que los visitantes puedan señalar un paso o un vídeo, active los avisos en los ajustes del sitio.</target>
             </trans-unit>
             <trans-unit id="GJkppbu">
                 <source>narration.guided_step_tutorials_page_save</source>

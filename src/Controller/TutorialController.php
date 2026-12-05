@@ -12,16 +12,15 @@ namespace c975L\SiteBundle\Controller;
 
 use c975L\ConfigBundle\Service\LocalizedUrlGenerator;
 use c975L\SiteBundle\Repository\PageRepository;
+use c975L\SiteBundle\Service\SiteReportTargetProvider;
 use c975L\SiteBundle\Service\TutorialCatalog;
 use c975L\SiteBundle\Service\TutorialCollectionSourceProvider;
-use c975L\UiBundle\Service\FormPrefillHelper;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
-use Symfony\Contracts\Translation\TranslatorInterface;
 
-// The two addresses the tutorial films need beside the page showing them, which is an ordinary page holding a "collection" block on the tutorials source: one a back office links a film with, one a visitor reports a step with
+// The two addresses the tutorial films need beside the page showing them, which is an ordinary page holding a "collection" block on the tutorials source: one a back office links a film with, one a visitor's old report link still reaches
 class TutorialController extends AbstractController
 {
     public function __construct(
@@ -50,34 +49,15 @@ class TutorialController extends AbstractController
         return $this->redirect(null === $this->catalog->find($slug, $request->getLocale()) ? $url : $url . '#' . $slug);
     }
 
-    // REPORT - the contact form, its subject filled in with the film and the step. Step 0 stands for the whole film. The subject is written here rather than taken from the url, so a report always names a film and a step that exist
+    // REPORT - the address a film's step used to be reported at, from before the reports had a form of their own: sent on to that form, which answers 404 wherever the site keeps reports closed. Step 0 stands for the whole film
     #[Route(
         path: '/tutorials/{slug}/report/{step}',
         name: 'site_tutorial_report',
-        requirements: ['slug' => '[a-z0-9.-]+', 'step' => '\d+'],
+        requirements: ['slug' => '[a-z0-9.-]{1,100}', 'step' => '\d{1,4}'],
         methods: ['GET'],
     )]
-    public function report(Request $request, FormPrefillHelper $prefillHelper, TranslatorInterface $translator, string $slug, int $step): Response
+    public function report(string $slug, int $step): Response
     {
-        $tutorial = $this->catalog->find($slug, $request->getLocale());
-        $contact = $this->pageRepository->findOneByFormBlockName(TutorialCollectionSourceProvider::CONTACT_FORM);
-        if (null === $tutorial || null === $contact || $step > \count($tutorial['steps'])) {
-            throw $this->createNotFoundException();
-        }
-
-        // Written in the visitor's language, who reads it in the contact form before sending it
-        $where = 0 === $step
-            ? $translator->trans('label.tutorial_report_subject_whole', [], 'site')
-            : $translator->trans('label.tutorial_report_subject_step', ['%number%' => $step, '%label%' => $tutorial['steps'][$step - 1]['label']], 'site');
-        $prefillHelper->prefill($request, TutorialCollectionSourceProvider::CONTACT_FORM, [
-            'subject' => $translator->trans('label.tutorial_report_subject', [
-                '%slug%' => $tutorial['slug'],
-                '%locale%' => $tutorial['locale'],
-                '%date%' => date('d/m/Y', $tutorial['version']),
-                '%where%' => $where,
-            ], 'site'),
-        ]);
-
-        return $this->redirect($this->localizedUrlGenerator->path('page_display', ['page' => $contact->getSlug()]));
+        return $this->redirect($this->localizedUrlGenerator->path('ui_report_new', ['type' => SiteReportTargetProvider::TUTORIAL, 'key' => $slug, 'step' => $step]), Response::HTTP_MOVED_PERMANENTLY);
     }
 }

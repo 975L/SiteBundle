@@ -1,5 +1,15 @@
 # Changelog
 
+## v8.46.0
+
+Visitors report a problem on a page or a tutorial film
+
+- `SiteReportTargetProvider` offering pages (closed by default) and tutorial films (open by default) to visitors' reports (05/12/2026)
+- "Report a problem" fold under a page, and under each step and the whole film of a tutorial (05/12/2026)
+- Page report level on the page edit screen (05/12/2026)
+- `site_tutorial_report` sending on to the report form, the contact form prefill and `TutorialCollectionSourceProvider::CONTACT_FORM` removed (05/12/2026)
+- `c975l/core-bundle` ^1.112.1 required (05/12/2026)
+
 ## v8.45.7
 
 Rector and PHPStan no longer pinned

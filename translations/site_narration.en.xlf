@@ -242,6 +242,10 @@
                 <source>narration.guided_step_page_creation_reopen</source>
                 <target>Reopen the page with the pencil, at the end of its row: dragging blocks into place needs a page already saved.</target>
             </trans-unit>
+            <trans-unit id="Pmw8TnB">
+                <source>narration.guided_step_page_creation_report</source>
+                <target>Choose whether visitors can report a problem on this page. Left as it is, it follows the setting of every page, closed by default; you can also open or close it alone.</target>
+            </trans-unit>
             <trans-unit id="53s_MZT">
                 <source>narration.guided_step_page_creation_save</source>
                 <target>Save the page. You are taken back to the list: the page exists, still empty and unpublished.</target>
@@ -500,7 +504,7 @@
             </trans-unit>
             <trans-unit id="NQeEYlG">
                 <source>narration.guided_step_tutorials_page_report</source>
-                <target>Finally, for visitors to report a step or a film, a page of the site must hold the contact form.</target>
+                <target>Finally, for visitors to report a step or a film, turn reports on in the site's settings.</target>
             </trans-unit>
             <trans-unit id="GJkppbu">
                 <source>narration.guided_step_tutorials_page_save</source>

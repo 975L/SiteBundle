@@ -394,6 +394,10 @@
                 <source>description.guided_step_page_creation_reopen</source>
                 <target>Los blocks solo se arrastran una vez que la página existe: guárdela y vuelva a abrirla para llenarla. El botón resaltado es el de la primera fila: pulse el de la fila de su página.</target>
             </trans-unit>
+            <trans-unit id="aWU8xC0">
+                <source>description.guided_step_page_creation_report</source>
+                <target>Los visitantes pueden informar de un problema debajo de la página una vez activados los avisos en los ajustes del sitio. Deje «Según el ajuste general» para seguir el de todas las páginas, o abra y cierre esta sola.</target>
+            </trans-unit>
             <trans-unit id="Fu7HfYi">
                 <source>description.guided_step_page_creation_save</source>
                 <target>Vuelve a la lista: la página existe, todavía vacía y sin publicar.</target>
@@ -628,7 +632,7 @@
             </trans-unit>
             <trans-unit id="4dHA5eZ">
                 <source>description.guided_step_tutorials_page_report</source>
-                <target>Cada paso y cada vídeo pueden señalarse en cuanto una página del sitio contiene el formulario «contact»: se abre con su asunto ya rellenado.</target>
+                <target>Cada paso y cada vídeo ofrecen entonces un enlace «Informar de un problema» en cuanto los avisos se activan en los ajustes del sitio: los avisos recibidos llegan por correo y a la pantalla Avisos de problemas.</target>
             </trans-unit>
             <trans-unit id="otPWBas">
                 <source>description.guided_step_tutorials_page_source</source>
@@ -1245,6 +1249,10 @@
             <trans-unit id="dUy7BIv">
                 <source>label.guided_step_page_creation_reopen</source>
                 <target>Volver a abrir la página</target>
+            </trans-unit>
+            <trans-unit id="c5FT9WR">
+                <source>label.guided_step_page_creation_report</source>
+                <target>Permitir los avisos</target>
             </trans-unit>
             <trans-unit id="i7dHQN_">
                 <source>label.guided_step_page_creation_save</source>
@@ -2070,6 +2078,10 @@
                 <source>label.register</source>
                 <target>Registrarse</target>
             </trans-unit>
+            <trans-unit id="kV6H8H2">
+                <source>label.report_tutorial_step</source>
+                <target>Paso %number%: %label%</target>
+            </trans-unit>
             <trans-unit id="7sshO_4">
                 <source>label.route</source>
                 <target>Ruta</target>
@@ -2570,30 +2582,6 @@
                 <source>label.tutorial_narrated</source>
                 <target>con voz en off</target>
             </trans-unit>
-            <trans-unit id="cjtnkuC">
-                <source>label.tutorial_report</source>
-                <target>Informar</target>
-            </trans-unit>
-            <trans-unit id="Aer_Ts1">
-                <source>label.tutorial_report_problem</source>
-                <target>Informar de un problema</target>
-            </trans-unit>
-            <trans-unit id="k7ICrU8">
-                <source>label.tutorial_report_subject</source>
-                <target>Tutorial %slug% (%locale%, %date%): %where%</target>
-            </trans-unit>
-            <trans-unit id="bn2qDGf">
-                <source>label.tutorial_report_subject_step</source>
-                <target>paso %number% «%label%»</target>
-            </trans-unit>
-            <trans-unit id="MlLnVqj">
-                <source>label.tutorial_report_subject_whole</source>
-                <target>todo el vídeo</target>
-            </trans-unit>
-            <trans-unit id="pGMpl5D">
-                <source>label.tutorial_report_whole_film</source>
-                <target>Informar de un problema en todo el vídeo</target>
-            </trans-unit>
             <trans-unit id="GEDQpZS">
                 <source>label.tutorial_subtitled</source>
                 <target>subtitulado, sin voz</target>
@@ -2717,10 +2705,6 @@
             <trans-unit id="2M5ymSs">
                 <source>text.tutorial_films_none</source>
                 <target>Aún no se ha publicado ninguna película para sus proyectos guiados.</target>
-            </trans-unit>
-            <trans-unit id="_AJESXP">
-                <source>text.tutorial_report_help</source>
-                <target>Elija el paso que no corresponde a lo que ve. Al hacer clic en su nombre, el vídeo va a ese punto.</target>
             </trans-unit>
             <trans-unit id=".HCQg7q">
                 <source>text.tutorial_shot_on</source>
