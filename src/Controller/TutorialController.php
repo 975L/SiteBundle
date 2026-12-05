@@ -11,10 +11,8 @@
 namespace c975L\SiteBundle\Controller;
 
 use c975L\ConfigBundle\Service\LocalizedUrlGenerator;
-use c975L\SiteBundle\Repository\PageRepository;
 use c975L\SiteBundle\Service\SiteReportTargetProvider;
-use c975L\SiteBundle\Service\TutorialCatalog;
-use c975L\SiteBundle\Service\TutorialCollectionSourceProvider;
+use c975L\SiteBundle\Service\TutorialFilmLocatorInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -24,13 +22,12 @@ use Symfony\Component\Routing\Attribute\Route;
 class TutorialController extends AbstractController
 {
     public function __construct(
-        private readonly TutorialCatalog $catalog,
-        private readonly PageRepository $pageRepository,
+        private readonly TutorialFilmLocatorInterface $filmLocator,
         private readonly LocalizedUrlGenerator $localizedUrlGenerator,
     ) {
     }
 
-    // FILM - what ConfigBundle's guided projects link their film with, knowing its slug and nothing of the page holding it. A project with no film lands on the tutorials page rather than on a 404: the link is written before the film is shot
+    // FILM - what ConfigBundle's guided projects link their film with, knowing its slug and nothing of the page holding it (see TutorialFilmLocatorInterface). A project with no film lands on the tutorials page rather than on a 404: the link is written before the film is shot
     #[Route(
         path: '/tutorials/film/{slug}',
         name: 'site_tutorial_film',
@@ -39,14 +36,10 @@ class TutorialController extends AbstractController
     )]
     public function film(Request $request, string $slug): Response
     {
-        $page = $this->pageRepository->findOneByCollectionSource(TutorialCollectionSourceProvider::SOURCE);
-        if (null === $page) {
-            throw $this->createNotFoundException();
-        }
+        $locale = $request->getLocale();
+        $path = $this->filmLocator->filmPath($slug, $locale) ?? $this->filmLocator->indexPath($locale) ?? throw $this->createNotFoundException();
 
-        $url = $this->localizedUrlGenerator->path('page_display', ['page' => $page->getSlug()]);
-
-        return $this->redirect(null === $this->catalog->find($slug, $request->getLocale()) ? $url : $url . '#' . $slug);
+        return $this->redirect($path);
     }
 
     // REPORT - the address a film's step used to be reported at, from before the reports had a form of their own: sent on to that form, which answers 404 wherever the site keeps reports closed. Step 0 stands for the whole film

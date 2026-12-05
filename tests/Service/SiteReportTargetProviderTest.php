@@ -15,6 +15,8 @@ use c975L\SiteBundle\Repository\PageRepository;
 use c975L\SiteBundle\Service\PagePublicUrlResolver;
 use c975L\SiteBundle\Service\SiteReportTargetProvider;
 use c975L\SiteBundle\Service\TutorialCatalog;
+use c975L\SiteBundle\Service\TutorialFilmLocator;
+use c975L\SiteBundle\Service\TutorialFilmLocatorInterface;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\HttpFoundation\RequestStack;
 use Symfony\Component\Security\Core\Authorization\AuthorizationCheckerInterface;
@@ -29,7 +31,7 @@ class SiteReportTargetProviderTest extends TestCase
         return new Page()->setSlug($slug)->setTitle('Title ' . $slug)->setIsPublished($published)->setIsDeleted($deleted)->setIsMembersOnly($membersOnly);
     }
 
-    private function provider(?Page $page = null, ?Page $tutorials = null, bool $signedIn = false): SiteReportTargetProvider
+    private function provider(?Page $page = null, ?Page $tutorials = null, bool $signedIn = false, ?TutorialFilmLocatorInterface $filmLocator = null): SiteReportTargetProvider
     {
         $pageRepository = $this->createStub(PageRepository::class);
         $pageRepository->method('find')->willReturn($page);
@@ -47,7 +49,7 @@ class SiteReportTargetProviderTest extends TestCase
         $translator = $this->createStub(TranslatorInterface::class);
         $translator->method('trans')->willReturnCallback(static fn (string $key, array $parameters): string => $parameters['%number%'] . ':' . $parameters['%label%']);
 
-        return new SiteReportTargetProvider($pageRepository, $catalog, $urlResolver, $authorizationChecker, $translator, new RequestStack(), 'fr');
+        return new SiteReportTargetProvider($pageRepository, $catalog, $filmLocator ?? new TutorialFilmLocator($pageRepository, $catalog, $urlResolver), $urlResolver, $authorizationChecker, $translator, new RequestStack(), 'fr');
     }
 
     // Both kinds are offered, the films open until a site says otherwise and the pages closed
@@ -106,5 +108,14 @@ class SiteReportTargetProviderTest extends TestCase
         $this->assertNull($provider->resolveReportTarget('tutorial', 'unknown'));
         $this->assertNull($provider->resolveReportTarget('tutorial', 'film-1', 3));
         $this->assertNull($this->provider()->resolveReportTarget('tutorial', 'film-1'));
+    }
+
+    // A site showing its films on pages of its own sends the report back to the one the film is on
+    public function testAFilmShownElsewhereResolvesWhereTheSiteShowsIt(): void
+    {
+        $filmLocator = $this->createStub(TutorialFilmLocatorInterface::class);
+        $filmLocator->method('filmPath')->willReturn('/pages/catalog/item-1#film-1');
+
+        $this->assertSame('/pages/catalog/item-1#film-1', $this->provider(filmLocator: $filmLocator)->resolveReportTarget('tutorial', 'film-1', 1)?->url);
     }
 }

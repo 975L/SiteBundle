@@ -1,5 +1,12 @@
 # Changelog
 
+## v8.47.0
+
+Tutorial films located by the app, for a site showing them on pages of its own
+
+- `TutorialFilmLocatorInterface` and its default `TutorialFilmLocator`, telling where a film is shown (05/12/2026)
+- Film link, report form and guided projects' film link going through it, a report on a film shown elsewhere no longer answering 404 (05/12/2026)
+
 ## v8.46.1
 
 W3C CSS check excuses the validator's crash on light-dark() with var()

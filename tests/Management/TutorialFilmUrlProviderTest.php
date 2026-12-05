@@ -14,8 +14,8 @@ use c975L\ConfigBundle\Management\GuidedProjectBuilder;
 use c975L\SiteBundle\Controller\Management\TutorialFilmController;
 use c975L\SiteBundle\Entity\Page;
 use c975L\SiteBundle\Management\TutorialFilmUrlProvider;
-use c975L\SiteBundle\Repository\PageRepository;
 use c975L\SiteBundle\Service\TutorialCatalog;
+use c975L\SiteBundle\Service\TutorialFilmLocatorInterface;
 use EasyCorp\Bundle\EasyAdminBundle\Contracts\Router\AdminRouteGeneratorInterface;
 use PHPUnit\Framework\TestCase;
 use Symfony\Bundle\SecurityBundle\Security;
@@ -33,8 +33,8 @@ class TutorialFilmUrlProviderTest extends TestCase
         $catalog->method('isFilmedIn')->willReturnCallback(static fn (string $slug, string $locale): bool => 'site-own' === $slug || ('both' === $slug && 'en' === $locale));
         $catalog->method('findPrivate')->willReturnCallback(static fn (string $slug): ?array => \in_array($slug, ['back-office', 'both'], true) ? ['locale' => 'fr', 'version' => 1759000000, 'narrated' => true] : null);
 
-        $pageRepository = $this->createStub(PageRepository::class);
-        $pageRepository->method('findOneByCollectionSource')->willReturn($page);
+        $filmLocator = $this->createStub(TutorialFilmLocatorInterface::class);
+        $filmLocator->method('indexPath')->willReturn(null === $page ? null : '/pages/' . $page->getSlug());
 
         $urlGenerator = $this->createStub(UrlGeneratorInterface::class);
         $urlGenerator->method('generate')->willReturnCallback(static fn (string $route, array $parameters = []): string => 'site_tutorial_film' === $route ? '/tutorials/film/' . $parameters['slug'] : '/' . $route);
@@ -52,7 +52,7 @@ class TutorialFilmUrlProviderTest extends TestCase
         $adminRouteGenerator = $this->createStub(AdminRouteGeneratorInterface::class);
         $adminRouteGenerator->method('findRouteName')->willReturnCallback(static fn (?string $dashboardFqcn, string $controller, string $action): ?string => $dashboard && TutorialFilmController::class === $controller ? 'admin_tutorial_films' : null);
 
-        return new TutorialFilmUrlProvider($catalog, $pageRepository, $urlGenerator, $requestStack, $builder, $security, $adminRouteGenerator, 'fr');
+        return new TutorialFilmUrlProvider($catalog, $filmLocator, $urlGenerator, $requestStack, $builder, $security, $adminRouteGenerator, 'fr');
     }
 
     // A film the site publishes, on a page showing them, is linked there

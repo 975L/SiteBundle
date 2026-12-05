@@ -31,6 +31,7 @@ class SiteReportTargetProvider implements ReportTargetProviderInterface
     public function __construct(
         private readonly PageRepository $pageRepository,
         private readonly TutorialCatalog $catalog,
+        private readonly TutorialFilmLocatorInterface $filmLocator,
         private readonly PagePublicUrlResolver $urlResolver,
         private readonly AuthorizationCheckerInterface $authorizationChecker,
         private readonly TranslatorInterface $translator,
@@ -74,18 +75,18 @@ class SiteReportTargetProvider implements ReportTargetProviderInterface
         return new ReportTarget((string) $page->getTitle(), $this->urlResolver->resolvePath($page, $this->locale()));
     }
 
-    // A film of the catalog, opened by its anchor on the tutorials page, and one of its steps when given
+    // A film of the catalog, opened where the site shows it (see TutorialFilmLocatorInterface), and one of its steps when given
     private function tutorial(string $slug, int $step): ?ReportTarget
     {
         $tutorial = $this->catalog->find($slug, $this->locale());
-        $page = $this->pageRepository->findOneByCollectionSource(TutorialCollectionSourceProvider::SOURCE);
-        if (null === $tutorial || null === $page || $step > \count($tutorial['steps'])) {
+        $path = $this->filmLocator->filmPath($slug, $this->locale());
+        if (null === $tutorial || null === $path || $step > \count($tutorial['steps'])) {
             return null;
         }
 
         $where = 0 === $step ? null : $this->translator->trans('label.report_tutorial_step', ['%number%' => $step, '%label%' => $tutorial['steps'][$step - 1]['label']], 'site');
 
-        return new ReportTarget($tutorial['label'], $this->urlResolver->resolvePath($page, $this->locale()) . '#' . $tutorial['slug'], $where);
+        return new ReportTarget($tutorial['label'], $path, $where);
     }
 
     private function locale(): string
