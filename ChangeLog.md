@@ -1,5 +1,11 @@
 # Changelog
 
+## v8.47.2
+
+Tutorial film no longer starts on its own when its dialog opens
+
+- Tutorial dialog opening on the film's poster, played only by the visitor (05/12/2026)
+
 ## v8.47.1
 
 Smoke test throttled by the hosting's proxy warns rather than fails

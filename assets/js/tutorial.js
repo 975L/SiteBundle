@@ -16,12 +16,11 @@ export default class extends Controller {
         this.route();
     }
 
-    // Opens the dialog when the anchor is this film's, closes it when another film's is. The film starts on the click that led here, a browser refusing it (a url opened cold) leaving it on its poster
+    // Opens the dialog when the anchor is this film's, on its poster until the visitor plays it, closes it when another film's is
     route() {
         if (window.location.hash === `#${this.element.id}`) {
             if (!this.dialogTarget.open) {
                 this.dialogTarget.showModal();
-                this.videoTarget.play().catch(() => {});
             }
         } else if (this.dialogTarget.open) {
             this.dialogTarget.close();
