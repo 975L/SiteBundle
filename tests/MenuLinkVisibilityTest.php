@@ -61,6 +61,20 @@ class MenuLinkVisibilityTest extends TestCase
         $this->assertStringContainsString($expected, $html);
     }
 
+    // A members' link is not followed by a crawler, which would only get the login form or a 403, any other one is
+    #[DataProvider('visibilityProvider')]
+    public function testOnlyAMembersLinkIsNotFollowed(?string $visibility, string $expected, bool $membersOnlyPage = false): void
+    {
+        $twig = new Environment(new ArrayLoader(['link' => $this->file('templates/blocks/MenuLink.html.twig')]));
+        $twig->addFunction(new TwigFunction('menu_link_url', static fn (): string => '/logout'));
+        $twig->addFunction(new TwigFunction('menu_link_label', static fn (): string => 'Logout'));
+        $twig->addFunction(new TwigFunction('menu_link_members_only', static fn (): bool => $membersOnlyPage));
+
+        $html = $twig->render('link', array_filter(['target' => 'route:app_logout', 'visibility' => $visibility]));
+
+        $this->assertSame(str_contains($expected, 'menu-item--members'), str_contains($html, 'rel="nofollow"'));
+    }
+
     // The layout says which half the visitor is in, appended with its separator like the navbar's own class
     public function testTheLayoutSetsTheBodyClassFromTheSecurityState(): void
     {

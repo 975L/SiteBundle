@@ -29,6 +29,7 @@ use Symfony\Component\Routing\Exception\ExceptionInterface as RoutingExceptionIn
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 use Symfony\Contracts\Cache\ItemInterface;
 use Symfony\Contracts\Cache\TagAwareCacheInterface;
+use Twig\Attribute\AsTwigFilter;
 use Twig\Attribute\AsTwigFunction;
 
 class MenuExtension
@@ -189,6 +190,13 @@ class MenuExtension
         $parsed = self::parseTarget($target);
 
         return 'page' === $parsed['type'] && true === $this->resolvePage($parsed['pageId'])?->isMembersOnly();
+    }
+
+    // The menu links of a rendered html written "nofollow" when asked, for the links of a members' dropdown, cached once for everyone like a members' link (see MenuDropdown.html.twig) - an unsafe input is escaped first
+    #[AsTwigFilter('menu_links_nofollow', isSafe: ['html'], preEscape: 'html')]
+    public static function nofollowMenuLinks(string $html, bool $nofollow = true): string
+    {
+        return $nofollow ? str_replace('class="menu-link">', 'class="menu-link" rel="nofollow">', $html) : $html;
     }
 
     #[AsTwigFunction('menu_link_label')]

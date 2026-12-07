@@ -76,7 +76,8 @@ class NavbarAccountMenuTest extends TestCase
     {
         $source = $this->template('blocks/MenuDropdown.html.twig');
 
-        $this->assertStringContainsString("{% if visibility|default('all') == 'members' %}\n                <div class=\"menu-item menu-item--back-office\">", $source);
+        $this->assertStringContainsString("{% set isMembers = visibility|default('all') == 'members' %}", $source);
+        $this->assertStringContainsString("{% if isMembers %}\n                <div class=\"menu-item menu-item--back-office\">", $source);
         $this->assertStringNotContainsString('is_granted', $source);
     }
 

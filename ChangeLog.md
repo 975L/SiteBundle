@@ -1,5 +1,12 @@
 # Changelog
 
+## v8.48.1
+
+Members' menu links no longer followed by crawlers
+
+- `rel="nofollow"` on a members' menu link, sign-out included, no longer reported as a 403 by search engines (07/12/2026)
+- `rel="nofollow"` on every link of a members' dropdown, its back-office link included (`menu_links_nofollow`) (07/12/2026)
+
 ## v8.48.0
 
 A page's share image set by an agent from a collection item

@@ -17,7 +17,8 @@
                 <span class="menu-label">{{ resolvedLabel|slice(2) }}</span>
             </a>
         {% else %}
-            <a href="{{ url }}" class="menu-link">
+            {# A members' link stays in the cached html a crawler reads, "nofollow" keeps it from crawling what only answers a login form or a 403 (sign-out's token) #}
+            <a href="{{ url }}" class="menu-link"{% if visibility == 'members' %} rel="nofollow"{% endif %}>
                 <span class="menu-label">{{ resolvedLabel }}</span>
             </a>
         {% endif %}

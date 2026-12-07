@@ -54,6 +54,12 @@ not back in the writing language. A published page's slug asked in another case 
 way, before the page is rendered — never compare it case-insensitively further down. A draft is not
 redirected: it falls through to the gate's `404`, so the redirect never reveals an unpublished slug.
 
+## Members' menu links
+
+The menu's html is cached once for everyone, so a crawler reads the members' links the layout hides
+from guests. `MenuLink.html.twig` writes them `rel="nofollow"`: a crawler following one would only get
+the login form, or a `403` for sign-out's shared token, reported in Search Console as a blocked page.
+
 ## Several languages
 
 Untouched on a site declaring one language — which is every c975L site until it says otherwise: no

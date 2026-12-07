@@ -70,7 +70,8 @@ class `layout.html.twig` puts on `<body>` hides it (`display: none`). A layout n
 `@c975LSite/layout.html.twig` must write that body class itself; an email leaves such a link out, along with a link to a page kept for members, at both levels of a
 `menu_group` (`menu_email_blocks(location)`, which takes a group's links out of it).
 A link left to `all` whose page is kept for members (`menu_link_members_only()`) is written as a
-`members` one, the page's save emptying its cache entry.
+`members` one, the page's save emptying its cache entry. A `members` link is written `rel="nofollow"`,
+so a crawler reading the shared html does not follow it to a login form or a `403`.
 
 ### Anchors into a page
 
@@ -147,6 +148,7 @@ The one container a `navbar` offers: a title whose links unfold under it (an acc
 kind, opted into `menu_navbar` alone, its slots built with `menu_slot` like `menu_group`'s — so links
 drag into it the same way and it never holds another container. `label` is required and
 translatable, `visibility` is a link's own (`all`/`guests`/`members`) applied to the whole of it.
+A `members` one writes every link it holds `rel="nofollow"` (`menu_links_nofollow`), whatever their own visibility.
 
 Like a `menu_link`, it has a `hideInApp` checkbox: the entry gets a `.menu-item--web-only` class, which
 `sass/_navbar.scss` hides under `display-mode: standalone`, so the installed app does without it. The
