@@ -605,11 +605,11 @@ class SiteGuidedProjectProvider implements GuidedProjectProviderInterface
                     'highlight' => '[data-page-qrcode]',
                 ],
                 [
-                    // The tab link itself, the user opening the pane by clicking it: highlight() only expands the sidebar's own submenu (see guided-ui.js), so a step pointing straight into an inactive tab would outline something nobody sees. Positional rather than by id, EasyAdmin building the id off the translated label - the health check tab is the last one configureFields() declares
+                    // The tab link itself, the user opening the pane by clicking it: highlight() only expands the sidebar's own submenu (see guided-ui.js), so a step pointing straight into an inactive tab would outline something nobody sees
                     'label' => 'label.guided_step_page_health_tab',
                     'description' => 'description.guided_step_page_health_tab',
                     'narration' => 'narration.guided_step_page_health_tab',
-                    'highlight' => '.form-tabs-tablist .nav-item:last-child .nav-link',
+                    'highlight' => '#tablist-' . PageCrudController::TAB_HEALTH_CHECK,
                 ],
                 [
                     // ConfigBundle's own health check table, included as-is by PageHealthCheckPanelType's widget (see page_crud_form_theme.html.twig)

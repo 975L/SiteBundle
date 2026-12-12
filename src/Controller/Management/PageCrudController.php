@@ -114,6 +114,10 @@ class PageCrudController extends AbstractCrudController
     public const DUPLICATE_CSRF_TOKEN = 'page_duplicate';
     public const PUBLISH_AS_REPLACEMENT_CSRF_TOKEN = 'page_publish_as_replacement';
 
+    // The fixed ids of the form tabs, the same in every locale so the guided tours and links can point at them
+    public const string TAB_DATA = 'tab-data';
+    public const string TAB_HEALTH_CHECK = 'tab-health-check';
+
     // Page::$title is VARCHAR(100): a copy's title is cut so its " (copy)" suffix still fits
     private const int TITLE_LENGTH = 100;
 
@@ -472,6 +476,7 @@ class PageCrudController extends AbstractCrudController
                 ->onlyOnIndex(),
 
             FormField::addTab(t('label.tab_data', [], 'site'))
+                ->setTabId(self::TAB_DATA)
                 ->hideOnIndex(),
         ];
 
@@ -480,6 +485,7 @@ class PageCrudController extends AbstractCrudController
             ...$this->socialStatusFields(),
 
             FormField::addTab(t('label.tab_health_check', [], 'site'))
+                ->setTabId(self::TAB_HEALTH_CHECK)
                 ->hideOnIndex()
                 ->onlyWhenUpdating(),
             Field::new('healthCheck', false)

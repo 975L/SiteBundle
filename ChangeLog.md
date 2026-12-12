@@ -1,5 +1,12 @@
 # Changelog
 
+## v8.48.2
+
+Page form tabs given fixed ids
+
+- The page form tabs carry fixed ids (`PageCrudController::TAB_DATA`, `TAB_HEALTH_CHECK`), the guided tour pointing at the health check tab by its id (12/12/2026)
+- `easycorp/easyadmin-bundle` ^5.11 required (12/12/2026)
+
 ## v8.48.1
 
 Members' menu links no longer followed by crawlers

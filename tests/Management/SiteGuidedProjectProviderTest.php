@@ -11,6 +11,7 @@
 namespace c975L\SiteBundle\Tests\Management;
 
 use c975L\ConfigBundle\Service\ConfigServiceInterface;
+use c975L\SiteBundle\Controller\Management\PageCrudController;
 use c975L\SiteBundle\Entity\Menu;
 use c975L\SiteBundle\Management\SiteGuidedProjectProvider;
 use c975L\UiBundle\Field\ReportStateField;
@@ -465,14 +466,11 @@ class SiteGuidedProjectProviderTest extends TestCase
         $this->assertStringContainsString('[data-reorder-group]', $this->highlightsOf('site-collection'));
     }
 
-    // The health check step points at the last tab rather than at its id, EasyAdmin building that id off the translated label - so the tab has to stay the last one declared
-    public function testTheHealthCheckTabIsStillTheLastTabDeclared(): void
+    // The health check step points at the tab by the fixed id the controller gives it, the same in every locale
+    public function testTheHealthCheckStepPointsAtTheTabIdTheControllerSets(): void
     {
-        preg_match_all('/FormField::addTab\(\s*t\(\s*\'([\w.]+)\'/', $this->controllerSource('PageCrudController'), $tabs);
-
-        $this->assertNotEmpty($tabs[1], 'PageCrudController no longer lays its form out in tabs, and the positional selector below has nothing to count');
-        $this->assertSame('label.tab_health_check', end($tabs[1]));
-        $this->assertStringContainsString('.form-tabs-tablist .nav-item:last-child .nav-link', $this->highlightsOf('site-page-health'));
+        $this->assertStringContainsString('->setTabId(self::TAB_HEALTH_CHECK)', $this->controllerSource('PageCrudController'));
+        $this->assertStringContainsString('#tablist-' . PageCrudController::TAB_HEALTH_CHECK, $this->highlightsOf('site-page-health'));
     }
 
     // The highlights of one project, as a single string to search
