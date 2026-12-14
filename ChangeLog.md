@@ -1,5 +1,11 @@
 # Changelog
 
+## v8.48.3
+
+Page no longer shifting sideways by half a scrollbar
+
+- `body` clipping the full-bleeds across the whole page, `--body-max-width` kept by its padding instead of its `max-width` (14/12/2026)
+
 ## v8.48.2
 
 Page form tabs given fixed ids

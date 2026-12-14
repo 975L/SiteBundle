@@ -47,7 +47,7 @@
     // Deliberately NOT derived from --text/--background above (those flip in dark mode, see _theme-dark.scss): a handful of block designs use a permanently-dark contrast panel regardless of the site's current light/dark theme - these stay fixed neutrals on purpose
     --surface-inverse: #232323;
     --text-on-inverse: #d8d8d8;
-    // Canvas behind the page, i.e. what shows on both sides once the viewport is wider than --body-max-width (see body's own max-width in _general.scss). Defaults to the page background itself, which is what a browser already painted there on its own - html carrying no background of its own, body's propagates to the canvas. Setting it here is what stops that propagation, so a design framing the page inside its measure gives this a different color and gets the frame, without a rule of its own
+    // Canvas behind the page, i.e. what shows on both sides once the viewport is wider than --body-max-width (see body's padding in _general.scss). Defaults to the page background itself, which is what a browser already painted there on its own - html carrying no background of its own, body's propagates to the canvas. Setting it here is what stops that propagation, so a design framing the page inside its measure gives this a different color and gets the frame, without a rule of its own
     --frame-background: var(--background);
     // Only each flat's background is a token, everything it inverts being mixed back out of it
     // "dark" follows --text, and "muted" --primary, so a band reads as a shade of the site, not a grey
@@ -79,7 +79,7 @@
     --navbar-btn-background: var(--primary);
     --navbar-btn-background-hover: var(--button-background-primary-dark);
     --navbar-btn-color: var(--button-color);
-    // Same pair as --footer-width/--footer-margin-x below, for the navbar: the bar bleeds full-viewport-width regardless of --body-max-width (see body's own max-width in _general.scss) - a template framing the page inside that max-width sets both to auto/0 so the navbar stays inside the frame with the rest of the page
+    // Same pair as --footer-width/--footer-margin-x below, for the navbar: the bar bleeds full-viewport-width regardless of --body-max-width (see body's padding in _general.scss) - a template framing the page inside that max-width sets both to auto/0 so the navbar stays inside the frame with the rest of the page
     --navbar-width: 100vw;
     --navbar-margin-x: calc(50% - 50vw);
     // The bar's height, mobile-first: one line (the brand, plus the burger until the desktop breakpoint) with the same breathing room above and below it. --navbar-content-height sizes the burger - 44px being the touch target it asks for, the 40px logo sitting centered inside it - and --navbar-height, which the header takes as its floor, is the two put together: the bar then measures that whether the burger is on screen or not, so it is also exactly what body.navbar-fixed gives back to the page when a fixed navbar leaves the flow (see _menu.scss)
@@ -95,7 +95,7 @@
     --footer-items-justify: flex-start;
     // Mixed out of the footer's own background rather than a flat grey, so the rule between the page and the band stays in the site's own hue - and follows it if the admin retunes the primary color. A footer left transparent gets rgba(0, 0, 0, 0.2) out of the same mix, i.e. a discreet dark rule, which is what a plain footer wants anyway
     --footer-border: solid color-mix(in srgb, var(--footer-background) 80%, black) 2px;
-    // The colored-band footer above is meant to bleed full-viewport-width regardless of --body-max-width (see body's own max-width in _general.scss) - a template going for a plain/minimal footer instead sets both of these to auto/0 so the footer's content realigns with the rest of the page
+    // The colored-band footer above is meant to bleed full-viewport-width regardless of --body-max-width (see body's padding in _general.scss) - a template going for a plain/minimal footer instead sets both of these to auto/0 so the footer's content realigns with the rest of the page
     --footer-width: 100vw;
     --footer-margin-x: calc(50% - 50vw);
     --footer-padding: 2em 15px 3em 15px;

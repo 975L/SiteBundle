@@ -12,7 +12,7 @@ namespace c975L\SiteBundle\Tests;
 
 use PHPUnit\Framework\TestCase;
 
-// The 100vw full-bleeds stick out by half a scrollbar on each side and are swallowed at the root, locked in the compiled stylesheets
+// The 100vw full-bleeds stick out by half a scrollbar on each side and are swallowed at the root and the body, locked in the compiled stylesheets
 class HorizontalOverflowTest extends TestCase
 {
     /**
@@ -34,6 +34,17 @@ class HorizontalOverflowTest extends TestCase
             $this->stylesheet($file),
             sprintf('"%s" no longer swallows the full-bleeds, leaving the page scrollable sideways by half a scrollbar.', $file)
         );
+    }
+
+    // The clip of the root only reaches the viewport, which a script or an anchor still shifts: the body clips too, as wide as the page so that nothing is cut beside its frame
+    #[\PHPUnit\Framework\Attributes\DataProvider('stylesheetProvider')]
+    public function testTheBodyClipsAcrossTheWholePage(string $file): void
+    {
+        $matched = preg_match('/(?:^|})body\{([^}]*overflow-x:clip[^}]*)\}/', $this->stylesheet($file), $matches);
+
+        $this->assertSame(1, $matched, sprintf('"%s" no longer clips the body, a page shifting sideways by half a scrollbar.', $file));
+        $this->assertStringContainsString('padding-inline:max(0px', $matches[1]);
+        $this->assertStringNotContainsString('max-width:var', $matches[1]);
     }
 
     // "hidden" swallows it too, but it also makes the root a scroll container of its own and pins overflow-y

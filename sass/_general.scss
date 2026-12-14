@@ -5,21 +5,23 @@
   box-sizing: border-box;
 }
 
-// The 100vw full-bleeds (navbar, footer, banner title, colored flats) are as wide as the viewport plus its scrollbar, so they stick out by half of it on each side and have to be swallowed here. "clip" and not "hidden": both swallow it, but "hidden" also makes the root a scroll container of its own, which nothing on the page wants - "clip" leaves overflow-y "visible", so the document keeps scrolling as the viewport. No "scroll-behavior: smooth" either: it also animates the jump Turbo makes to an anchor after a visit, which reads as a flicker - smoothness is UiBundle's scrollButtons controller's own, asked for element by element
+// No "scroll-behavior: smooth" here: it also animates the jump Turbo makes to an anchor after a visit, which reads as a flicker - smoothness is UiBundle's scrollButtons controller's own, asked for element by element
 html {
     overflow-x: clip;
     background-color: var(--frame-background);
 }
 
-// The column keeps the footer at the bottom of the viewport on a page too short to fill it; svh over dvh so a retracting mobile URL bar doesn't make the footer jump
+// The 100vw full-bleeds (navbar, footer, banner title, colored flats) are as wide as the viewport plus its scrollbar and stick out by half of it on each side. The root's own clip only goes to the viewport, which an anchor, a focus or a script can still shift sideways, so the body clips them too: it spans the whole page for that, --body-max-width being kept by its padding and its background by "content-box". "clip" and not "hidden", which would make it a scroll container of its own. The column keeps the footer at the bottom of the viewport on a page too short to fill it; svh over dvh so a retracting mobile URL bar doesn't make the footer jump
 body {
-    max-width: var(--body-max-width);
-    margin: 0 auto;
+    margin: 0;
+    padding-inline: max(0px, (100% - var(--body-max-width)) / 2);
+    overflow-x: clip;
     min-height: 100vh;
     min-height: 100svh;
     display: flex;
     flex-direction: column;
     background-color: var(--background);
+    background-clip: content-box;
     font-weight: var(--font-body-weight);
 }
 

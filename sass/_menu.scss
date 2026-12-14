@@ -21,7 +21,7 @@
     background-color: var(--navbar-background);
     box-shadow: var(--shadow-nav);
     border-bottom: var(--border-nav);
-    // Breaks out of body's max-width (_general.scss) so the bar spans the full viewport, same technique and same token pair already used by footer (_footer.scss) - .menu-header/.menu-items keep their own gutter, so only the background/shadow/border reach the edges
+    // Breaks out of body's measure (_general.scss) so the bar spans the full viewport, same technique and same token pair already used by footer (_footer.scss) - .menu-header/.menu-items keep their own gutter, so only the background/shadow/border reach the edges
     margin-left: var(--navbar-margin-x);
     margin-right: var(--navbar-margin-x);
     width: var(--navbar-width);

@@ -367,13 +367,15 @@ html {
 }
 
 body {
-  max-width: var(--body-max-width);
-  margin: 0 auto;
+  margin: 0;
+  padding-inline: max(0px, (100% - var(--body-max-width)) / 2);
+  overflow-x: clip;
   min-height: 100vh;
   min-height: 100svh;
   display: flex;
   flex-direction: column;
   background-color: var(--background);
+  background-clip: content-box;
   font-weight: var(--font-body-weight);
 }
 
