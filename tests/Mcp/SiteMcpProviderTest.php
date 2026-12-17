@@ -57,8 +57,8 @@ class SiteMcpProviderTest extends TestCase
         $tools = iterator_to_array($this->provider()->getMcpTools(), false);
 
         $this->assertSame('site', $this->provider()->getMcpKey());
-        $this->assertSame(['site_page_list', 'site_page_get', 'site_page_create', 'site_page_edit', 'site_collection_list', 'site_collection_get', 'site_collection_item_create', 'site_collection_item_edit', 'site_page_settings', 'site_page_og_image', 'site_page_publish', 'site_page_trashed', 'site_page_trash', 'site_page_restore', 'site_page_purge', 'site_menus', 'site_menu_save', 'site_collection_save', 'site_collection_item_move', 'site_collection_delete'], array_map(static fn ($tool): string => $tool->name, $tools));
-        $this->assertSame(['site_page_list', 'site_page_get', 'site_collection_list', 'site_collection_get', 'site_page_trashed', 'site_menus'], array_values(array_map(static fn ($tool): string => $tool->name, array_filter($tools, static fn ($tool): bool => !$tool->writes))));
+        $this->assertSame(['site_page_list', 'site_page_get', 'site_page_create', 'site_page_translation', 'site_page_translate', 'site_page_edit', 'site_collection_list', 'site_collection_get', 'site_collection_item_create', 'site_collection_item_edit', 'site_page_settings', 'site_page_og_image', 'site_page_publish', 'site_page_trashed', 'site_page_trash', 'site_page_restore', 'site_page_purge', 'site_menus', 'site_menu_save', 'site_collection_save', 'site_collection_item_move', 'site_collection_delete'], array_map(static fn ($tool): string => $tool->name, $tools));
+        $this->assertSame(['site_page_list', 'site_page_get', 'site_page_translation', 'site_collection_list', 'site_collection_get', 'site_page_trashed', 'site_menus'], array_values(array_map(static fn ($tool): string => $tool->name, array_filter($tools, static fn ($tool): bool => !$tool->writes))));
         $this->assertSame(['site_page_trash', 'site_page_purge', 'site_collection_delete'], array_values(array_map(static fn ($tool): string => $tool->name, array_filter($tools, static fn ($tool): bool => $tool->destroys))));
         $this->assertStringContainsString('already published shows on the site at once', $this->provider()->getMcpInstructions());
     }
@@ -141,6 +141,38 @@ class SiteMcpProviderTest extends TestCase
         $this->assertSame([['block' => 'item-1 / catalog', 'field' => 'text', 'text' => 'text-1']], $read['blocks']);
     }
 
+    // A page's title and description read in a language beside their source, then written there, only those given, a language the site does not translate into refused
+    public function testTranslate(): void
+    {
+        $page = new Page()->setTitle('item-1')->setSlug('item-1')->setSummarySocialNetwork('description-1');
+        $repository = $this->createStub(PageRepository::class);
+        $repository->method('find')->willReturn($page);
+        $translator = $this->createMock(PageTranslator::class);
+        $translator->method('getTranslatableLocales')->willReturn(['en']);
+        $translator->method('all')->willReturn(['en' => ['title' => 'item-1-en']]);
+        $translator->expects($this->once())->method('write')->with($page, 'en', ['title' => 'item-2-en']);
+        $provider = $this->provider($repository, translator: $translator);
+
+        $this->assertSame(['title' => ['source' => 'item-1', 'translation' => 'item-1-en'], 'description' => ['source' => 'description-1', 'translation' => null]], $provider->translation(1, 'en')['fields']);
+        $this->assertSame(['title'], $provider->translate(1, 'en', title: ' item-2-en ')['fields']);
+
+        $this->expectException(ToolCallException::class);
+        $provider->translate(1, 'es', title: 'item-2-es');
+    }
+
+    // Nothing given, nothing written
+    public function testTranslateNothing(): void
+    {
+        $repository = $this->createStub(PageRepository::class);
+        $repository->method('find')->willReturn(new Page()->setTitle('item-1'));
+        $translator = $this->createMock(PageTranslator::class);
+        $translator->method('getTranslatableLocales')->willReturn(['en']);
+        $translator->expects($this->never())->method('write');
+
+        $this->expectException(ToolCallException::class);
+        $this->provider($repository, translator: $translator)->translate(1, 'en');
+    }
+
     // A page in the trash answers as unknown
     public function testTrashedPageUnknown(): void
     {
@@ -159,7 +191,7 @@ class SiteMcpProviderTest extends TestCase
     }
 
     // The provider for an account editing the pages or not, on a site whose new pages are kept for members or not
-    private function provider(?PageRepository $repository = null, ?EntityManagerInterface $entityManager = null, bool $granted = true, bool $membersOnly = false, ?BlockTextCollector $collector = null): SiteMcpProvider
+    private function provider(?PageRepository $repository = null, ?EntityManagerInterface $entityManager = null, bool $granted = true, bool $membersOnly = false, ?BlockTextCollector $collector = null, ?PageTranslator $translator = null): SiteMcpProvider
     {
         $repository ??= $this->createStub(PageRepository::class);
         $config = $this->createStub(ConfigServiceInterface::class);
@@ -188,6 +220,7 @@ class SiteMcpProviderTest extends TestCase
             $this->createStub(PagePublicUrlResolver::class),
             $collector ?? $this->createStub(BlockTextCollector::class),
             $this->adminTools($granted ? ['site-role-editor'] : []),
+            $translator ?? $this->createStub(PageTranslator::class),
         );
     }
 

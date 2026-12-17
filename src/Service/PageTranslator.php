@@ -127,6 +127,20 @@ class PageTranslator
         $this->contentTranslator->stage(self::OWNER, $id, $locale, $staged);
     }
 
+    // Writes at once the texts given of a page in a language, an empty one removing it, for a writer with no form flush to ride on (an agent): ContentTranslator stores them and PageLocalesCacheListener drops the languages cached
+    /**
+     * @param array<string, string|null> $values field => value, among FIELDS
+     */
+    public function write(Page $page, string $locale, array $values): void
+    {
+        $id = $page->getId();
+        if (null === $id) {
+            return;
+        }
+
+        $this->contentTranslator->store(self::OWNER, $id, $locale, array_intersect_key($values, array_flip(self::FIELDS)));
+    }
+
     // Reads ahead the translations of a whole set of pages, so asking translatedLocales() or value() of each of them costs one query per language rather than one per page - what the sitemap does over every page of the site.
     /** @param iterable<Page> $pages */
     public function preload(iterable $pages): void

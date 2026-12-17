@@ -1,5 +1,15 @@
 [
     {
+        "date": "2026-12-17",
+        "description": [
+            {
+                "en": "An AI agent connected to the site can now write a page's title and description in the site's other languages, the page then answering at its address in that language",
+                "fr": "Un agent IA connecté au site peut maintenant écrire le titre et la description d'une page dans les autres langues du site, la page répondant alors à son adresse dans cette langue",
+                "es": "Un agente de IA conectado al sitio puede ahora escribir el título y la descripción de una página en los demás idiomas del sitio, la página respondiendo entonces en su dirección en ese idioma"
+            }
+        ]
+    },
+    {
         "date": "2026-12-05",
         "description": [
             {

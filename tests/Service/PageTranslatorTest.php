@@ -88,6 +88,15 @@ class PageTranslatorTest extends TestCase
         ]);
     }
 
+    // An agent's texts are stored at once under the page, only the page's own fields kept
+    public function testTheTextsWrittenAreStoredAtOnce(): void
+    {
+        $contentTranslator = $this->createMock(ContentTranslator::class);
+        $contentTranslator->expects($this->once())->method('store')->with(PageTranslator::OWNER, 12, 'en', ['title' => 'item-1']);
+
+        new PageTranslator($contentTranslator, new SiteLocales([], 'fr'), new TagAwareAdapter(new ArrayAdapter()))->write($this->createPage(), 'en', ['title' => 'item-1', 'slug' => 'item-2']);
+    }
+
     // A page that has never been saved has no id to name in the translation table
     public function testAPageWithNoIdStagesNothing(): void
     {

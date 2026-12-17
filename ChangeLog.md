@@ -1,5 +1,12 @@
 # Changelog
 
+## v8.49.0
+
+Page title and description translated by an AI agent
+
+- MCP tools `site_page_translation` and `site_page_translate` reading and writing a page's title and description in another language of the site (17/12/2026)
+- `PageTranslator::write()` storing a page's texts in a language at once (17/12/2026)
+
 ## v8.48.4
 
 Fewer queries on the dashboard and the menu translation screen

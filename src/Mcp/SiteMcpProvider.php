@@ -17,6 +17,7 @@ use c975L\SiteBundle\Entity\Page;
 use c975L\SiteBundle\Repository\PageRepository;
 use c975L\SiteBundle\Service\PagePublicUrlResolver;
 use c975L\SiteBundle\Service\PageSlugs;
+use c975L\SiteBundle\Service\PageTranslator;
 use c975L\UiBundle\Service\BlockTextCollector;
 use Doctrine\ORM\EntityManagerInterface;
 use Mcp\Server\Exception\ToolCallException;
@@ -31,6 +32,9 @@ class SiteMcpProvider implements McpToolProviderInterface
     // Page::$title is VARCHAR(100)
     private const int TITLE_LENGTH = 100;
 
+    // The words a translation covers, by the name the tools give them, and the field PageTranslator stores each under
+    private const array TRANSLATED = ['title' => 'title', 'description' => 'summarySocialNetwork'];
+
     public function __construct(
         private readonly PageRepository $pageRepository,
         private readonly EntityManagerInterface $entityManager,
@@ -42,6 +46,7 @@ class SiteMcpProvider implements McpToolProviderInterface
         private readonly PagePublicUrlResolver $pagePublicUrlResolver,
         private readonly BlockTextCollector $blockTextCollector,
         private readonly SiteAdminTools $adminTools,
+        private readonly PageTranslator $pageTranslator,
     ) {
     }
 
@@ -52,7 +57,7 @@ class SiteMcpProvider implements McpToolProviderInterface
 
     public function getMcpInstructions(): string
     {
-        return 'Pages are the content of the site, made of blocks, read here in the language the site is written in. A page added by an agent is a draft, unpublished: its blocks are composed with the ui_block tools (owner type page), and an administrator publishes it (site_page_publish), opens it to members only or puts it in the recycle bin. An edit of a page already published shows on the site at once, a new title moving its address with a redirect. Collections hold ready-made items (title, description, link, image) shown by the collection blocks of the pages; items have no draft state, so an item added or edited by an agent shows at once; its order is set by site_collection_item_move, its image uploaded on the back office, and deleting a collection or an item is an administrator\'s. The menus of each location (site_menus) hold their links as blocks, composed with the ui_block tools (owner type menu).';
+        return 'Pages are the content of the site, made of blocks, read here in the language the site is written in; a page answers in another language once its title is written there (site_page_translate), its blocks translated with ui_block_translate. A page added by an agent is a draft, unpublished: its blocks are composed with the ui_block tools (owner type page), and an administrator publishes it (site_page_publish), opens it to members only or puts it in the recycle bin. An edit of a page already published shows on the site at once, a new title moving its address with a redirect. Collections hold ready-made items (title, description, link, image) shown by the collection blocks of the pages; items have no draft state, so an item added or edited by an agent shows at once; its order is set by site_collection_item_move, its image uploaded on the back office, and deleting a collection or an item is an administrator\'s. The menus of each location (site_menus) hold their links as blocks, composed with the ui_block tools (owner type menu).';
     }
 
     public function getMcpTools(): iterable
@@ -60,6 +65,8 @@ class SiteMcpProvider implements McpToolProviderInterface
         yield new McpTool('site_page_list', 'Pages', 'The pages whose title holds the search words, every page without them, drafts included, the latest modified first, with their public url once published.', $this->list(...));
         yield new McpTool('site_page_get', 'Page', 'A page: title, SEO description, status, public url once published, and the texts of its blocks.', $this->get(...));
         yield new McpTool('site_page_create', 'Add a draft page', 'Adds an unpublished page with its title and an optional SEO description, without blocks.', $this->create(...), true);
+        yield new McpTool('site_page_translation', 'Page in another language', 'What a page says of itself in another language of the site: its title and SEO description, each with its source text and its translation, null where nobody wrote it; its blocks are read with ui_block_translation.', $this->translation(...));
+        yield new McpTool('site_page_translate', 'Translate a page', 'Writes only the title or SEO description given of a page in another language of the site, an empty one removing it; the page answers at its url in that language once its title is written there, its blocks being translated with ui_block_translate.', $this->translate(...), true);
         yield new McpTool('site_page_edit', 'Write a page', 'Changes only the title or SEO description given of a page; a page already published shows the change at once, a new title renaming its slug as the back office does and redirecting its old url to the new one.', $this->edit(...), true);
         yield from $this->collectionTools->getMcpTools();
         yield from $this->adminTools->getMcpTools();
@@ -173,6 +180,63 @@ class SiteMcpProvider implements McpToolProviderInterface
         $this->entityManager->flush();
 
         return ['id' => $found->getId(), 'slug' => $found->getSlug()];
+    }
+
+    // A page's title and description in a language, beside the text they translate
+    /**
+     * @param int    $page   id of the page
+     * @param string $locale a language of the site other than the one it is written in
+     *
+     * @return array{id: ?int, locale: string, fields: array<string, array{source: ?string, translation: ?string}>}
+     */
+    public function translation(int $page, string $locale): array
+    {
+        $found = $this->translatablePage($page, $locale);
+        $written = $this->pageTranslator->all($found)[$locale] ?? [];
+        $source = ['title' => $found->getTitle(), 'description' => $found->getSummarySocialNetwork()];
+        $fields = [];
+        foreach (self::TRANSLATED as $field => $stored) {
+            $fields[$field] = ['source' => $source[$field], 'translation' => $written[$stored] ?? null];
+        }
+
+        return ['id' => $found->getId(), 'locale' => $locale, 'fields' => $fields];
+    }
+
+    // A page's title or description written in a language, only those given, an empty one removing it; a title written there opens the page's url in that language
+    /**
+     * @param int     $page        id of the page
+     * @param string  $locale      a language of the site other than the one it is written in
+     * @param ?string $title       its title in that language, empty to remove it
+     * @param ?string $description its SEO description in that language, empty to remove it
+     *
+     * @return array{id: ?int, locale: string, fields: list<string>}
+     */
+    public function translate(int $page, string $locale, ?string $title = null, ?string $description = null): array
+    {
+        $found = $this->translatablePage($page, $locale);
+        $values = array_filter(['title' => null === $title ? null : mb_substr(trim($title), 0, self::TITLE_LENGTH), 'summarySocialNetwork' => null === $description ? null : trim($description)], static fn (?string $value): bool => null !== $value);
+        if ([] === $values) {
+            throw new ToolCallException('Nothing to write: give a title or a description.');
+        }
+        $this->pageTranslator->write($found, $locale, $values);
+
+        return ['id' => $found->getId(), 'locale' => $locale, 'fields' => array_keys(array_intersect(self::TRANSLATED, array_keys($values)))];
+    }
+
+    // The page a translation is read or written of, in a language the site translates into
+    private function translatablePage(int $page, string $locale): Page
+    {
+        $this->access->guard('pages');
+        $found = $this->pageRepository->find($page);
+        if (!$found instanceof Page || $found->isDeleted()) {
+            throw new ToolCallException(sprintf('No page %d.', $page));
+        }
+        $locales = $this->pageTranslator->getTranslatableLocales();
+        if (!\in_array($locale, $locales, true)) {
+            throw new ToolCallException(sprintf('The site is not translated in "%s": %s.', $locale, [] === $locales ? 'it offers no other language' : implode(', ', $locales)));
+        }
+
+        return $found;
     }
 
     // A page in a list, its public url only once it is published
