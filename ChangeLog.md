@@ -1,5 +1,11 @@
 # Changelog
 
+## v8.49.1
+
+Redirects to a renamed page leading straight to its new url
+
+- Redirects leading to a page's old url pointing straight to its new one when the page is renamed (17/12/2026)
+
 ## v8.49.0
 
 Page title and description translated by an AI agent

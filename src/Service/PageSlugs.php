@@ -114,7 +114,7 @@ class PageSlugs
         }
     }
 
-    // Redirects each old url of the page, in every language it is read in, to the new one, reusing an existing redirect if the old slug already had one
+    // Redirects each old url of the page, in every language it is read in, to the new one, reusing an existing redirect if the old slug already had one, and points straight there those that led to the old url, so no visitor goes through two redirects
     private function redirectChange(EntityManagerInterface $entityManager, Page $page, string $oldSlug, string $newSlug): void
     {
         $toUrls = $this->paths($page, $newSlug);
@@ -127,6 +127,10 @@ class PageSlugs
                 ->setPermanent(true);
 
             $entityManager->persist($redirect);
+
+            foreach ($this->redirectRepository->findByToUrl($fromPath) as $earlier) {
+                $earlier->setToUrl($toUrls[$locale]);
+            }
         }
     }
 }

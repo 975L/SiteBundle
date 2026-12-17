@@ -58,7 +58,8 @@ plus the sitemap fields (indexable, change frequency, priority).
   without the key leaves them untouched.
 - Deleting permanently leaves gone rows behind on its own: one for the page's url in each language it
   is translated in, one per redirect that pointed at it. A renamed page is redirected in each language
-  too, and **a page saved under a slug a redirect or a gone row holds removes that row**: the page wins.
+  too, the redirects that led to its old url now point straight to the new one, and **a page saved
+  under a slug a redirect or a gone row holds removes that row**: the page wins.
 - A slug another page holds gets `-2`, `-3`... on save, a copy's title and slug are cut to their 100
   characters, and *Publish as replacement* is refused for the home page and a page already online or
   in the trash.

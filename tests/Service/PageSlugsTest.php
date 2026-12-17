@@ -10,6 +10,7 @@
 
 namespace c975L\SiteBundle\Tests\Service;
 
+use c975L\ConfigBundle\Entity\Redirect;
 use c975L\ConfigBundle\Repository\RedirectRepository;
 use c975L\ConfigBundle\Service\SiteLocales;
 use c975L\SiteBundle\Entity\Page;
@@ -60,9 +61,27 @@ class PageSlugsTest extends TestCase
         $this->assertSame('item-2', $page->getSlug());
     }
 
-    // The real service on stubbed repositories, a site declaring one language
-    private function pageSlugs(?PageRepository $repository = null): PageSlugs
+    // A published page renamed redirects its old url to the new one, and an earlier redirect to the old url now leads straight to the new one
+    public function testPrepareUpdateOfAPublishedPageRetargetsEarlierRedirects(): void
     {
-        return new PageSlugs($repository ?? $this->createStub(PageRepository::class), $this->createStub(RedirectRepository::class), new AsciiSlugger(), new SiteLocales([], 'fr'), $this->createStub(PageTranslator::class));
+        $page = new Page()->setTitle('Item 2')->setSlug('item-1');
+        $unitOfWork = $this->createStub(UnitOfWork::class);
+        $unitOfWork->method('getOriginalEntityData')->willReturn(['slug' => 'item-1', 'title' => 'Item 1', 'isPublished' => true]);
+        $entityManager = $this->createStub(EntityManagerInterface::class);
+        $entityManager->method('getUnitOfWork')->willReturn($unitOfWork);
+        $earlier = new Redirect()->setFromPath('/item-1')->setToUrl('/pages/item-1');
+        $redirectRepository = $this->createStub(RedirectRepository::class);
+        $redirectRepository->method('findByToUrl')->willReturnCallback(static fn (string $toUrl): array => '/pages/item-1' === $toUrl ? [$earlier] : []);
+
+        $this->pageSlugs(null, $redirectRepository)->prepareUpdate($entityManager, $page);
+
+        $this->assertSame('item-2', $page->getSlug());
+        $this->assertSame('/pages/item-2', $earlier->getToUrl());
+    }
+
+    // The real service on stubbed repositories, a site declaring one language
+    private function pageSlugs(?PageRepository $repository = null, ?RedirectRepository $redirectRepository = null): PageSlugs
+    {
+        return new PageSlugs($repository ?? $this->createStub(PageRepository::class), $redirectRepository ?? $this->createStub(RedirectRepository::class), new AsciiSlugger(), new SiteLocales([], 'fr'), $this->createStub(PageTranslator::class));
     }
 }
