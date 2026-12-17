@@ -14,7 +14,7 @@
 .tutorial-poster {
   position: relative;
   display: block;
-  aspect-ratio: 1440/900;
+  aspect-ratio: 1440 / 900;
   border-radius: 8px;
   overflow: hidden;
   background: var(--surface-alt);
@@ -97,7 +97,7 @@
   height: auto;
   max-height: calc(100vh - 250px);
   margin: 0 -20px 10px;
-  aspect-ratio: 1440/900;
+  aspect-ratio: 1440 / 900;
   background: #000;
 }
 

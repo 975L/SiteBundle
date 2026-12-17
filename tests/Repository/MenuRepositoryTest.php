@@ -74,4 +74,21 @@ class MenuRepositoryTest extends TestCase
         $this->assertTrue($menus[0]->getBlocks()->isInitialized());
         $this->assertCount(2, $menus[0]->getBlocks());
     }
+
+    // A menu read for a screen walking all its blocks has its tree read up front, an unknown one asking nothing more
+    public function testAMenuReadWithItsTreeHasItsBlocksPreloaded(): void
+    {
+        $menu = new Menu()->setLocation('footer');
+        $this->entityManager->persist($menu);
+        $this->entityManager->flush();
+
+        $blockRepository = $this->createMock(BlockRepository::class);
+        $blockRepository->expects($this->once())->method('preloadTree')->with($menu->getBlocks());
+        $registry = $this->createStub(ManagerRegistry::class);
+        $registry->method('getManagerForClass')->willReturn($this->entityManager);
+        $repository = new MenuRepository($registry, $blockRepository);
+
+        $this->assertSame($menu, $repository->findWithBlockTree((int) $menu->getId()));
+        $this->assertNull($repository->findWithBlockTree(999));
+    }
 }

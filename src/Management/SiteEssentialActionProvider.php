@@ -34,7 +34,8 @@ class SiteEssentialActionProvider implements EssentialActionProviderInterface
 
     public function getEssentialActions(): array
     {
-        $homePage = $this->pageRepository->findOneBySlug('home');
+        // The row alone: findOneBySlug() would read every block of the home page, level by level, on each dashboard display
+        $homePage = $this->pageRepository->findOneBy(['slug' => 'home', 'isPublished' => true, 'isDeleted' => false]);
         $homePageId = $homePage?->getId();
 
         return [

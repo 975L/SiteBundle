@@ -24,9 +24,9 @@ class SiteEssentialActionProviderTest extends TestCase
     private function createPageRepository(bool $homeExists): PageRepository
     {
         $repository = $this->createStub(PageRepository::class);
-        $repository->method('findOneBySlug')->willReturnCallback(
-            static function (string $slug) use ($homeExists): ?Page {
-                if ('home' !== $slug || !$homeExists) {
+        $repository->method('findOneBy')->willReturnCallback(
+            static function (array $criteria) use ($homeExists): ?Page {
+                if (['slug' => 'home', 'isPublished' => true, 'isDeleted' => false] !== $criteria || !$homeExists) {
                     return null;
                 }
 

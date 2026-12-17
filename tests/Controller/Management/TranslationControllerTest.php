@@ -72,11 +72,11 @@ class TranslationControllerTest extends TestCase
     private function createController(Request $request, ?Menu $menu = null): TranslationController
     {
         $menuRepository = $this->createStub(MenuRepository::class);
-        $menuRepository->method('find')->willReturn($menu ?? $this->createMenu());
+        $menuRepository->method('findWithBlockTree')->willReturn($menu ?? $this->createMenu());
 
         $this->contentTranslator = $this->createMock(ContentTranslator::class);
         $this->contentTranslator->method('getTranslatableLocales')->willReturn(['en']);
-        $this->contentTranslator->method('all')->willReturn([]);
+        $this->contentTranslator->method('values')->willReturnCallback(static fn (string $owner, int $ownerId): array => 56 === $ownerId ? ['label' => 'Home'] : []);
 
         $blockRegistry = $this->createStub(BlockRegistry::class);
         $blockRegistry->method('getTranslatable')->willReturnCallback(
@@ -119,7 +119,7 @@ class TranslationControllerTest extends TestCase
         $router->method('generate')->willReturn('/management/page-translate/12/en');
 
         $twig = $this->createStub(Environment::class);
-        $twig->method('render')->willReturnCallback(static fn (string $name, array $context) => json_encode(['rows' => array_column($context['rows'], 'name')], JSON_THROW_ON_ERROR));
+        $twig->method('render')->willReturnCallback(static fn (string $name, array $context) => json_encode(['rows' => array_column($context['rows'], 'name')] + (isset($context['written']) && array_filter($context['written']) ? ['written' => array_filter($context['written'])] : []), JSON_THROW_ON_ERROR));
 
         $container = new Container();
         $container->set('security.authorization_checker', $authorization);
@@ -149,9 +149,21 @@ class TranslationControllerTest extends TestCase
         $response = $this->createController($request)->menu($request, 7, 'en');
 
         $this->assertSame(
-            ['rows' => ['block_56_label']],
+            ['rows' => ['block_56_label'], 'written' => ['block_56_label' => 'Home']],
             json_decode((string) $response->getContent(), true, 512, JSON_THROW_ON_ERROR),
         );
+    }
+
+    // What is already written comes from one read per type of owner, ahead of the rows asking for it
+    public function testWhatIsWrittenIsReadAheadForTheWholeForm(): void
+    {
+        $request = $this->createRequest();
+        $controller = $this->createController($request);
+        $this->contentTranslator->expects($this->once())->method('preload')->with(Translation::OWNER_BLOCK, [56], 'en');
+
+        $response = $controller->menu($request, 7, 'en');
+
+        $this->assertSame(['block_56_label' => 'Home'], json_decode((string) $response->getContent(), true, 512, JSON_THROW_ON_ERROR)['written']);
     }
 
     #[\PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations]

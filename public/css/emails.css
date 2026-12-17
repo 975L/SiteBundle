@@ -168,7 +168,7 @@ footer .menu-items--columns .blocks {
   }
   footer .menu-items--columns .blocks-group,
   footer .menu-items--columns .blocks > :has(> .blocks-group) {
-    grid-row: 1/-1;
+    grid-row: 1 / -1;
   }
   footer .menu-items--columns .blocks-group--column {
     align-items: flex-start;

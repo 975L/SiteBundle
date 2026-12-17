@@ -44,7 +44,7 @@ class TranslationController extends AbstractController
     #[AdminRoute(path: '/menu-translate/{id}/{locale}', name: 'menu_translate', options: ['defaults' => ['locale' => null]])]
     public function menu(Request $request, int $id, ?string $locale = null): Response
     {
-        $menu = $this->menuRepository->find($id);
+        $menu = $this->menuRepository->findWithBlockTree($id);
         if (null === $menu) {
             throw $this->createNotFoundException();
         }
@@ -190,12 +190,18 @@ class TranslationController extends AbstractController
      */
     private function written(array $rows, string $locale): array
     {
-        $written = [];
-        $values = [];
-
+        // Every owner of the form read in one query per type, rather than one per block
+        $ownerIds = [];
         foreach ($rows as $row) {
-            $values[$row['owner']][$row['ownerId']] ??= $this->contentTranslator->all($row['owner'], $row['ownerId'])[$locale] ?? [];
-            $written[$row['name']] = $values[$row['owner']][$row['ownerId']][$row['field']] ?? null;
+            $ownerIds[$row['owner']][$row['ownerId']] = $row['ownerId'];
+        }
+        foreach ($ownerIds as $owner => $ids) {
+            $this->contentTranslator->preload($owner, array_values($ids), $locale);
+        }
+
+        $written = [];
+        foreach ($rows as $row) {
+            $written[$row['name']] = $this->contentTranslator->values($row['owner'], $row['ownerId'], $locale)[$row['field']] ?? null;
         }
 
         return $written;

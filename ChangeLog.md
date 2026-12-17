@@ -1,5 +1,13 @@
 # Changelog
 
+## v8.48.4
+
+Fewer queries on the dashboard and the menu translation screen
+
+- Dashboard reading the published home page alone, without its block tree (17/12/2026)
+- `MenuRepository::findWithBlockTree()` reading a menu with its whole block tree (17/12/2026)
+- Menu translation screen reading its block tree and what is already written in a few queries (17/12/2026)
+
 ## v8.48.3
 
 Page no longer shifting sideways by half a scrollbar

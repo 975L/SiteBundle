@@ -49,6 +49,17 @@ class MenuRepository extends ServiceEntityRepository
         return $menu;
     }
 
+    // One menu with its whole tree of blocks, slots and medias, read in one query per level - for a screen walking every block of it (see TranslationController)
+    public function findWithBlockTree(int $id): ?Menu
+    {
+        $menu = $this->find($id);
+        if (null !== $menu) {
+            $this->blockRepository->preloadTree($menu->getBlocks());
+        }
+
+        return $menu;
+    }
+
     // The menus owning any of the given Block rows - what MenuBlockEditUrlProvider points the front-end "Edit" hover button at, PageRepository::findByBlockIds() being its Page counterpart. Filtered through EXISTS, never a fetch-join on the ids, which would leave a menu read later in the request holding those blocks alone and MenuExtension caching it so, every block of each menu then joined unfiltered for the caller walking them
     public function findByBlockIds(array $blockIds): array
     {

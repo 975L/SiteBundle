@@ -103,7 +103,7 @@ class FooterItemsStyleTest extends TestCase
         $this->assertStringContainsString("class=\"menu-items{{ footerStyle ? ' menu-items--' ~ footerStyle : '' }}\"", $template);
     }
 
-    // Strips comments and collapses whitespace, so the same assertions hold on the minified sheet
+    // Strips comments and collapses whitespace, slashes included as the expanded sheet spaces them since Sass 2, so the same assertions hold on the minified sheet
     private function stylesheet(string $file): string
     {
         $path = dirname(__DIR__) . '/public/css/' . $file;
@@ -111,6 +111,6 @@ class FooterItemsStyleTest extends TestCase
 
         $css = (string) preg_replace('#/\*.*?\*/#s', '', (string) file_get_contents($path));
 
-        return (string) preg_replace('/\s*([{};:,])\s*/', '$1', $css);
+        return (string) preg_replace('#\s*([{};:,/])\s*#', '$1', $css);
     }
 }

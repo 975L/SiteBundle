@@ -1399,7 +1399,7 @@ footer .menu-items--columns .blocks {
   }
   footer .menu-items--columns .blocks-group,
   footer .menu-items--columns .blocks > :has(> .blocks-group) {
-    grid-row: 1/-1;
+    grid-row: 1 / -1;
   }
   footer .menu-items--columns .blocks-group--column {
     align-items: flex-start;
@@ -1467,7 +1467,7 @@ footer a:visited:hover .img-above {
 .tutorial-poster {
   position: relative;
   display: block;
-  aspect-ratio: 1440/900;
+  aspect-ratio: 1440 / 900;
   border-radius: 8px;
   overflow: hidden;
   background: var(--surface-alt);
@@ -1550,7 +1550,7 @@ footer a:visited:hover .img-above {
   height: auto;
   max-height: calc(100vh - 250px);
   margin: 0 -20px 10px;
-  aspect-ratio: 1440/900;
+  aspect-ratio: 1440 / 900;
   background: #000;
 }
 
