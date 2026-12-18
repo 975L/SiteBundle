@@ -349,14 +349,157 @@ class PageCrudController extends AbstractCrudController
     {
         // The "home" page's slug is fixed, it also serves as the site root (see redirect in PageController)
         $entity = $this->adminContextProvider->getContext()?->getEntity()?->getInstance();
-        $isHomePage = $entity instanceof Page && 'home' === $entity->getSlug();
+        $page = $entity instanceof Page ? $entity : null;
+        $isHomePage = null !== $page && 'home' === $page->getSlug();
 
         // A language screen carries the same fields as the screen the page was written on, in the same order: what a language says is offered in that language, the rest is offered once for all of them (see the assembly below)
         $contentLocale = Crud::PAGE_EDIT === $pageName ? $this->contentLocale() : null;
 
-        // The language the page itself is written in, named in its own words: "Dans cette langue (français)" says which one an editor is looking at, a multilingual site having several screens that look alike
-        $writingLocale = $this->siteLocales->getDefaultLocale();
+        // Each field is defined once and assembled below: a multilingual site reads them in two groups, a single-language one in the order it always had
+        $head = $this->headFields();
+        $tail = $this->tailFields($contentLocale);
 
+        // A language screen: the common group, then what that language alone says, then that language's own bilan
+        if (null !== $contentLocale && null !== $page) {
+            return [
+                ...$head,
+                ...$this->allLanguagesFields($isHomePage),
+                $this->thisLanguageFieldset($contentLocale),
+                ...$this->translationFields($page, $contentLocale),
+                ...$tail,
+            ];
+        }
+
+        // One language, nothing to tell apart: the screen keeps the order it always had, and no group appears where every field acts on the only language there is
+        if (!$this->pageTranslator->isActive()) {
+            return [
+                ...$head,
+                $this->titleField($isHomePage || Crud::PAGE_NEW === $pageName),
+                $this->slugField($isHomePage),
+                $this->isTitleDisplayedField(),
+                $this->summaryField(),
+                ...$this->publicationFields(),
+                ...$this->sitemapFields(),
+                $this->blocksField($page),
+                ...$this->dateFields(),
+                $this->qrCodeField(),
+                ...$tail,
+            ];
+        }
+
+        // What a language cannot change comes first, and is painted apart: an editor opening a page in another language sees, before touching anything, which of these fields they would be changing for every language at once (see the "fieldset-all-languages" rule in CoreBundle's back-office stylesheet). The language the page itself is written in is named in its own words: "Dans cette langue (français)" says which one an editor is looking at, a multilingual site having several screens that look alike
+        return [
+            ...$head,
+            ...$this->allLanguagesFields($isHomePage),
+
+            $this->thisLanguageFieldset($this->siteLocales->getDefaultLocale()),
+            $this->titleField($isHomePage || Crud::PAGE_NEW === $pageName),
+            $this->summaryField(),
+            $this->blocksField($page),
+            // Last of its group on both screens, the language screen carrying the same order with its own url in the code (see translationFields)
+            $this->qrCodeField(),
+
+            ...$tail,
+        ];
+    }
+
+    // The fields opening every screen: the index id, then the data tab
+    /** @return list<FieldInterface> */
+    private function headFields(): array
+    {
+        return [
+            IdField::new('id')
+                ->onlyOnIndex(),
+
+            FormField::addTab(t('label.tab_data', [], 'site'))
+                ->setTabId(self::TAB_DATA)
+                ->hideOnIndex(),
+        ];
+    }
+
+    // Health check. Edit only: the page must exist and have been checked once before there is anything to show. The language the screen was opened on travels with it: that language is read at another url, so it has a bilan of its own (see PageHealthCheckTargets)
+    /** @return list<FieldInterface> */
+    private function tailFields(?string $contentLocale): array
+    {
+        return [
+            ...$this->socialStatusFields(),
+
+            FormField::addTab(t('label.tab_health_check', [], 'site'))
+                ->setTabId(self::TAB_HEALTH_CHECK)
+                ->hideOnIndex()
+                ->onlyWhenUpdating(),
+            Field::new('healthCheck', false)
+                ->setFormType(PageHealthCheckPanelType::class)
+                ->setFormTypeOption('content_locale', $contentLocale)
+                ->onlyWhenUpdating(),
+        ];
+    }
+
+    // The very same group on every screen, and mapped on all of them: what it holds belongs to the page and not to a language, so writing it from the English screen writes it for the French one too - the way the blocks a page is composed of are the same set whichever language they are read in
+    /** @return list<FieldInterface> */
+    private function allLanguagesFields(bool $isHomePage): array
+    {
+        return [
+            FormField::addFieldset(t('label.fieldset_all_languages', [], 'site'))
+                ->setHelp(t('label.fieldset_all_languages_help', [], 'site'))
+                // Painted apart by the back-office stylesheet, so an editor sees at a glance which fields reach beyond the language on screen (see sass/management/_form-fields.scss)
+                ->setCssClass('fieldset-all-languages'),
+            $this->slugField($isHomePage),
+            $this->isTitleDisplayedField(),
+            ...$this->publicationFields(),
+            ...$this->sitemapFields(),
+            ...$this->dateFields(),
+        ];
+    }
+
+    // The title, confirmed with the user as its change also changes the slug; not needed on a new page nor on the home page
+    private function titleField(bool $isUnconfirmed): FieldInterface
+    {
+        return TextField::new('title')
+            ->setLabel(t('label.title', [], 'site'))
+            ->setRequired(true)
+            ->setFormTypeOption('attr', $isUnconfirmed ? [] : [
+                'data-controller' => 'title-confirm',
+                'data-action' => 'focus->title-confirm#confirm click->title-confirm#confirm',
+                'data-title-confirm-message-value' => $this->translator->trans('confirm.title_change', [], 'site'),
+            ]);
+    }
+
+    // The slug, locked on the home page
+    private function slugField(bool $isHomePage): FieldInterface
+    {
+        return SlugField::new('slug')
+            ->setLabel(t('label.slug', [], 'site'))
+            ->setTargetFieldName('title')
+            ->setRequired(true)
+            ->setHelp(t('label.slug_help', [], 'site'))
+            ->setFormTypeOption('disabled', $isHomePage);
+    }
+
+    // Unchecking it drops the layout's own <h1> for this page, for one opened by a block already carrying it (a "hero" left on its h1 level) - the page keeps its title everywhere else (browser tab, share tags, menus), it just stops being printed twice on screen
+    private function isTitleDisplayedField(): FieldInterface
+    {
+        return BooleanField::new('isTitleDisplayed')
+            ->setLabel(t('label.is_title_displayed', [], 'site'))
+            ->setHelp(t('label.is_title_displayed_help', [], 'site'))
+            ->hideOnIndex();
+    }
+
+    // Opts this textarea into UiBundle's rephrase button, off by default there for non-prose values
+    private function summaryField(): FieldInterface
+    {
+        return TextareaField::new('summarySocialNetwork')
+            // In the 'config' domain: the health check names this very field back to the reader (see ContentQualityAnalyzer::DESCRIPTION_FIELD_LABEL), and one label read from two bundles is kept in one place
+            ->setLabel(t('label.summary_social_network', [], 'config'))
+            ->setHelp(t('label.summary_social_network_help', [], 'site'))
+            ->setFormTypeOption('attr', ['data-ai-rephrase' => 'true'])
+            ->hideOnIndex();
+    }
+
+    // Published, kept for members, indexable and open to reports, the first three hidden on the trash index
+    /** @return list<FieldInterface> */
+    private function publicationFields(): array
+    {
         $isPublishedField = BooleanField::new('isPublished')
             ->setLabel(t('label.is_published', [], 'site'))
             // Both switches toggle the entity through ajax on the index, where unpublishing a page also unreferences it (see Page::unreferenceWhenUnpublished()) - the "publication-switch" controller unchecks and disables the "isIndexable" one accordingly (and disables it without unchecking it while the row is kept for members), a stale "checked" over a value the database holds as false making the next click send "false" for something already false. Set through setHtmlAttribute() and not on the checkbox: EasyAdmin renders these attributes on the index <td>, which is also where the sibling cell can be reached from
@@ -373,9 +516,6 @@ class PageCrudController extends AbstractCrudController
             ->setHelp(t('label.is_indexable_help', [], 'site'))
             ->setFormTypeOption('row_attr', ['data-controller' => 'sitemap-fields']);
 
-        // Whether visitors may report a problem on this page, as the pages' setting or on its own (see SiteReportTargetProvider)
-        $reportStateField = ReportStateField::new(SiteReportTargetProvider::PAGE);
-
         // Trashed pages are unpublished, so they are never referenced either (see deleteEntity() and Page::unreferenceWhenUnpublished()) - the column holds "false" for every row of that view. Hidden rather than left there: with "isPublished" gone, the "publication-switch" controller has no cell to mount on, and the switch would stay clickable over a value the server sends straight back to false
         if ($this->isTrash()) {
             $isPublishedField->hideOnIndex();
@@ -383,67 +523,54 @@ class PageCrudController extends AbstractCrudController
             $isIndexableField->hideOnIndex();
         }
 
-        // Each field is defined once here and assembled below: a multilingual site reads them in two groups, a single-language one in the order it always had. Confirmed with the user, the title change also changing the slug; not needed on a new page
-        $titleField = TextField::new('title')
-            ->setLabel(t('label.title', [], 'site'))
-            ->setRequired(true)
-            ->setFormTypeOption('attr', ($isHomePage || Crud::PAGE_NEW === $pageName) ? [] : [
-                'data-controller' => 'title-confirm',
-                'data-action' => 'focus->title-confirm#confirm click->title-confirm#confirm',
-                'data-title-confirm-message-value' => $this->translator->trans('confirm.title_change', [], 'site'),
-            ]);
+        return [
+            $isPublishedField,
+            $isMembersOnlyField,
+            $isIndexableField,
+            // Whether visitors may report a problem on this page, as the pages' setting or on its own (see SiteReportTargetProvider)
+            ReportStateField::new(SiteReportTargetProvider::PAGE),
+        ];
+    }
 
-        $slugField = SlugField::new('slug')
-            ->setLabel(t('label.slug', [], 'site'))
-            ->setTargetFieldName('title')
-            ->setRequired(true)
-            ->setHelp(t('label.slug_help', [], 'site'))
-            ->setFormTypeOption('disabled', $isHomePage);
+    // The sitemap's change frequency and priority, then the image shared on social networks
+    /** @return list<FieldInterface> */
+    private function sitemapFields(): array
+    {
+        return [
+            ChoiceField::new('changeFrequency')
+                ->setLabel(t('label.change_frequency', [], 'site'))
+                ->setHelp(t('label.change_frequency_help', [], 'site'))
+                ->setTranslatableChoices([
+                    'always' => t('label.always', [], 'site'),
+                    'hourly' => t('label.hourly', [], 'site'),
+                    'daily' => t('label.daily', [], 'site'),
+                    'weekly' => t('label.weekly', [], 'site'),
+                    'monthly' => t('label.monthly', [], 'site'),
+                    'yearly' => t('label.yearly', [], 'site'),
+                    'never' => t('label.never', [], 'site'),
+                ])
+                ->renderAsNativeWidget()
+                ->setRequired(false)
+                ->hideOnIndex(),
 
-        // Unchecking it drops the layout's own <h1> for this page, for one opened by a block already carrying it (a "hero" left on its h1 level) - the page keeps its title everywhere else (browser tab, share tags, menus), it just stops being printed twice on screen
-        $isTitleDisplayedField = BooleanField::new('isTitleDisplayed')
-            ->setLabel(t('label.is_title_displayed', [], 'site'))
-            ->setHelp(t('label.is_title_displayed_help', [], 'site'))
-            ->hideOnIndex();
+            IntegerField::new('priority')
+                ->setLabel(t('label.priority', [], 'site'))
+                ->setHelp(t('label.priority_help', [], 'site'))
+                ->setFormTypeOption('attr', ['min' => 0, 'max' => 10])
+                ->setRequired(false)
+                ->hideOnIndex(),
 
-        // Opts this textarea into UiBundle's rephrase button, off by default there for non-prose values
-        $summaryField = TextareaField::new('summarySocialNetwork')
-            // In the 'config' domain: the health check names this very field back to the reader (see ContentQualityAnalyzer::DESCRIPTION_FIELD_LABEL), and one label read from two bundles is kept in one place
-            ->setLabel(t('label.summary_social_network', [], 'config'))
-            ->setHelp(t('label.summary_social_network_help', [], 'site'))
-            ->setFormTypeOption('attr', ['data-ai-rephrase' => 'true'])
-            ->hideOnIndex();
+            // OgImageField carries the upload widget and the write-screens-only rule with it
+            OgImageField::new('ogImage')
+                ->setLabel(t('label.og_image', [], 'site'))
+                ->setHelp(t('label.og_image_help', [], 'site')),
+        ];
+    }
 
-        $changeFrequencyField = ChoiceField::new('changeFrequency')
-            ->setLabel(t('label.change_frequency', [], 'site'))
-            ->setHelp(t('label.change_frequency_help', [], 'site'))
-            ->setTranslatableChoices([
-                'always' => t('label.always', [], 'site'),
-                'hourly' => t('label.hourly', [], 'site'),
-                'daily' => t('label.daily', [], 'site'),
-                'weekly' => t('label.weekly', [], 'site'),
-                'monthly' => t('label.monthly', [], 'site'),
-                'yearly' => t('label.yearly', [], 'site'),
-                'never' => t('label.never', [], 'site'),
-            ])
-            ->renderAsNativeWidget()
-            ->setRequired(false)
-            ->hideOnIndex();
-
-        $priorityField = IntegerField::new('priority')
-            ->setLabel(t('label.priority', [], 'site'))
-            ->setHelp(t('label.priority_help', [], 'site'))
-            ->setFormTypeOption('attr', ['min' => 0, 'max' => 10])
-            ->setRequired(false)
-            ->hideOnIndex();
-
-        // OgImageField carries the upload widget and the write-screens-only rule with it
-        $ogImageField = OgImageField::new('ogImage')
-            ->setLabel(t('label.og_image', [], 'site'))
-            ->setHelp(t('label.og_image_help', [], 'site'));
-
-        // Blocks row_attr markers read by ea-sortable.js, to drag a saved Block into a container on this page
-        $blocksField = CollectionField::new('blocks')
+    // Blocks row_attr markers read by ea-sortable.js, to drag a saved Block into a container on this page
+    private function blocksField(?Page $page): FieldInterface
+    {
+        return CollectionField::new('blocks')
             ->setLabel(t('label.blocks', [], 'ui'))
             // CollectionField's own default is "col-md-8 col-xxl-7" - every nesting level of blocks-in-blocks eats into that same width (EasyAdmin lays each entry out as a 20% label + the rest), so the block editor is given the full row instead of 7/12 of it
             ->setColumns('col-12')
@@ -452,115 +579,34 @@ class PageCrudController extends AbstractCrudController
             ->allowDelete()
             ->setFormTypeOption('by_reference', false)
             ->setFormTypeOption('entry_options.context', 'page')
-            ->setFormTypeOption('row_attr', $this->blockMoveRowAttrBuilder->build(SiteBlockOwnerResolver::TYPE_PAGE, $entity instanceof Page ? $entity->getId() : null))
+            ->setFormTypeOption('row_attr', $this->blockMoveRowAttrBuilder->build(SiteBlockOwnerResolver::TYPE_PAGE, $page?->getId()))
             ->hideOnIndex();
+    }
 
-        $creationField = DateTimeField::new('creation')
-            ->setLabel(t('label.creation', [], 'site'))
-            ->setFormTypeOption('disabled', 'disabled')
-            ->onlyOnDetail();
+    // The creation and modification dates, shown on the detail page only
+    /** @return list<FieldInterface> */
+    private function dateFields(): array
+    {
+        return [
+            DateTimeField::new('creation')
+                ->setLabel(t('label.creation', [], 'site'))
+                ->setFormTypeOption('disabled', 'disabled')
+                ->onlyOnDetail(),
 
-        $modificationField = DateTimeField::new('modification')
-            ->setLabel(t('label.modification', [], 'site'))
-            ->setFormTypeOption('disabled', 'disabled')
-            ->onlyOnDetail();
+            DateTimeField::new('modification')
+                ->setLabel(t('label.modification', [], 'site'))
+                ->setFormTypeOption('disabled', 'disabled')
+                ->onlyOnDetail(),
+        ];
+    }
 
-        // QR code - needs a saved entity id, and previously only ever rendered on the edit page anyway (a separate template, @c975LSite/management/page_crud_new.html.twig, is used for "new"). Marker on the row: the widget itself is rendered by our own form theme block, which prints no id at all, and SiteGuidedProjectProvider's "site-page-health" parcours needs something to point at
-        $qrCodeField = Field::new('qrcode', false)
+    // QR code - needs a saved entity id, and previously only ever rendered on the edit page anyway (a separate template, @c975LSite/management/page_crud_new.html.twig, is used for "new"). Marker on the row: the widget itself is rendered by our own form theme block, which prints no id at all, and SiteGuidedProjectProvider's "site-page-health" parcours needs something to point at
+    private function qrCodeField(): FieldInterface
+    {
+        return Field::new('qrcode', false)
             ->setFormType(PageQrCodeType::class)
             ->setFormTypeOption('row_attr', ['data-page-qrcode' => '1'])
             ->onlyWhenUpdating();
-
-        $head = [
-            IdField::new('id')
-                ->onlyOnIndex(),
-
-            FormField::addTab(t('label.tab_data', [], 'site'))
-                ->setTabId(self::TAB_DATA)
-                ->hideOnIndex(),
-        ];
-
-        // Health check. Edit only: the page must exist and have been checked once before there is anything to show. The language the screen was opened on travels with it: that language is read at another url, so it has a bilan of its own (see PageHealthCheckTargets)
-        $tail = [
-            ...$this->socialStatusFields(),
-
-            FormField::addTab(t('label.tab_health_check', [], 'site'))
-                ->setTabId(self::TAB_HEALTH_CHECK)
-                ->hideOnIndex()
-                ->onlyWhenUpdating(),
-            Field::new('healthCheck', false)
-                ->setFormType(PageHealthCheckPanelType::class)
-                ->setFormTypeOption('content_locale', $contentLocale)
-                ->onlyWhenUpdating(),
-        ];
-
-        // The very same group on every screen, and mapped on all of them: what it holds belongs to the page and not to a language, so writing it from the English screen writes it for the French one too - the way the blocks a page is composed of are the same set whichever language they are read in
-        $allLanguages = [
-            FormField::addFieldset(t('label.fieldset_all_languages', [], 'site'))
-                ->setHelp(t('label.fieldset_all_languages_help', [], 'site'))
-                // Painted apart by the back-office stylesheet, so an editor sees at a glance which fields reach beyond the language on screen (see sass/management/_form-fields.scss)
-                ->setCssClass('fieldset-all-languages'),
-            $slugField,
-            $isTitleDisplayedField,
-            $isPublishedField,
-            $isMembersOnlyField,
-            $isIndexableField,
-            $reportStateField,
-            $changeFrequencyField,
-            $priorityField,
-            $ogImageField,
-            $creationField,
-            $modificationField,
-        ];
-
-        // A language screen: the common group, then what that language alone says, then that language's own bilan
-        if (null !== $contentLocale && $entity instanceof Page) {
-            return [
-                ...$head,
-                ...$allLanguages,
-                $this->thisLanguageFieldset($contentLocale),
-                ...$this->translationFields($entity, $contentLocale),
-                ...$tail,
-            ];
-        }
-
-        // One language, nothing to tell apart: the screen keeps the order it always had, and no group appears where every field acts on the only language there is
-        if (!$this->pageTranslator->isActive()) {
-            return [
-                ...$head,
-                $titleField,
-                $slugField,
-                $isTitleDisplayedField,
-                $summaryField,
-                $isPublishedField,
-                $isMembersOnlyField,
-                $isIndexableField,
-                $reportStateField,
-                $changeFrequencyField,
-                $priorityField,
-                $ogImageField,
-                $blocksField,
-                $creationField,
-                $modificationField,
-                $qrCodeField,
-                ...$tail,
-            ];
-        }
-
-        // What a language cannot change comes first, and is painted apart: an editor opening a page in another language sees, before touching anything, which of these fields they would be changing for every language at once (see the "fieldset-all-languages" rule in CoreBundle's back-office stylesheet)
-        return [
-            ...$head,
-            ...$allLanguages,
-
-            $this->thisLanguageFieldset($writingLocale),
-            $titleField,
-            $summaryField,
-            $blocksField,
-            // Last of its group on both screens, the language screen carrying the same order with its own url in the code (see translationFields)
-            $qrCodeField,
-
-            ...$tail,
-        ];
     }
 
     // The group holding what only the language on screen says, named in that language's own words: "Dans cette langue (english)" says which of the lookalike screens an editor is on

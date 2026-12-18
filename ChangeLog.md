@@ -1,5 +1,11 @@
 # Changelog
 
+## v8.49.2
+
+Page management fields split into smaller methods
+
+- `PageCrudController::configureFields()` split into private methods, fields unchanged (18/12/2026)
+
 ## v8.49.1
 
 Redirects to a renamed page leading straight to its new url
