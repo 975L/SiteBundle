@@ -11,16 +11,17 @@
 namespace c975L\SiteBundle\Form\Block;
 
 use c975L\SiteBundle\Service\LinkTargetChoices;
-use Symfony\Component\Form\AbstractType;
+use c975L\UiBundle\Form\Block\AbstractBlockType;
 use Symfony\Component\Form\Extension\Core\Type\CheckboxType;
 use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\FormBuilderInterface;
-use Symfony\Component\OptionsResolver\OptionsResolver;
 
 // A single flat, alphabetically-sorted "target" select (pages and routes mixed) - decoded at render time by MenuExtension::getMenuLinkUrl()/ getMenuLinkLabel(), using the "page:ID" / "route:NAME" convention
-class MenuLinkType extends AbstractType
+class MenuLinkType extends AbstractBlockType
 {
+    protected const string TRANSLATION_DOMAIN = 'site';
+
     // Who sees the link, read by MenuLink.html.twig as a marker class the stylesheet hides from the other half (see _menu.scss) - "all" first, so a link saved before the option existed lands on it
     public const array VISIBILITIES = ['all', 'guests', 'members'];
 
@@ -75,13 +76,5 @@ class MenuLinkType extends AbstractType
                 'required' => false,
                 'help' => 'help.menu_link_hide_in_app',
             ]);
-    }
-
-    public function configureOptions(OptionsResolver $resolver): void
-    {
-        $resolver->setDefaults([
-            'data_class' => null,
-            'translation_domain' => 'site',
-        ]);
     }
 }

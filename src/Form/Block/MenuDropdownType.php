@@ -10,17 +10,18 @@
 
 namespace c975L\SiteBundle\Form\Block;
 
-use Symfony\Component\Form\AbstractType;
+use c975L\UiBundle\Form\Block\AbstractBlockType;
 use Symfony\Component\Form\Extension\Core\Type\CheckboxType;
 use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\FormBuilderInterface;
-use Symfony\Component\OptionsResolver\OptionsResolver;
 use Symfony\Component\Validator\Constraints\NotBlank;
 
 // The "menu_dropdown" block: the title the navbar shows, its links being the block's slots, and who sees the whole of it - the same choice as a link's (see MenuLinkType::VISIBILITIES), so an account menu is hidden from guests in one go
-class MenuDropdownType extends AbstractType
+class MenuDropdownType extends AbstractBlockType
 {
+    protected const string TRANSLATION_DOMAIN = 'site';
+
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         $builder
@@ -46,13 +47,5 @@ class MenuDropdownType extends AbstractType
                 'required' => false,
                 'help' => 'help.menu_dropdown_hide_in_app',
             ]);
-    }
-
-    public function configureOptions(OptionsResolver $resolver): void
-    {
-        $resolver->setDefaults([
-            'data_class' => null,
-            'translation_domain' => 'site',
-        ]);
     }
 }

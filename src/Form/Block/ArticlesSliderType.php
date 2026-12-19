@@ -11,17 +11,18 @@
 namespace c975L\SiteBundle\Form\Block;
 
 use c975L\SiteBundle\Repository\PageRepository;
+use c975L\UiBundle\Form\Block\AbstractBlockType;
 use c975L\UiBundle\Form\Block\SliderType;
-use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Event\PreSetDataEvent;
 use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
 use Symfony\Component\Form\Extension\Core\Type\IntegerType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\Form\FormEvents;
-use Symfony\Component\OptionsResolver\OptionsResolver;
 
-class ArticlesSliderType extends AbstractType
+class ArticlesSliderType extends AbstractBlockType
 {
+    protected const string TRANSLATION_DOMAIN = 'site';
+
     public function __construct(
         private readonly PageRepository $pageRepository,
     ) {
@@ -65,13 +66,5 @@ class ArticlesSliderType extends AbstractType
                 $event->setData($data);
             }
         );
-    }
-
-    public function configureOptions(OptionsResolver $resolver): void
-    {
-        $resolver->setDefaults([
-            'data_class' => null,
-            'translation_domain' => 'site',
-        ]);
     }
 }

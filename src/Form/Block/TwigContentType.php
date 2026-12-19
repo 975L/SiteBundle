@@ -11,15 +11,16 @@
 namespace c975L\SiteBundle\Form\Block;
 
 use c975L\SiteBundle\Service\TwigContentTemplateChecker;
-use Symfony\Component\Form\AbstractType;
+use c975L\UiBundle\Form\Block\AbstractBlockType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\FormBuilderInterface;
-use Symfony\Component\OptionsResolver\OptionsResolver;
 use Symfony\Component\Validator\Constraints\Callback;
 use Symfony\Component\Validator\Context\ExecutionContextInterface;
 
-class TwigContentType extends AbstractType
+class TwigContentType extends AbstractBlockType
 {
+    protected const string TRANSLATION_DOMAIN = 'site';
+
     public function __construct(private readonly TwigContentTemplateChecker $checker)
     {
     }
@@ -50,13 +51,5 @@ class TwigContentType extends AbstractType
             ->setTranslationDomain('site')
             ->addViolation()
         ;
-    }
-
-    public function configureOptions(OptionsResolver $resolver): void
-    {
-        $resolver->setDefaults([
-            'data_class' => null,
-            'translation_domain' => 'site',
-        ]);
     }
 }

@@ -1,5 +1,15 @@
 # Changelog
 
+## v8.49.4
+
+Guided projects and shared code moved onto CoreBundle's bases
+
+- Moved the guided projects onto CoreBundle's `AbstractGuidedProjectProvider` (19/12/2026)
+- Moved the narration test onto CoreBundle's `NarrationCatalogueTestCase` (19/12/2026)
+- Moved the block forms onto CoreBundle's `AbstractBlockType` (19/12/2026)
+- Moved the user field of `Page` onto CoreBundle's trait (19/12/2026)
+- Required `c975l/core-bundle` ^1.123 (19/12/2026)
+
 ## v8.49.3
 
 Content access checks held by the bundle

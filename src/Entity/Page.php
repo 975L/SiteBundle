@@ -10,12 +10,12 @@
 
 namespace c975L\SiteBundle\Entity;
 
-use c975L\ConfigBundle\Contract\UserInterface;
 use c975L\SiteBundle\Repository\PageRepository;
 use c975L\UiBundle\Contract\HasBlocksInterface;
 use c975L\UiBundle\Entity\Block;
 use c975L\UiBundle\Entity\Media;
 use c975L\UiBundle\Entity\Trait\HasBlocksTrait;
+use c975L\UiBundle\Entity\Trait\UserTrait;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\DBAL\Types\Types;
@@ -30,6 +30,7 @@ use Symfony\Component\Validator\Constraints as Assert;
 class Page implements HasBlocksInterface, \Stringable
 {
     use HasBlocksTrait;
+    use UserTrait;
 
     #[ORM\Id]
     #[ORM\GeneratedValue]
@@ -54,11 +55,6 @@ class Page implements HasBlocksInterface, \Stringable
 
     #[ORM\Column(type: Types::DATETIME_IMMUTABLE)]
     private ?\DateTimeImmutable $modification = null;
-
-    // "SET NULL" and not the default: this only records who wrote the page, and deleting that user must not be blocked by it
-    #[ORM\ManyToOne]
-    #[ORM\JoinColumn(onDelete: 'SET NULL')]
-    private ?UserInterface $user = null;
 
     // Whether the page is meant to be referenced by search engines. True by default - opting a page out is the exception, meant for pages with no SEO value (e.g. "creer-un-compte", "mot-de-passe-oublie", created by DefaultPagesImporter). Drives both its presence in sitemap-site.xml (see SitePageSitemapProvider::getUrls()) and its "robots" meta tag (see layout.html.twig): excluding a page from the sitemap alone wouldn't prevent indexing, since the sitemap is only a crawl hint
     #[ORM\Column(type: Types::BOOLEAN, options: ['default' => true])]
@@ -188,18 +184,6 @@ class Page implements HasBlocksInterface, \Stringable
     public function getVersion(): int
     {
         return $this->version;
-    }
-
-    public function getUser(): ?UserInterface
-    {
-        return $this->user;
-    }
-
-    public function setUser(?UserInterface $user): static
-    {
-        $this->user = $user;
-
-        return $this;
     }
 
     // An unpublished page is never referenced either: whatever unpublished it (the edit form, the trash, publishAsReplacement(), a duplication, an import) and in whatever order its setters were called, isIndexable follows isPublished down. Republishing never puts it back - referencing a page again is a deliberate call, made by re-checking the field. Enforced here rather than in setIsPublished(), which the edit form calls before setIsIndexable() and would let the submitted "true" win right after. PreFlush and not PreUpdate: the changeset is computed after this runs, where a PreUpdate callback's own writes come too late to be persisted
