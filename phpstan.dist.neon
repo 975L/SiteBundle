@@ -21,6 +21,11 @@ parameters:
         - scaffold/tests/Controller/*
 
     ignoreErrors:
+        # The trait is used by each site's own ContentAccessTest, never by the bundle itself
+        -
+            identifier: trait.unused
+            path: src/Test/ContentAccessTestTrait.php
+
         # Doctrine assigns the identifier by reflection, which static analysis cannot see
         - '#Property .*::\$id \(int\|null\) is never assigned int#'
 

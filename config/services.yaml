@@ -10,6 +10,7 @@ services:
         exclude:
             - '../src/Entity/'
             - '../src/Management/PageLocaleSource.php'
+            - '../src/Test/'
 
     # EasyAdmin's AdminRouteGenerator, final and unaliased - the films' page and TutorialFilmUrlProvider ask it the route names the dashboard gave them
     EasyCorp\Bundle\EasyAdminBundle\Contracts\Router\AdminRouteGeneratorInterface: '@EasyCorp\Bundle\EasyAdminBundle\Router\AdminRouteGenerator'

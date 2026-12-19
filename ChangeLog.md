@@ -1,5 +1,11 @@
 # Changelog
 
+## v8.49.3
+
+Content access checks held by the bundle
+
+- `ContentAccessTestTrait` holding the page and redirect checks the scaffolded `ContentAccessTest` now only uses (19/12/2026)
+
 ## v8.49.2
 
 Page management fields split into smaller methods

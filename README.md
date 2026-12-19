@@ -780,6 +780,10 @@ The page's own url is handed to the edit screen as `page_public_path` (published
 
 ---
 
+## Page access test
+
+The scaffolded `tests/Controller/ContentAccessTest.php` only uses `c975L\SiteBundle\Test\ContentAccessTestTrait`, which requests the published pages and the redirects of the site. A site adds its own checks beside the `use`, or redeclares a method of the trait to change it.
+
 ## Smoke test
 
 ```bash

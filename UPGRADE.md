@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+**`ContentAccessTest` now only uses `c975L\SiteBundle\Test\ContentAccessTestTrait`.** Run
+`c975l:scaffold:install --path=tests/Controller/ContentAccessTest.php`: an untouched copy is replaced. One
+the site customized is left alone and keeps working as it is.
+
 **`Page` dates are immutable** (`datetime_immutable`, same SQL column, no migration): `getCreation()` and
 `getModification()` return `\DateTimeImmutable`. Code calling `modify()`, `setTime()`, `add()`... on them
 must use the returned date (`$date = $date->modify('+1 day')`), the call no longer changing the page's own.
