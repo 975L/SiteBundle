@@ -1,5 +1,11 @@
 # Changelog
 
+## v8.49.5
+
+Sticky navbar only on a screen tall enough
+
+- Sticky navbar scrolling away with the page below 500px of height, a phone held in landscape (21/12/2026)
+
 ## v8.49.4
 
 Guided projects and shared code moved onto CoreBundle's bases

@@ -221,7 +221,9 @@ to pass in. `site-navbar-show-name` (bool, default true) decides whether the nam
 painted above it. `sticky` sticks through the `<header>` `layout.html.twig` wraps the bar in — the bar
 alone is its own containing block and has nowhere to travel — via
 `header:has(> .menu.menu-position-sticky:only-child)`. **An app overriding that `header` block with
-more than the navigation inside opts out of it** and has to arrange its own sticky header.
+more than the navigation inside opts out of it** and has to arrange its own sticky header. A `sticky`
+bar only sticks on a screen at least 500px tall (`@media (min-height: 500px)`): below, a phone held in
+landscape, it falls back to `relative` and scrolls away with the page.
 
 The bar also carries UiBundle's site search magnifier (`<twig:c975LUi:AiSearch:Trigger>`), written
 once in `.menu-tools`, followed by the language pill and the burger: out of the items, so they stay on

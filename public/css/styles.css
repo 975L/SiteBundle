@@ -573,7 +573,7 @@ section {
 }
 
 .menu.menu-position-sticky {
-  --navbar-position: sticky;
+  --navbar-position: relative;
 }
 
 .menu.menu-position-fixed {
@@ -604,12 +604,16 @@ section {
   width: var(--navbar-width);
 }
 
-header:has(> .menu.menu-position-sticky:only-child) {
-  position: sticky;
-  top: 0;
-  z-index: 1000;
+@media (min-height: 500px) {
+  .menu.menu-position-sticky {
+    --navbar-position: sticky;
+  }
+  header:has(> .menu.menu-position-sticky:only-child) {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+  }
 }
-
 .menu-fixed {
   position: fixed;
   top: 0;

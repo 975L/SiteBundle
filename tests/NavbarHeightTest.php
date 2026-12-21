@@ -169,6 +169,24 @@ class NavbarHeightTest extends TestCase
         );
     }
 
+    // A sticky bar would eat a third of a phone held in landscape, so it scrolls away with the page below 500px of height and only sticks above
+    #[\PHPUnit\Framework\Attributes\DataProvider('stylesheetProvider')]
+    public function testAStickyNavbarScrollsAwayOnAShortScreen(string $file): void
+    {
+        $css = $this->stylesheet($file);
+
+        $this->assertMatchesRegularExpression(
+            '/\.menu\.menu-position-sticky\{--navbar-position:relative\}/',
+            $css,
+            sprintf('"%s" sticks the navbar on a screen too short to spare it.', $file)
+        );
+        $this->assertMatchesRegularExpression(
+            '/@media ?\(min-height:500px\)\{\.menu\.menu-position-sticky\{--navbar-position:sticky\}header:has\(>\s*\.menu\.menu-position-sticky:only-child\)\{position:sticky;top:0;z-index:1000\}\}/',
+            $css,
+            sprintf('"%s" no longer sticks the navbar on a screen tall enough for it.', $file)
+        );
+    }
+
     // The rule above only holds if the bundle's own header holds the bar alone, ":only-child" being what keeps an app's fuller header out of it
     public function testTheLayoutWrapsTheNavbarAloneInItsHeader(): void
     {
