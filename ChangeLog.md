@@ -1,5 +1,11 @@
 # Changelog
 
+## v8.49.7
+
+One-line comment in the scaffold theme provider
+
+- Scaffold `ThemeStylesheetProvider`: stacked comments merged into one line (21/12/2026)
+
 ## v8.49.6
 
 Composer stability settings removed
