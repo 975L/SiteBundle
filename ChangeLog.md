@@ -1,5 +1,11 @@
 # Changelog
 
+## v8.49.6
+
+Composer stability settings removed
+
+- Removed `minimum-stability: dev` and `prefer-stable` from `composer.json`, every dependency resolving to a stable release (21/12/2026)
+
 ## v8.49.5
 
 Sticky navbar only on a screen tall enough

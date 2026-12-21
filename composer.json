@@ -47,8 +47,6 @@
     "suggest": {
         "nelmio/security-bundle": "Enables layout.html.twig's CSP nonce on Turbo-executed scripts - the Turbo-safe nonce generator behind it now ships with ConfigBundle"
     },
-    "minimum-stability": "dev",
-    "prefer-stable": true,
     "autoload": {
         "psr-4": {
             "c975L\\SiteBundle\\": "src/"
