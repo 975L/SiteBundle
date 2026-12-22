@@ -1,5 +1,12 @@
 # Changelog
 
+## v8.49.8
+
+Back-office pages on EasyAdmin 5.12 components
+
+- `easycorp/easyadmin-bundle` required at `^5.12` (22/12/2026)
+- Tutorial films and translation pages: title and description rendered by `<twig:ea:PageHeader>`, the guided projects link as a header action (22/12/2026)
+
 ## v8.49.7
 
 One-line comment in the scaffold theme provider
