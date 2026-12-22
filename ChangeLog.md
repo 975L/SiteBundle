@@ -1,5 +1,16 @@
 # Changelog
 
+## v8.50.0
+
+Blocks shown between two dates
+
+- `c975l/core-bundle` required at `^1.124` (22/12/2026)
+- Navbar, footer and articles slider: a block out of its dates is left out like a hidden one, through the `block_shown` test (22/12/2026)
+- `ArticlesSliderCacheTagProvider`: the slider is not cached while an article of its page, not hidden, waits for a date (22/12/2026)
+- Page copy: a block keeps its display dates (22/12/2026)
+- Essential actions for pages, menus and fonts shown only to `site-role-editor`, the role of their screens (22/12/2026)
+- Guided project "block": a step on the display dates (22/12/2026)
+
 ## v8.49.8
 
 Back-office pages on EasyAdmin 5.12 components

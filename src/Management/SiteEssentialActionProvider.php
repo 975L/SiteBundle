@@ -11,6 +11,7 @@
 namespace c975L\SiteBundle\Management;
 
 use c975L\ConfigBundle\Management\EssentialActionProviderInterface;
+use c975L\ConfigBundle\Service\ConfigServiceInterface;
 use c975L\SiteBundle\Controller\Management\MenuCrudController;
 use c975L\SiteBundle\Controller\Management\PageCrudController;
 use c975L\SiteBundle\Entity\Menu;
@@ -29,6 +30,7 @@ class SiteEssentialActionProvider implements EssentialActionProviderInterface
         private readonly MenuRepository $menuRepository,
         private readonly FontRepository $fontRepository,
         private readonly AdminUrlGeneratorInterface $adminUrlGenerator,
+        private readonly ConfigServiceInterface $configService,
     ) {
     }
 
@@ -37,6 +39,8 @@ class SiteEssentialActionProvider implements EssentialActionProviderInterface
         // The row alone: findOneBySlug() would read every block of the home page, level by level, on each dashboard display
         $homePage = $this->pageRepository->findOneBy(['slug' => 'home', 'isPublished' => true, 'isDeleted' => false]);
         $homePageId = $homePage?->getId();
+        // Pages, menus and fonts are the editor's screens, which an admin not holding that role would only reach to be refused
+        $role = $this->configService->get('site-role-editor');
 
         return [
             [
@@ -49,6 +53,7 @@ class SiteEssentialActionProvider implements EssentialActionProviderInterface
                 // The homepage ("home" slug) is the one page every site needs to function at all - not "at least one page exists", which a freshly installed site already has from its own fixtures
                 'isDone' => null !== $homePage,
                 'order' => 50,
+                'role' => $role,
             ],
             [
                 'slug' => 'menus',
@@ -59,6 +64,7 @@ class SiteEssentialActionProvider implements EssentialActionProviderInterface
                 'isDone' => null !== $this->menuRepository->findOneByLocation(Menu::LOCATION_NAVBAR)
                     && null !== $this->menuRepository->findOneByLocation(Menu::LOCATION_FOOTER),
                 'order' => 60,
+                'role' => $role,
             ],
             [
                 'slug' => 'fonts',
@@ -68,6 +74,7 @@ class SiteEssentialActionProvider implements EssentialActionProviderInterface
                 'url' => $this->indexUrl(FontCrudController::class),
                 'isDone' => [] !== $this->fontRepository->findAllOrdered(),
                 'order' => 70,
+                'role' => $role,
             ],
         ];
     }

@@ -145,7 +145,8 @@ the missing blocks read as "the editor removed them", so such a submission is re
 The last two belong to menus — see the `c975l-site-menus` skill. `articles_slider` uses the
 `site_page(id)` Twig function to eager-load the target page with its blocks and medias — a public page
 alone (published, not in the trash, not kept for members), the slider's render being shared by every
-visitor; hidden articles are left out and each link is written in the language being read.
+visitor; hidden articles, and those out of their display dates, are left out (the slider is not
+cached while one still has a date to come) and each link is written in the language being read.
 
 Every kind also carries a **silhouette**, a CSS-drawn miniature of its layout shown by the visual block
 picker (`sass/block-thumbs.scss` → `public/css/block-thumbs.min.css`, contributed to the back office by

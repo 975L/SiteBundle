@@ -210,6 +210,10 @@
                 <source>description.guided_step_block_options</source>
                 <target>Chaque type a ses propres réglages, juste en dessous : une carte peut lister ses lieux en menu, un slider affiche les crédits d'une photo seule.</target>
             </trans-unit>
+            <trans-unit id="oFduWS3">
+                <source>description.guided_step_block_schedule</source>
+                <target>Les dates « Afficher à partir du » et « Afficher jusqu'au », à l'heure du site, font apparaître puis disparaître le block d'elles-mêmes : une vidéo publiée à 8 h, une annonce de saison.</target>
+            </trans-unit>
             <trans-unit id="o0zeSR4">
                 <source>description.guided_step_block_view</source>
                 <target>Vérifiez sur le site le rendu du block avec ses options. Le bouton mis en évidence est celui de la première ligne : cliquez celui de votre page.</target>
@@ -1037,6 +1041,10 @@
             <trans-unit id="X1Cyh1L">
                 <source>label.guided_step_block_save</source>
                 <target>Enregistrer</target>
+            </trans-unit>
+            <trans-unit id="YHNw41x">
+                <source>label.guided_step_block_schedule</source>
+                <target>Programmer son affichage</target>
             </trans-unit>
             <trans-unit id="YshBIxS">
                 <source>label.guided_step_block_view</source>

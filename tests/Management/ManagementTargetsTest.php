@@ -34,6 +34,7 @@ class ManagementTargetsTest extends ManagementTargetsTestCase
                 $this->createStub(MenuRepository::class),
                 $this->createStub(FontRepository::class),
                 $this->adminUrlGenerator(),
+                $this->createConfigService(),
             ),
             new SiteGuidedProjectProvider($this->adminUrlGenerator(), $this->createConfigService()),
         ];

@@ -1158,7 +1158,9 @@ class PageCrudController extends AbstractCrudController
             ->setPosition($source->getPosition())
             ->setData($source->getData())
             ->setAnimation($source->getAnimation())
-            ->setHidden($source->isHidden());
+            ->setHidden($source->isHidden())
+            ->setShowFrom($source->getShowFrom())
+            ->setShowUntil($source->getShowUntil());
         if (null !== $user) {
             $copy->setUser($user);
         }

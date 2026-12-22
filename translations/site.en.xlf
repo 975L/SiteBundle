@@ -210,6 +210,10 @@
                 <source>description.guided_step_block_options</source>
                 <target>Every kind has settings of its own, right under it: a map can list its places as a menu, a slider shows the credits of a single photograph.</target>
             </trans-unit>
+            <trans-unit id="oFduWS3">
+                <source>description.guided_step_block_schedule</source>
+                <target>The "Show from" and "Show until" dates, in the site's time, make the block appear then disappear by themselves: a video released at 8 am, a seasonal notice.</target>
+            </trans-unit>
             <trans-unit id="o0zeSR4">
                 <source>description.guided_step_block_view</source>
                 <target>Check on the site how the block renders with its options. The highlighted button is the first row's: click the one on your page's row.</target>
@@ -1037,6 +1041,10 @@
             <trans-unit id="X1Cyh1L">
                 <source>label.guided_step_block_save</source>
                 <target>Save</target>
+            </trans-unit>
+            <trans-unit id="YHNw41x">
+                <source>label.guided_step_block_schedule</source>
+                <target>Schedule its display</target>
             </trans-unit>
             <trans-unit id="YshBIxS">
                 <source>label.guided_step_block_view</source>

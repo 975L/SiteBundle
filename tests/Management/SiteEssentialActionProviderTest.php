@@ -10,6 +10,7 @@
 
 namespace c975L\SiteBundle\Tests\Management;
 
+use c975L\ConfigBundle\Service\ConfigServiceInterface;
 use c975L\SiteBundle\Entity\Menu;
 use c975L\SiteBundle\Entity\Page;
 use c975L\SiteBundle\Management\SiteEssentialActionProvider;
@@ -78,6 +79,15 @@ class SiteEssentialActionProviderTest extends TestCase
         return $generator;
     }
 
+    // Builds a ConfigServiceInterface double answering the editor role
+    private function createConfigService(): ConfigServiceInterface
+    {
+        $configService = $this->createStub(ConfigServiceInterface::class);
+        $configService->method('get')->willReturnMap([['site-role-editor', 'ROLE_EDITOR']]);
+
+        return $configService;
+    }
+
     private function createProvider(bool $homeExists, array $menuLocations, bool $hasFont, array &$generatorCalls = []): SiteEssentialActionProvider
     {
         return new SiteEssentialActionProvider(
@@ -85,6 +95,7 @@ class SiteEssentialActionProviderTest extends TestCase
             $this->createMenuRepository($menuLocations),
             $this->createFontRepository($hasFont),
             $this->createAdminUrlGenerator($generatorCalls),
+            $this->createConfigService(),
         );
     }
 
@@ -96,6 +107,14 @@ class SiteEssentialActionProviderTest extends TestCase
 
         $this->assertSame(['pages', 'menus', 'fonts'], array_column($actions, 'slug'));
         $this->assertSame([50, 60, 70], array_column($actions, 'order'));
+    }
+
+    // Each one leads to a screen behind site-role-editor, so an admin lacking it is not shown a link to a 403
+    public function testEveryActionCarriesTheEditorRole(): void
+    {
+        $actions = $this->createProvider(false, [], false)->getEssentialActions();
+
+        $this->assertSame(['ROLE_EDITOR', 'ROLE_EDITOR', 'ROLE_EDITOR'], array_column($actions, 'role'));
     }
 
     public function testPagesActionIsDoneOnlyWhenTheHomepageExists(): void

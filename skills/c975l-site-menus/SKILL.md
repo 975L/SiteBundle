@@ -165,7 +165,8 @@ A signed-in visitor always gets their links. With no visible `menu_dropdown` of 
 in the navbar, `Navbar.html.twig` draws `<twig:c975LSite:General:AccountMenu :dropdown="true" />`
 ("My space": account, back office for the `C975L_ACCESS_BACK_OFFICE` voter, sign out); the fallback
 bar draws it as a row (`.nav-simple-account`). It is rendered live, outside the cached menu. A site's
-own members' dropdown replaces it (a hidden one counts as absent) and receives the back-office link,
+own members' dropdown replaces it (a hidden one, or one out of its
+display dates, counts as absent) and receives the back-office link,
 written for everyone and shown by the `has-back-office` body class `layout.html.twig` sets; any
 `route:app_logout` link in a dropdown is drawn last, after it. When every
 members' dropdown is ticked `hideInApp`, the built-in one is drawn too, with `:appOnly="true"`

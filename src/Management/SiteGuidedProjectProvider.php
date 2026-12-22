@@ -119,6 +119,8 @@ class SiteGuidedProjectProvider extends AbstractGuidedProjectProvider
             ['key' => 'kind', 'highlight' => '[data-kind-row]'],
             // The class UiBundle's BlockType gives the sub-form every kind renders its own settings into
             ['key' => 'options', 'highlight' => '.block-data-form'],
+            // The row marker UiBundle's BlockType puts on the "show from" and "show until" dates
+            ['key' => 'schedule', 'highlight' => '[data-block-schedule-row]'],
             ['key' => 'save', 'description' => null, 'highlight' => '.action-saveAndReturn'],
             ['key' => 'view', 'highlight' => '.action-viewOnSite'],
         ]);

@@ -30,6 +30,10 @@
                 <source>narration.guided_step_block_save</source>
                 <target>Save.</target>
             </trans-unit>
+            <trans-unit id="iKZ75n6">
+                <source>narration.guided_step_block_schedule</source>
+                <target>Further down, two optional dates. The block appears to visitors from the first and disappears at the second, in the site's time, with no need to save it again.</target>
+            </trans-unit>
             <trans-unit id="vziUeT6">
                 <source>narration.guided_step_block_view</source>
                 <target>Check on the site how the block renders.</target>

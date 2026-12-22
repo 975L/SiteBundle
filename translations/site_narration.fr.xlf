@@ -30,6 +30,10 @@
                 <source>narration.guided_step_block_save</source>
                 <target>Enregistrez.</target>
             </trans-unit>
+            <trans-unit id="iKZ75n6">
+                <source>narration.guided_step_block_schedule</source>
+                <target>Plus bas, deux dates facultatives. Le block apparaît aux visiteurs à partir de la première et disparaît à la seconde, à l'heure du site, sans revenir l'enregistrer.</target>
+            </trans-unit>
             <trans-unit id="vziUeT6">
                 <source>narration.guided_step_block_view</source>
                 <target>Vérifiez sur le site le rendu du block.</target>

@@ -16,8 +16,8 @@
 {# "static" and "relative" sit identically in the flow, but only the latter is a containing block for the mobile dropdown hanging off the bar #}
 {% set navbarPosition = navbarPosition == 'static' ? 'relative' : navbarPosition %}
 
-{# A site that built its own "members" dropdown keeps it, MenuDropdown.html.twig adding the back-office link to it; any other gets the built-in one. A hidden one counts as absent, Blocks.html.twig never drawing it #}
-{% set membersDropdowns = menu_blocks(location)|filter(block => block.kind == 'menu_dropdown' and not block.hidden and (block.data.visibility ?? 'all') == 'members') %}
+{# A site that built its own "members" dropdown keeps it, MenuDropdown.html.twig adding the back-office link to it; any other gets the built-in one. A hidden one, or one out of its dates, counts as absent, Blocks.html.twig never drawing it #}
+{% set membersDropdowns = menu_blocks(location)|filter(block => block.kind == 'menu_dropdown' and block is block_shown and (block.data.visibility ?? 'all') == 'members') %}
 {% set hasMembersDropdown = membersDropdowns is not empty %}
 {# Ticked "hide in the installed app" on each of them, the app is left with no account menu at all: the built-in one takes over there, and there alone #}
 {% set membersDropdownIsWebOnly = hasMembersDropdown and membersDropdowns|filter(block => not (block.data.hideInApp ?? false)) is empty %}

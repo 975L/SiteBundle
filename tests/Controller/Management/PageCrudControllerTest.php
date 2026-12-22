@@ -834,11 +834,11 @@ class PageCrudControllerTest extends TestCase
         $this->assertSame('alt text', $copiedMedia->getAlt());
     }
 
-    // A block hidden on the original stays hidden on the copy: duplicating a page is meant to hand back the same page, not to republish what the editor had put aside
+    // A block hidden on the original stays hidden on the copy, with the dates it is shown between: duplicating a page is meant to hand back the same page, not to republish what the editor had put aside
     public function testDuplicateKeepsABlockHidden(): void
     {
         $source = new Page()->setTitle('Original')->setSlug('original');
-        $source->addBlock(new Block()->setKind('article')->setHidden(true));
+        $source->addBlock(new Block()->setKind('article')->setHidden(true)->setShowFrom(new \DateTimeImmutable('2026-12-25 08:00'))->setShowUntil(new \DateTimeImmutable('2027-01-06 00:00')));
 
         $pageRepository = $this->createStub(PageRepository::class);
         $pageRepository->method('findOneBy')->willReturn(null);
@@ -858,7 +858,9 @@ class PageCrudControllerTest extends TestCase
 
         $controller->duplicate($this->createAdminContext($source), new Request(['token' => 'token']), $manager);
 
-        $this->assertTrue($capturedCopy->getBlocks()->first()->isHidden());
+        $copy = $capturedCopy->getBlocks()->first();
+        $this->assertTrue($copy->isHidden());
+        $this->assertEquals([new \DateTimeImmutable('2026-12-25 08:00'), new \DateTimeImmutable('2027-01-06 00:00')], [$copy->getShowFrom(), $copy->getShowUntil()]);
     }
 
     // A container block (columns...) holds its content in child blocks, nested to any depth - the copy must carry the whole tree, not just the container
@@ -2358,6 +2360,8 @@ class PageCrudControllerTest extends TestCase
                 'data' => ['content' => 'hello'],
                 'animation' => null,
                 'hidden' => false,
+                'showFrom' => null,
+                'showUntil' => null,
                 'medias' => [],
                 'slots' => [],
             ]],

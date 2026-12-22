@@ -53,7 +53,7 @@ class NavbarAccountMenuTest extends TestCase
     {
         $source = $this->template('components/General/Navbar.html.twig');
 
-        $this->assertStringContainsString("block.kind == 'menu_dropdown' and not block.hidden and (block.data.visibility ?? 'all') == 'members'", $source);
+        $this->assertStringContainsString("block.kind == 'menu_dropdown' and block is block_shown and (block.data.visibility ?? 'all') == 'members'", $source);
         $this->assertStringContainsString("{% if not hasMembersDropdown or membersDropdownIsWebOnly %}\n                <twig:c975LSite:General:AccountMenu :dropdown=\"true\" :appOnly=\"membersDropdownIsWebOnly\" />", $source);
         $this->assertSame(2, substr_count($source, '<twig:c975LSite:General:AccountMenu'));
     }

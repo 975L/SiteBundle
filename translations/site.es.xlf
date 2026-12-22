@@ -210,6 +210,10 @@
                 <source>description.guided_step_block_options</source>
                 <target>Cada tipo tiene sus propios ajustes, justo debajo: un mapa puede listar sus lugares en un menú, un slider muestra los créditos de una sola foto.</target>
             </trans-unit>
+            <trans-unit id="oFduWS3">
+                <source>description.guided_step_block_schedule</source>
+                <target>Las fechas «Mostrar a partir del» y «Mostrar hasta el», en la hora del sitio, hacen aparecer y luego desaparecer el bloque por sí solas: un vídeo publicado a las 8, un aviso de temporada.</target>
+            </trans-unit>
             <trans-unit id="o0zeSR4">
                 <source>description.guided_step_block_view</source>
                 <target>Compruebe en el sitio cómo se muestra el bloque con sus opciones. El botón resaltado es el de la primera fila: pulse el de la fila de su página.</target>
@@ -1037,6 +1041,10 @@
             <trans-unit id="X1Cyh1L">
                 <source>label.guided_step_block_save</source>
                 <target>Guardar</target>
+            </trans-unit>
+            <trans-unit id="YHNw41x">
+                <source>label.guided_step_block_schedule</source>
+                <target>Programar su visualización</target>
             </trans-unit>
             <trans-unit id="YshBIxS">
                 <source>label.guided_step_block_view</source>

@@ -60,6 +60,8 @@ class PageExportProviderTest extends TestCase
                 'data' => ['content' => 'hello'],
                 'animation' => null,
                 'hidden' => false,
+                'showFrom' => null,
+                'showUntil' => null,
                 'medias' => [],
                 'slots' => [],
             ]],
