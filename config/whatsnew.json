@@ -1,5 +1,15 @@
 [
     {
+        "date": "2026-12-22",
+        "description": [
+            {
+                "en": "In forms, drop-down lists keep their spacing and text size, and their help text no longer overlaps them",
+                "fr": "Dans les formulaires, les listes déroulantes gardent leur espacement et leur taille de texte, et leur aide ne les chevauche plus",
+                "es": "En los formularios, las listas desplegables conservan su espaciado y su tamaño de texto, y su ayuda ya no las tapa"
+            }
+        ]
+    },
+    {
         "date": "2026-12-21",
         "description": [
             {

@@ -1,5 +1,11 @@
 # Changelog
 
+## v8.50.1
+
+CSS reset in a cascade layer
+
+- `modern-normalize` in the `site-reset` layer, so UiBundle's form rules win over it: a select keeps its margin and font size, its help no longer overlaps it (22/12/2026)
+
 ## v8.50.0
 
 Blocks shown between two dates
