@@ -1,5 +1,15 @@
 [
     {
+        "date": "2026-12-23",
+        "description": [
+            {
+                "en": "On a phone, tables take less room, so their last columns are no longer cut off",
+                "fr": "Sur téléphone, les tableaux prennent moins de place : leurs dernières colonnes ne sont plus coupées",
+                "es": "En el teléfono, las tablas ocupan menos espacio: sus últimas columnas ya no quedan cortadas"
+            }
+        ]
+    },
+    {
         "date": "2026-12-22",
         "description": [
             {

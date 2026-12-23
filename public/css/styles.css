@@ -1298,12 +1298,12 @@ table.border {
 }
 
 th {
-  padding: 0.5em 1em;
+  padding: 0.5em 0.25em;
   text-align: center;
   border-bottom: 5px solid var(--primary-ink);
   font-weight: normal;
   font-family: var(--font-family-title);
-  font-size: 1.5em;
+  font-size: 1em;
 }
 
 tr {
@@ -1313,7 +1313,7 @@ tr {
 td {
   text-align: center;
   font-family: var(--font-family-body);
-  padding: 10px;
+  padding: 10px 5px;
 }
 
 tfoot tr {
@@ -1324,9 +1324,21 @@ tfoot tr {
 tfoot td {
   font-weight: normal;
   font-family: var(--font-family-title);
-  font-size: 1.5em;
+  font-size: 1em;
 }
 
+@media (min-width: 768px) {
+  th {
+    padding: 0.5em 1em;
+    font-size: 1.5em;
+  }
+  td {
+    padding: 10px;
+  }
+  tfoot td {
+    font-size: 1.5em;
+  }
+}
 /* FOOTER */
 footer {
   background-color: var(--footer-background);

@@ -1,5 +1,11 @@
 # Changelog
 
+## v8.50.2
+
+Tables that fit a phone's width
+
+- Head and foot cells of a table at the text's size with narrower gutters under 768px, the last columns no longer cut off on a phone (23/12/2026)
+
 ## v8.50.1
 
 CSS reset in a cascade layer
