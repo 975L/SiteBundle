@@ -1,5 +1,11 @@
 # Changelog
 
+## v8.50.4
+
+Navbar button no longer underlined on its own page
+
+- Navbar: a "primary" button takes no underline on the page it leads to (24/12/2026)
+
 ## v8.50.3
 
 Fewer queries for the links between pages

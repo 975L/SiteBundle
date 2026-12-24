@@ -510,16 +510,17 @@ body:not(.has-back-office) .menu-item--back-office {
                 border-bottom-color: var(--navbar-active-color);
             }
         }
+
+        // A filled pill takes no underline: restated in the same scope, the rule above outweighing any reset written outside it
+        .menu-item--primary.active {
+            border-bottom-color: transparent;
+        }
     }
 
     // The underline treatment above doesn't suit a filled pill button, set apart from the plain links. Left unscoped where the rules above are not: its border reset is a no-op outside the navbar now that the underline is scoped, and its margin is what keeps a footer's own "primary" pill spaced exactly as it was
     .menu-item--primary {
         margin-left: 0.75rem;
         border-bottom: none;
-
-        &.active {
-            border-bottom: none;
-        }
     }
 }
 

@@ -3,6 +3,16 @@
         "date": "2026-12-24",
         "description": [
             {
+                "en": "In the menu bar, a link shown as a button is no longer underlined on the page it leads to",
+                "fr": "Dans la barre de menu, un lien affiché en bouton n'est plus souligné sur la page où il mène",
+                "es": "En la barra de menú, un enlace mostrado como botón ya no aparece subrayado en la página a la que lleva"
+            }
+        ]
+    },
+    {
+        "date": "2026-12-24",
+        "description": [
+            {
                 "en": "In a translated page, a link to another page typed with capitals inside a text now also leads to that page in the language being read",
                 "fr": "Dans une page traduite, un lien vers une autre page tapé avec des majuscules dans un texte mène lui aussi à cette page dans la langue lue",
                 "es": "En una página traducida, un enlace a otra página escrito con mayúsculas dentro de un texto también lleva a esa página en el idioma que se lee"

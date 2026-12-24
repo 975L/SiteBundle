@@ -110,6 +110,21 @@ class NavbarRuleScopeTest extends TestCase
         }
     }
 
+    // A filled pill takes no underline on its own page: its reset ties the active item's rule, so it has to be written after it
+    #[DataProvider('stylesheetProvider')]
+    public function testTheActivePillTakesNoUnderline(string $file): void
+    {
+        $css = $this->stylesheet($file);
+
+        $pill = strpos($css, '.menu:not(.menu--collapsed) .menu-item--primary.active');
+        $this->assertNotFalse($pill, sprintf('"%s" no longer resets the underline of the pill on its own page.', $file));
+        $this->assertGreaterThan(
+            strrpos($css, '.menu:not(.menu--collapsed) .menu-item.active'),
+            $pill,
+            sprintf('"%s" now writes the active item\'s underline after the pill\'s reset, which underlines the button again.', $file)
+        );
+    }
+
     private function stylesheet(string $file): string
     {
         $path = \dirname(__DIR__) . '/public/css/' . $file;
