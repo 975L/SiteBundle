@@ -16,8 +16,6 @@ use c975L\SiteBundle\Repository\PageRepository;
 use c975L\SiteBundle\Service\LinkTargetChoices;
 use c975L\UiBundle\Entity\Block;
 use c975L\UiBundle\Service\BlockAnchorCollector;
-use Doctrine\ORM\Query;
-use Doctrine\ORM\QueryBuilder;
 use PHPUnit\Framework\TestCase;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
@@ -41,7 +39,7 @@ class LinkTargetChoicesTest extends TestCase
     public function testTheTargetsAreBuiltOnce(): void
     {
         $repository = $this->createMock(PageRepository::class);
-        $repository->expects($this->once())->method('createQueryBuilder')->willReturn($this->queryBuilder([]));
+        $repository->expects($this->once())->method('findAllWithBlocks')->willReturn([]);
         $registry = $this->createStub(LinkableRouteRegistry::class);
         $registry->method('all')->willReturn([]);
         $choices = new LinkTargetChoices($registry, $repository, $this->createStub(TranslatorInterface::class), new BlockAnchorCollector());
@@ -56,25 +54,10 @@ class LinkTargetChoicesTest extends TestCase
         $this->assertSame([], $this->choices([], [])->linkTargets());
     }
 
-    // A query builder answering these pages
-    private function queryBuilder(array $pages): QueryBuilder
-    {
-        $query = $this->createStub(Query::class);
-        $query->method('getResult')->willReturn($pages);
-        $queryBuilder = $this->createStub(QueryBuilder::class);
-        $queryBuilder->method('leftJoin')->willReturnSelf();
-        $queryBuilder->method('addSelect')->willReturnSelf();
-        $queryBuilder->method('andWhere')->willReturnSelf();
-        $queryBuilder->method('setParameter')->willReturnSelf();
-        $queryBuilder->method('getQuery')->willReturn($query);
-
-        return $queryBuilder;
-    }
-
     private function choices(array $pages, array $routes): LinkTargetChoices
     {
         $repository = $this->createStub(PageRepository::class);
-        $repository->method('createQueryBuilder')->willReturn($this->queryBuilder($pages));
+        $repository->method('findAllWithBlocks')->willReturn($pages);
 
         $registry = $this->createStub(LinkableRouteRegistry::class);
         $registry->method('all')->willReturn($routes);

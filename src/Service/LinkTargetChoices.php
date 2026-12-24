@@ -42,19 +42,8 @@ class LinkTargetChoices implements LinkTargetProviderInterface
     /** @return array<string, string> */
     private function buildTargets(): array
     {
-        // Eager-joins blocks (and their nested slots, walked too - see BlockAnchorCollector) so building each page's anchor choices doesn't trigger one extra query per page/container (getBlocks()/getSlots() would otherwise lazy-load their collection on each access)
-        $pages = $this->pageRepository->createQueryBuilder('p')
-            ->leftJoin('p.blocks', 'b')
-            ->addSelect('b')
-            ->leftJoin('b.slots', 's')
-            ->addSelect('s')
-            ->andWhere('p.isDeleted = :deleted')
-            ->setParameter('deleted', false)
-            ->getQuery()
-            ->getResult();
-
         $choices = [];
-        foreach ($pages as $page) {
+        foreach ($this->pageRepository->findAllWithBlocks() as $page) {
             // Unpublished pages stay pickable (editors need to wire links while still drafting a page) but are flagged: MenuExtension::getMenuLinkUrl() already resolves them to an empty URL until the page is published, so the entry just stays inert rather than ever breaking
             $pageLabel = $page->getTitle() . ($page->isPublished() ? '' : ' (' . $this->translator->trans('label.draft', [], 'site') . ')');
             $this->addChoice($choices, $pageLabel, 'page:' . $page->getId());

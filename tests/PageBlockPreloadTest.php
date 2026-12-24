@@ -45,7 +45,7 @@ class PageBlockPreloadTest extends TestCase
     public function testTheTreeIsWalkedByTheBlockRepository(): void
     {
         $this->assertStringContainsString(
-            '$this->blockRepository->preloadSlots($page->getBlocks())',
+            '$this->blockRepository->preloadSlots(',
             $this->repository(),
             'PageRepository walks the block tree itself instead of leaving it to BlockRepository::preloadSlots().'
         );

@@ -1,5 +1,25 @@
 [
     {
+        "date": "2026-12-24",
+        "description": [
+            {
+                "en": "In a translated page, a link to another page typed with capitals inside a text now also leads to that page in the language being read",
+                "fr": "Dans une page traduite, un lien vers une autre page tapé avec des majuscules dans un texte mène lui aussi à cette page dans la langue lue",
+                "es": "En una página traducida, un enlace a otra página escrito con mayúsculas dentro de un texto también lleva a esa página en el idioma que se lee"
+            }
+        ]
+    },
+    {
+        "date": "2026-12-24",
+        "description": [
+            {
+                "en": "A page published by an AI agent connected to the site is now indexed by search engines, unless you ask otherwise",
+                "fr": "Une page publiée par un agent IA connecté au site est maintenant indexée par les moteurs de recherche, sauf demande contraire",
+                "es": "Una página publicada por un agente de IA conectado al sitio queda ahora indexada por los buscadores, salvo que se pida lo contrario"
+            }
+        ]
+    },
+    {
         "date": "2026-12-23",
         "description": [
             {

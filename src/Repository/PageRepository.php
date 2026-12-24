@@ -112,9 +112,25 @@ class PageRepository extends ServiceEntityRepository
             ->getResult()
         ;
 
-        foreach ($pages as $page) {
-            $this->withSlots($page);
-        }
+        $this->preloadSlots($pages);
+
+        return $pages;
+    }
+
+    // Every page out of the trash with its blocks and their slots, whatever their depth, read in one query per level for all the pages together - what the link targets walk for their anchors (see LinkTargetChoices)
+    /** @return list<Page> */
+    public function findAllWithBlocks(): array
+    {
+        $pages = $this->createQueryBuilder('p')
+            ->select('p, b')
+            ->leftJoin('p.blocks', 'b')
+            ->andWhere('p.isDeleted = :deleted')
+            ->setParameter('deleted', false)
+            ->getQuery()
+            ->getResult()
+        ;
+
+        $this->preloadSlots($pages);
 
         return $pages;
     }
@@ -165,10 +181,17 @@ class PageRepository extends ServiceEntityRepository
     private function withSlots(?Page $page): ?Page
     {
         if (null !== $page) {
-            $this->blockRepository->preloadSlots($page->getBlocks());
+            $this->preloadSlots([$page]);
         }
 
         return $page;
+    }
+
+    // The same for several pages at once, their blocks sharing each level's query
+    /** @param list<Page> $pages */
+    private function preloadSlots(array $pages): void
+    {
+        $this->blockRepository->preloadSlots(array_merge([], ...array_map(static fn (Page $page): array => array_values($page->getBlocks()->toArray()), $pages)));
     }
 
     // Find the first published page carrying a "form" Block pointing at the given Form name (e.g. "register"/"reset_password_request", picked by name in the admin same as "contact") - used to link a generic/bare route's own cross-references (login form's "forgot password"/"create account") to the real, translated-slug Page instead

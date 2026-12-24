@@ -287,6 +287,21 @@ class SiteMcpProviderTest extends TestCase
         $tools->purge(1);
     }
 
+    // A draft going online is indexed unless told otherwise, a page already online keeps its own choice, one taken back to a draft loses it
+    public function testPublishIndexes(): void
+    {
+        $page = new Page()->setTitle('item-1')->setSlug('item-1')->setIsIndexable(false);
+        $pages = $this->createStub(PageRepository::class);
+        $pages->method('find')->willReturn($page);
+        $tools = $this->adminTools(['site-role-editor', 'site-role-admin'], $pages);
+
+        $this->assertSame(['id' => null, 'published' => true, 'indexable' => true], $tools->publish(1, true));
+        $this->assertFalse($tools->publish(1, indexable: false)['indexable']);
+        $this->assertFalse($tools->publish(1, true, true)['indexable']);
+        $this->assertSame(['id' => null, 'published' => false, 'indexable' => false], $tools->publish(1, false, indexable: true));
+        $this->assertFalse($tools->publish(1, true, indexable: false)['indexable']);
+    }
+
     // A menu created for a location the site declares, an unknown location or style refused
     public function testSaveMenu(): void
     {

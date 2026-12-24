@@ -78,47 +78,39 @@ class PageLinkLocalizerTest extends TestCase
         }
     }
 
-    // A rich text is re-rendered on every request when its block declares itself uncacheable, so a page linked twice used to cost two queries - findOneBy() on a slug going back to base every time, the identity map only answering for an identifier
-    public function testThePageBehindASlugIsLookedUpOnceForAWholeText(): void
+    // Every page is read once per request: the blocks of a page, each linking elsewhere, share that one query, a slug naming no page included
+    public function testThePagesAreReadOnceForEveryBlockOfTheRequest(): void
     {
         $repository = $this->createMock(PageRepository::class);
-        $repository->expects($this->once())->method('findBy')->willReturn([new Page()->setTitle('Nos ateliers')->setSlug('nos-ateliers')]);
-        $repository->expects($this->never())->method('findOneBy');
-
-        $text = '<a href="/pages/nos-ateliers">un</a> <a href="/pages/nos-ateliers">deux</a>';
-
-        $this->assertSame(
-            '<a href="/en/pages/nos-ateliers">un</a> <a href="/en/pages/nos-ateliers">deux</a>',
-            $this->localizer('en', repository: $repository)->localize($text)
-        );
-    }
-
-    // And a slug naming no page is remembered as naming none, or the search would be run again at every occurrence of it
-    public function testASlugNamingNoPageIsSearchedForOnce(): void
-    {
-        $repository = $this->createMock(PageRepository::class);
-        $repository->expects($this->once())->method('findBy')->willReturn([]);
-        $repository->expects($this->never())->method('findOneBy');
-
-        $text = '<a href="/pages/inconnue">un</a> <a href="/pages/inconnue">deux</a>';
-
-        $this->assertSame($text, $this->localizer('en', repository: $repository)->localize($text));
-    }
-
-    // Every page a text links to costs one query together, a FAQ linking four pages no longer paying four
-    public function testThePagesOfDifferentSlugsAreReadInOneQuery(): void
-    {
-        $repository = $this->createMock(PageRepository::class);
-        $repository->expects($this->once())->method('findBy')->with(['slug' => ['tarifs', 'contact']])->willReturn([
+        $repository->expects($this->once())->method('findAll')->willReturn([
             new Page()->setTitle('Tarifs')->setSlug('tarifs'),
             new Page()->setTitle('Contact')->setSlug('contact'),
         ]);
+        $repository->expects($this->never())->method('findBy');
         $repository->expects($this->never())->method('findOneBy');
+        $localizer = $this->localizer('en', repository: $repository);
 
         $this->assertSame(
             '<a href="/en/pages/tarifs">un</a> <a href="/en/pages/contact#form">deux</a>',
-            $this->localizer('en', repository: $repository)->localize('<a href="/pages/tarifs">un</a> <a href="/pages/contact#form">deux</a>')
+            $localizer->localize('<a href="/pages/tarifs">un</a> <a href="/pages/contact#form">deux</a>')
         );
+        $this->assertSame('<a href="/pages/inconnue">un</a>', $localizer->localize('<a href="/pages/inconnue">un</a>'));
+        $this->assertSame('/en/pages/contact', $localizer->localize('/pages/contact'));
+    }
+
+    // A link typed with a capital reaches its page in the database, which compares slugs whatever their case: it is localised like the others
+    public function testALinkTypedInAnotherCaseIsLocalised(): void
+    {
+        $this->assertSame('/en/pages/nos-ateliers', $this->localizer('en')->localize('/pages/Nos-Ateliers'));
+    }
+
+    // Nothing to rewrite, nothing to read: a text without a page link costs no query
+    public function testATextWithoutAPageLinkReadsNoPage(): void
+    {
+        $repository = $this->createMock(PageRepository::class);
+        $repository->expects($this->never())->method('findAll');
+
+        $this->localizer('en', repository: $repository)->localize('<a href="https://example.com/pages/x">un</a>');
     }
 
     // A target picked in a block's link field is the value a menu link stores, read back the same way - in the writing language too, where nothing else here is rewritten
@@ -162,8 +154,7 @@ class PageLinkLocalizerTest extends TestCase
         if (null === $repository) {
             $page = new Page()->setTitle('Nos ateliers')->setSlug($slug);
             $repository = $this->createStub(PageRepository::class);
-            $repository->method('findOneBy')->willReturn($page);
-            $repository->method('findBy')->willReturn([$page]);
+            $repository->method('findAll')->willReturn([$page]);
         }
 
         // Written in French and in English, and in nothing else

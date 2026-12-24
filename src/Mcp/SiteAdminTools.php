@@ -56,7 +56,7 @@ class SiteAdminTools
     {
         yield new McpTool('site_page_settings', 'Page settings', 'Changes only what is given of a page: indexable by search engines, title displayed, sitemap change frequency and priority (0 to 10), social network summary.', $this->settings(...), true);
         yield new McpTool('site_page_og_image', 'Page share image', 'Sets the image social networks show for a page, copied from the picture of a collection item (a JPEG, PNG or WebP under 2 MB), or removes it when no item is given; the page then shares the site\'s default image.', $this->ogImage(...), true);
-        yield new McpTool('site_page_publish', 'Publish a page', 'For an administrator: publishes a page or takes it back to a draft, and opens it to members only or to everyone.', $this->publish(...), true);
+        yield new McpTool('site_page_publish', 'Publish a page', 'For an administrator: publishes a page or takes it back to a draft, and opens it to members only or to everyone. A draft it publishes is indexed by search engines and listed in the sitemap, unless indexable is false.', $this->publish(...), true);
         yield new McpTool('site_page_trashed', 'Recycle bin', 'For an administrator: the pages in the recycle bin.', $this->trashed(...));
         yield new McpTool('site_page_trash', 'Put a page in the bin', 'For an administrator: puts a page in the recycle bin, unpublished, its url answering 410 until restored.', $this->toBin(...), true, true);
         yield new McpTool('site_page_restore', 'Restore a page', 'For an administrator: brings a page of the bin back, on its slug when still free, unpublished.', $this->restore(...), true);
@@ -125,21 +125,26 @@ class SiteAdminTools
         return ['file' => $filename, 'alt' => $found->getTitle()];
     }
 
-    // A page published or taken back to a draft, opened to members only or to everyone, its slug and redirects settled as its screen does
+    // A page published or taken back to a draft, opened to members only or to everyone, a draft going online indexed unless told otherwise, its slug and redirects settled as its screen does
     /**
      * @param int   $page        id of the page
      * @param ?bool $published   true to publish it, false to take it back to a draft
      * @param ?bool $membersOnly true to show it to signed-in members only
+     * @param ?bool $indexable   false to keep it out of search engines, a draft being published indexed without it
      *
-     * @return array{id: ?int}
+     * @return array{id: ?int, published: bool, indexable: bool}
      */
-    public function publish(int $page, ?bool $published = null, ?bool $membersOnly = null): array
+    public function publish(int $page, ?bool $published = null, ?bool $membersOnly = null, ?bool $indexable = null): array
     {
         $found = $this->page($page, 'site-role-admin');
+
+        // A draft always reads as not indexable (see Page::unreferenceWhenUnpublished()), so its own value says nothing of what was wanted
+        $found->setIsIndexable($indexable ?? (!$found->isPublished() || $found->isIndexable()));
         $found->setIsPublished($published ?? $found->isPublished())->setIsMembersOnly($membersOnly ?? $found->isMembersOnly());
+        $found->unreferenceWhenUnpublished();
         $this->pageSlugs->prepareUpdate($this->entityManager, $found);
 
-        return $this->save($found);
+        return $this->save($found) + ['published' => $found->isPublished(), 'indexable' => $found->isIndexable()];
     }
 
     // The pages in the recycle bin

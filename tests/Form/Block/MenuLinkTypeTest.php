@@ -17,7 +17,6 @@ use c975L\SiteBundle\Repository\PageRepository;
 use c975L\SiteBundle\Service\LinkTargetChoices;
 use c975L\UiBundle\Entity\Block;
 use c975L\UiBundle\Service\BlockAnchorCollector;
-use Doctrine\ORM\QueryBuilder;
 use Symfony\Component\EventDispatcher\EventDispatcherInterface;
 use Symfony\Component\Form\Test\TypeTestCase;
 use Symfony\Contracts\Translation\TranslatorInterface;
@@ -56,15 +55,7 @@ class MenuLinkTypeTest extends TypeTestCase
 
     private function withPages(array $pages): void
     {
-        $queryBuilder = $this->createStub(QueryBuilder::class);
-        $queryBuilder->method('leftJoin')->willReturnSelf();
-        $queryBuilder->method('addSelect')->willReturnSelf();
-        $queryBuilder->method('andWhere')->willReturnSelf();
-        $queryBuilder->method('setParameter')->willReturnSelf();
-        $query = $this->createStub(\Doctrine\ORM\Query::class);
-        $query->method('getResult')->willReturn($pages);
-        $queryBuilder->method('getQuery')->willReturn($query);
-        $this->pageRepository->method('createQueryBuilder')->willReturn($queryBuilder);
+        $this->pageRepository->method('findAllWithBlocks')->willReturn($pages);
     }
 
     private function withId(object $entity, int $id): object

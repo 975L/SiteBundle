@@ -26,9 +26,9 @@ class PageLinkLocalizer implements InternalLinkLocalizerInterface
     // A target picked in a block's link field ("page:12#offer-34", "route:shop_index"), the very value a menu link stores: turned into its url in every language, the writing one included, so a page renamed since keeps being reached
     private const string TARGET = '#^(?:page|route):#';
 
-    // Slug => the Page it names, false where none does, for the length of the request. A rich text is re-rendered on every request when its block declares itself uncacheable, and every href in it is looked up here: a page carrying ten links to the same handful of pages paid ten queries for them.
-    /** @var array<string, Page|false> */
-    private array $pages = [];
+    // Lowercased slug => the Page it names, every page of the site read once at the first link met in another language: a page of ten blocks linking to different pages would otherwise cost a query per block
+    /** @var array<string, Page>|null */
+    private ?array $pages = null;
 
     public function __construct(
         private readonly PagePublicUrlResolver $pagePublicUrlResolver,
@@ -49,10 +49,6 @@ class PageLinkLocalizer implements InternalLinkLocalizerInterface
 
         // A whole rich text: only what an href holds is a link, the same words elsewhere in the prose being prose
         if (str_contains($value, 'href="')) {
-            if (null !== $locale) {
-                $this->preloadPages($value);
-            }
-
             return (string) preg_replace_callback(
                 '#href="([^"]*)"#',
                 fn (array $matches): string => sprintf('href="%s"', 1 === preg_match(self::TARGET, $matches[1])
@@ -65,22 +61,17 @@ class PageLinkLocalizer implements InternalLinkLocalizerInterface
         return 1 === preg_match(self::TARGET, $value) ? $this->targetUrl($value) : $this->localizePath($value, $locale);
     }
 
-    // The pages every link of a rich text names, read in one query rather than one per slug, a slug naming none remembered as such
-    private function preloadPages(string $text): void
+    // The page of that slug whatever its status, null when none carries it - whatever the case of a link typed by hand, as the database compares it
+    private function pageNamed(string $slug): ?Page
     {
-        preg_match_all('#href="/pages/([a-zA-Z0-9_-]+)#', $text, $matches);
-        $slugs = array_values(array_diff(array_unique($matches[1]), array_keys($this->pages)));
-        if ([] === $slugs) {
-            return;
+        if (null === $this->pages) {
+            $this->pages = [];
+            foreach ($this->pageRepository->findAll() as $page) {
+                $this->pages[strtolower((string) $page->getSlug())] = $page;
+            }
         }
 
-        foreach ($this->pageRepository->findBy(['slug' => $slugs]) as $page) {
-            $this->pages[(string) $page->getSlug()] = $page;
-        }
-
-        foreach ($slugs as $slug) {
-            $this->pages[$slug] ??= false;
-        }
+        return $this->pages[strtolower($slug)] ?? null;
     }
 
     // Decoded by the menus' own reading, which already writes it in the language being read: an unpublished or deleted page gives an empty url, as it does to a menu item
@@ -104,11 +95,9 @@ class PageLinkLocalizer implements InternalLinkLocalizerInterface
             return $path;
         }
 
-        $slug = $matches['slug'];
-        // findOneBy() on a slug goes back to base every time, the identity map only answering for an identifier
-        $page = $this->pages[$slug] ??= $this->pageRepository->findOneBy(['slug' => $slug]) ?? false;
+        $page = $this->pageNamed($matches['slug']);
 
-        if (!$page instanceof Page || !\in_array($locale, $this->pageTranslator->translatedLocales($page), true)) {
+        if (null === $page || !\in_array($locale, $this->pageTranslator->translatedLocales($page), true)) {
             return $path;
         }
 

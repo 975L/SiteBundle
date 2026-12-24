@@ -1526,8 +1526,8 @@ The pages and the collections bring their tools to the site's MCP endpoint, `/ap
 
 | Tool | Does |
 | --- | --- |
-| `site_page_list` | The pages whose title holds the `search` words, every page without them, drafts included, the latest modified first, with their public url once published |
-| `site_page_get` | A `page`: title, SEO description, status, public url once published, and the texts of its blocks |
+| `site_page_list` | The pages whose title holds the `search` words, every page without them, drafts included, the latest modified first, with whether search engines index them and their public url once published |
+| `site_page_get` | A `page`: title, SEO description, status, whether search engines index it, public url once published, and the texts of its blocks |
 | `site_page_create` | An unpublished page added with its `title` and an optional `description`, members only when `site-pages-members-only` says so, its slug built as on the back office; composing its blocks and publishing stay a human's |
 | `site_page_edit` | Only the `title` or `description` given of a `page` changed, live at once on a published page; a new title renames its slug and redirects a published page's old urls, as on the back office |
 | `site_page_translation` | The `title` and `description` of a `page` in a `locale` of the site other than its own, each with its source text and its translation, null where nobody wrote it |
@@ -1538,7 +1538,7 @@ The pages and the collections bring their tools to the site's MCP endpoint, `/ap
 | `site_collection_item_edit` | Only the `title`, `description` or `url` given of an `item` changed, empty description or url clearing it, live at once; its slug, address, image and place stay |
 | `site_page_settings` | Only the `indexable`, `titleDisplayed`, `changeFrequency`, `priority` or social `summary` given of a `page` changed |
 | `site_page_og_image` | The share image of a `page` copied from the picture of a collection `item` (`Service\PageOgImage`, the og-image rules of the back office: a JPEG, PNG or WebP under 2 MB), the one it held removed; no `item` removes it, the page then sharing the site's default image |
-| `site_page_publish` | Admin: a `page` `published` or taken back to a draft, and opened to members only (`membersOnly`) or to everyone, its slug and redirects settled by `PageSlugs::prepareUpdate()` |
+| `site_page_publish` | Admin: a `page` `published` or taken back to a draft, and opened to members only (`membersOnly`) or to everyone, a draft going online indexed by search engines unless `indexable` is false, its slug and redirects settled by `PageSlugs::prepareUpdate()` |
 | `site_page_trashed` | Admin: the pages in the recycle bin |
 | `site_page_trash` | Admin: a `page` put in the bin, unpublished, its url answering 410 until restored |
 | `site_page_restore` | Admin: a `page` of the bin brought back, on its slug when still free |

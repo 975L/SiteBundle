@@ -57,7 +57,7 @@ class SiteMcpProvider implements McpToolProviderInterface
 
     public function getMcpInstructions(): string
     {
-        return 'Pages are the content of the site, made of blocks, read here in the language the site is written in; a page answers in another language once its title is written there (site_page_translate), its blocks translated with ui_block_translate. A page added by an agent is a draft, unpublished: its blocks are composed with the ui_block tools (owner type page), and an administrator publishes it (site_page_publish), opens it to members only or puts it in the recycle bin. An edit of a page already published shows on the site at once, a new title moving its address with a redirect. Collections hold ready-made items (title, description, link, image) shown by the collection blocks of the pages; items have no draft state, so an item added or edited by an agent shows at once; its order is set by site_collection_item_move, its image uploaded on the back office, and deleting a collection or an item is an administrator\'s. The menus of each location (site_menus) hold their links as blocks, composed with the ui_block tools (owner type menu).';
+        return 'Pages are the content of the site, made of blocks, read here in the language the site is written in; a page answers in another language once its title is written there (site_page_translate), its blocks translated with ui_block_translate. A page added by an agent is a draft, unpublished: its blocks are composed with the ui_block tools (owner type page), and an administrator publishes it (site_page_publish), search engines then indexing it unless indexable is false, opens it to members only or puts it in the recycle bin. An edit of a page already published shows on the site at once, a new title moving its address with a redirect. Collections hold ready-made items (title, description, link, image) shown by the collection blocks of the pages; items have no draft state, so an item added or edited by an agent shows at once; its order is set by site_collection_item_move, its image uploaded on the back office, and deleting a collection or an item is an administrator\'s. The menus of each location (site_menus) hold their links as blocks, composed with the ui_block tools (owner type menu).';
     }
 
     public function getMcpTools(): iterable
@@ -76,7 +76,7 @@ class SiteMcpProvider implements McpToolProviderInterface
     /**
      * @param ?string $search words looked for in the titles
      *
-     * @return list<array{id: ?int, title: ?string, slug: ?string, published: bool, membersOnly: bool, url: ?string}>
+     * @return list<array{id: ?int, title: ?string, slug: ?string, published: bool, indexable: bool, membersOnly: bool, url: ?string}>
      */
     public function list(?string $search = null): array
     {
@@ -96,7 +96,7 @@ class SiteMcpProvider implements McpToolProviderInterface
     /**
      * @param int $page id of the page
      *
-     * @return array{id: ?int, title: ?string, slug: ?string, published: bool, membersOnly: bool, url: ?string, description: ?string, blocks: list<array{block: string, field: string, text: string}>}
+     * @return array{id: ?int, title: ?string, slug: ?string, published: bool, indexable: bool, membersOnly: bool, url: ?string, description: ?string, blocks: list<array{block: string, field: string, text: string}>}
      */
     public function get(int $page): array
     {
@@ -240,7 +240,7 @@ class SiteMcpProvider implements McpToolProviderInterface
     }
 
     // A page in a list, its public url only once it is published
-    /** @return array{id: ?int, title: ?string, slug: ?string, published: bool, membersOnly: bool, url: ?string} */
+    /** @return array{id: ?int, title: ?string, slug: ?string, published: bool, indexable: bool, membersOnly: bool, url: ?string} */
     private function summary(Page $page): array
     {
         return [
@@ -248,6 +248,7 @@ class SiteMcpProvider implements McpToolProviderInterface
             'title' => $page->getTitle(),
             'slug' => $page->getSlug(),
             'published' => $page->isPublished(),
+            'indexable' => $page->isIndexable(),
             'membersOnly' => $page->isMembersOnly(),
             'url' => $page->isPublished() ? $this->pagePublicUrlResolver->resolve($page) : null,
         ];

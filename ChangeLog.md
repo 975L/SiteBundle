@@ -1,5 +1,15 @@
 # Changelog
 
+## v8.50.3
+
+Fewer queries for the links between pages
+
+- Link targets: the nested blocks of every page read in one query per level, no longer one per container (24/12/2026)
+- Page links in another language: the pages read once per request, no longer once per block (24/12/2026)
+- Page links typed with a capital followed into the language being read, in a rich text as elsewhere (24/12/2026)
+- MCP: `site_page_publish` indexes the draft it publishes unless `indexable` is false, and returns the state obtained (24/12/2026)
+- MCP: `site_page_list` and `site_page_get` tell whether search engines index a page (24/12/2026)
+
 ## v8.50.2
 
 Tables that fit a phone's width

@@ -54,7 +54,7 @@ class PageRepositoryTest extends TestCase
 
         $registry = $this->createStub(ManagerRegistry::class);
         $registry->method('getManagerForClass')->willReturn($this->entityManager);
-        $this->repository = new PageRepository($registry, $this->createStub(BlockRepository::class));
+        $this->repository = new PageRepository($registry, new BlockRepository($registry));
     }
 
     // A published, indexable page holding a block of each kind given
@@ -130,5 +130,34 @@ class PageRepositoryTest extends TestCase
 
         // No id, no query: an empty IN () is not valid SQL
         $this->assertSame([], $this->repository->findByIdsWithBlocks([]));
+    }
+
+    // The link targets walk every slot of every page, however deep: each level is already read, a page in the trash left out
+    public function testEveryPageIsReadWithItsSlotsWhateverTheirDepth(): void
+    {
+        foreach (['item-1', 'item-2', 'trashed'] as $slug) {
+            $leaf = new Block()->setKind('text_section')->setPosition(0);
+            $column = new Block()->setKind('flex_columns')->setPosition(0)->addSlot($leaf);
+            $page = new Page()->setTitle($slug)->setSlug($slug)->setCreation(new \DateTimeImmutable())->setModification(new \DateTimeImmutable())->setIsDeleted('trashed' === $slug);
+            $page->addBlock(new Block()->setKind('cards')->setPosition(0)->addSlot($column));
+            $this->entityManager->persist($page);
+        }
+        $this->entityManager->flush();
+        $this->entityManager->clear();
+
+        $pages = $this->repository->findAllWithBlocks();
+
+        $this->assertSame(['item-1', 'item-2'], array_map(static fn (Page $page): ?string => $page->getSlug(), $pages));
+        foreach ($pages as $page) {
+            $depth = 0;
+            for ($blocks = $page->getBlocks(); true; $blocks = $blocks->first()->getSlots()) {
+                $this->assertTrue($blocks->isInitialized());
+                if ($blocks->isEmpty()) {
+                    break;
+                }
+                ++$depth;
+            }
+            $this->assertSame(3, $depth);
+        }
     }
 }
