@@ -19,6 +19,7 @@ use c975L\SiteBundle\Management\PageHealthCheckAdviceBuilder;
 use c975L\SiteBundle\Service\PagePublicUrlResolver;
 use c975L\SiteBundle\Tests\PagePublicUrlGeneratorTestTrait;
 use c975L\SiteBundle\Twig\PageHealthCheckExtension;
+use PHPUnit\Framework\Attributes\TestWith;
 use PHPUnit\Framework\TestCase;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
@@ -104,11 +105,13 @@ class PageHealthCheckExtensionTest extends TestCase
         $this->assertSame([], $extension->getPanel($this->createPage('workshops'), 'fr')['results']);
     }
 
-    public function testGetPanelDropsTheSiteWideSecurityHeadersResult(): void
+    #[TestWith(['security-headers'])]
+    #[TestWith(['observatory'])]
+    public function testGetPanelDropsTheSiteWideSecurityResults(string $kind): void
     {
         // Always stored under the homepage's own url (see SecurityHeadersHealthCheckProvider) - already shown in ConfigBundle's dashboard "Site" section, so it'd be redundant here
-        $securityHeaders = new HealthCheckResult()
-            ->setKind('security-headers')
+        $siteWide = new HealthCheckResult()
+            ->setKind($kind)
             ->setUrl('https://example.com/')
             ->setStatus(HealthCheckResult::STATUS_OK)
             ->setSummary('summary')
@@ -121,7 +124,7 @@ class PageHealthCheckExtensionTest extends TestCase
             ->setDetails(['hasDescription' => true, 'h1Count' => 1, 'imagesWithoutAlt' => 0, 'brokenLinks' => []]);
 
         $repository = $this->createStub(HealthCheckResultRepository::class);
-        $repository->method('findLatestByUrl')->willReturn([$securityHeaders, $contentQuality]);
+        $repository->method('findLatestByUrl')->willReturn([$siteWide, $contentQuality]);
 
         $extension = new PageHealthCheckExtension($this->createUrlResolver(), $repository, $this->createAdviceBuilder());
 

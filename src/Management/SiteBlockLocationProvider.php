@@ -46,6 +46,8 @@ class SiteBlockLocationProvider implements BlockLocationProviderInterface
                         ? $this->pagePublicUrlResolver->resolve($page)
                         : null,
                     'published' => $page->isPublished() && !$page->isDeleted(),
+                    // An address a visitor would be sent to sign in from, which nothing public may give out
+                    'membersOnly' => $page->isMembersOnly(),
                 ];
             }
         }

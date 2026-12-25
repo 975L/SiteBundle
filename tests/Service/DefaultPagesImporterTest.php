@@ -27,6 +27,7 @@ use c975L\UiBundle\Service\EmailTemplateFactory;
 use c975L\UiBundle\Service\FormSeeder;
 use c975L\UiBundle\Service\FormTranslator;
 use Doctrine\ORM\EntityManagerInterface;
+use PHPUnit\Framework\Attributes\TestWith;
 use PHPUnit\Framework\TestCase;
 use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\Translation\Loader\XliffFileLoader;
@@ -204,9 +205,9 @@ class DefaultPagesImporterTest extends TestCase
         $result = $importer->import();
 
         // terms-of-sales and photo-licence are gated behind c975L\PaymentBundle and c975L\GalleryBundle, not installed here, so they're neither created nor skipped
-        $this->assertSame(['created' => 9, 'skipped' => 0, 'summarised' => []], $result);
+        $this->assertSame(['created' => 10, 'skipped' => 0, 'summarised' => []], $result);
         $pages = array_values(array_filter($persisted, static fn ($entity) => $entity instanceof Page));
-        $this->assertCount(9, $pages);
+        $this->assertCount(10, $pages);
         $this->assertSame('home', $pages[0]->getSlug());
     }
 
@@ -219,7 +220,7 @@ class DefaultPagesImporterTest extends TestCase
 
         $result = $importer->import();
 
-        $this->assertSame(['created' => 9, 'skipped' => 0, 'summarised' => []], $result);
+        $this->assertSame(['created' => 10, 'skipped' => 0, 'summarised' => []], $result);
 
         $slugs = array_map(
             static fn (Page $page): string => (string) $page->getSlug(),
@@ -310,29 +311,28 @@ class DefaultPagesImporterTest extends TestCase
         return $summaries;
     }
 
-    // Seeding a description outside ContentQualityAnalyzer's own window would have a fresh site start with a health check warning on the very pages it just created
-    public function testTheSeededDescriptionsRespectTheContentQualityThresholds(): void
+    // Seeding a description outside ContentQualityAnalyzer's own window would have a fresh site start with a health check warning on the very pages it just created. Read from the definitions rather than from an import, which leaves out the pages of a bundle not installed here
+    #[TestWith(['fr'])]
+    #[TestWith(['en'])]
+    #[TestWith(['es'])]
+    public function testTheSeededDescriptionsRespectTheContentQualityThresholds(string $locale): void
     {
         $persisted = [];
         $importer = $this->createImporter($this->createPageRepository(), $this->createEntityManager($persisted));
+        $definitions = new \ReflectionMethod($importer, 'getDefinitions')->invoke($importer)[$locale];
+        $summaries = array_filter(array_column($definitions, 'summary', 'slug'));
 
-        $importer->import();
-
-        foreach ($persisted as $entity) {
-            $summary = $entity instanceof Page ? $entity->getSummarySocialNetwork() : null;
-            if (null === $summary) {
-                continue;
-            }
-
-            $this->assertGreaterThanOrEqual(ContentQualityAnalyzer::DESCRIPTION_MIN_LENGTH, mb_strlen($summary), sprintf('The "%s" description is too short.', $entity->getSlug()));
-            $this->assertLessThanOrEqual(ContentQualityAnalyzer::DESCRIPTION_MAX_LENGTH, mb_strlen($summary), sprintf('The "%s" description is too long.', $entity->getSlug()));
+        $this->assertNotEmpty($summaries);
+        foreach ($summaries as $slug => $summary) {
+            $this->assertGreaterThanOrEqual(ContentQualityAnalyzer::DESCRIPTION_MIN_LENGTH, mb_strlen($summary), sprintf('The "%s" description is too short.', $slug));
+            $this->assertLessThanOrEqual(ContentQualityAnalyzer::DESCRIPTION_MAX_LENGTH, mb_strlen($summary), sprintf('The "%s" description is too long.', $slug));
         }
     }
 
     // Re-running the import on a site that already has every page, Form and EmailTemplate must not duplicate anything
     public function testImportSkipsPagesAlreadyPresentInDatabase(): void
     {
-        $existingSlugs = ['home', 'mentions-legales', 'regles-de-confidentialite', 'conditions-generales-d-utilisation', 'cookies', 'copyright', 'creer-un-compte', 'mot-de-passe-oublie', 'contact'];
+        $existingSlugs = ['home', 'mentions-legales', 'regles-de-confidentialite', 'securite-des-donnees', 'conditions-generales-d-utilisation', 'cookies', 'copyright', 'creer-un-compte', 'mot-de-passe-oublie', 'contact'];
         $persisted = [];
         $repository = $this->createPageRepository($existingSlugs);
         $formRepository = $this->createFormRepository(['register' => 'register', 'reset_password_request' => 'reset_password_request', 'contact' => 'send_email']);
@@ -342,7 +342,7 @@ class DefaultPagesImporterTest extends TestCase
         $result = $importer->import();
 
         $this->assertSame(0, $result['created']);
-        $this->assertSame(9, $result['skipped']);
+        $this->assertSame(10, $result['skipped']);
         $this->assertSame([], $persisted);
     }
 
@@ -673,7 +673,7 @@ class DefaultPagesImporterTest extends TestCase
 
         $result = $importer->import();
 
-        $this->assertSame(['created' => 9, 'skipped' => 0, 'summarised' => []], $result);
+        $this->assertSame(['created' => 10, 'skipped' => 0, 'summarised' => []], $result);
     }
 
     // The contact/register/reset-password-request pages each seed the matching restricted EmailTemplate too
@@ -781,6 +781,7 @@ class DefaultPagesImporterTest extends TestCase
             [
                 'france/legal-notice' => 'mentions-legales',
                 'france/privacy-policy' => 'regles-de-confidentialite',
+                'france/data-security' => 'securite-des-donnees',
                 'france/terms-of-use' => 'conditions-generales-d-utilisation',
                 'france/cookies' => 'cookies',
                 'france/copyright' => 'copyright',

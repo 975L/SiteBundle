@@ -64,9 +64,19 @@ class SiteBlockLocationProviderTest extends TestCase
         $page->addBlock($block);
 
         $this->assertSame(
-            [10 => ['label' => 'Mentions légales', 'url' => 'https://example.com/pages/mentions-legales', 'published' => true]],
+            [10 => ['label' => 'Mentions légales', 'url' => 'https://example.com/pages/mentions-legales', 'published' => true, 'membersOnly' => false]],
             $this->createProvider([$page])->getLocations([$block]),
         );
+    }
+
+    // A page kept for the members says so, its address being none a public file may give out
+    public function testGetLocationsTellsAMembersPage(): void
+    {
+        $block = $this->blockWithId(15);
+        $page = $this->createPage('mentions-legales')->setIsMembersOnly(true);
+        $page->addBlock($block);
+
+        $this->assertTrue($this->createProvider([$page])->getLocations([$block])[15]['membersOnly']);
     }
 
     // A draft legal page is still listed - it is the one being written - but has no public address yet
@@ -77,7 +87,7 @@ class SiteBlockLocationProviderTest extends TestCase
         $page->addBlock($block);
 
         $this->assertSame(
-            [20 => ['label' => 'Mentions légales', 'url' => null, 'published' => false]],
+            [20 => ['label' => 'Mentions légales', 'url' => null, 'published' => false, 'membersOnly' => false]],
             $this->createProvider([$page])->getLocations([$block]),
         );
     }
@@ -90,7 +100,7 @@ class SiteBlockLocationProviderTest extends TestCase
         $page->addBlock($block);
 
         $this->assertSame(
-            [30 => ['label' => 'Mentions légales', 'url' => null, 'published' => false]],
+            [30 => ['label' => 'Mentions légales', 'url' => null, 'published' => false, 'membersOnly' => false]],
             $this->createProvider([$page])->getLocations([$block]),
         );
     }

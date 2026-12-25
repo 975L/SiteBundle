@@ -1,5 +1,15 @@
 [
     {
+        "date": "2026-12-25",
+        "description": [
+            {
+                "en": "A \"Data security\" page joins the pages supplied with the site. On an existing site, create a page with that title, add the \"Legal Model\" block to it and choose \"Data security\"; then add the page to your footer menu.",
+                "fr": "Une page « Sécurité des données » rejoint les pages fournies avec le site. Sur un site existant, créez une page portant ce titre, ajoutez-y le bloc « Modèle légal » et choisissez « Sécurité des données » ; ajoutez-la ensuite au menu de pied de page.",
+                "es": "Una página «Seguridad de los datos» se suma a las páginas incluidas con el sitio. En un sitio existente, cree una página con ese título, añádale el bloque «Modelo legal» y elija «Seguridad de los datos»; añádala después al menú del pie de página."
+            }
+        ]
+    },
+    {
         "date": "2026-12-24",
         "description": [
             {

@@ -37,10 +37,10 @@ class PageHealthCheckExtension
             return ['results' => [], 'advice' => []];
         }
 
-        // "security-headers" is site-wide (checked once for the whole site, always stored under the homepage's own url - see SecurityHeadersHealthCheckProvider) and already shown in ConfigBundle's dashboard "Site" section; it would only ever surface here when editing the homepage itself, so it's dropped to avoid showing the same result twice
+        // "security-headers" and "observatory" are site-wide (checked once for the whole site, always stored under the homepage's own url - see SecurityHeadersHealthCheckProvider) and already shown in ConfigBundle's dashboard "Site" section; they would only ever surface here when editing the homepage itself, so they're dropped to avoid showing the same result twice
         $results = array_values(array_filter(
             $this->healthCheckResultRepository->findLatestByUrl($url),
-            static fn (HealthCheckResult $result) => 'security-headers' !== $result->getKind(),
+            static fn (HealthCheckResult $result) => !\in_array($result->getKind(), ['security-headers', 'observatory'], true),
         ));
 
         return [

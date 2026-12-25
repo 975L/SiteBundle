@@ -20,8 +20,8 @@ use Symfony\Contracts\Translation\TranslatorInterface;
 // Turns a page's own HealthCheckResult rows into short, actionable advice lines - the Health check panel already shows *what* was found (via the shared table/gauges), this says *what to do about it*. Reads each provider's own "details" array rather than parsing the (already translated) summary text, see each *HealthCheckProvider's buildRow()/checkPage() for what "details" holds per kind. Each line also carries an optional direct link to the external tool's own report for this page (eg. the W3C validators, PageSpeed Insights, securityheaders.com) - none of these are called from here, they're just the public web UI for the same check already run
 class PageHealthCheckAdviceBuilder implements HealthCheckAdviceProviderInterface
 {
-    // Kinds another bundle already writes advice for through its own HealthCheckAdviceProvider (here ConfigBundle's BackupHealthCheckAdviceProvider) - skipped silently rather than logged as unmapped, unknownKindAdvice() being there to catch a kind *nobody* advises on, not one this bundle simply has no business advising on
-    private const array KINDS_ADVISED_ELSEWHERE = ['backup'];
+    // Kinds another bundle already writes advice for through its own HealthCheckAdviceProvider (here ConfigBundle's BackupHealthCheckAdviceProvider and ObservatoryHealthCheckAdviceProvider) - skipped silently rather than logged as unmapped, unknownKindAdvice() being there to catch a kind *nobody* advises on, not one this bundle simply has no business advising on
+    private const array KINDS_ADVISED_ELSEWHERE = ['backup', 'observatory'];
 
     // Page property behind the meta description, as the form names it - what the "focusField" param carries so the advice line lands on that very textarea (see fieldFocusUrl(), and PageCrudController for the field itself)
     private const string DESCRIPTION_FIELD_NAME = 'summarySocialNetwork';

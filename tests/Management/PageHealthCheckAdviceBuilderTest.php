@@ -13,6 +13,7 @@ namespace c975L\SiteBundle\Tests\Management;
 use c975L\ConfigBundle\Entity\HealthCheckResult;
 use c975L\ConfigBundle\Management\ContentQualityAnalyzer;
 use c975L\SiteBundle\Management\PageHealthCheckAdviceBuilder;
+use PHPUnit\Framework\Attributes\TestWith;
 use PHPUnit\Framework\TestCase;
 use Psr\Log\LoggerInterface;
 use Symfony\Contracts\Translation\TranslatorInterface;
@@ -472,6 +473,17 @@ class PageHealthCheckAdviceBuilderTest extends TestCase
         $logger->expects($this->never())->method('warning');
 
         $this->createBuilder($logger)->buildAdvice([$result]);
+    }
+
+    // ConfigBundle advises on these two itself: neither a line here, nor a warning in the logs
+    #[TestWith(['backup'])]
+    #[TestWith(['observatory'])]
+    public function testAKindAdvisedElsewhereIsSkippedSilently(string $kind): void
+    {
+        $logger = $this->createMock(LoggerInterface::class);
+        $logger->expects($this->never())->method('warning');
+
+        $this->assertSame([], $this->createBuilder($logger)->buildAdvice([$this->createResult($kind, ['testsFailed' => 2])]));
     }
 
     public function testBuildGroupsAdviceByKindAcrossMultipleResults(): void

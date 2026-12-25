@@ -1073,7 +1073,7 @@ Follow the Symfony guide on [customizing error pages](https://symfony.com/doc/cu
 
 ## Legal models
 
-The legal models (legal notice, privacy policy, terms of sales, terms of use, cookies, copyright, photo licence), the
+The legal models (legal notice, privacy policy, data security, terms of sales, terms of use, cookies, copyright, photo licence), the
 `legal_model` block rendering them and the **Management → Legal models** screen customizing them section by
 section all live in **UiBundle** — a site running it with a shop but no page management needs them just as
 much. See its readme, under "Legal models".
@@ -1081,7 +1081,7 @@ much. See its readme, under "Legal models".
 What stays here is the page side of it: `c975l:site:pages:import-defaults` creates one page per model (see
 [Import default pages](#import-default-pages)), `site_legal_pages()` lists them
 (see [Twig extensions](#twig-extensions)), and `SiteBlockLocationProvider` tells that screen which page each
-document sits on, and at which public address.
+document sits on, at which public address, and whether only members can open it.
 
 ---
 
@@ -1170,7 +1170,7 @@ Link the animations stylesheet to use scroll-triggered CSS animations:
 | --- | --- |
 | `php bin/console c975l:site:create` | Interactive wizard that bootstraps a new site (scaffold, admin user, config, default pages); runs once per repo |
 | `php bin/console c975l:scaffold:install` | Re-runnable: (re)installs every installed c975L bundle's scaffold files into the project (`--path=` to restrict it, `--dry-run` to only list what would change) |
-| `php bin/console c975l:site:pages:import-defaults` | Creates default pages (home, legal notice, privacy policy, CGU, CGV, cookies) if they do not already exist |
+| `php bin/console c975l:site:pages:import-defaults` | Creates default pages (home, legal notice, privacy policy, data security, CGU, CGV, cookies) if they do not already exist |
 | `php bin/console c975l:site:smoke-test` | Checks every published page, the titled urls of the sitemap providers, and the css/js assets the home page references, answer 200 - non-zero exit code on the first failure (`--pages-only` skips the assets, a site in maintenance is skipped entirely) |
 | `php bin/console c975l:site:collection-item:import --group=<group> --json-file=<path>` | Imports a legacy JSON array of items into [`CollectionItem`](#collections) rows for a given collection (`--images-dir`, `--dry-run` options) |
 
@@ -1230,7 +1230,7 @@ It walks through, in order:
    confirms the import and the initial `isPublished` state for each page not already in database.
 7. **Footer menu** — offers to add, one by one (yes by default), every bundle-contributed route
    registered via `LinkableRouteProviderInterface`, then the legal pages just imported, in a fixed
-   order (mentions légales, règles de confidentialité, CGU, CGV, cookies, copyright, licence des photos). Re-running
+   order (mentions légales, règles de confidentialité, sécurité des données, CGU, CGV, cookies, copyright, licence des photos). Re-running
    the command never creates duplicate items.
 
 #### `config/site-create-questions.json`
@@ -1347,6 +1347,7 @@ One page is created per locale — `%kernel.default_locale%` plus every locale l
 | `home` | `home` | `home` | Accueil | — |
 | `mentions-legales` | `legal-notice` | `aviso-legal` | Mentions légales | `legal_model` → `france/legal-notice` |
 | `regles-de-confidentialite` | `privacy-policy` | `politica-de-privacidad` | Règles de confidentialité | `legal_model` → `france/privacy-policy` |
+| `securite-des-donnees` | `data-security` | `seguridad-de-los-datos` | Sécurité des données | `legal_model` → `france/data-security` |
 | `conditions-generales-d-utilisation` | `terms-of-use` | `condiciones-de-uso` | Conditions générales d'utilisation | `legal_model` → `france/terms-of-use` |
 | `conditions-generales-de-vente` | `terms-of-sales` | `condiciones-de-venta` | Conditions générales de vente | `legal_model` → `france/terms-of-sales` (only if c975L/PaymentBundle is installed, i.e. with ShopBundle, PurchaseCreditsBundle…) |
 | `cookies` | `cookies-usage` | `uso-de-cookies` | Utilisation des cookies | `legal_model` → `france/cookies` |
@@ -1358,7 +1359,7 @@ One page is created per locale — `%kernel.default_locale%` plus every locale l
 
 The last three each carry a generic `form` Block pointing at their matching `c975L\UiBundle\Entity\Form` by name (see [Users](#users), the registration and anti-spam side of it being ConfigBundle's now) — `DefaultPagesImporter` seeds that `Form` (and its `EmailTemplate`, for register/reset-password-request) alongside the page itself if not already present.
 
-`home` is always the same slug across locales — `PageController` looks it up literally, so only one homepage can ever exist. All pages are created as **unpublished** — review and publish them individually from the admin. Pages whose slug already exists are silently skipped, so re-running the command after adding a new `enabled_locales` entry only creates the missing locale's pages.
+`home` is always the same slug across locales — `PageController` looks it up literally, so only one homepage can ever exist. All pages are created **published**, except the terms of sales, left unpublished until reviewed — `c975l:site:create` asks for each page instead. Pages whose slug already exists are silently skipped, so re-running the command after adding a new `enabled_locales` entry only creates the missing locale's pages.
 
 The legal pages and `contact` are seeded with a meta description of their own, each within the 50-160 character window `content-quality` checks, so a fresh site doesn't start with a health check warning on the pages it just created. Re-running the command fills in a description left empty, and realigns a legal page's on the bundle's own in every enabled language even once filled in, since it describes the model rather than anything an admin wrote; a description typed on any other page is never overwritten. `home` and the account pages get none: a home page's description belongs to the site, not to a default. The seeded form fields carry no placeholder either — a field shows its label alone until an admin types one in.
 

@@ -387,7 +387,7 @@ class DefaultPagesImporter implements EmailTemplateProviderInterface, FormBlockD
     // Returns the default-locale legal pages' slugs, keyed by model and in the fixed display order below - used by SiteCreateCommand to offer them as footer menu items. A definition whose bundle isn't installed (e.g. terms-of-sales without PaymentBundle, photo-licence without GalleryBundle) is skipped.
     public function getLegalPageSlugsByModel(): array
     {
-        $order = ['france/legal-notice', 'france/privacy-policy', 'france/terms-of-use', 'france/terms-of-sales', 'france/cookies', 'france/copyright', 'france/photo-licence'];
+        $order = ['france/legal-notice', 'france/privacy-policy', 'france/data-security', 'france/terms-of-use', 'france/terms-of-sales', 'france/cookies', 'france/copyright', 'france/photo-licence'];
 
         $slugsByModel = [];
         $definitions = $this->getDefinitions();
@@ -479,6 +479,15 @@ class DefaultPagesImporter implements EmailTemplateProviderInterface, FormBlockD
                 'slug' => 'regles-de-confidentialite',
                 'summary' => 'Comment vos données personnelles sont collectées, utilisées et conservées, et comment exercer vos droits d\'accès, de rectification et de suppression.',
                 'model' => 'france/privacy-policy',
+                'changeFrequency' => 'yearly',
+                'priority' => 1,
+                'isPublished' => true,
+            ],
+            [
+                'title' => 'Sécurité des données',
+                'slug' => 'securite-des-donnees',
+                'summary' => 'Les mesures en place pour protéger vos données sur ce site : connexion, mots de passe, sauvegardes, mises à jour, et comment signaler une faille.',
+                'model' => 'france/data-security',
                 'changeFrequency' => 'yearly',
                 'priority' => 1,
                 'isPublished' => true,
@@ -600,6 +609,15 @@ class DefaultPagesImporter implements EmailTemplateProviderInterface, FormBlockD
                 'isPublished' => true,
             ],
             [
+                'title' => 'Data security',
+                'slug' => 'data-security',
+                'summary' => 'The measures in place to protect your data on this website: connection, passwords, backups, updates, and how to report a vulnerability.',
+                'model' => 'france/data-security',
+                'changeFrequency' => 'yearly',
+                'priority' => 1,
+                'isPublished' => true,
+            ],
+            [
                 'title' => 'Terms of use',
                 'slug' => 'terms-of-use',
                 'summary' => 'The terms of use of this website: access to the service, rights and obligations of each party, intellectual property and liability.',
@@ -716,6 +734,15 @@ class DefaultPagesImporter implements EmailTemplateProviderInterface, FormBlockD
                 'isPublished' => true,
             ],
             [
+                'title' => 'Seguridad de los datos',
+                'slug' => 'seguridad-de-los-datos',
+                'summary' => 'Las medidas aplicadas para proteger sus datos en este sitio: conexión, contraseñas, copias de seguridad, actualizaciones y cómo avisar de un fallo.',
+                'model' => 'france/data-security',
+                'changeFrequency' => 'yearly',
+                'priority' => 1,
+                'isPublished' => true,
+            ],
+            [
                 'title' => 'Condiciones de uso',
                 'slug' => 'condiciones-de-uso',
                 'summary' => 'Las condiciones de uso del sitio: acceso al servicio, derechos y obligaciones de cada parte, propiedad intelectual y responsabilidades.',
@@ -755,7 +782,7 @@ class DefaultPagesImporter implements EmailTemplateProviderInterface, FormBlockD
             [
                 'title' => 'Licencia de las fotos',
                 'slug' => 'licencia-de-las-fotos',
-                'summary' => 'Cómo pueden usarse las fotos de las galerías: todos los derechos reservados o una licencia Creative Commons, crédito del autor, solicitud de una licencia e impresiones.',
+                'summary' => 'Cómo pueden usarse las fotos de las galerías: derechos reservados o licencia Creative Commons, crédito del autor, solicitud de licencia e impresiones.',
                 'model' => 'france/photo-licence',
                 'changeFrequency' => 'yearly',
                 'priority' => 1,

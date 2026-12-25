@@ -1,5 +1,15 @@
 # Changelog
 
+## v8.51.0
+
+Data security page among the default pages
+
+- Data security page added to the default legal pages (fr, en, es) and to the footer items offered by `c975l:site:create` (25/12/2026)
+- Locations of the blocks telling a page kept for the members (25/12/2026)
+- Mozilla Observatory grade left out of the Health check panel of the home page (25/12/2026)
+- Spanish description of the photo licence page brought under 160 characters (25/12/2026)
+- `c975l/core-bundle` ^1.129 required (25/12/2026)
+
 ## v8.50.5
 
 Contact address of the 975L Community
