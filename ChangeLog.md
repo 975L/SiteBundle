@@ -1,5 +1,11 @@
 # Changelog
 
+## v8.50.5
+
+Contact address of the 975L Community
+
+- Contact address of the 975L Community author given in `composer.json` (25/12/2026)
+
 ## v8.50.4
 
 Navbar button no longer underlined on its own page
