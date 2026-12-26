@@ -1,5 +1,11 @@
 # Changelog
 
+## v8.51.2
+
+CI no longer failing on an outage of Codacy
+
+- CI: upload of the coverage to Codacy no longer blocking (26/12/2026)
+
 ## v8.51.1
 
 Sections of a template as wide as those of a composed page
