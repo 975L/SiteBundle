@@ -4,6 +4,12 @@
     padding: 0 15px 1em 15px;
 }
 
+// Sections carry their own gutter and step (UiBundle's .section-wrap and --section-space): a second set around them would narrow them against a page composed in the back office. Only where nothing else stands beside them, a breadcrumb or a grid having no gutter but this one
+.container:has(> .blocks, > .block-section):not(:has(> :not(.blocks, .block-section, script))) {
+    margin-bottom: 0;
+    padding: 0;
+}
+
 .container-fluid {
     padding-right: 15px;
     padding-left: 15px;

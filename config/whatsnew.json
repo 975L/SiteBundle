@@ -1,5 +1,15 @@
 [
     {
+        "date": "2026-12-26",
+        "description": [
+            {
+                "en": "The screens supplied with the site, such as the account page, are now as wide as the pages you compose, notably on a phone",
+                "fr": "Les écrans fournis avec le site, comme la page du compte, sont maintenant aussi larges que les pages que vous composez, notamment sur téléphone",
+                "es": "Las pantallas incluidas con el sitio, como la página de la cuenta, son ahora tan anchas como las páginas que usted compone, sobre todo en el teléfono"
+            }
+        ]
+    },
+    {
         "date": "2026-12-25",
         "description": [
             {

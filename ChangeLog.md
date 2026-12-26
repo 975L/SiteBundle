@@ -1,5 +1,11 @@
 # Changelog
 
+## v8.51.1
+
+Sections of a template as wide as those of a composed page
+
+- `.container`: no gutter nor bottom room of its own around a content made only of `.blocks` and `.block-section` (26/12/2026)
+
 ## v8.51.0
 
 Data security page among the default pages

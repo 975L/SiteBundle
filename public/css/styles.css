@@ -514,6 +514,11 @@ blockquote {
   padding: 0 15px 1em 15px;
 }
 
+.container:has(> .blocks, > .block-section):not(:has(> :not(.blocks, .block-section, script))) {
+  margin-bottom: 0;
+  padding: 0;
+}
+
 .container-fluid {
   padding-right: 15px;
   padding-left: 15px;

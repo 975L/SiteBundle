@@ -227,7 +227,7 @@ All of them are core-bundle's but `navigation`, this bundle only overriding four
 | `main` | Main content wrapper |
 | `heading` | Page `<h1>` title — not printed for a database page whose *Display the page title* switch is unchecked (see [Pages](#pages)) |
 | `flashes` | Flash messages — only rendered for a visitor carrying the session cookie, or a request that started the session itself, reading `app.flashes` being enough to open one. Only `success`, `info`, `warning` and `danger` carry a tint: `error` is printed as `danger`, `notice` as `info`, any other label as `info` |
-| `container` | Container div wrapping `content` |
+| `container` | Container div wrapping `content`, without gutter nor bottom room of its own when `content` holds nothing but `.blocks`, `.block-section` and scripts at its top level: any other element beside them keeps both |
 | `content` | Page-specific content |
 | `share` | Sharing widgets |
 | `navigationBottom` | Bottom navigation |

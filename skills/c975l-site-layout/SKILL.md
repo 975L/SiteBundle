@@ -82,6 +82,11 @@ and every share instead.
 {% block share %}{% endblock %}   {# disabled #}
 ```
 
+`container` wraps `content` in `div.container`, whose gutter and bottom room drop when `content` holds
+nothing but `.blocks`, `.block-section` and scripts at its top level. Put a `.section-wrap` inside each
+section, it is what carries the gutter; any other element beside the sections keeps the container's own
+gutter around the whole, narrowing them.
+
 `flashes` is the one block carrying a guard, and the guard is **inside** it: the bag is only read for a
 visitor carrying the session cookie, or for a request that started the session itself. Reading
 `app.flashes` is enough to open a session — and a connection to its store — so an unguarded read costs
