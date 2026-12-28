@@ -564,7 +564,7 @@
             </trans-unit>
             <trans-unit id="eG66BlX">
                 <source>description.guided_step_page_translation_media_file</source>
-                <target>A picture carrying text, a screenshot or a banner, can be given a version of its own: it stands in for the original in this language alone.</target>
+                <target>A picture carrying text, such as a screenshot or a banner, or a video that speaks can be given a version of its own: it stands in for the original in this language alone. A video keeps the format of the original.</target>
             </trans-unit>
             <trans-unit id="y4W.h8Y">
                 <source>description.guided_step_page_translation_medias</source>
@@ -1444,7 +1444,7 @@
             </trans-unit>
             <trans-unit id="D4M3W54">
                 <source>label.guided_step_page_translation_media_file</source>
-                <target>Drop in this language's picture</target>
+                <target>Drop in this language's picture or video</target>
             </trans-unit>
             <trans-unit id="IRlJAsj">
                 <source>label.guided_step_page_translation_medias</source>

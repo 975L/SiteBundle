@@ -184,7 +184,7 @@ class SiteGuidedProjectProvider extends AbstractGuidedProjectProvider
             ['key' => 'blocks', 'highlight' => '[data-page-translation-blocks]'],
             // The marker UiBundle's BlockType puts on each media translation sub-form: the pictures' own texts hang under the blocks, with no id of their own to point at (see MediaTranslationType)
             ['key' => 'medias', 'highlight' => '[data-media-translation]'],
-            // UiBundle's MediaTranslationType adds this field to a picture alone, a PDF or a video being the same file in every language
+            // UiBundle's MediaTranslationType adds this field to a picture or a video (MP4, WebM), a PDF being the same file in every language
             ['key' => 'media_file', 'highlight' => '[data-media-translation] input[type=file]'],
             ['key' => 'save', 'description' => null, 'highlight' => '.action-saveAndReturn'],
             ['key' => 'check'],

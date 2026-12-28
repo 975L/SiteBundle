@@ -1,5 +1,12 @@
 # Changelog
 
+## v8.51.3
+
+Guided translation of a page speaking of videos too
+
+- Guided project "page_translation": step of a language's file worded for a picture or a video (28/12/2026)
+- `c975l/core-bundle` ^1.129.9 required (28/12/2026)
+
 ## v8.51.2
 
 CI no longer failing on an outage of Codacy

@@ -564,7 +564,7 @@
             </trans-unit>
             <trans-unit id="eG66BlX">
                 <source>description.guided_step_page_translation_media_file</source>
-                <target>Une image qui porte du texte, une capture ou une bannière, peut recevoir sa propre version : elle remplace l'originale dans cette langue seulement.</target>
+                <target>Une image qui porte du texte, comme une capture ou une bannière, ou une vidéo parlée peut recevoir sa propre version : elle remplace l'originale dans cette langue seulement. Une vidéo garde le format de l'originale.</target>
             </trans-unit>
             <trans-unit id="y4W.h8Y">
                 <source>description.guided_step_page_translation_medias</source>
@@ -1444,7 +1444,7 @@
             </trans-unit>
             <trans-unit id="D4M3W54">
                 <source>label.guided_step_page_translation_media_file</source>
-                <target>Déposez l'image de cette langue</target>
+                <target>Déposez l'image ou la vidéo de cette langue</target>
             </trans-unit>
             <trans-unit id="IRlJAsj">
                 <source>label.guided_step_page_translation_medias</source>

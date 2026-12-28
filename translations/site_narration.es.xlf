@@ -432,7 +432,7 @@
             </trans-unit>
             <trans-unit id="lUrZwIa">
                 <source>narration.guided_step_page_translation_media_file</source>
-                <target>Una imagen que lleva texto, una captura de pantalla o un banner, puede recibir su versión en este idioma. Deposítela aquí: sustituye a la original solo en este idioma, los demás conservan la suya.</target>
+                <target>Una imagen que lleva texto, como una captura de pantalla o un banner, o un vídeo hablado puede recibir su versión en este idioma. Deposite el archivo aquí, un vídeo en el mismo formato que el original: sustituye al original solo en este idioma, los demás conservan el suyo.</target>
             </trans-unit>
             <trans-unit id="H4u2Q6J">
                 <source>narration.guided_step_page_translation_medias</source>

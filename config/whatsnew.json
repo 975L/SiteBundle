@@ -1,5 +1,15 @@
 [
     {
+        "date": "2026-12-28",
+        "description": [
+            {
+                "en": "The guided tour for translating a page now shows that a video, like a picture, can have its own file in each language",
+                "fr": "Le parcours guidé de traduction d'une page montre désormais qu'une vidéo, comme une image, peut avoir son propre fichier dans chaque langue",
+                "es": "El recorrido guiado para traducir una página muestra ahora que un vídeo, como una imagen, puede tener su propio archivo en cada idioma"
+            }
+        ]
+    },
+    {
         "date": "2026-12-26",
         "description": [
             {

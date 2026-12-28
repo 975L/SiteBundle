@@ -432,7 +432,7 @@
             </trans-unit>
             <trans-unit id="lUrZwIa">
                 <source>narration.guided_step_page_translation_media_file</source>
-                <target>A picture carrying text, a screenshot or a banner, can be given its version in this language. Drop it in here: it stands in for the original in this language alone, the others keep theirs.</target>
+                <target>A picture carrying text, such as a screenshot or a banner, or a video that speaks can be given its version in this language. Drop it in here, a video in the same format as the original: it stands in for the original in this language alone, the others keep theirs.</target>
             </trans-unit>
             <trans-unit id="H4u2Q6J">
                 <source>narration.guided_step_page_translation_medias</source>
