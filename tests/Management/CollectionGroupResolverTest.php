@@ -50,7 +50,7 @@ class CollectionGroupResolverTest extends TestCase
         $this->assertTrue($isNew);
     }
 
-    // "projects" is already claimed in-batch (an earlier resolve() call this same run) and "projects-2" is already taken by an unrelated group from a previous import - the new group must skip both, not collide with either on flush()
+    // New group slug skips "projects" claimed in-batch and "projects-2" taken in database
     public function testResolveSkipsAnUnrelatedExistingGroupAlreadySittingOnTheFirstSuffixedCandidate(): void
     {
         $repository = $this->createStub(CollectionGroupRepository::class);

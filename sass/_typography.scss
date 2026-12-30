@@ -1,3 +1,9 @@
+// (c) 2026: 975L <contact@975l.com>
+// (c) 2026: Laurent Marquet <laurent.marquet@laposte.net>
+//
+// This source file is subject to the MIT license that is bundled
+// with this source code in the file LICENSE.
+
 /* TYPOGRAPHY */
 // Body font, size and color set once and inherited, never on "*" (a color on every element keeps an icon from taking its parent's); headings below are in rem so they don't ride --font-size-body
 body {
@@ -55,7 +61,7 @@ h6 {
     font-size: calc(1.05rem * var(--font-size-title-scale, 1));
 }
 
-// The token rather than "bold", as the headings above take it: this line is set in the title family, and a face uploaded in one weight only would be thickened by the browser rather than by a bolder cut of itself - which is exactly what --font-title-weight exists to avoid. A site whose title family ships a bold face raises the token once, for its headings and this line together
+// Uses --font-title-weight, not "bold", so single-weight uploaded fonts are not faux bolded
 .lead {
     font-family: var(--font-family-title);
     color: var(--black);
@@ -73,7 +79,7 @@ h6 {
     font-size: 90%;
 }
 
-// The measure body copy is laid out on, well under the page's own --body-max-width: 1440px frames a page, it never carries a line of text min() over a breakpoint: at a viewport of exactly 800px the old pair sized the box to the full width, leaving the text against both edges
+// Body copy measure stays well under --body-max-width, min() replacing a breakpoint that put text on both edges
 .text,
 .site-article {
   max-width: var(--reading-max-width, min(75ch, 90vw));

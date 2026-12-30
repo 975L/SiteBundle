@@ -17,7 +17,7 @@ use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\FormBuilderInterface;
 
-// A single flat, alphabetically-sorted "target" select (pages and routes mixed) - decoded at render time by MenuExtension::getMenuLinkUrl()/ getMenuLinkLabel(), using the "page:ID" / "route:NAME" convention
+// Single alphabetical "target" select of pages and routes, decoded by MenuExtension with "page:ID" / "route:NAME"
 class MenuLinkType extends AbstractBlockType
 {
     protected const string TRANSLATION_DOMAIN = 'site';
@@ -41,19 +41,19 @@ class MenuLinkType extends AbstractBlockType
                 'choices' => $targetChoices,
                 'choice_translation_domain' => false,
             ])
-            // Overrides the auto-derived label (page title, or the anchored block's own title/the live-computed copyright notice - see MenuExtension::getMenuLinkLabel()) - needed for an anchor target, whose full section title is rarely a good fit for a compact navbar item
+            // Overrides the automatic label, useful for an anchor whose section title is too long for a navbar
             ->add('label', TextType::class, [
                 'label' => 'label.menu_link_label',
                 'required' => false,
                 'help' => 'help.menu_link_label',
             ])
-            // Renders as a filled "primary" button (var(--primary), see _menu.scss's .menu-item--primary) instead of a plain text link - meant for a single stand-out item (e.g. "Contact") among a Menu's otherwise plain links
+            // Filled "primary" button for a single stand-out item such as "Contact"
             ->add('primary', CheckboxType::class, [
                 'label' => 'label.menu_link_primary',
                 'required' => false,
                 'help' => 'help.menu_link_primary',
             ])
-            // Bolds the label alone (see _menu.scss's .menu-item--strong) - the lighter emphasis, for an item that has to stand out without taking a button's weight, and combinable with "primary" for a bolder button
+            // Bolds the label only (.menu-item--strong), lighter emphasis, combinable with "primary"
             ->add('strong', CheckboxType::class, [
                 'label' => 'label.menu_link_strong',
                 'required' => false,

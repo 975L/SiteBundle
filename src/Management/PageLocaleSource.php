@@ -12,7 +12,7 @@ namespace c975L\SiteBundle\Management;
 
 use c975L\SiteBundle\Entity\Page;
 
-// One row of the Health check dashboard: a page read in one language. Handed to ContentQualityAnalyzer as the entry's 'source' (ConfigBundle only ever passes it back, knowing nothing of it), so the "go to the block" link of every offence it finds opens the very screen the row's own edit link opens - the language the offence was read in, not the one the site is written in
+// One dashboard row (page and language), passed as 'source' so offence links open that language's screen
 readonly class PageLocaleSource
 {
     public function __construct(

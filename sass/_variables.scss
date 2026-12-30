@@ -1,12 +1,16 @@
-// "[data-theme]" alongside ":root" is what makes a second ambiance possible below the root: a var() written in a custom property's value is substituted on the element carrying the declaration, not where the token is read, so the tokens derived from the palette (--surface-alt, --border-color, --title-color, the --footer-* and --navbar-* pairs) would otherwise resolve once against the root's palette and descend already computed. Any element carrying data-theme now redeclares the whole chain against the palette in scope, so a single card can hold an ambiance of its own
-// Same contract as UiBundle's sass/_tokens.scss: a token is declared on ":root, [data-theme]", never on ":root" alone - the scaffolded scaffold/assets/styles/themes/site.css included, or a value a site set there would lose to this default inside such a scope, the default being declared on the very element the site's rule only reaches by inheritance
-// The admin's own palette is unaffected: it is compiled into --c975l-* properties on :root alone, and the tokens below read those through var(), which inherits into any scope
+// (c) 2026: 975L <contact@975l.com>
+// (c) 2026: Laurent Marquet <laurent.marquet@laposte.net>
+//
+// This source file is subject to the MIT license that is bundled
+// with this source code in the file LICENSE.
+
+// Tokens declared on ":root, [data-theme]", not ":root", so scoped ambiances recompute derived var() values
 :root, [data-theme] {
     // Which palette the browser's own UA-rendered parts belong to; undeclared, they all render light
     color-scheme: light;
     // A token, the four backgrounds below flipping in dark mode; applied to descendants too
     --alert-color: #000;
-    // Darkened from #b64450, which read at 4.14:1 on the tint below - under WCAG AA. It only ever painted an alert's own bare text before, its nested content being caught by the theme's "*" rule; now that the descendants follow it too, the whole message rides on it
+    // Darkened from #b64450, which read at 4.14:1 on the tint below, under WCAG AA, and now carries the whole message
     --alert-danger-color: #9c3a44;
     --alert-danger-background: #f2dede;
     --alert-info-background: #d9edf7;
@@ -19,89 +23,87 @@
     --button-background-danger-dark: rgb(220, 53, 69, 0.9);
     // Deep blue rather than the electric one it replaces: it is the base a fresh site is born with, and every derived token below is mixed out of it, so it has to hold up as a text-adjacent color too
     --button-background-primary: #0a2d6b;
-    // Derived from --primary/--secondary (not from the -primary/-secondary base value above) so hover/light shades follow theme-color-primary/-secondary when an admin changes them
-    // Mixed towards the label's inverse, as UiBundle does: darker under a white label, lighter under a black one
+    // Hover shades derive from --primary/--secondary so admin changes follow, mixed toward the label's inverse
     --button-background-primary-dark: color-mix(in srgb, var(--primary) 85%, rgb(from var(--button-color) calc(255 - r) calc(255 - g) calc(255 - b)));
     --button-background-primary-light: color-mix(in srgb, var(--primary) 50%, white);
-    // Azure, i.e. a lighter step of the primary's own hue - the orange it replaces read as a second brand color, where a secondary is meant to accent the first rather than compete with it. Deepened from the #12a7dc this hue starts at, which carried the white --button-secondary-color at 2.77:1, well under the 4.5:1 WCAG AA asks of a button's label
+    // Azure secondary, a lighter step of the primary hue, deepened from #12a7dc which gave white text only 2.77:1
     --button-background-secondary: #0a7ba3;
     --button-background-secondary-dark: color-mix(in srgb, var(--secondary) 85%, rgb(from var(--button-secondary-color) calc(255 - r) calc(255 - g) calc(255 - b)));
     --button-background-success: rgb(40, 167, 69);
     --button-background-success-dark: rgb(40, 167, 69, 0.9);
     --button-box-shadow: 0 5px 10px 0 rgba(0, 0, 0, 0.5);
-    // White like the primary's label, the pair reading as one button family rather than two - and read through the same --c975l-* chain the dark mode uses, so the ink the backoffice derives from an admin's own secondary reaches the light mode too. --button-color and --button-link-color are left to UiBundle, which declares that very chain with the same #fff behind it
+    // White like the primary label, read via --c975l-* so the admin's derived ink reaches light mode too
     --button-secondary-color: var(--c975l-button-secondary-color, #fff);
     --button-secondary-icon-invert: var(--c975l-button-secondary-icon-invert, 1);
     --card-background: #fff;
-    // Admin-editable via ThemeCrudController (site_config, group "theme"), compiled by ThemeVariablesCssListener into --c975l-* custom properties, loaded after this file - the var(..., fallback) indirection lets an admin override win the cascade without editing this file, while every other file keeps consuming --primary/--secondary/--font-family-* as before
+    // Admin theme values arrive as --c975l-* properties, the var(..., fallback) chain letting them override this file
     --primary: var(--c975l-color-primary, var(--button-background-primary));
     --secondary: var(--c975l-color-secondary, var(--button-background-secondary));
     // Neither a pure white nor a pure black: the page is tinted a hair toward the primary and the copy is a very dark blue, so the two neutrals belong to the same family as the accents mixed into them
     --background: var(--c975l-color-background, #fbfcff);
     --text: var(--c975l-color-text, #04122c);
-    // Derived surface/border tokens - not admin-editable, computed from the colors above so any block family (UiBundle's _page-sections.scss, future ones) gets a consistent, on-brand "tinted surface"/"muted border" vocabulary without each one re-deriving its own
+    // Derived surface and border tokens, not admin-editable, giving block families one consistent vocabulary
     --surface-accent: color-mix(in srgb, var(--primary) 12%, var(--background));
     --surface-alt: color-mix(in srgb, var(--background) 94%, var(--text));
     --border-color: color-mix(in srgb, var(--text) 12%, var(--background));
     --border-accent: color-mix(in srgb, var(--primary) 35%, var(--background));
-    // Deliberately NOT derived from --text/--background above (those flip in dark mode, see _theme-dark.scss): a handful of block designs use a permanently-dark contrast panel regardless of the site's current light/dark theme - these stay fixed neutrals on purpose
+    // Fixed neutrals not derived from --text/--background, for panels that stay dark in every theme
     --surface-inverse: #232323;
     --text-on-inverse: #d8d8d8;
-    // Canvas behind the page, i.e. what shows on both sides once the viewport is wider than --body-max-width (see body's padding in _general.scss). Defaults to the page background itself, which is what a browser already painted there on its own - html carrying no background of its own, body's propagates to the canvas. Setting it here is what stops that propagation, so a design framing the page inside its measure gives this a different color and gets the frame, without a rule of its own
+    // Canvas behind the page, set here to stop body background propagating so designs can frame the page
     --frame-background: var(--background);
-    // Only each flat's background is a token, everything it inverts being mixed back out of it
-    // "dark" follows --text, and "muted" --primary, so a band reads as a shade of the site, not a grey
+    // Only each flat's background is a token, everything it inverts being mixed back out of it: "dark" follows --text, and "muted" --primary, so a band reads as a shade of the site, not a grey
     --section-bg-muted: color-mix(in srgb, var(--background) 94%, var(--primary));
     --section-bg-primary: var(--primary);
     --section-bg-dark: var(--text);
-    // Shape tokens - defaults match today's look exactly (nothing changes until a page template overrides them), but header/navbar/footer/buttons/cards all read from here so a template's stylesheet can reskin the whole site's "shape" (radii, nav shadow) in one place
+    // Shape tokens with unchanged defaults, so a template stylesheet can reskin radii and shadows in one place
     --radius-btn: 5px;
     --radius-card: 10px;
     --radius-panel: 16px;
     --shadow-nav: 0 2px 4px var(--primary);
     --navbar-background: var(--white);
-    // Fixed --black default matches this base --navbar-background being a fixed white too - a theme whose --navbar-background instead follows --background overrides this to var(--text) so nav links stay readable whatever the admin sets theme-color-text to
+    // Fixed --black matching the fixed white navbar; themes using --background override with var(--text)
     --navbar-text: var(--black);
-    // Active-page underline (desktop nav, see _menu.scss) - defaults to --primary like before this token existed, but a template whose --navbar-background follows --primary itself now has somewhere to point this that isn't invisible against its own background
+    // Active-page underline token, so templates with a --primary navbar can point it somewhere visible
     --navbar-active-color: var(--primary-ink);
-    // Site name and tagline (the brand block, left of the nav) - same reasoning as --navbar-active-color: both were hardcoded to --primary, which is exactly the color a navbar painted with --navbar-background: var(--primary) makes invisible. A site whose navbar is a colored flat points these at var(--navbar-text) instead. The tagline's default is --text, not --primary like the name's: it is authored in the backoffice's rich-text editor, so it comes back wrapped in a <div> that _typography.scss's own "* { color: var(--text) }" paints directly - which is what every site has actually been showing, whatever _menu.scss asked for
+    // Name and tagline tokens, to repoint on colored navbars; tagline defaults to --text, being painted by "*"
     --navbar-site-name-color: var(--primary-ink);
     --navbar-site-tagline-color: var(--text);
     --border-nav: none;
-    // The admin's own site-navbar-position config (Navbar.html.twig) adds a .menu.menu-position-* class on the bar, which beats this fallback and any site override, be it on :root or on .menu itself - this is only the template's own fallback, for a design that wants e.g. a sticky header without the admin having to set that config
+    // Template fallback position only, the admin's site-navbar-position class beating it and any override
     --navbar-position: relative;
     // Only ever read by a bar left in the page's own flow: the positions that lift it out of that flow set their own 1000 (_menu.scss), a bar overlapping the page having to be painted above it
     --navbar-z-index: auto;
-    // Optional "scrolled" state, toggled by UiBundle's menu.js (.menu.is-scrolled once window.scrollY passes a small threshold) - defaults to the same colors so nothing changes unless a site overrides them (e.g. a transparent/colored navbar over a hero that turns solid once scrolled)
+    // Scrolled state tokens toggled by menu.js, unchanged by default, for navbars turning solid once scrolled
     --navbar-background-scrolled: var(--navbar-background);
     --navbar-text-scrolled: var(--navbar-text);
-    // The single "primary" nav item's pill (see _menu.scss) - defaults are UiBundle's .btn-primary colors, which a navbar painted with --navbar-background: var(--primary) turns invisible: such a site inverts them (white pill, --primary label)
+    // Primary nav pill defaults from .btn-primary, to be inverted on a navbar painted with --primary
     --navbar-btn-background: var(--primary);
     --navbar-btn-background-hover: var(--button-background-primary-dark);
     --navbar-btn-color: var(--button-color);
-    // Same pair as --footer-width/--footer-margin-x below, for the navbar: the bar bleeds full-viewport-width regardless of --body-max-width (see body's padding in _general.scss) - a template framing the page inside that max-width sets both to auto/0 so the navbar stays inside the frame with the rest of the page
+    // Navbar width and margin, set to auto/0 to keep the bar inside a framed --body-max-width design
     --navbar-width: 100vw;
     --navbar-margin-x: calc(50% - 50vw);
-    // The bar's height, mobile-first: one line (the brand, plus the burger until the desktop breakpoint) with the same breathing room above and below it. --navbar-content-height sizes the burger - 44px being the touch target it asks for, the 40px logo sitting centered inside it - and --navbar-height, which the header takes as its floor, is the two put together: the bar then measures that whether the burger is on screen or not, so it is also exactly what body.navbar-fixed gives back to the page when a fixed navbar leaves the flow (see _menu.scss)
+    // Bar height is content plus equal padding, 44px burger touch target, also given back under a fixed navbar
     --navbar-padding-y: 8px;
     --navbar-content-height: 44px;
     --navbar-height: calc(var(--navbar-content-height) + 2 * var(--navbar-padding-y));
     // Footer layout/look - defaults match today's colored-band footer; a template can flip these to a plain, minimal footer (transparent background, muted text, items in a row) instead
     --footer-background: var(--primary);
-    // The ink UiBundle derives from --primary (white on a dark one, black on a light one), not --white: the band is --primary in both color modes (see sass/_theme-dark.scss, which leaves that color alone as a surface), where dark mode swaps --white with --black and left the whole footer written in near-black on it
+    // Uses the --primary ink rather than --white, which dark mode swaps and made the footer near-black
     --footer-text: var(--button-color);
     --footer-text-hover: var(--footer-text);
     --footer-items-direction: column;
     --footer-items-justify: flex-start;
-    // Mixed out of the footer's own background rather than a flat grey, so the rule between the page and the band stays in the site's own hue - and follows it if the admin retunes the primary color. A footer left transparent gets rgba(0, 0, 0, 0.2) out of the same mix, i.e. a discreet dark rule, which is what a plain footer wants anyway
+    // Footer rule mixed from the footer background, keeping the site hue and staying discreet when transparent
     --footer-border: solid color-mix(in srgb, var(--footer-background) 80%, black) 2px;
-    // The colored-band footer above is meant to bleed full-viewport-width regardless of --body-max-width (see body's padding in _general.scss) - a template going for a plain/minimal footer instead sets both of these to auto/0 so the footer's content realigns with the rest of the page
+    // Colored footer bleeds full width, set these to auto/0 for a plain footer aligned with the page
     --footer-width: 100vw;
     --footer-margin-x: calc(50% - 50vw);
     --footer-padding: 2em 15px 3em 15px;
-    // Gap between the page's last content and the footer band - a template stacking colored flats sets it to 0 so the footer follows the previous flat with no strip of page background between them. The page's own step (UiBundle's --section-space, read with the same fallback so a site retuning it moves both), rather than a fixed 3em: the mobile base doesn't move (48px, what 3em gave and where the step starts) and the gap grows from there with the viewport, up to the 84px the sections part by, where a fixed value stayed short
+    // Gap before the footer follows --section-space, set to 0 when stacking colored flats
     --footer-margin-top: var(--section-space, clamp(48px, 8vw, 84px));
-    // Toward the footer's own text color, not the black wash .menu-link uses (_menu.scss): a wash only ever darkens, so it disappears on a dark footer band - which the default one becomes as soon as the admin picks a dark primary. Mixing toward --footer-text contrasts in whichever direction that footer needs (it lightens a dark band, darkens a pale one). A template going for a plain/minimal footer sets this to transparent instead
+    // Hover mixes toward the footer text color, since a black wash vanishes on dark bands; transparent for plain
     --footer-link-hover-background: color-mix(in srgb, var(--footer-background) 88%, var(--footer-text));
     --disabled: #808080;
     --font-family-title: var(--c975l-font-family-title, sans-serif);
@@ -109,19 +111,19 @@
     // Third, optional font role (badges/eyebrows/labels) - same admin-editable pattern as title/body
     --font-family-accent: var(--c975l-font-family-accent, monospace);
     --form-input-color: #555;
-    // Ink of a form label (UiBundle's sass/_forms.scss). Its own token, defaulting to the page's: --black flips to a near-white in dark mode, so a label follows the theme without being restated - but a design wanting its labels in another ink had to override --black itself, which also carries .lead and this file's own --navbar-text default
+    // Form label ink token following dark mode, so designs need not override --black, which carries other things
     --form-label-color: var(--black);
     --font-title-weight: normal;
     --font-body-weight: normal;
-    // Ink of every heading (see sass/_typography.scss). Its own token, defaulting to the color they were hardcoded to: --primary is a surface everywhere else - the primary button, a "primary" flat, the footer band - where the white --button-color needs it dark, so a page wanting its titles in another ink had nowhere to say so short of repainting the brand. Same pattern as UiBundle's own --card-accent / --flip-card-accent, and what a page laid on a ground of its own reaches for: a deep brand color reads at barely more than 1:1 on a near-black page (see GalleryBundle's dark style)
+    // Heading ink token, so titles can change color without repainting --primary, which fails on dark pages
     --title-color: var(--primary-ink);
-    // The size every text set in the body font is read at (see sass/_typography.scss). In rem, not px, so a visitor who raised their browser's own font size is still followed; 1rem is that default, i.e. the size the site was read at before this token existed. Headings and UiBundle's block titles/eyebrows are outside it on purpose - the first in rem, the second in px - so a design can open up its body copy alone
+    // Body font size in rem to follow browser settings, headings and UiBundle titles being outside it
     --font-size-body: 1rem;
-    // The ink of a line that qualifies rather than says - the author and date under a message, a card's details, a section's secondary line (see sass/_typography.scss ".text-muted"); a form label is not one of them, it reads --form-label-color. Mixed out of the two tokens rather than stated: a fixed grey follows neither the palette a site sets nor its dark mode, and #808080 read at 2.97:1 on a warm off-white ground, well under the 4.5:1 WCAG AA asks of a line this size. Same recipe as UiBundle's --input-placeholder-color, at 70%: at its 62% the mix still lands at 4.46:1 on a pale ground
+    // Muted text mixed from tokens to follow palette and dark mode, at 70% since fixed grey and 62% failed WCAG AA
     --label-color: color-mix(in srgb, var(--text) 70%, var(--background));
     // Follows theme-color-primary by default; apps that want a distinct link color can still override --link-color directly in their own _variables.css, same as any other variable here
     --link-color: var(--primary-ink);
-    // What a link turns on hover - its own color by default, the underline being what marks the state. Its own token because --link-color was carrying both jobs: a link at rest read --primary directly (see sass/_links.scss), so setting --link-color only ever moved the hover
+    // Link hover color, a separate token since --link-color only moved the hover
     --link-hover-color: var(--link-color);
     --input-border-bottom-color: #bfbfbf;
     --input-border-color: #4d4d4d;
@@ -132,14 +134,14 @@
     --input-background: transparent;
     // Room kept above and below a field. A box-shadow takes no space in the layout, so the validation ring would otherwise be drawn over the label above it and the field below
     --input-margin-block: 0.4em 1em;
-    // Distance from the bottom of a field's wrapper to its ✓/✗ glyph, anchored from the bottom because that edge is the one Symfony's field <div> and the password controller's .has-toggle share. Half the difference between the field's height and the glyph's, the field's own bottom margin collapsing through a wrapper carrying no padding or border
+    // Field check glyph offset from the bottom, the edge shared by Symfony's field div and .has-toggle
     --input-glyph-offset: 9.5px;
     // Pointed at the button status colors rather than a bare green/red, so one palette covers the site
     --input-valid-border-color: var(--button-background-success);
     --input-valid-shadow-color: var(--button-background-success);
     --input-invalid-border-color: var(--button-background-danger);
     --input-invalid-shadow-color: var(--button-background-danger);
-    // Text of the message shown under an invalid field, kept apart from the border color above: the same red reads at 4.53:1 on a white page but only 4.14:1 on the dark one, under the 4.5:1 WCAG AA asks for body text. A border has no such floor (3:1 for a non-textual element), so only this one is lightened in dark mode
+    // Error text color, separate from the border and lightened in dark mode to reach WCAG AA 4.5:1
     --input-invalid-text-color: var(--button-background-danger);
     // The show/hide eye is served as an <img>, so no currentColor reaches it and dark mode inverts it
     --input-icon-filter: none;

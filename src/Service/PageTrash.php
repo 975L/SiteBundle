@@ -16,7 +16,7 @@ use c975L\SiteBundle\Entity\Page;
 use c975L\SiteBundle\Repository\PageRepository;
 use Doctrine\ORM\EntityManagerInterface;
 
-// The recycle bin of the pages, shared by their screen and the MCP tools: a page put there unpublished, restored on the slug it had when still free, removed for good with every url it answered left answering 410
+// Page recycle bin shared by screen and MCP: unpublish, restore on the free slug, or remove for good leaving every url answering 410
 class PageTrash
 {
     public function __construct(

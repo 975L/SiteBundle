@@ -15,7 +15,7 @@ use c975L\SiteBundle\Service\PagePublicUrlResolver;
 use c975L\UiBundle\Contract\BlockLocationProviderInterface;
 use c975L\UiBundle\Entity\Block;
 
-// Tells UiBundle's site-wide block screens (the "Legal models" list and its drift health check) which Page a given Block sits on, and at which public address - the counterpart of SiteBlockEditUrlProvider, which answers where it is edited rather than where it is read. Nothing here is legal-specific: any screen listing one kind across the whole site gets its locations from this
+// Tells UiBundle's block screens which Page holds a Block and its public url
 class SiteBlockLocationProvider implements BlockLocationProviderInterface
 {
     public function __construct(

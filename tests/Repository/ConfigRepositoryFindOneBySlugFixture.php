@@ -13,7 +13,7 @@ namespace c975L\SiteBundle\Tests\Repository;
 use c975L\ConfigBundle\Entity\Config;
 use c975L\ConfigBundle\Repository\ConfigRepository;
 
-// findOneBySlug() is resolved by Doctrine's EntityRepository::__call() magic (no real declared method to mock), so callers needing a double override it directly here instead - mirrors ConfigBundle's own ConfigRepositoryFindOneBySlugFixture (not reusable across packages, ConfigBundle's tests/ isn't part of its published autoload). The parent constructor is never invoked, which is safe since this fixture never touches the (otherwise uninitialized) Doctrine internals.
+// findOneBySlug() is magic __call(), so this double declares it, never calling the parent constructor
 class ConfigRepositoryFindOneBySlugFixture extends ConfigRepository
 {
     private ?string $requestedSlug = null;

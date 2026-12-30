@@ -1,10 +1,16 @@
+// (c) 2026: 975L <contact@975l.com>
+// (c) 2026: Laurent Marquet <laurent.marquet@laposte.net>
+//
+// This source file is subject to the MIT license that is bundled
+// with this source code in the file LICENSE.
+
 /* CONTAINERS */
 .container {
     margin: 0 auto 1.5em auto;
     padding: 0 15px 1em 15px;
 }
 
-// Sections carry their own gutter and step (UiBundle's .section-wrap and --section-space): a second set around them would narrow them against a page composed in the back office. Only where nothing else stands beside them, a breadcrumb or a grid having no gutter but this one
+// Adds a gutter only when nothing else is beside the sections, which carry their own, else they would be narrowed
 .container:has(> .blocks, > .block-section):not(:has(> :not(.blocks, .block-section, script))) {
     margin-bottom: 0;
     padding: 0;

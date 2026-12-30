@@ -2,12 +2,12 @@
 /* Format in this bundle's readme ("Themes" > "A site's own theme"), defaults in sass/_variables.scss */
 /* One file per bundle - this one is the site's chrome; everything else a design retunes is UiBundle's, in themes/ui.css */
 /* Colors and fonts are absent on purpose: admin-editable, compiled into bundles/build/site-theme.css */
-/* ":root, [data-theme]" and not ":root" alone: the bundle declares its defaults on both, so inside an element carrying data-theme a value set here only on the root would lose to the bundle's default declared on that very element */
+/* ":root, [data-theme]" since defaults are declared on both, else a root-only value loses inside data-theme elements */
 :root, [data-theme] {
-    /* The size every text set in the body font is read at - a "text" block's paragraphs, a caption, an article, a legal page, a form. In rem, not px, so a visitor who raised their browser's own font size is still followed. Headings sit outside it (rem too) and so do UiBundle's block titles and eyebrows (px), so opening up the body copy here leaves both exactly where the design put them */
+    /* Body font size in rem to follow browser settings, leaving headings and UiBundle titles where designed */
     /* --font-size-body: 1rem; */
 
-    /* Ink of every heading - the brand color as ink by default (--primary-ink, offered in themes/ui.css), which is what a dark page lightens, so a design wanting its titles in another ink says it here rather than by repainting the brand */
+    /* Heading ink, --primary-ink by default and lightened on dark pages, set here to avoid repainting the brand */
     /* --title-color: var(--primary-ink); */
 
     /* What a link turns on hover - the link's own color by default (--link-color, offered in themes/ui.css), the underline being what marks the state */
@@ -33,7 +33,7 @@
     /* Site name and tagline, left of the nav - point both at var(--navbar-text) if the navbar is a colored flat, where the default --primary-ink/--text would be unreadable */
     /* --navbar-site-name-color: var(--primary-ink); */
     /* --navbar-site-tagline-color: var(--text); */
-    /* The bar's height: the room above and below its line, and that line's floor (which is also the burger's touch target). --navbar-height derives from the two - a fixed navbar gives that much back to the page - so a taller or tighter bar is a matter of retuning either of the first two */
+    /* Bar padding and line height (also burger touch target), --navbar-height derived and returned under fixed navbar */
     /* --navbar-padding-y: 8px; */
     /* --navbar-content-height: 44px; */
     /* --navbar-height: calc(var(--navbar-content-height) + 2 * var(--navbar-padding-y)); */
@@ -42,18 +42,12 @@
     /* The ink the backoffice derives from its primary color; a theme stating its own --primary here states --button-color with it */
     /* --footer-text: var(--button-color); */
     /* --footer-text-hover: var(--footer-text); */
-    /* The layout the footer menu ships with - the backoffice's own "Display style" select overrides all three from the menu edit screen, its default being whatever they are left at here. Its third choice, "Columns", writes a grid of its own instead and reads the two track lists below */
-    /* What a "menu_group" of the footer takes of its row - a whole line by default, so a footer stacks its social
-       links, then its links. Set it to a basis it can share (e.g. "1 1 200px") for a footer laid out in columns,
-       one group per column - that basis only reads as a width in a row, so the "Block" style resets it to
-       "0 0 auto" rather than lay the stacked groups out that tall each */
+    /* Footer layout default, overridable by the backoffice "Display style", "Columns" using the two track lists below */
+    /* Footer group basis, a full line by default, e.g. "1 1 200px" for columns, reset by the "Block" style */
     /* --footer-group-flex: 0 0 100%; */
     /* --footer-items-direction: column; */
     /* --footer-items-justify: flex-start; */
-    /* The two track lists of the "Columns" style - read only under it, and only from 768px up, where the footer
-       is a grid rather than a row: a first column for the blocks placed before the first group (a site's name,
-       its social links), then one column per group of links. Retune the pair for a footer counting a different
-       number of groups, or stacking a different number of blocks in that first column - as many rows as it holds */
+    /* Track lists for "Columns" from 768px up: first column for blocks before the first group, then one per group */
     /* --footer-grid-columns: 1.6fr repeat(3, 1fr); */
     /* --footer-grid-rows: auto auto; */
     /* Mixed out of the footer's own background rather than a flat grey, so the rule between the page and the band stays in the site's own hue - and follows it if the admin retunes the primary color */
@@ -61,7 +55,7 @@
     /* --footer-width: 100vw; */
     /* --footer-margin-x: calc(50% - 50vw); */
     /* --footer-padding: 2em 15px 3em 15px; */
-    /* Gap before the footer band - the page's own step, so the footer follows the same rhythm as any two sections at every width. Set it to 0 for a design stacking colored flats, where a strip of page background between the last section and the footer would break the run */
+    /* Gap before the footer follows the section step, 0 for designs stacking colored flats */
     /* --footer-margin-top: var(--section-space, clamp(48px, 8vw, 84px)); */
     /* Toward the footer's own text color, not a black wash: a wash only ever darkens, so it disappears on a dark footer band - this contrasts in whichever direction the footer needs */
     /* --footer-link-hover-background: color-mix(in srgb, var(--footer-background) 88%, var(--footer-text)); */

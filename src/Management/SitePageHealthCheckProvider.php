@@ -20,7 +20,7 @@ use c975L\SiteBundle\Service\PageSpeedInsightsClient;
 use c975L\UiBundle\Service\ConfigEditUrlResolver;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
-// Runs PageSpeed Insights (Lighthouse performance/accessibility/best-practices/SEO scores, including the detailed WCAG-related audits under "accessibility", plus the errors-in-console audit) against every published page, for ConfigBundle's "Health check" dashboard page (see HealthCheckProviderInterface, run only from c975l:health-check:run)
+// Runs PageSpeed Insights on every published page for the "Health check" page, via c975l:health-check:run only
 class SitePageHealthCheckProvider implements HealthCheckExhaustiveInterface
 {
     // Lighthouse's own thresholds for its 0-100 category scores (see https://developer.chrome.com/docs/lighthouse/performance/performance-scoring)
@@ -48,7 +48,7 @@ class SitePageHealthCheckProvider implements HealthCheckExhaustiveInterface
 
     public function runChecks(): array
     {
-        // Thrown rather than returned empty: this kind is exhaustive, so an empty run tells HealthCheckRunner every stored row is stale and clears them. A missing site url says nothing about the pages already checked - the runner catches this and leaves the kind untouched
+        // Throws instead of returning empty, which would clear all stored rows when only the site url is missing
         if (!$this->configService->get('site-url')) {
             throw new \RuntimeException('Site url is not configured: no page url can be resolved.');
         }
@@ -58,7 +58,7 @@ class SitePageHealthCheckProvider implements HealthCheckExhaustiveInterface
             $results[] = $this->missingApiKeyRow();
         }
 
-        // One page at a time, deliberately. Firing every request up front let the HttpClient transport run them concurrently, but PSI answers by *loading the page itself*: N in-flight analyses means Google hitting this very site with N simultaneous requests, which inflates the TTFB it then measures and drags every score down - the check was scoring the load it was itself creating. It also crowds PSI's per-minute quota, where the daily one is the only limit an API key really lifts. This command runs from cron (see HealthCheckProviderInterface), so the extra wall-clock costs nothing anyone is waiting on. One analysis per page and per language it was written in: a translated page is another page to a performance report, and the only quota this doubles is PSI's own (see PageHealthCheckTargets)
+        // One page at a time, as PSI loads the page itself, so concurrency inflates TTFB and crowds its per-minute quota
         $pageRows = [];
         foreach ($this->targets->all() as $target) {
             ['url' => $url, 'label' => $label, 'editUrl' => $editUrl] = $target;
@@ -74,7 +74,7 @@ class SitePageHealthCheckProvider implements HealthCheckExhaustiveInterface
         return [...$results, ...$pageRows];
     }
 
-    // Surfaces the missing PSI key directly in the Health check table (not just the dashboard alerts, see configs.json's "severity": "warning") - its stable url (the config's own edit screen) dedupes like any page row, see HealthCheckResultRepository::findLatestPerUrlAndKind()
+    // Shows the missing PSI key in the Health check table, deduped by the config edit url
     private function missingApiKeyRow(): array
     {
         $config = $this->configRepository->findOneBySlug(self::API_KEY_SLUG);
@@ -138,7 +138,7 @@ class SitePageHealthCheckProvider implements HealthCheckExhaustiveInterface
         ];
     }
 
-    // The worst verdict any of the four gauges earns: red below SCORE_THRESHOLD_WARNING, orange below SCORE_THRESHOLD_OK. A console error alone only ever warns - it doesn't say the page is broken, but it's worth a look
+    // Worst verdict of the four gauges: red or orange by threshold, a console error alone only warns
     private function pageStatus(array $scores, array $consoleErrors): string
     {
         $status = HealthCheckResult::STATUS_OK;

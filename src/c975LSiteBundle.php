@@ -39,7 +39,7 @@ class c975LSiteBundle extends AbstractBundle
             ],
         ]);
 
-        // CollectionItem's/Font's own uploadable field (not UiBundle\Media) - the global "storage" (Nested FileSystemStorage) is already set once by UiBundle's own prependExtension(), no need to repeat it here, same as BookBundle's/ShopBundle's own mappings
+        // CollectionItem and Font upload fields use the global storage already set by UiBundle
         if ($builder->hasExtension('vich_uploader')) {
             $builder->prependExtensionConfig('vich_uploader', [
                 'mappings' => [

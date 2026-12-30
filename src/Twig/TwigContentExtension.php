@@ -13,7 +13,7 @@ namespace c975L\SiteBundle\Twig;
 use c975L\SiteBundle\Service\TwigContentTemplateChecker;
 use Twig\Attribute\AsTwigFunction;
 
-// Hands TwigContent.html.twig the check it makes before including the path a block carries (see TwigContentTemplateChecker) - the template is the last gate, a Block being writable by a fixture or an import as well as by the form
+// Gives TwigContent.html.twig a path check before including, as fixtures or imports can write Blocks too
 class TwigContentExtension
 {
     public function __construct(private readonly TwigContentTemplateChecker $checker)

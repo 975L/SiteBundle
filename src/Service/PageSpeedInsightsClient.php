@@ -16,13 +16,13 @@ use Symfony\Contracts\HttpClient\Exception\HttpExceptionInterface;
 use Symfony\Contracts\HttpClient\HttpClientInterface;
 use Symfony\Contracts\HttpClient\ResponseInterface;
 
-// Thin wrapper around Google's PageSpeed Insights v5 API (https://developers.google.com/speed/docs/insights/v5/get-started) - one HTTP call returns Lighthouse's 4 category scores plus the "errors-in-console" audit, avoiding a Node/Lighthouse-CLI dependency in a PHP-only stack. Used by SitePageHealthCheckProvider, only ever from the c975l:health-check:run command (never a request-time controller - a PSI call can take 10-30s)
+// Wrapper for PageSpeed Insights v5 (4 scores plus console errors), avoiding Node, run only by the health check command
 class PageSpeedInsightsClient
 {
     private const string ENDPOINT = 'https://www.googleapis.com/pagespeedonline/v5/runPagespeed';
     private const array CATEGORIES = ['performance', 'accessibility', 'best-practices', 'seo'];
 
-    // Google's own explanation is one sentence ("Lighthouse returned error: ERRORED_DOCUMENT_REQUEST..."), but the error body also carries quota tables and help links, and this message is stored as a row's summary and read in a table cell. Cut rather than dropped: the first words are the ones that name the cause
+    // Truncates Google's long error body, keeping the first words which name the cause
     private const int MAX_REASON_LENGTH = 200;
 
     public function __construct(
@@ -31,7 +31,7 @@ class PageSpeedInsightsClient
     ) {
     }
 
-    // Fires the request and returns immediately without waiting for a response - Symfony's HttpClient transports (e.g. CurlHttpClient) multiplex every in-flight response, so a caller can request() several urls up front and read() them afterwards to run them concurrently. Do NOT do that across pages of one same site: PSI answers by loading the page itself, so N in-flight analyses means N simultaneous hits on that site, inflating the very TTFB being measured and dragging every score down (see SitePageHealthCheckProvider, which used to and no longer does). analyze() is the right entry point in all but very unusual cases
+    // Non-blocking request for concurrency, but never across one site's pages as PSI loads them; prefer analyze()
     public function request(string $url): ResponseInterface
     {
         try {
@@ -90,7 +90,7 @@ class PageSpeedInsightsClient
         }
     }
 
-    // Google only accepts its API key in the query string, so HttpClient quotes the whole url - key included - in the message of every exception it raises. That message is what HealthCheckErrorRow stores as a row's summary AND details, which means the database, the dashboard, the CSV export and any status report leaving the site. None of those is a place for a credential, so the exception's own message is dropped and rebuilt here from the status code and the *response body*, which is Google's json error and carries no credential of its own - the request url is not echoed back in it. The original exception is deliberately NOT kept as "previous": Symfony's error logging unrolls the whole chain, which would put the key straight back in the logs
+    // Exception message is rebuilt and not chained since HttpClient quotes the url with the API key, which would leak into rows and logs
     private static function withoutUrl(\Throwable $e): \RuntimeException
     {
         if (!$e instanceof HttpExceptionInterface) {
@@ -102,7 +102,7 @@ class PageSpeedInsightsClient
         return new \RuntimeException(sprintf('PageSpeed Insights returned HTTP %d%s', $e->getResponse()->getStatusCode(), null !== $reason ? ' : ' . $reason : ''));
     }
 
-    // What Google says went wrong, read from the error body it answers with. Worth the few lines: "HTTP 500" says only that the analysis did not happen, where the body says whether the page failed to load, whether Lighthouse never saw a first paint, or whether the day's quota is spent - three different things to go and do, and a bare status code sends the reader to look for a page defect in all three cases. Absent or unparseable, the status code alone still stands on its own
+    // Reads Google's error body to tell load failure, no first paint or quota apart, else the status code alone
     private static function reason(ResponseInterface $response): ?string
     {
         try {
@@ -130,7 +130,7 @@ class PageSpeedInsightsClient
         return $scores;
     }
 
-    // The HTTP status Lighthouse met loading the page, which it only tells in a run warning ("... (Status code: 503)"): an analysis of an error page - a deployment's maintenance page among them - scores that page and not the one asked for. Null when nothing was said, the page then having loaded
+    // HTTP status from Lighthouse's run warning, so an error page is not scored as the page; null if loaded
     private static function parsePageStatus(array $data): ?int
     {
         foreach ($data['lighthouseResult']['runWarnings'] ?? [] as $warning) {

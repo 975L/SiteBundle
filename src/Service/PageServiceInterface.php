@@ -12,19 +12,15 @@ namespace c975L\SiteBundle\Service;
 
 use c975L\SiteBundle\Entity\Page;
 
+// Contract of the page service
 /**
- * Interface to be called for DI for PageServiceInterface related services.
- *
  * @author Laurent Marquet <laurent.marquet@laposte.net>
  * @copyright 2026 975L <contact@975l.com>
  */
 interface PageServiceInterface
 {
-    /**
-     * Find all pages.
-     *
-     * @return Page[]
-     */
+    // Find all pages.
+    /** @return Page[] */
     public function findAll(): array;
 
     // Gets the page (published only).

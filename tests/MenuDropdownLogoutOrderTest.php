@@ -18,7 +18,7 @@ use Twig\Loader\ArrayLoader;
 use Twig\TwigFilter;
 use Twig\TwigFunction;
 
-// A site's own members' dropdown ends with the back-office link then the sign-out, whatever the position of the latter in the back office - the order of the built-in AccountMenu.html.twig - and none of its links is followed by a crawler
+// Members' dropdown ends with back office then sign-out, as in AccountMenu.html.twig, and no link is followed by crawlers
 class MenuDropdownLogoutOrderTest extends TestCase
 {
     // The sign-out, put first in the back office, is drawn after the back-office link, the other links keeping their own order

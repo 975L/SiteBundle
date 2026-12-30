@@ -12,7 +12,7 @@ namespace c975L\SiteBundle\Tests;
 
 use PHPUnit\Framework\TestCase;
 
-// Everything set in the title family reads --font-title-weight rather than a weight of its own: a face uploaded in one weight only would otherwise be thickened by the browser instead of by a bolder cut of itself
+// Title-family text uses --font-title-weight, else single-weight fonts are faux bolded
 class TitleWeightTest extends TestCase
 {
     private const array TITLE_FAMILY_RULES = ['h1,h2,h3,h4,h5,h6', '.lead', '.nav-simple-name'];

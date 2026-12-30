@@ -18,13 +18,13 @@ use c975L\UiBundle\Contract\CollectionSourceProviderInterface;
 use c975L\UiBundle\Model\CollectionItem as CollectionItemModel;
 use Vich\UploaderBundle\Templating\Helper\UploaderHelperInterface;
 
-// Exposes every CollectionGroup as its own source, keyed "site.collection.{slug}" - one entry per collection created via CollectionCrudController, so creating a brand new collection there is enough to make it pickable in the "collection" block, no code change needed.
+// Exposes each CollectionGroup as source "site.collection.{slug}", so new collections are pickable without code
 class CollectionItemSourceProvider implements CollectionSourceProviderInterface
 {
-    // Keyed on the id and not the slug: renaming a collection changes its slug, and every entry cached under the old one would then be unreachable rather than invalidated - see CollectionCacheInvalidationListener, which invalidates this very tag
+    // Keyed by id, since renaming changes the slug and would leave cached entries unreachable
     public const string CACHE_TAG_PREFIX = 'site_collection_';
 
-    // Per-collection memoization, keyed by id: several "collection" blocks on the same page can reference the same collection, each invoking 'count'/'items' independently - this keeps that to one query per collection per request instead of one per block
+    // Memoized per collection id so several blocks on a page run one query each
     private array $counts = [];
     private array $items = [];
 
@@ -88,7 +88,7 @@ class CollectionItemSourceProvider implements CollectionSourceProviderInterface
         );
     }
 
-    // Backs this source's "detail" capability (see CollectionSourceProviderInterface) - resolves one item by its own slug, scoped to this collection so the same slug can be reused across different collections
+    // Backs the source's "detail" capability, resolving an item by slug within this collection
     private function detail(CollectionGroup $collectionGroup, string $slug): ?array
     {
         $item = $this->collectionItemRepository->findOneByCollectionGroupAndSlug($collectionGroup, $slug);

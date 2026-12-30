@@ -71,7 +71,7 @@ class PageImportProviderTest extends TestCase
         });
         $em->expects($this->once())->method('flush');
 
-        // The Form/EmailTemplate a "form" Block points at is backfilled through UiBundle's registry, every bundle owning some of those names answering in turn (this one for "contact", ConfigBundle for "register"/"reset_password_request")
+        // The "form" Block's Form and EmailTemplate are backfilled via UiBundle's registry, each owning bundle answering its names
         $formBlockDependencyRegistry = $this->createMock(FormBlockDependencyRegistry::class);
         $formBlockDependencyRegistry->expects($this->once())
             ->method('ensureDependenciesExist')

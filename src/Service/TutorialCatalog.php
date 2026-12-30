@@ -14,7 +14,7 @@ use c975L\ConfigBundle\Management\GuidedProjectBuilder;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
-// The films of the back office's guided projects this site publishes: every guided project the installed bundles and the app offer, crossed with the manifest left in public/medias/films/<locale>/ - or in private/medias/films/<locale>/ for films only the back office shows (see findPrivate()). Whatever shoots the films only has to leave that folder as README's "Tutorial films" describes it
+// Films of published back-office guided projects, crossing installed projects with manifests in public or private medias/films/<locale>/
 class TutorialCatalog
 {
     // Under public/medias with the uploads - or private/medias for the films only the back office shows -, backed up and copied between servers like them (see SiteBackupPathProvider)
@@ -42,7 +42,7 @@ class TutorialCatalog
     ) {
     }
 
-    // Every project having a film, in the guided sequence's order, the guided tour leading as what a newcomer opens first. getAllProjects() rather than getProjects(): a visitor holds no role, and the filtered list would leave out every parcours
+    // Projects with a film in sequence order, guided tour first; getAllProjects() since a visitor holds no role
     /** @return list<array<string, mixed>> */
     public function all(string $locale): array
     {
@@ -54,7 +54,7 @@ class TutorialCatalog
         );
     }
 
-    // The films only the back office shows, as all() lists the public ones - their files served from wherever $fileUrl says (see TutorialFilmController), and only those of the parcours the reader may follow, getProjects() answering for their roles like the route serving them does
+    // Back-office-only films, served via $fileUrl, only for projects the reader's roles allow (getProjects())
     /**
      * @param \Closure(string $slug, string $locale, string $extension, int $version): string $fileUrl
      *
@@ -115,19 +115,19 @@ class TutorialCatalog
         ];
     }
 
-    // Whether a project has a film in that language or in the site's, read off the manifests alone - what ConfigBundle's own project list asks while it is being built, and so without asking it back for its projects
+    // Whether a film exists in that or the site's language, from manifests alone so ConfigBundle's project list is not re-entered
     public function isFilmed(string $slug, string $locale): bool
     {
         return array_any($this->manifests($locale, $this->publicDirectory), static fn (array $films): bool => isset($films[$slug]));
     }
 
-    // Whether a project has a public film in that very language, the site's not standing in for it - what outranks a film only the back office shows found in the site's language (see TutorialFilmUrlProvider)
+    // Whether a public film exists in that very language, which outranks a back-office one found in the site's language
     public function isFilmedIn(string $slug, string $locale): bool
     {
         return isset($this->manifest($locale, $this->publicDirectory)[$slug]);
     }
 
-    // The film only the back office shows of a project, read off private/medias/films alone - its locale (the one asked for, the site's otherwise), version and whether it speaks, null when it has none. Without asking GuidedProjectBuilder back for its projects, since it is asked while they are being built
+    // Back-office film of a project read from private manifests (locale, version, voice) without re-entering GuidedProjectBuilder
     /** @return ?array{locale: string, version: int, narrated: bool} */
     public function findPrivate(string $slug, string $locale): ?array
     {
@@ -184,7 +184,7 @@ class TutorialCatalog
         return $manifests;
     }
 
-    // The films left for one locale in the given folder, none when it has no folder yet. An entry without a version is dropped and the others get their defaults, so a hand-edited manifest never breaks the page
+    // Films of one locale in a folder; versionless entries dropped and defaults filled so hand-edited manifests never break pages
     /** @return array<string, array{narrated: bool, version: int, shotAt?: int, shotOn: ?string, starts: list<float>}> */
     private function manifest(string $locale, string $directory): array
     {

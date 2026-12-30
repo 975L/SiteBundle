@@ -7,7 +7,7 @@
  */
 import { Controller } from "@hotwired/stimulus";
 
-// The navbar's dropdown is a <details>, which opens and closes on its own (see blocks/MenuDropdown.html.twig). This is the enhancement: closed on a click elsewhere or on Escape, as a menu is expected to, and always open while the links sit in the burger, where it is a heading among them - once menu-collapse.js folded the bar, which it always does below the breakpoint. The "toggle" value keeps a dropdown a toggle on any screen: the languages beside the magnifier, which never go into the burger
+// Enhances <details> dropdown: closes on outside click or Escape, open in the burger unless "toggle" value
 export default class extends Controller {
     static targets = ["details"];
     static values = { toggle: Boolean };

@@ -12,7 +12,7 @@ namespace c975L\SiteBundle\Tests;
 
 use PHPUnit\Framework\TestCase;
 
-// An email is read outside the site: a picture or a link left root-relative resolves against nothing in a mailbox, so the layout every email is wrapped in makes them absolute rather than each template doing it for itself
+// E-mail layout makes root-relative links and pictures absolute, as mailboxes cannot resolve them
 class EmailAbsoluteUrlsTest extends TestCase
 {
     public function testTheLayoutIsMadeAbsoluteAgainstTheSiteUrl(): void

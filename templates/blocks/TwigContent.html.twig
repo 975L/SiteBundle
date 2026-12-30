@@ -1,5 +1,5 @@
 {# The current collection item's data is passed along when there is one; the guard covers a block saved before the field existed #}
-{# Included only once the path is one this site wrote for itself (see TwigContentTemplateChecker): the path is typed in the back office, and every installed bundle's templates are otherwise within reach #}
+{# Included only once TwigContentTemplateChecker accepts the path, as it is typed in the back office and could reach any bundle's templates #}
 {% if templatePath is defined and templatePath and site_twig_content_allowed(templatePath) %}
     {% include templatePath with (collectionItem is defined ? (collectionItem.get() ?: {}) : {}) %}
 

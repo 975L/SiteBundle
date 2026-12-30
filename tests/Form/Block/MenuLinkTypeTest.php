@@ -73,7 +73,7 @@ class MenuLinkTypeTest extends TypeTestCase
         return $block;
     }
 
-    // A contributed target sits in the same flat list as the pages, labelled by the registry - by its picker label where it has one, an entry standing for one of a bundle's own rows saying what it is here where the rendered menu item keeps its bare title
+    // Contributed targets sit in the flat list with picker labels, menu items keeping bare titles
     public function testContributedRouteChoicesUseTheirPickerLabel(): void
     {
         $this->withPages([]);
@@ -171,7 +171,7 @@ class MenuLinkTypeTest extends TypeTestCase
         );
     }
 
-    // The sections of a page are often nested in a container ("flex_columns" and its slots), and a "text_section" carries its anchor as an auto-derived "slug" rendered as-is - both stayed invisible in this picker while it only walked top-level blocks reading "anchor"
+    // Nested container sections and "slug" anchors must appear in the picker
     public function testAnchorsNestedInAContainerAreListed(): void
     {
         $page = $this->withId(new Page()->setTitle('Home')->setIsPublished(true), 1);

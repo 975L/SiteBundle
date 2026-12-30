@@ -32,7 +32,7 @@ use EasyCorp\Bundle\EasyAdminBundle\Config\Action;
 use EasyCorp\Bundle\EasyAdminBundle\Router\AdminUrlGeneratorInterface;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
-// What is published in one language and not in the others. A half-translated page is not broken - a text nobody translated keeps the one it was written in (see ContentTranslator) - so it says nothing on its own, and a site could publish "hreflang" groups pointing at pages still mostly in the first language. This is what says so. Menus get a row of their own, one per menu rather than one per page: their items' labels are read on every page of the site, so a navbar left in the writing language shows up on all of them at once. Nothing to report on a site declaring a single language: it returns an empty list, and the Health check dashboard shows no such rows at all.
+// Reports texts published in one language but not others (menus one row each), nothing for single-language sites
 class TranslationHealthCheckProvider implements HealthCheckExhaustiveInterface
 {
     // Named here rather than restated wherever a row of this kind is picked out
@@ -74,7 +74,7 @@ class TranslationHealthCheckProvider implements HealthCheckExhaustiveInterface
         $results = [];
         foreach ($this->pageRepository->findAllOrdered() as $page) {
             $url = $this->pagePublicUrlResolver->resolve($page);
-            // Thrown rather than skipped: this kind is exhaustive, so a run skipping every page returns an empty list, which tells HealthCheckRunner every stored row is stale and clears them. A url that cannot be resolved means the site url is not configured, which says nothing about the pages already checked
+            // Throws rather than skipping all, since an empty exhaustive run would clear stored rows
             if (null === $url) {
                 throw new \RuntimeException('Site url is not configured: no page url can be resolved.');
             }
@@ -128,9 +128,8 @@ class TranslationHealthCheckProvider implements HealthCheckExhaustiveInterface
         );
     }
 
+    // A menu holds no text of its own: only its items' labels, which are blocks like any other.
     /**
-     * A menu holds no text of its own: only its items' labels, which are blocks like any other.
-     *
      * @param list<string> $locales
      *
      * @return array{url: string, label: string, status: string, summary: string, details: array<string, mixed>, editUrl: ?string}
@@ -156,9 +155,8 @@ class TranslationHealthCheckProvider implements HealthCheckExhaustiveInterface
         );
     }
 
+    // One dashboard row, whatever carries the texts
     /**
-     * One row of the dashboard, whatever it is that carries the texts.
-     *
      * @param list<string>                              $ownKeys         the subject's own texts, in expected()'s vocabulary
      * @param list<string>                              $blockKeys       its blocks' own texts and their medias', walked once and read by every language
      * @param array<string, array<string, string|null>> $ownTranslations locale => field => value, empty for a subject holding no text of its own
@@ -170,7 +168,7 @@ class TranslationHealthCheckProvider implements HealthCheckExhaustiveInterface
     {
         $expected = array_merge($ownKeys, $blockKeys);
 
-        // Read once for the whole subject rather than once per language: ContentTranslator::all() hands back every locale a row was given, so each language below reads the same rows instead of asking for them again
+        // Reads all locales once per subject, as ContentTranslator::all() returns them all
         $blockTranslations = [];
         foreach ($blockKeys as $key) {
             [$prefix, $id] = explode('.', $key, 3) + [null, null, null];
@@ -206,11 +204,8 @@ class TranslationHealthCheckProvider implements HealthCheckExhaustiveInterface
         ];
     }
 
-    /**
-     * Nothing to translate at all counts as translated: a page carrying only images has no business staying red.
-     *
-     * @param array<string, int> $missing
-     */
+    // Nothing to translate at all counts as translated: a page carrying only images has no business staying red.
+    /** @param array<string, int> $missing */
     private function status(array $missing, int $untouched, int $locales): string
     {
         if ([] === $missing) {
@@ -246,11 +241,8 @@ class TranslationHealthCheckProvider implements HealthCheckExhaustiveInterface
         }
     }
 
-    /**
-     * The texts a block carries in its own data.
-     *
-     * @param list<string> $keys
-     */
+    // The texts a block carries in its own data.
+    /** @param list<string> $keys */
     private function collectDataKeys(Block $block, int $id, string $kind, array &$keys): void
     {
         $data = $block->getData();
@@ -271,9 +263,8 @@ class TranslationHealthCheckProvider implements HealthCheckExhaustiveInterface
         }
     }
 
+    // Grid card titles and texts live on the media, not block data, so they must be counted too
     /**
-     * A grid's cards carry their title and their text on the media itself rather than in the block's data, so a page counted on its blocks alone would report a translated grid whose every card is still in the writing language.
-     *
      * @param iterable<Media> $medias
      * @param list<string>    $keys
      */
@@ -296,9 +287,8 @@ class TranslationHealthCheckProvider implements HealthCheckExhaustiveInterface
         }
     }
 
+    // Keys actually written in that language, same vocabulary as the expected ones
     /**
-     * The keys actually written in that language, in the same vocabulary the expected ones use.
-     *
      * @param list<string>                                             $blockKeys
      * @param array<string, array<string, array<string, string|null>>> $blockTranslations "block.<id>"/"media.<id>" => locale => field => value
      * @param array<string, array<string, string|null>>                $ownTranslations   locale => field => value

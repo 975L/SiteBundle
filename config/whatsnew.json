@@ -1,5 +1,15 @@
 [
     {
+        "date": "2026-12-30",
+        "description": [
+            {
+                "en": "Hiding a collection block, or setting the dates it is shown, now applies to the pages of its items too",
+                "fr": "Masquer un bloc Collection, ou choisir ses dates d'affichage, s'applique désormais aussi aux pages de ses éléments",
+                "es": "Ocultar un bloque de colección, o elegir sus fechas de publicación, se aplica ahora también a las páginas de sus elementos"
+            }
+        ]
+    },
+    {
         "date": "2026-12-28",
         "description": [
             {

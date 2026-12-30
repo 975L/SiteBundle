@@ -29,7 +29,7 @@ use Symfony\Component\Security\Csrf\CsrfTokenManager;
 use Symfony\Component\Security\Csrf\TokenGenerator\UriSafeTokenGenerator;
 use Symfony\Component\Security\Csrf\TokenStorage\SessionTokenStorage;
 
-// EasyAdmin's own route and url generators and Symfony's own csrf manager, none of them doubled: a stubbed generator answers any action with a url, a real one sends an action holding no #[AdminRoute] to the dashboard
+// Real EasyAdmin generators and csrf manager, since an action without #[AdminRoute] redirects to the dashboard
 final class RealAdminFlow
 {
     public readonly AdminUrlGenerator $urlGenerator;

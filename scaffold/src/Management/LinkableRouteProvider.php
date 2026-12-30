@@ -4,7 +4,7 @@ namespace App\Management;
 
 use c975L\ConfigBundle\Management\LinkableRouteProviderInterface;
 
-// Exposes this app's own authentication routes (login/logout/register/forgot password), so they can be picked as a SiteBundle Menu item (navbar/footer) - only routes with no required parameter are listed here, as the others (email verification, password reset) are only ever reached through a signed link and are not meant to be linked to directly
+// Exposes auth routes (login, logout, register, forgot password) for menus, only those without required parameters
 class LinkableRouteProvider implements LinkableRouteProviderInterface
 {
     public function getLinkableRoutes(): array

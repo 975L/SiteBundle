@@ -20,7 +20,7 @@ use c975L\UiBundle\Service\BlockFocusUrl;
 use EasyCorp\Bundle\EasyAdminBundle\Router\AdminUrlGeneratorInterface;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
-// Resolves, for UiBundle's generic Media library, where a Media is used within SiteBundle's own entities: as a Page's og-image, or attached to a Block owned by a Page. The site-wide graphic roles (favicon, logo...) are UiBundle's own, see its SiteGraphicMediaUsageProvider
+// Tells UiBundle's Media library where SiteBundle uses a Media: page og-image or page block
 class SiteMediaUsageProvider implements MediaUsageProviderInterface
 {
     public function __construct(

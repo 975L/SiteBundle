@@ -8,7 +8,7 @@
 import { Controller } from "@hotwired/stimulus";
 
 
-// Marks the menu item of the page being read. Done here rather than in MenuLink.html.twig so the menu's html can be cached once for every page: the same rule the template applied - the link's own path, or a page under it
+// Marks the current page's menu item in JS so menu html is cached once for all pages
 export default class extends Controller {
     connect() {
         const current = window.location.pathname;

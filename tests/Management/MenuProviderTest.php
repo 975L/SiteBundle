@@ -31,7 +31,7 @@ class MenuProviderTest extends TestCase
         return new MenuProvider($configService);
     }
 
-    // What a site publishes is the editor's: without the key the entry takes the admin default and goes missing from their sidebar, with the tour step that walks to it (see MenuProviderInterface::getMenus())
+    // Publishing is the editor's, so without this key the entry takes the admin default and leaves their sidebar and tour step
     public function testEveryEntryNamesTheEditorBarItsOwnScreenStates(): void
     {
         $menus = $this->createProvider()->getMenus();
@@ -41,7 +41,7 @@ class MenuProviderTest extends TestCase
         }
     }
 
-    // The dashboard section this bundle contributes must carry the 'site' translation domain, and the icon a CoreBundle rendering its sections as submenus draws it with - read through a null coalesce, the required constraint declaring no such key in its shape
+    // The dashboard section needs the 'site' translation domain and an icon for CoreBundle submenus, read through a null coalesce
     public function testGetMenuSectionReturnsLabelAndDomain(): void
     {
         $section = $this->createProvider()->getMenuSection();
@@ -91,7 +91,7 @@ class MenuProviderTest extends TestCase
         $this->assertSame('label.info_tutorial_films', $links['tutorial_films']['description']);
     }
 
-    // Every entry's 'description' reuses the exact same key as its own crud/index+crud/edit override template's explanatory text (see eg. page_crud_index.html.twig) - one text, not a separate onboarding-only string
+    // Each 'description' reuses the key of its crud/index and crud/edit explanatory text, so there is a single text
     public function testGetMenusDescriptionReusesEachScreensOwnExplanatoryText(): void
     {
         $menus = $this->createProvider()->getMenus();

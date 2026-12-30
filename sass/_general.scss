@@ -1,3 +1,9 @@
+// (c) 2026: 975L <contact@975l.com>
+// (c) 2026: Laurent Marquet <laurent.marquet@laposte.net>
+//
+// This source file is subject to the MIT license that is bundled
+// with this source code in the file LICENSE.
+
 /* GENERAL */
 *,
 *::before,
@@ -5,13 +11,13 @@
   box-sizing: border-box;
 }
 
-// No "scroll-behavior: smooth" here: it also animates the jump Turbo makes to an anchor after a visit, which reads as a flicker - smoothness is UiBundle's scrollButtons controller's own, asked for element by element
+// No "scroll-behavior: smooth", which animates Turbo's anchor jump as a flicker; scrollButtons does smoothness per element
 html {
     overflow-x: clip;
     background-color: var(--frame-background);
 }
 
-// The 100vw full-bleeds (navbar, footer, banner title, colored flats) are as wide as the viewport plus its scrollbar and stick out by half of it on each side. The root's own clip only goes to the viewport, which an anchor, a focus or a script can still shift sideways, so the body clips them too: it spans the whole page for that, --body-max-width being kept by its padding and its background by "content-box". "clip" and not "hidden", which would make it a scroll container of its own. The column keeps the footer at the bottom of the viewport on a page too short to fill it; svh over dvh so a retracting mobile URL bar doesn't make the footer jump
+// Body also clips 100vw bleeds with "clip" (no scroll container), root clip being shiftable; svh keeps the footer steady on mobile
 body {
     margin: 0;
     padding-inline: max(0px, (100% - var(--body-max-width)) / 2);
@@ -30,12 +36,12 @@ main {
     flex: 1 0 auto;
 }
 
-// The page's own title sits in <main> and not in the .container below it, so nothing ever gave it a gutter - on a phone a long title ran into both edges of the screen. 15px is .container's own padding, so the title lines up with everything printed under it
+// The title is in <main>, outside .container, so give it the same 15px gutter or it hits the screen edges
 main > h1 {
     padding-inline: 15px;
 }
 
-// Its bottom margin merged with the footer's top one before body became a flex container, where flex items no longer collapse margins - without this, every page gains the smaller of the two as extra space. Scoped to the footer directly following main: anything else slotted in between carries its own spacing, and the merge this cancels never happens there
+// Restores the margin merge lost since body became flex, only when the footer directly follows main
 main:has(+ footer) > :last-child {
     margin-bottom: 0;
 }

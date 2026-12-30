@@ -50,7 +50,7 @@ use Vich\UploaderBundle\Form\Type\VichImageType;
 
 use function Symfony\Component\Translation\t;
 
-// Generic "title/description/image/link" item, belonging to a CollectionGroup (e.g. "Projects") so this one CRUD/table can back several unrelated collections across sites - see CollectionItemSourceProvider, exposing one CollectionSourceProviderInterface source per CollectionGroup to UiBundle's "collection" block.
+// Generic title/description/image/link item in a CollectionGroup, exposed one source per group to UiBundle's "collection" block
 class CollectionItemCrudController extends AbstractCrudController
 {
     public function __construct(
@@ -138,7 +138,7 @@ class CollectionItemCrudController extends AbstractCrudController
             ->overrideTemplate('crud/index', '@c975LSite/management/collection_item_crud_index.html.twig')
             ->overrideTemplate('crud/edit', '@c975LSite/management/collection_item_crud_edit.html.twig')
             ->overrideTemplate('crud/new', '@c975LSite/management/collection_item_crud_new.html.twig')
-            // Drag-and-drop reorder (see UiBundle's ea-index-sort.js) only ever sees the rows on the current page - the index is always filtered to a single collection (see index()/createIndexQueryBuilder()), 100 is just a safety margin should one collection ever grow past that
+            // Drag reorder sees only the current page, filtered to one collection, 100 being a safety margin
             ->setPaginatorPageSize(100)
         ;
     }
@@ -176,9 +176,7 @@ class CollectionItemCrudController extends AbstractCrudController
             ->add(Crud::PAGE_INDEX, $translateAction)
             ->add(Crud::PAGE_NEW, $cancelAction)
             ->add(Crud::PAGE_EDIT, $cancelAction)
-            // The one thing EasyAdmin cannot know: this screen is scoped by a "?collectionGroup=" of its own, which
-            // its own url generator does not carry over - so "Nouveau" led to a new() with no collection to attach
-            // to, and the guard above bounced the admin back to the list of collections they had just left
+            // EasyAdmin's url generator drops "?collectionGroup=", so "Nouveau" had no collection and bounced back to the list
             ->update(Crud::PAGE_INDEX, Action::NEW, fn (Action $action) => $action->linkToUrl(
                 fn (): string => $this->scopedUrl(Action::NEW),
             ))
@@ -193,7 +191,7 @@ class CollectionItemCrudController extends AbstractCrudController
         ;
     }
 
-    // Persists a new drag-and-drop order for one collection's items (see collection_item_crud_index.html.twig and UiBundle's assets/js/ea-index-sort.js). The index is already scoped to one collection, but the submitted ids are re-checked against the submitted group here rather than trusted as-is.
+    // Persists drag order for one collection, rechecking submitted ids against the submitted group rather than trusting them
     #[AdminRoute(path: '/reorder', options: ['methods' => ['POST']])]
     public function reorder(Request $request, EntityManagerInterface $entityManager): JsonResponse
     {
@@ -238,7 +236,7 @@ class CollectionItemCrudController extends AbstractCrudController
     #[\Override]
     public function configureFields(string $pageName): iterable
     {
-        // The very same edit screen, opened on another language: what that language says of the item, and nothing else - its image, its link, its slug and its place are the same in every language (see ContentLocaleScreen)
+        // Same edit screen in another language, holding only what that language says (image, link, slug and place are shared)
         $contentLocale = Crud::PAGE_EDIT === $pageName ? $this->contentLocale() : null;
         $item = null !== $contentLocale ? $this->getContext()?->getEntity()->getInstance() : null;
         if (null !== $contentLocale && $item instanceof CollectionItem) {
@@ -283,7 +281,7 @@ class CollectionItemCrudController extends AbstractCrudController
         ];
     }
 
-    // New item - the collection it belongs to always comes from the browsed context, never from the form itself (see currentCollectionGroup()). Must happen here rather than in persistEntity(), since EasyAdmin validates the form against the entity built by createEntity() before persistEntity() ever runs.
+    // New items take their collection from context, set here since EasyAdmin validates createEntity()'s result before persisting
     #[\Override]
     public function createEntity(string $entityFqcn): CollectionItem
     {

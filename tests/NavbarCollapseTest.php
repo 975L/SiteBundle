@@ -12,7 +12,7 @@ namespace c975L\SiteBundle\Tests;
 
 use PHPUnit\Framework\TestCase;
 
-// menu-collapse.js folds a bar its links no longer fit on into the burger. Left unregistered or undeclared, it fails without a single error: the bar simply never folds, and the dropdowns never become the burger's headings
+// menu-collapse.js must be registered and declared, else the bar silently never folds into the burger
 class NavbarCollapseTest extends TestCase
 {
     private function file(string $name): string

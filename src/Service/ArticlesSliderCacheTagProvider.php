@@ -16,7 +16,7 @@ use c975L\UiBundle\Entity\Block;
 
 use function Symfony\Component\Clock\now;
 
-// articles_slider resolves another Page's own "article" blocks live at render time (see ArticlesSlider.html.twig/site_page()) - tagging its cache entry with "page_{id}" lets ArticleBlockCacheInvalidationListener invalidate it whenever that page's articles change, something BlockCacheInvalidationListener alone can't do (it only knows about the directly changed Block/Media, not blocks elsewhere referencing it)
+// Tags articles_slider with "page_{id}" so changes to that page's articles invalidate it
 class ArticlesSliderCacheTagProvider implements BlockCacheTagProviderInterface
 {
     public function __construct(

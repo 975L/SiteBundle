@@ -56,11 +56,11 @@ class Page implements HasBlocksInterface, \Stringable
     #[ORM\Column(type: Types::DATETIME_IMMUTABLE)]
     private ?\DateTimeImmutable $modification = null;
 
-    // Whether the page is meant to be referenced by search engines. True by default - opting a page out is the exception, meant for pages with no SEO value (e.g. "creer-un-compte", "mot-de-passe-oublie", created by DefaultPagesImporter). Drives both its presence in sitemap-site.xml (see SitePageSitemapProvider::getUrls()) and its "robots" meta tag (see layout.html.twig): excluding a page from the sitemap alone wouldn't prevent indexing, since the sitemap is only a crawl hint
+    // Indexable by default; drives both sitemap-site.xml presence and the "robots" meta, since sitemap exclusion alone does not prevent indexing
     #[ORM\Column(type: Types::BOOLEAN, options: ['default' => true])]
     private bool $isIndexable = true;
 
-    // Benign per-page display options, stored as one JSON payload rather than a column each - same reasoning as UiBundle's Block::$data: a new option is then a code change alone, no schema migration for every app running this bundle to replay. Read/written through the named accessors below, never as raw string keys: they hold each option's default in one place. Anything the database itself has to filter, sort or join on (slug, isPublished, isIndexable...) stays a real column
+    // Per-page display options in one JSON payload, needing no migration; use accessors, and keep filterable fields as real columns
     #[ORM\Column(type: Types::JSON, nullable: true)]
     private ?array $options = null;
 
@@ -83,25 +83,25 @@ class Page implements HasBlocksInterface, \Stringable
     #[ORM\Column(type: Types::BOOLEAN, options: ['default' => false])]
     private bool $isDeleted = false;
 
-    // Only for signed-in visitors: an anonymous one is sent to the login form (see PageController::gate()), and the page is left unreferenced while it is (see isReferenced()) - isIndexable itself is kept, so opening the page again puts it back in the sitemap with no other step. "home" too, a private site closing its root that way. A column rather than an option: what the sitemap and the smoke test leave out is filtered on it
+    // Members only: anonymous visitors go to login and the page is unreferenced, isIndexable kept; a column so sitemap queries can filter
     #[ORM\Column(type: Types::BOOLEAN, options: ['default' => false])]
     private bool $isMembersOnly = false;
 
-    // Id of the page this one is meant to take over once approved (see PageCrudController::publishAsReplacement()) - an id, not the slug, so the lookup stays correct even if that page's slug changes (e.g. archived by another draft's own publishAsReplacement()) in the meantime. Null once published as a replacement, or for any page not created that way.
+    // Id of the page this one replaces on approval, not slug, which may change; null once published or otherwise
     #[ORM\Column(nullable: true)]
     private ?int $replaces = null;
 
-    // The real slug this page held before publishAsReplacement() archived it under a technical one - lets restore() try to reclaim it. Null once restored (or reclaim failed), or for any page never archived this way.
+    // Real slug held before publishAsReplacement() archived it, letting restore() reclaim it; null otherwise
     #[ORM\Column(length: 100, nullable: true)]
     #[Assert\Length(max: 100)]
     private ?string $archivedSlug = null;
 
-    // Falls back to the site-wide default og-image (see MediaExtension::getSiteMedia) when not set. cascade: remove - this Media is exclusively owned by this Page (not shared), so deleting the Page must also delete its file, same as Block's own medias
+    // Falls back to the site default og-image; cascade remove as this Media belongs to this Page alone
     #[ORM\ManyToOne(targetEntity: Media::class, cascade: ['persist', 'remove'])]
     #[ORM\JoinColumn(nullable: true, onDelete: 'SET NULL')]
     private ?Media $ogImage = null;
 
-    // Bumped by Doctrine on every UPDATE of the row: the edit form carries the one it was opened with, so a save made from a screen left open while the page was saved elsewhere is refused instead of overwriting it (see PageCrudController::guardStaleVersion)
+    // Version bumped on every UPDATE so a stale edit form's save is refused (PageCrudController::guardStaleVersion)
     #[ORM\Version]
     #[ORM\Column(type: Types::INTEGER, options: ['default' => 1])]
     private int $version = 1;
@@ -186,7 +186,7 @@ class Page implements HasBlocksInterface, \Stringable
         return $this->version;
     }
 
-    // An unpublished page is never referenced either: whatever unpublished it (the edit form, the trash, publishAsReplacement(), a duplication, an import) and in whatever order its setters were called, isIndexable follows isPublished down. Republishing never puts it back - referencing a page again is a deliberate call, made by re-checking the field. Enforced here rather than in setIsPublished(), which the edit form calls before setIsIndexable() and would let the submitted "true" win right after. PreFlush and not PreUpdate: the changeset is computed after this runs, where a PreUpdate callback's own writes come too late to be persisted
+    // isIndexable follows isPublished down, never back up; in PreFlush, since the form's setter order or PreUpdate would miss it
     #[ORM\PreFlush]
     public function unreferenceWhenUnpublished(): void
     {
@@ -239,7 +239,7 @@ class Page implements HasBlocksInterface, \Stringable
         return $this->setOptions($options);
     }
 
-    // Whether the layout prints the page's own title as its <h1> (see layout.html.twig). True by default - hiding it is for a page opened by a block carrying its own <h1> (a "hero"/"banner_title" left on its h1 level), where printing it too would give the page two top-level headings. A page ending up with none is reported by the content-quality health check, same as one with several
+    // Whether the layout prints the title as <h1>, hidden when a block carries its own; pages with none are flagged by health check
     public function isTitleDisplayed(): bool
     {
         return (bool) $this->getOption('titleDisplayed', true);

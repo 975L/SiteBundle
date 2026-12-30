@@ -19,7 +19,7 @@ use c975L\SiteBundle\Management\W3cCssHealthCheckProvider;
 use c975L\SiteBundle\Management\W3cHtmlHealthCheckProvider;
 use PHPUnit\Framework\TestCase;
 
-// Every provider listing the site's pages enumerates its whole domain on each run, so HealthCheckRunner may drop the rows of a url the run no longer returns. Without that marker, a page moved to the bin - which PageRepository::findAllOrdered() stops returning - keeps its last verdict as the dashboard's current state for good, dated by the run that never checked it
+// Providers enumerate the whole domain so stale rows are dropped, else a binned page keeps its last verdict
 class ExhaustiveHealthCheckProvidersTest extends TestCase
 {
     public function testEveryPageProviderIsExhaustive(): void

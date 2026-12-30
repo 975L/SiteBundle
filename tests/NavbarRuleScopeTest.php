@@ -13,7 +13,7 @@ namespace c975L\SiteBundle\Tests;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
-// A footer builds its rows out of the very same "menu-item"/"menu-link"/"menu-label" blocks the navbar does, so every navbar rule left unscoped paints it too - with the navbar's own tokens, which a footer has its own pair of
+// Footer reuses navbar menu classes, so unscoped navbar rules would paint it with the wrong tokens
 class NavbarRuleScopeTest extends TestCase
 {
     // Each reads a --navbar-* token or draws the dropdown's own chrome, neither of which a footer wants

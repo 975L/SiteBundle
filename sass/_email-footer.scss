@@ -1,7 +1,12 @@
+// (c) 2026: 975L <contact@975l.com>
+// (c) 2026: Laurent Marquet <laurent.marquet@laposte.net>
+//
+// This source file is subject to the MIT license that is bundled
+// with this source code in the file LICENSE.
+
 /* EMAIL FOOTER */
 
-// Not the page's own footer (_footer.scss): that one is a full-width colored band laid out in flex, neither of which survives a mail client - and its links are painted --footer-text (white by default), i.e. invisible on the white background an email keeps (see UiBundle's emails/_base.scss).
-// Here the same Menu links read as one discreet centered row, matching the "layout_sent_by" line rendered right below them: grey, small and undecorated
+// Email menu shows as one discreet centered row, the page footer's flex band and white links not surviving mail clients
 .email-footer ul.inline {
     margin: 0.5em auto;
 }
@@ -16,7 +21,7 @@
 .email-footer a,
 .email-footer a:visited,
 .email-footer .menu-label {
-    // Stated and not read off --label-color: CssVariableResolver does evaluate the mix, but against the admin's own palette, so a site set to a dark one would send a near-white grey onto the plain white a message keeps (see UiBundle's emails/_base.scss). The #666 its emails/_typography.scss gives .text-muted, clearing 4.5:1 on that white where the token's former #808080 read 3.95:1
+    // Color stated rather than read off --label-color, which a dark admin palette would turn near-white on the white email background
     color: #666;
     font-size: 90%;
     text-decoration: none;

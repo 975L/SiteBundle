@@ -69,7 +69,7 @@ class ConfigsJsonTest extends TestCase
         }
     }
 
-    // A "choice" entry is only worth its kind if it says what it accepts, and if its own default is part of it - the select is built from that list alone (see ConfigBundle's ConfigCrudController::buildChoiceField)
+    // A "choice" entry must list its accepted values including its default, as the select is built from that list
     public function testChoiceEntriesDeclareTheValuesTheyAccept(): void
     {
         foreach ($this->loadConfigs() as $config) {
@@ -87,7 +87,7 @@ class ConfigsJsonTest extends TestCase
         }
     }
 
-    // The select the admin picks from and the list Navbar.html.twig lets through are the same list, written twice: a position offered but not whitelisted would be picked, then silently dropped by the template
+    // The admin select and Navbar.html.twig's allowlist must match, or a chosen position is silently dropped
     public function testNavbarPositionChoicesMatchTheOnesTheTemplateAccepts(): void
     {
         $template = (string) file_get_contents(__DIR__ . '/../templates/components/General/Navbar.html.twig');
@@ -119,7 +119,7 @@ class ConfigsJsonTest extends TestCase
         }
     }
 
-    // The drawer an entry is filed under either belongs to ConfigBundle - one of the shared ones an editor goes looking in (see Config::GROUPS) - or is named by this bundle, which then ships its label in the "config" domain (see ECOSYSTEM.md §15). A drawer named and not labelled shows up on the "pick a group" screen as a raw "label.group_x" string
+    // Config groups must be ConfigBundle's shared ones or labelled by this bundle, else raw keys show
     public function testGroupsAreEitherSharedOrLabelledByThisBundle(): void
     {
         $groups = array_values(array_unique(array_filter(array_map(
@@ -144,11 +144,8 @@ class ConfigsJsonTest extends TestCase
         }
     }
 
-    /**
-     * The "config" domain of this bundle, where a drawer of its own is labelled - absent for a bundle naming none.
-     *
-     * @return array<string, string>
-     */
+    // The "config" domain of this bundle, where a drawer of its own is labelled - absent for a bundle naming none.
+    /** @return array<string, string> */
     private function loadGroupLabels(string $locale): array
     {
         $path = __DIR__ . '/../translations/config.' . $locale . '.xlf';

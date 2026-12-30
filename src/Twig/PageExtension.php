@@ -27,7 +27,7 @@ class PageExtension
     ) {
     }
 
-    // The Page whose blocks a screen of the app's own shows (see components/Page/Blocks.html.twig), published or not - a content holder is meant to stay unpublished, its url answering 404. The row alone, as for a page display: render_owned_blocks() reads the blocks on a cache miss only. A trashed page is returned too, for the zone to render nothing rather than offer to create a page whose slug it still holds - restoring it brings the zone back
+    // Page whose blocks an app screen shows, published or not, trashed ones returned so no new page is offered on a held slug
     #[AsTwigFunction('site_content_page')]
     public function getContentPage(string $slug): ?Page
     {
@@ -41,7 +41,7 @@ class PageExtension
         return $this->pageEditUrlResolver->resolveNew($slug);
     }
 
-    // Resolves a Page (with its blocks/medias eager-loaded), used by blocks referencing another page (e.g. articles_slider) - a public one alone: the block's render is cached once for every visitor, so a draft, a trashed page or one kept for members shows nothing rather than its content to anyone
+    // Page referenced by another block, public only as the render is cached for every visitor
     #[AsTwigFunction('site_page')]
     public function getPage(?int $id): ?Page
     {
@@ -50,14 +50,14 @@ class PageExtension
         return null !== $page && $page->isPublished() && !$page->isDeleted() && !$page->isMembersOnly() ? $page : null;
     }
 
-    // Resolves the published Page carrying a "form" Block pointing at the given Form name (e.g. "register") - used to link a generic/bare route's own cross-references to the real Page instead, see PageRepository::findOneByFormBlockName()
+    // Published Page with a "form" Block for the Form name, linking generic routes to it
     #[AsTwigFunction('site_page_for_form_block')]
     public function getPageForFormBlock(string $formName): ?Page
     {
         return $this->pageRepository->findOneByFormBlockName($formName);
     }
 
-    // Resolves published pages matching given legal_model identifiers (e.g. 'france/cookies'), used to list related legal pages (e.g. Annexes section). None given means every model the site can carry, in DefaultPagesImporter's display order - what the installed app's "About" menu lists (see Navbar.html.twig). A page kept for members is left out for an anonymous visitor, as a menu link to it is (see MenuExtension::pageUrl()), and always when models are named: that list is a legal model's own, cached once for every visitor
+    // Published pages for legal_model ids (none means all); members pages hidden from guests, and always when models are named
     #[AsTwigFunction('site_legal_pages')]
     public function getLegalPages(?array $models = null): array
     {

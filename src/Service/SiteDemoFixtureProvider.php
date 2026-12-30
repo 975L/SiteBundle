@@ -35,7 +35,7 @@ class SiteDemoFixtureProvider implements DemoFixtureLinkerInterface, DemoFixture
     // What a rich-text block wraps its prose in, so a translation is stored exactly as the text it stands for
     private const string RICH_TEXT_WRAPPER = '<div>%s</div>';
 
-    // Written down rather than taken from the clock: a demo site is reloaded often, and a date moving with each reload would have "published three days ago" say something else in every take of the same recorded sequence
+    // Fixed date rather than the clock, so a reloaded demo says the same thing in every take
     private const string CREATION_HOME = '2026-01-08';
     private const string CREATION_SERVICES = '2026-02-04';
     private const string CREATION_FORMER_OFFER = '2026-02-12';
@@ -51,16 +51,12 @@ class SiteDemoFixtureProvider implements DemoFixtureLinkerInterface, DemoFixture
     ) {
     }
 
-    /**
-     * The pages carry their blocks through the ORM cascade (see Page::$blocks, "cascade: persist"/"remove"), so a
-     * page taken back by a reload leaves with them. The collection is the other way round: CollectionItem owns the
-     * relation and nothing cascades off the group, so each item is yielded - and so recorded - on its own.
-     */
+    // Page blocks go by ORM cascade, but collection items have no cascade from the group, so each is yielded and recorded
     public function getDemoFixtures(): iterable
     {
         $images = $this->placeholderMediaRegistry->getImages();
 
-        // "home" is what SiteBundle serves "/" from (see PageController::home): without it a demo answers 404 at its own front door. Its slug is unique, so a database already holding a home page refuses the whole load rather than half of it
+        // "home" serves "/" so a demo needs it, and its unique slug makes a database already holding one refuse the whole load
         yield $this->home($images[0] ?? null);
 
         // The page the collection is read under: a collection is browsed through a "collection" block naming it as its source, and one left out of every page would only ever be back-office material
@@ -68,9 +64,7 @@ class SiteDemoFixtureProvider implements DemoFixtureLinkerInterface, DemoFixture
 
         yield $this->history();
 
-        // One page already in the bin, which is what a bin is: a site that never binned anything shows an empty
-        // screen where the two things a bin is for - putting a page back, or removing it for good - have nothing to
-        // act on. Unpublished with it, the way trashing a page unpublishes it (see PageCrudController::trash)
+        // One binned (unpublished) page, so the bin's restore and delete actions have something to act on
         yield $this->page('ancienne-offre', 'former_offer', self::CREATION_FORMER_OFFER)
             ->setIsPublished(false)
             ->setIsDeleted(true);
@@ -83,7 +77,7 @@ class SiteDemoFixtureProvider implements DemoFixtureLinkerInterface, DemoFixture
 
         $position = 0;
 
-        // Three of 975L's own sites, each card leading to the real one and showing its screenshot when the site declares it ("site/<slug>", see PlaceholderMediaProviderInterface's "keyed_images"), a picture of the pool otherwise
+        // Three of 975L's own sites, each card linking to it with its screenshot when declared ("site/<slug>"), else a pool picture
         $projects = [
             'resistance-haute-savoie' => ['resistance', 'https://resistance-haute-savoie.fr'],
             'papa-calin' => ['papa_calin', 'https://papa-calin.com'],
@@ -434,7 +428,7 @@ class SiteDemoFixtureProvider implements DemoFixtureLinkerInterface, DemoFixture
         return $block;
     }
 
-    // The keys a "collection" carries in the back office, its source naming the group yielded below - resolved at render time by CollectionItemSourceProvider, so the order the two are recorded in does not matter
+    // Keys of a back-office "collection", its source naming the group below, resolved at render time so order does not matter
     private function collection(int $position): Block
     {
         $block = new Block()
@@ -459,7 +453,7 @@ class SiteDemoFixtureProvider implements DemoFixtureLinkerInterface, DemoFixture
         return $block;
     }
 
-    // The very same demo site said in each of the other languages it declares (see DemoFixtureTranslator), a collection item left out for lack of a "site" key. The navbar comes in this pass too, its links naming their pages by the identifier the first flush hands out ("page:ID", see MenuLinkType)
+    // The demo site in its other declared languages, navbar included in this pass since links need page ids from the first flush
     /** @return iterable<object> */
     public function getLinkedDemoFixtures(): iterable
     {
@@ -473,7 +467,7 @@ class SiteDemoFixtureProvider implements DemoFixtureLinkerInterface, DemoFixture
         }
     }
 
-    // The buttons of the pages, pointed at their targets by the identifier the first flush handed out ("page:ID", resolved at render time by PageLinkLocalizer): a raw path would lose the "/demo" prefix. Written on the blocks already recorded, the flush closing this pass carrying the change
+    // Page buttons target "page:ID" ids from the first flush, since raw paths would lose the "/demo" prefix
     private function linkButtons(): void
     {
         $pages = [];
@@ -501,7 +495,7 @@ class SiteDemoFixtureProvider implements DemoFixtureLinkerInterface, DemoFixture
         }
     }
 
-    // Each link carries a label of its own, shorter than its page's title - which is what a navbar asks for, and what the menu translation screen offers to translate. Left in the site's language: saying them in the others is the very task that guided project films
+    // Links have short labels of their own, left in the site's language since translating them is what the guided project films
     private function navbar(): Menu
     {
         $menu = new Menu()->setLocation(Menu::LOCATION_NAVBAR);

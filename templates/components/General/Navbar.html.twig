@@ -2,9 +2,9 @@
 {# The menu it draws, "navbar" unless the layout hands a variant's own (see menu_location()) #}
 {% set location = location|default('navbar') %}
 {% set logo = site_media('logo') %}
-{# The same logo drawn for a dark page, uploaded on its own site-graphic role (see UiBundle's Media::ROLE_LOGO_ON_DARK). Written beside the other one and hidden by the stylesheet rather than picked here: which of the two is read depends on the visitor's own system when theme-mode is "auto", something no template knows. A site that uploaded none writes one image, exactly as before #}
+{# Dark-page logo written beside the other and picked by CSS, as theme-mode "auto" is unknown to templates #}
 {% set logoOnDark = site_media('logo-on-dark') %}
-{# Only a site carrying both gets the pair the stylesheet switches between. One alone is painted on either ground, whichever of the two it is: a site that uploaded only the dark one is a site whose logo is meant to be read that way, not a site without a logo #}
+{# The CSS pair needs both logos; a single one, even dark only, is painted on either ground #}
 {% set hasLogoPair = logo is not null and logoOnDark is not null %}
 {% set anyLogo = logo ?? logoOnDark %}
 {% set siteName = config('site-name') %}
@@ -16,7 +16,7 @@
 {# "static" and "relative" sit identically in the flow, but only the latter is a containing block for the mobile dropdown hanging off the bar #}
 {% set navbarPosition = navbarPosition == 'static' ? 'relative' : navbarPosition %}
 
-{# A site that built its own "members" dropdown keeps it, MenuDropdown.html.twig adding the back-office link to it; any other gets the built-in one. A hidden one, or one out of its dates, counts as absent, Blocks.html.twig never drawing it #}
+{# Keeps a site's own "members" dropdown; hidden or out-of-date ones count as absent since never drawn #}
 {% set membersDropdowns = menu_blocks(location)|filter(block => block.kind == 'menu_dropdown' and block is block_shown and (block.data.visibility ?? 'all') == 'members') %}
 {% set hasMembersDropdown = membersDropdowns is not empty %}
 {# Ticked "hide in the installed app" on each of them, the app is left with no account menu at all: the built-in one takes over there, and there alone #}
@@ -33,12 +33,12 @@
                         <a href="{{ path('page_home') }}" class="menu-brand-link">
                             {% if anyLogo is not null %}
                                 <span class="menu-logo">
-{# eager, the navbar logo being above the fold on every page; intrinsic dimensions, the free-text width/height possibly holding an unusable "50%" and older rows neither, hence the fallback; and decorative once the name is printed beside it inside the same link, aria-hidden saying so outright rather than leaving an empty alt to be read as an oversight #}
+{# Eager logo with fallback dimensions, as free-text sizes may be unusable, decorative beside the printed name #}
                                     {% if logo is not null %}
                                         <img{% if hasLogoPair %} class="menu-logo__on-light"{% endif %} src="{{ asset('/' ~ logo.filename) }}{{ logo.updatedAt ? '?v=' ~ logo.updatedAt.timestamp : '' }}" alt="{{ showBrandName ? '' : siteName|default('Logo') }}"{% if showBrandName %} aria-hidden="true"{% endif %}{% if logo.intrinsicWidth and logo.intrinsicHeight %} width="{{ logo.intrinsicWidth }}" height="{{ logo.intrinsicHeight }}"{% else %} height="40"{% endif %} loading="eager" fetchpriority="high">
                                     {% endif %}
                                     {% if logoOnDark is not null %}
-{# The twin of the one above, named exactly like it: the CSS paints one of the two and takes the other out of the accessibility tree, so the name sits on both or the theme showing this one leaves the home link unnamed. Lazy and without a priority, a browser leaving a hidden lazy image alone until it is shown - standing alone it takes back the priority a pair drops #}
+{# Dark twin with the same name, since the hidden one leaves the accessibility tree; lazy and without priority #}
                                         <img{% if hasLogoPair %} class="menu-logo__on-dark"{% endif %} src="{{ asset('/' ~ logoOnDark.filename) }}{{ logoOnDark.updatedAt ? '?v=' ~ logoOnDark.updatedAt.timestamp : '' }}" alt="{{ showBrandName ? '' : siteName|default('Logo') }}"{% if showBrandName %} aria-hidden="true"{% endif %}{% if logoOnDark.intrinsicWidth and logoOnDark.intrinsicHeight %} width="{{ logoOnDark.intrinsicWidth }}" height="{{ logoOnDark.intrinsicHeight }}"{% else %} height="40"{% endif %}{{ hasLogoPair ? ' loading="lazy"' : ' loading="eager" fetchpriority="high"' }}>
                                     {% endif %}
                                 </span>
@@ -51,7 +51,7 @@
                     {% endif %}
                 </div>
 
-                {# The tagline, and anything else the site says under its own name: blocks of the "navbar-brand" menu, so it is written once and read in each of the site's languages - it was the "site-tagline" setting, which a config entry says in one language to everyone #}
+                {# Tagline written as "navbar-brand" blocks, translated per language unlike the old "site-tagline" setting #}
                 {% if menu_blocks('navbar-brand') is not empty %}
                     <div class="menu-site-tagline">
                         <twig:c975LUi:Blocks:Blocks blocks="{{ menu_blocks('navbar-brand') }}" />
@@ -59,7 +59,7 @@
                 {% endif %}
             </div>
 
-            {# The browser's own install dialog, opened by UiBundle's "pwa" controller: hidden until the browser says the site can be installed, so never shown in the installed app nor by a browser offering no such dialog (Safari) #}
+            {# Install button opening UiBundle's "pwa" dialog, hidden unless installable (never in the installed app or Safari) #}
             {% if pwa_enabled() %}
                 <button type="button" class="menu-install" data-pwa-target="install" data-action="pwa#install" title="{{ 'label.install_app'|trans({}, 'site') }}" hidden>
                     <svg class="menu-install-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
@@ -76,7 +76,7 @@
             {% if not hasMembersDropdown or membersDropdownIsWebOnly %}
                 <twig:c975LSite:General:AccountMenu :dropdown="true" :appOnly="membersDropdownIsWebOnly" />
             {% endif %}
-{# The installed app's own entries - its downloads and the site's legal pages: it sheds the footer (see UiBundle's _pwa.scss), and a store asks for its privacy policy to stay within reach. Read off the pages themselves rather than the footer's blocks, whose social links and repeated navbar entries have no place in a dropdown; drawn as "menu_link" blocks, for their translated url and title and the copyright page's live notice #}
+{# Downloads and legal pages for the installed app, which has no footer while stores require the privacy policy; drawn as "menu_link" blocks #}
             {% if pwa_enabled() %}
                 {% set legalPages = site_legal_pages() %}
                 <div class="menu-item menu-dropdown menu-app-only" data-controller="menu-dropdown">
@@ -100,7 +100,7 @@
             {% endif %}
         </div>
 
-        {# What stays on the bar whatever its width: the site search's magnifier and the language being read, then the burger once the links have folded into it. Out of the items, so a phone or a tablet reaches them without opening the menu. UiBundle writes no magnifier while the search is off, and the languages write nothing on a site or a page read in one language alone #}
+        {# Search and language stay on the bar outside the burger, writing nothing when off or single-language #}
         <div class="menu-tools">
             <twig:c975LUi:AiSearch:Trigger class="menu-ai-search" />
             <twig:c975LSite:General:Languages page="{{ page|default(null) }}" :dropdown="true" />
@@ -113,7 +113,7 @@
     </nav>
 {% else %}
     <nav class="hidden-print nav-simple">
-        {# One link around the logo and the name, as on the menu brand above, two adjacent links having had a screen reader announce that destination twice; site-navbar-show-name answers "show the name in the navbar", and this is the navbar a site with no menu blocks gets #}
+        {# One link for logo and name so screen readers hear the destination once, honoring site-navbar-show-name #}
         {% if anyLogo is not null or showBrandName %}
             <a href="{{ path('page_home') }}" class="nav-simple-brand">
 {# eager and decorative, same reasons as the menu logo above: an alt inside the same link as the name would have that link read its own name twice #}

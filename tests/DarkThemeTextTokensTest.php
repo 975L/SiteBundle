@@ -13,7 +13,7 @@ namespace c975L\SiteBundle\Tests;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
-// --primary is a deep brand blue reading at 1.43:1 on the #121212 page, under the 3:1 even large text asks for. It is left alone as a surface (buttons, flats, the footer band, where --button-color is derived from it), so the ink read against the page is lightened instead - and in both dark branches, a site fixed to dark by its admin and one following the visitor's OS being the same page to read
+// --primary reads at 1.43:1 on #121212, so ink is lightened in both dark branches, surfaces unchanged
 class DarkThemeTextTokensTest extends TestCase
 {
     // Every token painting text off the brand goes through --primary-ink (UiBundle's sass/_tokens.scss), so this file lightens that one and they all follow
@@ -30,7 +30,7 @@ class DarkThemeTextTokensTest extends TestCase
         ];
     }
 
-    // [data-theme="dark"] and the @media (prefers-color-scheme: dark) branch, i.e. the two occurrences each token below is counted in. Not scoped to :root, a scope opening a dark ambience getting the same tokens (see ThemeScopeTest)
+    // The [data-theme="dark"] and prefers-color-scheme branches, the two places each token is counted
     #[DataProvider('stylesheetProvider')]
     public function testBothDarkBranchesAreCompiled(string $file): void
     {
@@ -62,7 +62,7 @@ class DarkThemeTextTokensTest extends TestCase
         }
     }
 
-    // The other side of that rule: ink on a ground staying --primary in both modes is the one UiBundle derives from that colour (--button-color, white on a dark primary and black on a light one), never var(--white), which dark mode swaps with --black and left the footer and the mobile dropdown's labels near-black on their own hue
+    // Ink on --primary surfaces uses --button-color, never var(--white), which dark mode swaps with --black
     #[DataProvider('stylesheetProvider')]
     public function testInkOnAColoredBandIsTheDerivedButtonInk(string $file): void
     {
@@ -82,7 +82,7 @@ class DarkThemeTextTokensTest extends TestCase
         $this->assertMatchesRegularExpression('/\.menu\.menu-languages-dropdown\.menu-label\{color:inherit/', $css, sprintf('"%s" paints the language pill\'s code instead of letting it inherit the tools\' ink.', $file));
     }
 
-    // The other way to survive dark mode: a token mixed out of --text and --background follows the palette wherever it is repainted, so it is declared once and restated in neither branch - a second declaration would freeze it back to a fixed grey
+    // Tokens mixed from --text and --background are declared once, restating would freeze them grey
     #[DataProvider('stylesheetProvider')]
     public function testAMixedTokenIsDeclaredOnceAndNeverRestatedInTheDarkBranches(string $file): void
     {

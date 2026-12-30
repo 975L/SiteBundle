@@ -12,7 +12,7 @@ namespace c975L\SiteBundle\Tests;
 
 use PHPUnit\Framework\TestCase;
 
-// A navbar taken out of the flow needs the body to make room for it, which this layout says by handing "bodyClasses" over to the one it extends (see @c975LUi/layout.html.twig, which writes it before its own "bodyClass" block)
+// A navbar out of the flow needs body room, passed as "bodyClasses" to the extended layout
 class NavbarBodyClassTest extends TestCase
 {
     // The navbar's own class and the page's are written side by side, so the two never end up glued into one unknown class name

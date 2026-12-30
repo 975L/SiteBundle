@@ -7,7 +7,7 @@ use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\KernelBrowser;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 
-// Anonymous, not FunctionalTestCase: /management stays reachable during maintenance (see MaintenanceListener) and ManagementAuthenticationListener runs before it anyway - this test is exactly about the anonymous case, so it must not log in.
+// Anonymous on purpose, not FunctionalTestCase: /management stays reachable during maintenance and this tests the anonymous case
 class ManagementAccessTest extends WebTestCase
 {
     private KernelBrowser $client;

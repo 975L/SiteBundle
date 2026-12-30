@@ -19,11 +19,10 @@ use EasyCorp\Bundle\EasyAdminBundle\Config\Action;
 use EasyCorp\Bundle\EasyAdminBundle\Router\AdminUrlGeneratorInterface;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
-// What a site is missing to be lawfully online, and what it holds but doesn't serve - neither shows anywhere else
-// The legal models themselves are core-bundle's (its "Legal models" screen writes the text), but only this bundle knows whether a Page carries one and whether that Page is published, so the alert belongs here
+// Alerts for legal pages missing or unserved, here since only this bundle knows whether a published Page carries them
 class SiteAlertProvider implements AlertProviderInterface
 {
-    // The three a French site cannot go online without, privacy policy included since server logs alone process personal data. Keyed by the identifier a "legal_model" block stores, which DefaultPagesImporter seeds
+    // The three legal models a French site needs (privacy included, server logs being personal data), keyed as "legal_model" stores
     private const array LEGAL_MODELS = [
         'france/legal-notice' => 'label.legal_notice',
         'france/privacy-policy' => 'label.privacy_policy',
@@ -76,7 +75,7 @@ class SiteAlertProvider implements AlertProviderInterface
         return $alerts;
     }
 
-    // Only when the page exists and isn't served: a site with no "home" Page at all answers "/" from a route of its own, which is a supported way to run and not something to nag about (see PageController::home())
+    // Alert only when the page exists unserved; a site with no "home" Page serving "/" by its own route is valid
     private function homePageAlerts(): array
     {
         $home = $this->pageRepository->findHomePublicationStatus(self::HOME_SLUG);

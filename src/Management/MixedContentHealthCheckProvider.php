@@ -18,7 +18,7 @@ use c975L\ConfigBundle\Service\UrlStatusChecker;
 use c975L\SiteBundle\Service\MixedContentClient;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
-// Flags http:// resources (images, scripts, stylesheets...) loaded from an https:// page - browsers block or warn on these ("mixed content"). Only meaningful once the site itself is served over https, skipped entirely otherwise (see runChecks())
+// Flags http:// resources on https:// pages (mixed content), skipped unless the site is served over https
 class MixedContentHealthCheckProvider implements HealthCheckExhaustiveInterface
 {
     public function __construct(

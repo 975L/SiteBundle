@@ -13,7 +13,7 @@ namespace c975L\SiteBundle\Tests;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
-// An email's footer links read like the "layout_sent_by" line they sit next to - one centered inline row, grey, small and undecorated - not like the page's colored footer band, whose --footer-text is white on the white background an email keeps
+// E-mail footer links are grey inline like "layout_sent_by", not the white-on-colour page footer
 class EmailFooterTest extends TestCase
 {
     /**
@@ -43,7 +43,7 @@ class EmailFooterTest extends TestCase
     {
         $css = $this->stylesheet($file);
 
-        // Stated and not read off --label-color any more: the inliner resolves that mix against the admin's palette, so a dark one would send a near-white grey onto the white a message keeps - see sass/_email-footer.scss. The #666 UiBundle's emails/_typography.scss gives ".text-muted", which is what the "sent by" line below wears
+        // Fixed colour #666 rather than --label-color, as inlining a dark palette mix gives near-white grey on white
         foreach (['color:\s*#666', 'font-size:\s*90%', 'text-decoration:\s*none'] as $declaration) {
             $this->assertMatchesRegularExpression(
                 sprintf('/\.email-footer a[^{]*\{[^}]*%s[;}]/', $declaration),

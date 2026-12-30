@@ -20,7 +20,7 @@ use Doctrine\Bundle\DoctrineBundle\Attribute\AsDoctrineListener;
 use Doctrine\ORM\Events;
 use Symfony\Contracts\Cache\TagAwareCacheInterface;
 
-// Drops the languages PageTranslator::translatedLocales() keeps cached when a page title is translated, emptied or removed - and when a page itself is removed, its translations going with it by a DQL delete no event reports (see PageTranslationPurgeListener). The legal models' renders go with them: their "Annexes" list names the legal pages by title, status and audience (see PageExtension::getLegalPages()), UiBundle tagging them with LegalModelCacheTagProvider::CACHE_TAG alone
+// Drops translatedLocales() caches on title changes and page removal (DQL purge emits no event), with legal model renders listing pages
 #[AsDoctrineListener(event: Events::postPersist)]
 #[AsDoctrineListener(event: Events::postUpdate)]
 #[AsDoctrineListener(event: Events::preRemove)]

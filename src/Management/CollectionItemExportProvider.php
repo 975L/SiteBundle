@@ -16,7 +16,7 @@ use c975L\SiteBundle\Entity\CollectionItem;
 use c975L\SiteBundle\Repository\CollectionItemRepository;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 
-// Serializes CollectionItems (title/description/url/position + the real file bundled in the archive, if any) into the shape ContentExporter/CollectionItemImportProvider expect - for the "export sync all" dashboard shortcut (see ConfigBundle's SyncAllExporter). The "user" who uploaded an item is deliberately left out: App\Entity\User ids never match between dev and prod
+// Serializes CollectionItems with their files for "export sync all", leaving out the user whose ids differ between dev and prod
 class CollectionItemExportProvider implements ExportProviderInterface
 {
     public function __construct(
@@ -48,7 +48,7 @@ class CollectionItemExportProvider implements ExportProviderInterface
         return ['items' => $items, 'files' => $files];
     }
 
-    // Registers the item's physical file for the zip archive (&$files: archive-relative path => disk path) when it has one - same convention as FontExportProvider::exportFontData(). Unlike Font/Gallery, a missing/absent file isn't fatal here: CollectionItem's image is optional, so the item itself is still exported without a 'file' entry
+    // Registers the item's file for the zip, not fatal when missing as the image is optional
     private function exportItemData(CollectionItem $collectionItem, array &$files): array
     {
         $data = [

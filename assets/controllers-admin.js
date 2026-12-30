@@ -1,9 +1,17 @@
+/*
+ * (c) 2026: 975L <contact@975l.com>
+ * (c) 2026: Laurent Marquet <laurent.marquet@laposte.net>
+ *
+ * This source file is subject to the MIT license that is bundled
+ * with this source code in the file LICENSE.
+ */
+
 import { startStimulusApp } from '@symfony/stimulus-bundle';
 import SitemapFieldsController from './js/sitemap-fields.js';
 import PublicationSwitchController from './js/publication-switch.js';
 import TutorialController from './js/tutorial.js';
 
-// Back-office controllers, used only in EasyAdmin (front-end ones live in controllers.js), loaded as its own <script type="module"> tag (see importmap.php) and joining the one Stimulus application of the page shared with the other bundles - "title-confirm" and "eaIndexSort" are registered by UiBundle, whose own admin barrel is loaded on every back-office page
+// Back-office controllers in their own module script joining the shared Stimulus app; UiBundle registers the others
 globalThis.c975lStimulusApp ??= startStimulusApp();
 const app = globalThis.c975lStimulusApp;
 app.register('sitemap-fields', SitemapFieldsController);

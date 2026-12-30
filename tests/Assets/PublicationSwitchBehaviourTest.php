@@ -12,8 +12,7 @@ namespace c975L\SiteBundle\Tests\Assets;
 
 use PHPUnit\Framework\Attributes\Group;
 
-// assets/js/publication-switch.js run over the pair of switches an index row shows side by side
-// It reaches out of the cell it is mounted on into its sibling, found through the "data-column" EasyAdmin writes on each of them - two things a file says but cannot demonstrate. What a stale switch costs is the interesting part: left showing "checked" over a row the database holds as false, the next click sends "false" for something already false, unchecking what it displays rather than what it holds
+// publication-switch.js reaches its sibling cell by "data-column", else a stale checked switch sends "false" for something false
 #[Group('browser')]
 class PublicationSwitchBehaviourTest extends JsCase
 {

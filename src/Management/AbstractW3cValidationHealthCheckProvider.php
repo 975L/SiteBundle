@@ -18,7 +18,7 @@ use c975L\SiteBundle\Service\W3cValidatorClient;
 use Symfony\Contracts\HttpClient\ResponseInterface;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
-// Shared by W3cHtmlHealthCheckProvider/W3cCssHealthCheckProvider - HTML and CSS validation used to be a single "w3c" row/kind combining both, hard to scan at a glance (eg. "51 CSS warnings" buried in one long summary alongside HTML's own counts); each is now its own kind/row, this holds everything but which W3cValidatorClient method to call and which translations to use
+// Shared by the HTML and CSS W3C providers, holding everything but which W3cValidatorClient method and translations to use
 abstract class AbstractW3cValidationHealthCheckProvider implements HealthCheckExhaustiveInterface
 {
     // How many validations run at once: every page fired together had the W3C answer "429 Too Many Requests" to most of them, a site's whole report turning orange for nothing its pages did
@@ -36,7 +36,7 @@ abstract class AbstractW3cValidationHealthCheckProvider implements HealthCheckEx
 
     abstract protected function request(string $url): ResponseInterface;
 
-    // ['errors' => string[], 'warnings' => string[], 'benignErrors'? => string[], 'benignWarnings'? => string[]] - see W3cValidatorClient::readCss() for what lands in the two optional keys, which checkPage() reads to split the actionable counts from the totals
+    // ['errors' => string[], 'warnings' => string[], 'benignErrors'? => string[], 'benignWarnings'? => string[]], see W3cValidatorClient::readCss()
     abstract protected function read(ResponseInterface $response): array;
 
     abstract protected function summaryTranslationId(): string;
@@ -45,7 +45,7 @@ abstract class AbstractW3cValidationHealthCheckProvider implements HealthCheckEx
 
     public function runChecks(): array
     {
-        // Every validator request is fired before any response is read, letting the HttpClient transport run them concurrently instead of paying each page's up-to-60s timeout serially (see W3cValidatorClient::requestHtml()/requestCss() + readHtml()/readCss()). Rows are keyed by the page's own position (not appended as each branch resolves) and ksort()ed back at the end, so a not-found page in the middle of the list doesn't shuffle every row after it to the bottom
+        // Fires all validator requests before reading to run them concurrently; rows keyed by page position and ksort()ed to keep order
         $results = [];
         $toValidate = [];
         // One validation per page and per language it was written in: read in another language a page is other html, so it earns a row of its own (see PageHealthCheckTargets)
@@ -114,7 +114,7 @@ abstract class AbstractW3cValidationHealthCheckProvider implements HealthCheckEx
             return HealthCheckErrorRow::build($this->translator, 'site', $url, $label, $this->callFailedTranslationId(), $e->getMessage(), $editUrl);
         }
 
-        // Only the actionable ones drive the status, on both counts: what the validator itself cannot judge (see W3cValidatorClient::isBenignCssError() and BENIGN_CSS_WARNING_PATTERNS) is nothing anyone can act on, and would otherwise pin this row to red or orange for good
+        // Only actionable results drive the status, as what the validator cannot judge would pin the row red or orange for good
         $errorCount = \count($result['errors']);
         $benignErrorCount = \count($result['benignErrors'] ?? []);
         $actionableCount = \count($result['warnings']);
@@ -130,7 +130,7 @@ abstract class AbstractW3cValidationHealthCheckProvider implements HealthCheckEx
         ];
     }
 
-    // Both totals stay exactly the ones the W3C report itself shows (actionable + benign) - a dashboard disagreeing with the report it links to reads as broken, whichever of the two is right. Only the breakdowns are appended, and only where there is something to break down (never for HTML, which has no benign class)
+    // Totals match the W3C report exactly, with breakdowns appended only where there is something to break down
     private function summary(int $errorCount, int $benignErrorCount, int $actionableCount, int $benignCount): string
     {
         $summary = $this->translator->trans($this->summaryTranslationId(), [

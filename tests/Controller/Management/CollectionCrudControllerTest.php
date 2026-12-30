@@ -189,7 +189,7 @@ class CollectionCrudControllerTest extends TestCase
         $this->assertSame(CollectionItemCrudController::class, $parameters->get('collection_item_controller'));
     }
 
-    // The panel is capped like CollectionItemCrudController's own index, so a large collection does not hydrate whole on every display - the total exposed alongside is what tells the template to link out to that index
+    // Panel capped like the index, exposing the total so the template links to it
     public function testConfigureResponseParametersCapsTheItemsItLists(): void
     {
         $collectionGroup = $this->withId(new CollectionGroup()->setName('Projects'), 5);

@@ -17,18 +17,18 @@ use c975L\SiteBundle\Entity\Page;
 use c975L\SiteBundle\Service\PagePublicUrlResolver;
 use Twig\Attribute\AsTwigFunction;
 
-// Backs the Page CRUD edit screen's "Health check" tab (see PageHealthCheckPanelType/its form theme block) - a Twig function rather than a controller-computed variable, since EasyAdmin's edit form context doesn't otherwise expose custom per-field data
+// Backs the page's "Health check" tab, a Twig function since EasyAdmin's edit context exposes no custom data
 class PageHealthCheckExtension
 {
     public function __construct(
         private readonly PagePublicUrlResolver $pagePublicUrlResolver,
         private readonly HealthCheckResultRepository $healthCheckResultRepository,
-        // ConfigBundle's own aggregator (merges every registered HealthCheckAdviceProviderInterface, not just this bundle's PageHealthCheckAdviceBuilder) - so this tab and the dashboard "Health check" page always read the same advice, see HealthCheckController::index()
+        // ConfigBundle's advice aggregator, so tab and dashboard read the same advice
         private readonly HealthCheckAdviceBuilder $healthCheckAdviceBuilder,
     ) {
     }
 
-    // ['results' => HealthCheckResult[], 'advice' => string[]] - empty results (and no advice) when "site-url" isn't configured yet, same as every HealthCheckProviderInterface implementation. $locale is the language screen the panel is rendered on: the rows are stored by url, and that language is read at one of its own (see PageHealthCheckTargets)
+    // ['results' => HealthCheckResult[], 'advice' => string[]], empty without "site-url"; $locale is the panel's language
     #[AsTwigFunction('page_health_check')]
     public function getPanel(Page $page, ?string $locale = null): array
     {
@@ -37,7 +37,7 @@ class PageHealthCheckExtension
             return ['results' => [], 'advice' => []];
         }
 
-        // "security-headers" and "observatory" are site-wide (checked once for the whole site, always stored under the homepage's own url - see SecurityHeadersHealthCheckProvider) and already shown in ConfigBundle's dashboard "Site" section; they would only ever surface here when editing the homepage itself, so they're dropped to avoid showing the same result twice
+        // Drops site-wide "security-headers" and "observatory", already on the dashboard and only showing on the homepage
         $results = array_values(array_filter(
             $this->healthCheckResultRepository->findLatestByUrl($url),
             static fn (HealthCheckResult $result) => !\in_array($result->getKind(), ['security-headers', 'observatory'], true),

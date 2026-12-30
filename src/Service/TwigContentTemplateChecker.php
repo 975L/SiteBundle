@@ -13,24 +13,10 @@ namespace c975L\SiteBundle\Service;
 use Psr\Log\LoggerInterface;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 
-/**
- * Says whether a "twig_content" block may include the template path it carries.
- *
- * That path is typed into the back office, and the block includes it as-is: without this, anyone who can edit a
- * page's blocks has the site render any template Twig can reach, its own and every installed bundle's, out of the
- * context it was written for. Twig's loader already refuses to leave the directories it knows, so this is not
- * about reading arbitrary files - it is about who decides what a page renders.
- *
- * The rule is that a template a site wrote for itself is fair game, and nothing else is.
- */
+// Allows a "twig_content" block to include only the templates the site wrote itself, as an editor types the path in the back office
 class TwigContentTemplateChecker
 {
-    /**
-     * The one namespaced path allowed, the example BlockFixtureProvider writes.
-     *
-     * A demonstration block has to point somewhere, and the bundle's own example is the only template shipped for
-     * that purpose - excluding it would have the bundle break its own fixture.
-     */
+    // The one namespaced template path allowed, the bundle's own BlockFixtureProvider example
     private const string ALLOWED_NAMESPACE_PREFIX = '@c975LSite/examples/';
 
     public function __construct(
@@ -40,7 +26,7 @@ class TwigContentTemplateChecker
     ) {
     }
 
-    // Answers on the path as written, never on the one it resolves to: a symlinked templates/ directory would make a resolved path land outside, which a containment check would take for the traversal it is meant to stop
+    // Checks the path as written, since a symlinked templates/ would resolve outside and be refused
     public function isAllowed(?string $templatePath): bool
     {
         $templatePath = trim((string) $templatePath);

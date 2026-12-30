@@ -42,8 +42,7 @@ class MenuProvider implements MenuProviderInterface
                 'narration' => 'narration.pages',
                 'translation_domain' => 'site',
                 'icon' => 'fas fa-file',
-                // Same key as page_crud_index.html.twig/page_crud_edit.html.twig's own explanatory text - one text, reused, not a separate onboarding-only string (see MenuProviderInterface::getMenus())
-                // The bar PageCrudController sets on its own index - what a site publishes is the editor's, and this is the screen they live in
+                // Reuses the page index explanatory text, plus the bar PageCrudController sets on its index, the editor's
                 'role' => $this->configService->get('site-role-editor'),
                 'description' => 'label.info_page',
             ],

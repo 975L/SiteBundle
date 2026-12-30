@@ -19,7 +19,7 @@ use c975L\UiBundle\Entity\Block;
 use c975L\UiBundle\Service\BlockFocusUrl;
 use EasyCorp\Bundle\EasyAdminBundle\Router\AdminUrlGeneratorInterface;
 
-// Resolves, for UiBundle's front-end "Edit this block" hover button, the EasyAdmin edit URL of the footer Menu owning a given Block - what SiteBlockEditUrlProvider does for the blocks a Page owns, and which left a footer's own items with no button at all
+// Gives UiBundle's edit button the URL of the footer Menu owning a Block, which otherwise had no button
 class MenuBlockEditUrlProvider implements BlockEditUrlProviderInterface
 {
     public function __construct(
@@ -38,7 +38,7 @@ class MenuBlockEditUrlProvider implements BlockEditUrlProviderInterface
 
         $urls = [];
         foreach ($this->menuRepository->findByBlockIds($blockIds) as $menu) {
-            // The navbar renders the very same blocks (see Navbar.html.twig) and is deliberately left out: it is hovered on every single visit just to navigate, and a floating button popping over each of its links would be in the way rather than of help. The footer, a variant's included (see MenuLocations), is the menu an editor actually reaches for
+            // Navbar left out on purpose, as a floating button on each link hovered to navigate would be in the way
             if (Menu::LOCATION_FOOTER !== MenuLocations::base((string) $menu->getLocation())) {
                 continue;
             }

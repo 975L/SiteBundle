@@ -17,7 +17,7 @@ use c975L\UiBundle\Contract\BrowsableSocialContentSourceInterface;
 use c975L\UiBundle\Model\SocialContent;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 
-// Hands SocialBundle's publication the site's pages, oldest first, or the latest first for a post's page to be changed - a site without SocialBundle simply never asks. What went out where is SocialBundle's to record
+// Gives SocialBundle's publication the pages, oldest or latest first; SocialBundle records what went out
 class PageSocialContentSource implements BrowsableSocialContentSourceInterface
 {
     public function __construct(
@@ -85,7 +85,7 @@ class PageSocialContentSource implements BrowsableSocialContentSourceInterface
         return $page instanceof Page && $page->isPublished() && !$page->isDeleted() && $this->isPostable($page) ? $this->toContent($page) : null;
     }
 
-    // What a search engine is told to list, minus the legal notices - the same rule PageRepository::findSocialCandidates() applies in SQL: a page with nothing to say to a reader (an account form, the terms of sale) has nothing to say to a follower either
+    // Excludes legal notices from social and search listings, as in findSocialCandidates()
     private function isPostable(Page $page): bool
     {
         if (!$page->isReferenced()) {

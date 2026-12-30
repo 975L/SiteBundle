@@ -219,11 +219,8 @@ class SiteAlertProviderTest extends TestCase
         return $page;
     }
 
-    /**
-     * The three scalars findHomePublicationStatus() selects, rather than a hydrated Page.
-     *
-     * @return array{id: int, isPublished: bool, isDeleted: bool}
-     */
+    // The three scalars findHomePublicationStatus() selects, rather than a hydrated Page.
+    /** @return array{id: int, isPublished: bool, isDeleted: bool} */
     private function createHomeStatus(bool $isPublished, bool $isDeleted = false, int $id = 1): array
     {
         return ['id' => $id, 'isPublished' => $isPublished, 'isDeleted' => $isDeleted];

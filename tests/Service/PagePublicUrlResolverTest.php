@@ -73,7 +73,7 @@ class PagePublicUrlResolverTest extends TestCase
         ], $resolver->resolveAlternates($this->createPage('contact')));
     }
 
-    // The heart of it: a language the site declares is not a language the page exists in. Declaring the whole list is what had "/en/" serve the French page under lang="en", which a search engine reads as duplicated content
+    // A declared language is not a written one, else "/en/" served the French page under lang="en"
     public function testAPageNobodyTranslatedDeclaresNoGroupEvenOnABilingualSite(): void
     {
         $resolver = $this->createResolver('https://exemple.com', ['fr', 'en'], 'fr', ['fr']);

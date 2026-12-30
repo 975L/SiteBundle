@@ -56,7 +56,7 @@ class SiteGuidedProjectProviderTest extends TestCase
         return new SiteGuidedProjectProvider($this->createAdminUrlGenerator($controllers), $this->createConfigService());
     }
 
-    // The sequence follows the task a site lives through (Collections, Pages, then Menus), not the sidebar - and the ones sharing the pages follow the order a page lives: created, made findable, checked, then reworked
+    // Sequence follows site lifecycle (Collections, Pages, Menus), page projects following a page's life
     public function testGetGuidedProjectsReturnsFifteenProjectsContinuingConfigBundlesOrderSequence(): void
     {
         $projects = $this->createProvider()->getGuidedProjects();
@@ -80,7 +80,7 @@ class SiteGuidedProjectProviderTest extends TestCase
         $this->assertSame(['#Page_slug', '#Page_isIndexable', '#Page_changeFrequency', '#Page_ogImage', '#Page_summarySocialNetwork'], $fields);
     }
 
-    // Orders are merged across every bundle contributing projects, and two equal ones leave their sequence to the order the providers happen to be registered in - this bundle's own block is the 2000 GuidedProjectProviderInterface reserves it
+    // Orders are merged across bundles and ties depend on provider registration, so this bundle keeps its reserved 2000 block
     public function testEveryOrderStaysWithinThisBundlesReservedRange(): void
     {
         $orders = array_column($this->createProvider()->getGuidedProjects(), 'order', 'slug');
@@ -250,11 +250,8 @@ class SiteGuidedProjectProviderTest extends TestCase
         $this->assertStringContainsString('id="form-batch-checkbox-all"', $template);
     }
 
-    /**
-     * The CRUD controller each entity's form ids come from - "CollectionGroup" rows are edited by CollectionCrudController, so the id prefix alone doesn't give the file away.
-     *
-     * @var array<string, string>
-     */
+    // The CRUD controller each entity's form ids come from - "CollectionGroup" rows are edited by CollectionCrudController, so the id prefix alone doesn't give the file away.
+    /** @var array<string, string> */
     private const array FIELD_CONTROLLERS = [
         'Page' => 'PageCrudController',
         'Menu' => 'MenuCrudController',
@@ -279,7 +276,7 @@ class SiteGuidedProjectProviderTest extends TestCase
         }
     }
 
-    // TomSelect wraps the select of an association asking for autocomplete() - whose id then gains the "_autocomplete" suffix - and nothing else: a ChoiceField a step points at asks for renderAsNativeWidget(), EasyAdmin otherwise wrapping a collapsed one in TomSelect too (see "#Page_changeFrequency" and "#Menu_style"). A step naming the wrapper beside one outlines nothing
+    // TomSelect wraps only autocomplete() selects (id gains "_autocomplete"); other steps need renderAsNativeWidget() or highlight nothing
     public function testNoHighlightExpectsAWrapperEasyAdminDoesNotDraw(): void
     {
         foreach ($this->fieldHighlights() as [$project, $index, $entity, $property, $highlight]) {
@@ -308,11 +305,8 @@ class SiteGuidedProjectProviderTest extends TestCase
         $this->assertNotEmpty($choices, 'No step points at a ChoiceField any more, so the TomSelect rule above asserts nothing');
     }
 
-    /**
-     * Every step pointing at a form field, as [project slug, step index, entity, property, selector] - the TomSelect suffix left on the selector and stripped off the property.
-     *
-     * @return list<array{0: string, 1: int, 2: string, 3: string, 4: string}>
-     */
+    // Every step pointing at a form field, as [project slug, step index, entity, property, selector] - the TomSelect suffix left on the selector and stripped off the property.
+    /** @return list<array{0: string, 1: int, 2: string, 3: string, 4: string}> */
     private function fieldHighlights(): array
     {
         $highlights = [];
@@ -339,7 +333,7 @@ class SiteGuidedProjectProviderTest extends TestCase
         $this->assertStringContainsString('[data-page-qrcode]', $this->highlightsOf('site-page-health'));
     }
 
-    // A language screen's blocks are a collection EasyAdmin renders with no id and without the writing screen's sort group - the row's marker is the only thing the step can point at, and it lives in the controller
+    // Language screen blocks render with no id nor sort group, so only the controller's row marker can be targeted
     public function testTheTranslationBlocksStepPointsAtTheMarkerTheControllerSets(): void
     {
         $this->assertStringContainsString("'data-page-translation-blocks'", $this->controllerSource('PageCrudController'), 'The marker is set nowhere in PageCrudController, so the blocks row of a language screen no longer carries it');
@@ -387,14 +381,14 @@ class SiteGuidedProjectProviderTest extends TestCase
         $this->assertStringContainsString('[data-content-locales]', $this->highlightsOf('site-collection-translation'));
     }
 
-    // The coloured fieldset holding what a language cannot change is a class the controller sets on a form panel, and a class is all the step has to point at - rename it on one side alone and the step highlights nothing, in silence
+    // The language-independent fieldset is a controller class on a panel, so renaming it on one side silently highlights nothing
     public function testTheCommonFieldsStepPointsAtTheClassTheControllerSets(): void
     {
         $this->assertStringContainsString("'fieldset-all-languages'", $this->controllerSource('PageCrudController'), 'The class is set nowhere in PageCrudController, so the panel no longer carries it');
         $this->assertStringContainsString('.fieldset-all-languages', $this->highlightsOf('site-page-translation'));
     }
 
-    // A collection field is pointed at through the row marker its controller sets, never through an id: EasyAdmin's collection_row merges its markers into row_attr and renders form_row, which writes no id at all - a "#Page_blocks" step would highlight nothing, silently
+    // Collection fields are targeted by row marker, since collection_row writes no id and "#Page_blocks" would match nothing
     public function testTheBlockCollectionStepsPointAtTheMarkerTheControllersSet(): void
     {
         foreach (['PageCrudController', 'MenuCrudController'] as $controller) {
@@ -485,11 +479,8 @@ class SiteGuidedProjectProviderTest extends TestCase
         $this->fail(sprintf('No project named "%s"', $slug));
     }
 
-    /**
-     * Every property a controller's configureFields() names, mapped onto the field class declaring it.
-     *
-     * @return array<string, string>
-     */
+    // Every property a controller's configureFields() names, mapped onto the field class declaring it.
+    /** @return array<string, string> */
     private function declaredFields(string $controller): array
     {
         if ('' === $controller) {
@@ -543,11 +534,8 @@ class SiteGuidedProjectProviderTest extends TestCase
         }
     }
 
-    /**
-     * EasyAdmin's own actions, this bundle's custom ones - built by Action::new() or by CoreBundle's ContentLocaleScreen::action() - and the groups stating a class of their own.
-     *
-     * @return string[]
-     */
+    // EasyAdmin's own actions, this bundle's custom ones - built by Action::new() or by CoreBundle's ContentLocaleScreen::action() - and the groups stating a class of their own.
+    /** @return string[] */
     private function renderedActionNames(): array
     {
         $names = [];

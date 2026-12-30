@@ -26,7 +26,7 @@ class SiteJsonLdExtension
     #[AsTwigFunction('site_json_ld', isSafe: ['html'])]
     public function jsonLd(?string $logoUrl = null, ?string $description = null): string
     {
-        // The route attribute rather than getLocale(), which PageController switches back to the writing language for the duration of the render - the graph's "inLanguage" has to name the language its description is read in
+        // Uses the route attribute, since PageController resets getLocale() during render and "inLanguage" must match the description
         $locale = $this->requestStack->getCurrentRequest()?->attributes->get('_locale');
 
         return $this->snippetBuilder->buildJson($logoUrl, $description, \is_string($locale) ? $locale : null);

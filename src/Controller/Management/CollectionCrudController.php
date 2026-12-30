@@ -31,7 +31,7 @@ use Symfony\Contracts\Translation\TranslatorInterface;
 
 use function Symfony\Component\Translation\t;
 
-// Named, slugified grouping of CollectionItems - creating one here (rather than free-typing a "group" string on the item, as before) makes it a real, browsable entry point: its "Items" action leads into CollectionItemCrudController scoped to it (see ?collectionGroup=<id>). Its slug is what CollectionItemSourceProvider exposes to UiBundle's "Collection" block as a pickable source.
+// Named, slugified group of CollectionItems, giving a real entry point, its slug exposed by CollectionItemSourceProvider to the "Collection" block
 class CollectionCrudController extends AbstractCrudController
 {
     // Same ceiling as CollectionItemCrudController's own paginated index, which the panel links to when a collection holds more
@@ -105,7 +105,7 @@ class CollectionCrudController extends AbstractCrudController
         EasyAdminActionHelper::iconOnlyDefaults($actions, $this->translator);
 
         return $actions
-            // EasyAdmin only puts it on PAGE_EDIT by default - here it keeps a freshly created collection on its own edit screen, where the "Items" action leads into that collection rather than the first row of the list
+            // EasyAdmin shows it only on PAGE_EDIT by default; here new collections stay on their edit screen so "Items" leads into them
             ->add(Crud::PAGE_NEW, Action::SAVE_AND_CONTINUE)
             ->add(Crud::PAGE_INDEX, $itemsAction)
             ->add(Crud::PAGE_EDIT, $itemsAction)
@@ -125,7 +125,7 @@ class CollectionCrudController extends AbstractCrudController
         ;
     }
 
-    // The collection's own items, listed above the form (see collection_crud_edit.html.twig) so they are visible from the collection itself and no longer reachable from the collections list alone - editing, reordering and deleting stay in CollectionItemCrudController, the one screen built for them
+    // Items listed above the form so they are visible from the collection, editing and reordering staying in CollectionItemCrudController
     #[\Override]
     public function configureResponseParameters(KeyValueStore $responseParameters): KeyValueStore
     {

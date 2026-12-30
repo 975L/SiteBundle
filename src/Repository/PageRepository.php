@@ -47,7 +47,7 @@ class PageRepository extends ServiceEntityRepository
         ;
     }
 
-    // The published pages a social post could announce, oldest first: referenced, not a legal notice, not already held by a post - without their blocks and medias, only the oldest few being turned into a post
+    // Referenced published pages a social post can announce, oldest first, excluding legal notices and already posted
     /**
      * @param list<string> $excludedIds
      *
@@ -117,7 +117,7 @@ class PageRepository extends ServiceEntityRepository
         return $pages;
     }
 
-    // Every page out of the trash with its blocks and their slots, whatever their depth, read in one query per level for all the pages together - what the link targets walk for their anchors (see LinkTargetChoices)
+    // All non-trashed pages with blocks and slots, one query per level, for LinkTargetChoices anchors
     /** @return list<Page> */
     public function findAllWithBlocks(): array
     {
@@ -153,7 +153,7 @@ class PageRepository extends ServiceEntityRepository
         ;
     }
 
-    // Find one page by slug regardless of status (for display: handles redirects and 410) - the row alone: its blocks are rendered through one cache entry (see page.html.twig), and only a miss reads them, with their medias and slots, through BlockRepository::preloadTree()
+    // Finds a page by slug whatever its status, row only; blocks are read on cache miss via preloadTree()
     public function findOneBySlugForDisplay(string $slug): ?Page
     {
         return $this->createQueryBuilder('p')
@@ -177,7 +177,7 @@ class PageRepository extends ServiceEntityRepository
         ;
     }
 
-    // The nested blocks of the page's containers, read level by level rather than left lazy - a page built of flex_columns or cards would otherwise cost a query per container and per slot, and one more per leaf, on every render (see BlockRepository::preloadSlots)
+    // Reads nested container blocks level by level to avoid a query per container, slot and leaf
     private function withSlots(?Page $page): ?Page
     {
         if (null !== $page) {
@@ -194,13 +194,13 @@ class PageRepository extends ServiceEntityRepository
         $this->blockRepository->preloadSlots(array_merge([], ...array_map(static fn (Page $page): array => array_values($page->getBlocks()->toArray()), $pages)));
     }
 
-    // Find the first published page carrying a "form" Block pointing at the given Form name (e.g. "register"/"reset_password_request", picked by name in the admin same as "contact") - used to link a generic/bare route's own cross-references (login form's "forgot password"/"create account") to the real, translated-slug Page instead
+    // First published page with a "form" Block for the Form name, linking generic routes to the real slugged Page
     public function findOneByFormBlockName(string $formName): ?Page
     {
         return $this->findOneByBlockData('form', 'name', $formName);
     }
 
-    // Find the first published page carrying a "collection" Block drawing the given source (e.g. "site.collection.tutorials") - what a route knowing only an item links it with, the page being the site's own choice
+    // First published page with a "collection" Block for a source, to link a route that only knows an item
     public function findOneByCollectionSource(string $source): ?Page
     {
         return $this->findOneByBlockData('collection', 'source', $source);
@@ -315,7 +315,7 @@ class PageRepository extends ServiceEntityRepository
         return $result;
     }
 
-    // The pages owning a block that matches $condition, every one of their blocks read in the same query: the match goes through EXISTS, never a filtered fetch-join that would leave a page in memory holding the matched blocks alone, and the unfiltered join spares the callers walking each page's blocks one query per page
+    // Pages owning matching blocks, all blocks in one query via EXISTS, avoiding partial collections or N+1
     private function withBlockMatching(string $condition): QueryBuilder
     {
         return $this->createQueryBuilder('p')

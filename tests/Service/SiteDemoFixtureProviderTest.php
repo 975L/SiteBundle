@@ -408,7 +408,7 @@ class SiteDemoFixtureProviderTest extends TestCase
         return $repository;
     }
 
-    // The second pass says the whole demo in the other languages the site declares, and says a rich text exactly as the block stores it - the same words outside their box would read as another text to whatever compares the two
+    // The second pass translates the demo, rich text exactly as the block stores it so comparisons match
     public function testTheSecondPassWritesEveryLanguageAndKeepsTheRichTextInItsBox(): void
     {
         $translator = $this->createStub(TranslatorInterface::class);

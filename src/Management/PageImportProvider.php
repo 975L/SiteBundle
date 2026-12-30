@@ -18,7 +18,7 @@ use c975L\SiteBundle\Service\PageTranslator;
 use c975L\UiBundle\Management\BlockDataImporter;
 use Doctrine\ORM\EntityManagerInterface;
 
-// Imports a "site_page" content export (see PageCrudController::exportSelection/ContentExporter) - unlike DefaultPagesImporter::import() (which only ever creates the fixed default pages and skips ones that already exist), this always overwrites: the whole point is pushing a page built in dev on top of whatever exists in prod under the same slug. Matches by slug, never by id (which won't match between environments) - Block has no natural key of its own, so its entire collection is replaced rather than diffed
+// Imports "site_page" exports by slug, always overwriting and replacing the whole Block collection
 class PageImportProvider implements ImportProviderInterface
 {
     public const KIND = 'site_page';
@@ -82,7 +82,7 @@ class PageImportProvider implements ImportProviderInterface
         $this->fillStatus($page, $item);
     }
 
-    // Who may read the page and whether it is referenced, each with the default an export predating it falls back on. A page found in the trash under that slug comes out of it: the import writes it over, and it would otherwise stay counted "updated" while answering 410
+    // Read access and indexing with defaults for old exports; a trashed page under the slug is restored, else it would answer 410
     private function fillStatus(Page $page, array $item): void
     {
         $page

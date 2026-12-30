@@ -18,7 +18,7 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 
-// The two addresses the tutorial films need beside the page showing them, which is an ordinary page holding a "collection" block on the tutorials source: one a back office links a film with, one a visitor's old report link still reaches
+// Two addresses tutorial films need beside their page: one for back office links, one for old report links
 class TutorialController extends AbstractController
 {
     public function __construct(
@@ -27,7 +27,7 @@ class TutorialController extends AbstractController
     ) {
     }
 
-    // FILM - what ConfigBundle's guided projects link their film with, knowing its slug and nothing of the page holding it (see TutorialFilmLocatorInterface). A project with no film lands on the tutorials page rather than on a 404: the link is written before the film is shot
+    // FILM link used by guided projects via slug (TutorialFilmLocatorInterface); a missing film lands on the tutorials page, not 404
     #[Route(
         path: '/tutorials/film/{slug}',
         name: 'site_tutorial_film',
@@ -42,7 +42,7 @@ class TutorialController extends AbstractController
         return $this->redirect($path);
     }
 
-    // REPORT - the address a film's step used to be reported at, from before the reports had a form of their own: sent on to that form, which answers 404 wherever the site keeps reports closed. Step 0 stands for the whole film
+    // REPORT: old film step report address, forwarded to the report form (404 where reports are closed), step 0 meaning whole film
     #[Route(
         path: '/tutorials/{slug}/report/{step}',
         name: 'site_tutorial_report',

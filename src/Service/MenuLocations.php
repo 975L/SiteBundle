@@ -16,7 +16,7 @@ use c975L\SiteBundle\Management\MenuVariantProviderInterface;
 use Symfony\Component\DependencyInjection\Attribute\AutowireIterator;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
-// The menu locations of the site: the bundle's own, then a navbar and a footer for each variant an app declares (see MenuVariantProviderInterface), "navbar.members" holding the navbar of the "members" variant
+// Menu locations: own, plus navbar and footer per app variant, e.g. "navbar.members"
 class MenuLocations
 {
     // Between a location and its variant: allowed in a cache key, where ":" and "@" are not, and apart from the "-" of "navbar-brand"

@@ -29,7 +29,7 @@ use Mcp\Server\Exception\ToolCallException;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\String\Slugger\SluggerInterface;
 
-// The rest of the site's screens: a page's indexing, display and share image written by an editor, publishing it, opening it to members only and the recycle bin an administrator's; the menus of each location and their style, the collections and their items' order for an editor, deleting one an administrator's
+// Admin vs editor screens: page indexing and trash, menus per location, collections and ordering
 class SiteAdminTools
 {
     // How often a page changes, as the sitemap names it

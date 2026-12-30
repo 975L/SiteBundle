@@ -13,9 +13,8 @@ namespace c975L\SiteBundle\Service;
 use c975L\SiteBundle\Entity\Page;
 use c975L\SiteBundle\Repository\PageRepository;
 
+// Reads the pages and what they display
 /**
- * Services related to PageServiceInterface.
- *
  * @author Laurent Marquet <laurent.marquet@laposte.net>
  * @copyright 2026 975L <contact@975l.com>
  */

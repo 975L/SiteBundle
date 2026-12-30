@@ -24,7 +24,7 @@ use Symfony\Component\Console\Style\SymfonyStyle;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\DependencyInjection\Attribute\AutowireIterator;
 
-// Checks every published page, one slice of the titled sitemap-provider urls and home css/js asset answers 200, exiting non-zero on the first failure so a deployment pipeline fails; deliberately not a health check
+// Smoke test of published pages, a slice of sitemap urls and home assets, exiting non-zero on first failure to fail deployments
 /**
  * @author Laurent Marquet <laurent.marquet@laposte.net>
  * @copyright 2026 975L <contact@975l.com>
@@ -35,10 +35,10 @@ use Symfony\Component\DependencyInjection\Attribute\AutowireIterator;
 )]
 class SmokeTestCommand extends Command
 {
-    // Sitemap urls checked per run. Every one of them, every hour, had a site declaring each of its records (1800 urls on resistance-haute-savoie.fr) fire thousands of requests an hour from the host's own address, until the hosting's front proxy answered 429 to every site sharing it
+    // Sitemap urls checked per run, as checking all hourly made the hosting proxy answer 429 to every site sharing it
     private const int SITEMAP_SLICE_SIZE = 100;
 
-    // What the hosting's front proxy answers the host's own address once the sites sharing it fired too many requests in a row (a deployment's smoke test right before the hourly one), refused before Apache: nothing about this site, and the application's own limiter lets this run through anyway (see SmokeTestClient::USER_AGENT)
+    // The proxy's refusal to the host's own address after too many requests, before Apache, so it says nothing about this site
     private const int THROTTLED = 429;
 
     // Seconds after which a var/maintenance flag is left over by a deployment killed before its trap ran, a whole site answering 503 then being reported rather than skipped
@@ -75,7 +75,7 @@ class SmokeTestCommand extends Command
             return Command::FAILURE;
         }
 
-        // A site left in maintenance answers 503 + the maintenance page (inline css only) on every public url, so every check below would fail on a deployment that actually went fine - the site being in maintenance is a deliberate state, not a broken deployment. So is the var/maintenance flag a running deployment drops
+        // Sites in maintenance (503, or var/maintenance flag during deployment) are skipped, being a deliberate state
         if (true === $this->configService->get('site-maintenance') || $this->isBeingDeployed()) {
             $io->warning('Le site est en mode maintenance, smoke test ignoré (les pages publiques répondent 503 par construction).');
 
@@ -105,7 +105,7 @@ class SmokeTestCommand extends Command
 
         $statuses = $this->smokeTestClient->check($pageUrls);
 
-        // Assets are read from the home page only: it already references the whole shared front-end (the app entrypoint plus every bundle's preloaded controllers and the compiled stylesheet), which is what a deployment can break - a page-specific asset adds pages x assets requests for very little more coverage
+        // Assets are read from the home page only, which already references the shared front-end a deployment can break
         if (!$input->getOption('pages-only')) {
             $assets = $this->smokeTestClient->findAssets($siteUrl, $siteUrl);
             if (!$assets) {
@@ -113,7 +113,7 @@ class SmokeTestCommand extends Command
                     return Command::SUCCESS;
                 }
 
-                // The pages are listed first: a home page without a single asset is almost always a home page that isn't rendering at all (500, redirect elsewhere), and their status codes say so - "aucun asset trouvé" alone sends someone looking at asset-map:compile while the site is down for another reason
+                // Pages listed first, as a home page without assets usually isn't rendering at all and status codes explain why
                 $this->listFailures($io, $statuses);
                 $io->error('Aucun asset css/js trouvé dans le HTML de la page d\'accueil.');
 
@@ -126,7 +126,7 @@ class SmokeTestCommand extends Command
         return $this->report($io, $output, $statuses);
     }
 
-    // The titled urls the sitemap providers declare, which are the app's own routes (/tutoriels) no Page row stands for: untitled ones are left out, a gallery declaring every photo would turn a smoke test into a crawl. Only one slice of SITEMAP_SLICE_SIZE is returned, picked by the hour since the epoch so that every slice comes round in turn - a site with 1800 urls has each of them checked once in 18 hours, a small one has them all checked every run
+    // Titled sitemap urls only (not every gallery photo), one SITEMAP_SLICE_SIZE slice per hour so all come round in turn
     private function sitemapSlice(InputInterface $input, SymfonyStyle $io, array $pageUrls): array
     {
         $sitemapUrls = [];
@@ -180,7 +180,7 @@ class SmokeTestCommand extends Command
         return Command::FAILURE;
     }
 
-    // A deployment started mid-run (the hourly run caught by WebDeploiement.sh's flag, its worker stopped only once this message is handled) turns every remaining url into an Apache 503: that's the deployment, not a broken site
+    // A deployment starting mid-run turns remaining urls into Apache 503s, which is not a broken site
     private function deploymentStarted(SymfonyStyle $io): bool
     {
         if (!$this->isBeingDeployed()) {

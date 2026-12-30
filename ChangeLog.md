@@ -1,5 +1,14 @@
 # Changelog
 
+## v8.51.4
+
+Page titles escaped and item pages of a hidden collection closed
+
+- Back office: page title escaped on the edit screen and in the "publish in place of" list (30/12/2026)
+- Item pages of a collection block hidden or out of its dates no longer served, a preview excepted (30/12/2026)
+- License header on every source file (30/12/2026)
+- Comments: shortened, one line each, in English (30/12/2026)
+
 ## v8.51.3
 
 Guided translation of a page speaking of videos too

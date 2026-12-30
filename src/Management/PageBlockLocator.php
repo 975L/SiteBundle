@@ -16,7 +16,7 @@ use c975L\UiBundle\Entity\Block;
 use c975L\UiBundle\Service\BlockFocusUrl;
 use EasyCorp\Bundle\EasyAdminBundle\Router\AdminUrlGeneratorInterface;
 
-// Traces something in a page's rendered HTML back to the Block that produced it, best-effort: rendered markup carries no block id for an anonymous visitor, so a miss returns null and the caller falls back to the page url
+// Traces rendered HTML back to its Block, best-effort: anonymous markup has no block id, so null falls back to the page url
 class PageBlockLocator
 {
     // Below this, a needle is too generic to substring-match on and is only ever used as an exact match
@@ -30,7 +30,7 @@ class PageBlockLocator
     ) {
     }
 
-    // Returns ['label' => (string) $block, 'editUrl' => ...] for the block holding the image at $src, or null when no block claims it (a theme/template image, a logo, an image coming from somewhere other than this page's blocks). The language screen to open when the offence was read in one, null for the language the site is written in
+    // Returns label and editUrl of the block holding the image at $src, or null; language is null for the writing one
     public function locateImage(Page $page, string $src, ?string $contentLocale = null): ?array
     {
         $needle = $this->basename($src);
@@ -45,7 +45,7 @@ class PageBlockLocator
                 }
             }
 
-            // A media of this page's blocks is the common case, but an image can also be written straight into a block's own data (a rich-text body, an imported html snippet) - same length floor as locateLink(), a "cv.png" is too generic to claim a block on a substring alone
+            // Also matches images written into block data, with a length floor so a generic "cv.png" does not claim a block
             if (\strlen($needle) >= self::MIN_LOOSE_NEEDLE_LENGTH && str_contains($this->haystack($block), $needle)) {
                 return $this->describe($page, $block, $contentLocale);
             }
@@ -54,7 +54,7 @@ class PageBlockLocator
         return null;
     }
 
-    // Returns ['label' => (string) $block, 'editUrl' => ...] for the block holding a link to $href, or null (a link coming from the menu, the footer, a template - none of them this page's blocks). Same language rule as locateImage()
+    // Returns label and editUrl of the block linking to $href, or null for menu, footer or template links
     public function locateLink(Page $page, string $href, ?string $contentLocale = null): ?array
     {
         $path = (string) (parse_url($href, \PHP_URL_PATH) ?: $href);
@@ -90,7 +90,7 @@ class PageBlockLocator
         }
     }
 
-    // The rendered src is rarely the stored filename verbatim - it carries a directory, a cache-busting query string, and for a resized/thumbnail variant a suffix appended to the name. Comparing the src's basename against the stored name, then against its extensionless stem as a prefix, covers all three
+    // Compares the src's basename with the stored name, then its stem as a prefix, as the src carries a directory, a query and a size suffix
     private function matchesFilename(string $needle, ?string $filename): bool
     {
         if (null === $filename || '' === $filename) {
@@ -106,13 +106,13 @@ class PageBlockLocator
             return false;
         }
 
-        // A variant appends its suffix to the stored name ("photo-1_thumb.webp", "photo-1-300x200.webp"), so what follows the stem is always a separator - without that check, the stored "photo-1" would also claim a rendered "photo-11.webp", pointing at the wrong block
+        // Requires a separator after the stem, else "photo-1" would also claim "photo-11.webp" variants
         $rest = substr($needle, \strlen($stem));
 
         return '' === $rest || 1 !== preg_match('/^[a-z0-9]/i', $rest);
     }
 
-    // Everything the block holds as text, as one searchable string - JSON_UNESCAPED_SLASHES so an url in the data reads as "/pages/contact/" rather than "\/pages\/contact\/". Encoded once per block: a page is scanned again for every one of its images and broken links
+    // Block text as one searchable string with unescaped slashes, encoded once per block since pages are rescanned often
     private function haystack(Block $block): string
     {
         return $this->haystacks[spl_object_id($block)] ??= (string) json_encode($block->getData(), \JSON_UNESCAPED_SLASHES | \JSON_UNESCAPED_UNICODE);

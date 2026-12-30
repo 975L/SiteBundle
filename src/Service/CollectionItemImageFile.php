@@ -14,7 +14,7 @@ use c975L\ConfigBundle\Management\ArchivePath;
 use c975L\UiBundle\Validator\AllowedUploadExtension;
 use Vich\UploaderBundle\FileAbstraction\ReplacingFile;
 
-// The image a collection item is imported with, named by a manifest or a JSON file nobody vetted (see CollectionItemImportProvider, CollectionItemImportCommand): a path leaving its folder, or a file whose extension is not an upload's, is ignored, and the source is never removed by Vich
+// Image path from an unvetted manifest: ignored if it leaves its folder or has a non-upload extension, source never removed
 final class CollectionItemImageFile
 {
     // The file $relative names under $dir, ready for Vich, or null for anything else - SVG left out, an item's image being shown as a picture and an SVG running its scripts when opened directly

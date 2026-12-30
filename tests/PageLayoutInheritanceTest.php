@@ -14,7 +14,7 @@ use PHPUnit\Framework\TestCase;
 use Twig\Environment;
 use Twig\Loader\ArrayLoader;
 
-// A database page renders through the site's own layout, so the blocks a site adds around it apply to its pages too. The order of the list is the whole behaviour: the app's file first, the bundle's as a fallback for an app that hasn't run the scaffold
+// Database pages use the site's layout: app file first, bundle fallback for apps without the scaffold
 class PageLayoutInheritanceTest extends TestCase
 {
     // The list as pages/page.html.twig writes it, read out of the template that ships rather than restated here
@@ -112,11 +112,8 @@ class PageLayoutInheritanceTest extends TestCase
         );
     }
 
-    /**
-     * Renders the page's extends list against stand-in layouts, the real ones pulling in the whole application.
-     *
-     * @param array<string, string> $layouts
-     */
+    // Renders the page's extends list against stand-in layouts, the real ones pulling in the whole application.
+    /** @param array<string, string> $layouts */
     private function renderThroughExtendsList(array $layouts): string
     {
         $list = implode(', ', array_map(static fn (string $name): string => sprintf("'%s'", $name), $this->extendsList()));

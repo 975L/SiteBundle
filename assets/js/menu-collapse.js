@@ -7,7 +7,7 @@
  */
 import { Controller } from "@hotwired/stimulus";
 
-// Folds the navbar into its burger whenever its links no longer fit on one line, whatever the screen: the breakpoint in _menu.scss only knows the width, not how many entries a site put in its bar, and a tablet used to get them over two or three lines. Read again whenever the bar or the room left to its links changes width, and once the fonts are in, a wider face taking more room
+// Folds the navbar into the burger when links overflow one line, rechecked on resize and once fonts load
 export default class extends Controller {
     static targets = ["items"];
 
@@ -47,7 +47,7 @@ export default class extends Controller {
         this.observer.disconnect();
     }
 
-    // Laid out unfolded and measured on a forced layout, so connecting never paints the unfolded bar - only a first paint made before the controller connects may, and a resize may keep the former state for one frame. Folded as soon as an entry starts below the first one, and always below the breakpoint, where the links sit in the burger anyway: menu-dropdown.js reads that one class
+    // Measured unfolded on forced layout; folds when an entry wraps or below the breakpoint, one class read by menu-dropdown.js
     check() {
         const wasCollapsed = this.element.classList.contains("menu--collapsed");
         this.element.classList.remove("menu--collapsed");

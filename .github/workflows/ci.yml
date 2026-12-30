@@ -26,7 +26,7 @@ jobs:
         steps:
             - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-            # pcov measures the coverage, which the development machine does not have; the quality tools are installed here rather than in require-dev, so as not to weigh the bundle down with 17 transitive packages. PHPStan aside: its deprecation rules can only come through Composer, and they bring it along
+            # Tools are installed in CI rather than require-dev to avoid 17 transitive packages, except PHPStan
             - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
               with:
                   php-version: '8.4'
@@ -50,8 +50,7 @@ jobs:
             - name: Dépendances
               run: composer update --no-interaction --no-progress
 
-            # The steps below call composer.json's scripts rather than the commands themselves: the list of checks lives in one place, replayed identically by `composer qa` and bin/ci.sh locally. They stay separate so the interface shows which one failed
-            # First, being the cheapest check and the one bearing on the dependencies the previous step has just resolved
+            # Steps call composer scripts so checks match `composer qa` and bin/ci.sh, kept separate to show failures
             - name: Avis de sécurité des dépendances
               run: composer audit-deps
 
@@ -67,7 +66,7 @@ jobs:
             - name: Analyse statique du scaffold
               run: composer stan-scaffold
 
-            # The scaffold is copied as is into the applications, where Rector runs over src/ on a Symfony migration: whatever is left to modernise here is rewritten there, and the rewritten file no longer matches the hash ScaffoldInstaller recorded - the site is then told forever it customized a file it never touched
+            # The scaffold is checked too: a file Rector rewrote in a site would no longer match its recorded hash and pass for customized
             - name: Modernisation
               run: composer rector
 

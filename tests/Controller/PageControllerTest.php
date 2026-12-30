@@ -3,6 +3,9 @@
 /*
  * (c) 2026: 975L <contact@975l.com>
  * (c) 2026: Laurent Marquet <laurent.marquet@laposte.net>
+ *
+ * This source file is subject to the MIT license that is bundled
+ * with this source code in the file LICENSE.
  */
 
 namespace c975L\SiteBundle\Tests\Controller;
@@ -58,7 +61,7 @@ class PageControllerTest extends TestCase
         return $service;
     }
 
-    // Wires a minimal container providing only the services AbstractController touches in this class: 'twig' (render), 'router' (redirectToRoute/generateUrl) and 'security.authorization_checker' (preview) - the same Environment stub is also passed as the constructor's own $twig (used by resolveCollectionDetail()), matching real DI where both resolve to the same "twig" service
+    // Minimal container with twig, router and authorization checker, sharing one Environment stub as in real DI
     private function createController(
         PageServiceInterface $pageService,
         ConfigServiceInterface $configService,
@@ -385,11 +388,21 @@ class PageControllerTest extends TestCase
         $this->detailController(new Page()->setIsDeleted(true))->preview('catalog/item-1', new Request());
     }
 
+    // A collection taken off its page takes its item pages with it, an editor's preview still drawing them
+    public function testAHiddenCollectionServesNoItemPageButInAPreview(): void
+    {
+        $controller = $this->detailController(new Page()->setIsPublished(true), new Block()->setHidden(true));
+        $this->assertSame(200, $controller->preview('catalog/item-1', new Request())->getStatusCode());
+
+        $this->expectException(NotFoundHttpException::class);
+        $controller->display('catalog/item-1', new Request());
+    }
+
     // A published page whose collection block renders its items through the given detail page
-    private function detailController(Page $detailPage): PageController
+    private function detailController(Page $detailPage, Block $block = new Block()): PageController
     {
         $parent = new Page()->setTitle('Catalog')->setSlug('catalog')->setIsPublished(true);
-        $parent->addBlock(new Block()->setKind('collection')->setData(['source' => 'app.collection.demo', 'detailPage' => 'catalog-detail']));
+        $parent->addBlock($block->setKind('collection')->setData(['source' => 'app.collection.demo', 'detailPage' => 'catalog-detail']));
 
         $collectionSourceRegistry = $this->createStub(CollectionSourceRegistry::class);
         $collectionSourceRegistry->method('detail')->willReturn(['title' => 'Item One']);
@@ -427,7 +440,7 @@ class PageControllerTest extends TestCase
         $this->assertSame('@c975LSite/pages/page.html.twig:About', $response->getContent());
     }
 
-    // No exact Page for "catalog/item-1", but "catalog" exists with a "collection" block (source + detailPage) - the item slug resolves against the source's own "detail" callable, then the SEPARATE detail Page's own blocks render normally, with no dedicated Page/Block per item
+    // No Page for "catalog/item-1": the slug resolves via the collection source and a separate detail Page renders
     public function testDisplayResolvesCollectionDetailFromASeparateDetailPage(): void
     {
         $parent = new Page()->setTitle('Catalog')->setSlug('catalog')->setIsPublished(true);
@@ -477,7 +490,7 @@ class PageControllerTest extends TestCase
         $this->assertSame('@c975LSite/pages/_blocks.html.twig:1', $capturedPageParameters['detailHtml']);
     }
 
-    // A block writes its internal links in the language being read, then caches the html under that language (see PageLinkLocalizer). Rendering the detail before the language is settled cached the writing language's links under the reading language's key, and the redirect that follows served that very entry, for good
+    // Rendering the detail before the language is settled cached wrong-language links and served them forever
     public function testAnItemDetailAskedInAnotherLanguageIsRedirectedBeforeAnythingIsRendered(): void
     {
         $parent = new Page()->setTitle('Catalog')->setSlug('catalog')->setIsPublished(true);
@@ -524,7 +537,7 @@ class PageControllerTest extends TestCase
         $this->assertSame([], $rendered, 'The detail was rendered before the language was settled, caching the writing language\'s links under the reading language\'s key');
     }
 
-    // A page can carry more than one "collection" block, each with its own source/detailPage - only the one whose source actually resolves the item slug must win, not just the last one on the page (the matching block is deliberately NOT last here, so a "last one wins" regression would 404)
+    // Only the block whose source resolves the slug wins, not the last one (deliberately not last here)
     public function testDisplayResolvesTheCollectionBlockWhoseSourceMatchesWhenThePageHasSeveral(): void
     {
         $parent = new Page()->setTitle('Catalog')->setSlug('catalog')->setIsPublished(true);
@@ -857,7 +870,7 @@ class PageControllerTest extends TestCase
         $this->assertSame('@c975LSite/pages/_blocks.html.twig:0', $capturedPageParameters['detailHtml']);
     }
 
-    // Regression guard on the removed theme preset catalog: ?preset is an ordinary, unknown query param now, neither read by the controller nor handed to the template - a site has one theme of its own (assets/styles/themes/theme.css), there is nothing left to preview against
+    // Regression guard: ?preset is now an ignored query param, as sites have one theme
     public function testPreviewPassesNoThemePresetToTheTemplate(): void
     {
         $page = new Page()->setTitle('Draft')->setSlug('draft')->setIsPublished(false);
@@ -888,7 +901,7 @@ class PageControllerTest extends TestCase
         $this->assertArrayNotHasKey('previewPreset', $capturedParameters);
     }
 
-    // The bare urls are what the sitemap and the hreflang groups declare as the writing language's versions: a visitor asking for a language the site was translated into is sent to that language's url rather than served another language here
+    // Bare urls are the writing language's; a translated visitor's language redirects to its url
     public function testAVisitorAskingForATranslatedLanguageIsSentToItsOwnUrl(): void
     {
         $controller = $this->createController(
@@ -926,7 +939,7 @@ class PageControllerTest extends TestCase
         $this->assertSame(200, $controller->home($request)->getStatusCode());
     }
 
-    // The localised routes exist for every language the site declares, and answer only for the pages that language was written in: nothing ever linked to the others, neither the head nor the sitemap declaring them
+    // Localised routes answer only for pages written in that language
     public function testALocalisedUrlIsNotFoundOnAPageThatLanguageWasNeverWrittenIn(): void
     {
         $controller = $this->createController(
@@ -1013,7 +1026,7 @@ class PageControllerTest extends TestCase
         $this->assertSame([], $response->getVary());
     }
 
-    // The browser announces a regional variant, the site declares the language: LocaleListener reads "en-GB" as "en" through getPreferredLanguage(), and the controller has to read it the same way or the visitor is served the writing language on a site translated for them
+    // LocaleListener reads "en-GB" as "en" via getPreferredLanguage(), so the controller must too
     public function testARegionalVariantIsRecognisedAsItsLanguage(): void
     {
         $controller = $this->createController(
@@ -1032,7 +1045,7 @@ class PageControllerTest extends TestCase
         $this->assertSame('/page_home_localized', $response->getTargetUrl());
     }
 
-    // The first click on the language menu, by a visitor arriving without a session cookie: the language is read from the query the menu links to, or that click would be served the writing language and only the one after it would move them
+    // Without a session cookie the menu's query language is read, or the first click serves the writing language
     public function testAPickedLanguageMovesTheVisitorOnThatVeryRequest(): void
     {
         $controller = $this->createController(
@@ -1113,7 +1126,7 @@ class PageControllerTest extends TestCase
         $this->assertSame(['Accept-Language'], $controller->home($request)->getVary());
     }
 
-    // A collection item is served by its parent Page and nothing translates the item itself - CollectionItem carries no Translation rows. The controller hands over no group at all, the template declaring none for a detail view
+    // Collection items are not translated (no Translation rows), so the controller passes no group
     public function testACollectionDetailViewDeclaresNoLanguages(): void
     {
         $parent = new Page()->setTitle('Catalog')->setSlug('catalog')->setIsPublished(true);

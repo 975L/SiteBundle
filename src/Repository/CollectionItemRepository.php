@@ -25,7 +25,7 @@ class CollectionItemRepository extends ServiceEntityRepository
         parent::__construct($registry, CollectionItem::class);
     }
 
-    // @return CollectionItem[] Rows naming a file, for the check that then looks for each one on disk (see CollectionFilesHealthCheckProvider). An empty string counts as naming none, an item being free to stand on its title and its url alone
+    // @return CollectionItem[] rows naming a file, checked on disk; an empty string counts as none
     public function findWithFilename(): array
     {
         return $this->createQueryBuilder('i')

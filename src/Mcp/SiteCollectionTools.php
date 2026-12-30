@@ -20,7 +20,7 @@ use Doctrine\ORM\EntityManagerInterface;
 use Mcp\Server\Exception\ToolCallException;
 use Symfony\Component\Validator\Validator\ValidatorInterface;
 
-// The collections on the site's MCP endpoint, as on their screens (see CollectionCrudController, CollectionItemCrudController): listed, read with their items in order, an item added and its texts written in the language the site is written in - images, order, collections themselves and deletions left to the back office
+// Collections on MCP: list, read, add items in the writing language, leaving images, order and deletions to back office
 class SiteCollectionTools
 {
     // Items a collection is read with at most, the page size of its back-office screen

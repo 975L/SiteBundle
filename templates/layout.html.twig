@@ -1,8 +1,8 @@
-{# The site foundation's page shell. UiBundle's layout is the single source for the <head> and the page skeleton; this one adds only what having Pages, menus and a navbar brings, so nothing is written twice and no tag can drift between the two #}
-{# The sets below run before the parent (Twig compiles a child's body ahead of the parent's yield) and translate this bundle's entities into the plain variables the parent reads - it knows nothing of Page, Menu or Navbar #}
+{# Page shell extending UiBundle's layout, adding only Pages, menus and navbar so no tag drifts #}
+{# Sets run before the parent, turning this bundle's entities into the plain variables the parent reads #}
 {% extends '@c975LUi/layout.html.twig' %}
 
-{# The Page's own share image opens the parent's cascade, ahead of the url's row, the site's default og-image and the logo. Resolved here rather than by the template rendering the Page, which would otherwise have to know the whole cascade. Read through page_og_image(), so a language given a picture of its own shares that one #}
+{# Page share image, per language via page_og_image(), comes first in the cascade before url, default and logo #}
 {% if (ogImage is not defined or ogImage == null) and page is defined and page.ogImage is not null %}
     {% set ogImageMedia = page_og_image(page) %}
 {% endif %}
@@ -12,12 +12,12 @@
     {% set headingDisplayed = page.isTitleDisplayed %}
 {% endif %}
 
-{# A navbar taken out of the flow needs the body to make room for it, on every page of the site. Appended rather than assigned: a child layout's own set runs before this one, so assigning would silently drop whatever an app declared #}
+{# Body room for an out-of-flow navbar, appended since a child's set runs first and assigning would drop it #}
 {% if config('site-navbar-position') == 'fixed' %}
     {% set bodyClasses = bodyClasses|default('') ~ 'navbar-fixed ' %}
 {% endif %}
 
-{# Whether the visitor is signed in, for the menu links shown to one half only (see MenuLink.html.twig and _menu.scss): on the body rather than in the menu, whose html is cached and shared by everyone, and rather than on <html>, which Turbo keeps across a navigation where it swaps the body. Appended, same as above #}
+{# Signed-in class on <body>, not in the shared cached menu nor on <html> which Turbo keeps; appended #}
 {% set bodyClasses = bodyClasses|default('') ~ (app.user ? 'is-member ' : 'is-guest ') %}
 
 {# Whoever may enter the back office, for the link a members' dropdown carries (see MenuDropdown.html.twig): the same cached html, the same body class answer #}
@@ -31,8 +31,8 @@
 {% block header %}
     <header>
         {% block navigation %}
-{# "navbarPage" rather than "page": a template declares it only where its url is the one the language menu can rewrite, so a screen showing something else under a Page's url - a collection item, a preview - leaves it unset and the component renders nothing #}
-{# "menuVariant", set by a template of the app, draws the navbar and footer of that part of the site (see MenuVariantProviderInterface), the site's own wherever it is unset or the variant's menu is empty #}
+{# "navbarPage" set only when the language menu can rewrite the url, so previews and items render none #}
+{# "menuVariant" selects the navbar and footer (see MenuVariantProviderInterface), the site's own when unset or empty #}
             <twig:c975LSite:General:Navbar page="{{ navbarPage|default(null) }}" :location="menu_location('navbar', menuVariant|default(null))" />
         {% endblock %}
     </header>

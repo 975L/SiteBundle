@@ -13,7 +13,7 @@ namespace c975L\SiteBundle\Service;
 use c975L\SiteBundle\Entity\CollectionItem;
 use c975L\UiBundle\Service\ContentTranslator;
 
-// What a collection item says in another language: its title and its description, laid over the card a "collection" block prints and over the detail page it opens (see CollectionItemSourceProvider). Its image, its link, its slug and its place are the same in every language. A site declaring a single language never reads any of this
+// Item title and description translated, image, link, slug and order being shared across languages
 class CollectionItemTranslator
 {
     // The vocabulary this bundle's rows are named with, the way PageTranslator names a page

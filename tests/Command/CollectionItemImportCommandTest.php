@@ -207,7 +207,7 @@ class CollectionItemImportCommandTest extends TestCase
         $this->assertSame($collectionGroups[0], $items[0]->getCollectionGroup());
     }
 
-    // Resolving by normalized slug rather than exact name means re-running with different casing/whitespace (e.g. "Projects" then "projects ") still hits the same collection instead of creating a duplicate one with a colliding slug
+    // Normalized slug matching means re-runs with other casing hit the same collection, not a duplicate
     public function testExecuteMatchesAnExistingCollectionRegardlessOfNameCasingOrWhitespace(): void
     {
         $this->writeJson([['title' => 'Projet Alpha']]);
@@ -237,7 +237,7 @@ class CollectionItemImportCommandTest extends TestCase
         $this->assertSame($projects, $items[0]->getCollectionGroup());
     }
 
-    // --dry-run never creates the collection either - findByCollectionGroup()/countByCollectionGroup() would fail to bind an id-less entity, so they must be skipped entirely, not just the persist/flush calls
+    // --dry-run creates no collection and must skip queries binding an id-less entity
     public function testDryRunNeverCreatesTheMissingCollectionEither(): void
     {
         $this->writeJson([['title' => 'Projet Alpha']]);
@@ -255,7 +255,7 @@ class CollectionItemImportCommandTest extends TestCase
         $this->assertStringContainsString('1 items would be created. 0 skipped.', $tester->getDisplay());
     }
 
-    // Two different titles that normalize to the same slug within one run must still end up unique - neither is flushed yet, so a DB-only collision check (findByCollectionGroup, snapshotted before the loop) alone wouldn't catch this
+    // Titles normalizing to one slug within a run must stay unique before anything is flushed
     public function testExecuteDeduplicatesSlugsWithinTheSameRun(): void
     {
         $this->writeJson([

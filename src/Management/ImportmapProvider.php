@@ -12,7 +12,7 @@ namespace c975L\SiteBundle\Management;
 
 use c975L\ConfigBundle\Management\ImportmapProviderInterface;
 
-// Same import names as ScriptProvider (BundleScriptAdminProviderInterface/BundleScriptProviderInterface) - that one tells the dashboard/front layout which scripts to load, this one tells c975l:config:check-importmap what importmap.php entry each one needs
+// Same import names as ScriptProvider, telling c975l:config:check-importmap the importmap.php entries needed
 class ImportmapProvider implements ImportmapProviderInterface
 {
     public function getAdminImportmapEntries(): array

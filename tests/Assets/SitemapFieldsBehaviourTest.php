@@ -12,8 +12,7 @@ namespace c975L\SiteBundle\Tests\Assets;
 
 use PHPUnit\Framework\Attributes\Group;
 
-// assets/js/sitemap-fields.js run over the form EasyAdmin renders, rather than read line by line
-// The one thing this controller must never do is the obvious way of writing it: a disabled control is not submitted, so locking the sitemap fields with "disabled" would wipe them on every save of a non-indexable page - renaming a title on the seeded "creer-un-compte" would silently drop its frequency and its priority. Nothing in the file proves the fields still leave with the form; a FormData built off it does
+// Runs sitemap-fields.js on EasyAdmin's form, since "disabled" would drop fields on save, which only a built FormData proves
 #[Group('browser')]
 class SitemapFieldsBehaviourTest extends JsCase
 {

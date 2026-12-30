@@ -15,7 +15,7 @@ use c975L\SiteBundle\Repository\CollectionItemRepository;
 use c975L\UiBundle\Service\UniqueSlug;
 use Symfony\Component\String\Slugger\SluggerInterface;
 
-// The slug of a collection item, normalized and kept unique within its own collection - shared by CollectionItemCrudController and the agent's tools (see SiteCollectionTools), unlike Page::$slug which is unique site-wide
+// Normalized item slug, unique within its collection, shared by CRUD and agent tools
 class CollectionItemSlugs
 {
     public function __construct(

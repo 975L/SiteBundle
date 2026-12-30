@@ -23,7 +23,7 @@ use Doctrine\ORM\EntityManagerInterface;
 use Mcp\Server\Exception\ToolCallException;
 use Psr\Clock\ClockInterface;
 
-// The site's pages on the site's MCP endpoint, for an account that edits them on the back office: listed, read with the texts of their blocks, a draft added and its title and description written with the slugs and redirects the back office writes (see PageSlugs), publishing left to a human - the collections' tools joined from SiteCollectionTools
+// Pages on MCP: list, read, add drafts with slugs and redirects, publishing left to a human
 class SiteMcpProvider implements McpToolProviderInterface
 {
     // Pages a list gives at most

@@ -1,4 +1,4 @@
-{# Form theme for PageCrudController's virtual (mapped: false) fields - form.parent.vars.data is the Page entity itself, the standard Symfony Form way to reach the bound entity from inside a form theme block (unlike a regular Twig include, ea/entity globals aren't guaranteed here) #}
+{# Form theme for unmapped PageCrudController fields, reaching Page via form.parent.vars.data #}
 
 {# PageHealthCheckPanelType (the "Health check" tab) #}
 {% block c975l_page_health_check_panel_widget %}
@@ -8,15 +8,15 @@
     {% if panel.results is empty %}
         <p class="text-muted">{{ 'label.health_check_panel_empty'|trans({}, 'site') }}</p>
     {% else %}
-        {# showFilters: false - a single page only ever has a handful of rows (one per kind), the search/status/kind filter bar from the global Health check page is unnecessary clutter here. advice: rendered by the shared table itself, inside each row's own "Résumé" cell rather than as one aggregate block above it #}
+        {# showFilters: false for a single page's few rows, advice shown in each row's summary cell #}
         {{ include('@c975LConfig/management/health_check/_table.html.twig', { results: panel.results, kinds: [], showFilters: false, advice: panel.advice }) }}
     {% endif %}
 {% endblock %}
 
-{# PageQrCodeType (the "Data" tab) - moved here from being appended below the whole tabbed form (visible under every tab regardless of which one was active) to being scoped to the tab it actually belongs to #}
+{# PageQrCodeType moved into the "Data" tab, no longer under every tab #}
 {% block c975l_page_qrcode_widget %}
     {% set page = form.parent.vars.data %}
-    {# The language the screen was opened on, handed down by PageQrCodeType, for the code to point at that language's own url. The version moves on each save, so a renamed slug is never answered from a cached image #}
+    {# Language the screen opened on sets the code's url; version moves on save to bypass the image cache #}
     {% set url = ea_url().setAction('qrcode').setEntityId(page.id).set('v', page.version) %}
     {% if content_locale is not empty %}
         {% set url = url.set('contenu', content_locale) %}

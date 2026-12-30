@@ -72,7 +72,7 @@ class NavbarBrandLinkTest extends TestCase
         $this->assertStringContainsString('{% set hasLogoPair = logo is not null and logoOnDark is not null %}', $template);
     }
 
-    // Both are inside the same link now: an alt on the image would have that link read the site name twice. Four, the pair of logos on each branch being written the same: the theme hiding one of the two must not take the name with it
+    // Both logos sit in one link, so an image alt would read the site name twice; four because each branch writes the pair
     public function testTheLogoAltIsEmptiedWhenTheNameIsPrintedBesideIt(): void
     {
         $this->assertSame(
@@ -82,7 +82,7 @@ class NavbarBrandLinkTest extends TestCase
         );
     }
 
-    // The empty alt says the image is decorative, aria-hidden says it on purpose - an accessibility checker reading the markup alone cannot tell an intentional alt="" from a forgotten one otherwise (see ConfigBundle's ContentQualityClient)
+    // Empty alt marks decoration and aria-hidden shows intent, else a checker cannot tell it from a forgotten alt
     public function testTheLogoIsMarkedDecorativeWhenTheNameIsPrintedBesideIt(): void
     {
         $this->assertSame(
@@ -92,7 +92,7 @@ class NavbarBrandLinkTest extends TestCase
         );
     }
 
-    // Only the dark twin of a pair is deferred: a browser leaves a hidden lazy image alone until it is shown, so a light-themed visitor never fetches it. Standing alone it is the painted logo, and takes back the priority the light one has
+    // Only the dark logo twin is lazy, so light visitors never fetch it; alone it takes back the light one's priority
     public function testOnlyTheHiddenTwinOfAPairIsDeferred(): void
     {
         $template = $this->template();

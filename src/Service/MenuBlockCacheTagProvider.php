@@ -14,7 +14,7 @@ use c975L\SiteBundle\Twig\MenuExtension;
 use c975L\UiBundle\Contract\BlockCacheTagProviderInterface;
 use c975L\UiBundle\Entity\Block;
 
-// Lets a "menu_link" be cached like any other block, its active state being set in the browser (see menu-active.js) - the tags, and the few links still rendered live, are decided by MenuExtension, which owns what a target resolves to. A "menu_group" needs nothing of its own, holding its links' tags and vetoes as a container (see BlockCacheTagResolver)
+// Lets "menu_link" be cached, active state set in browser (menu-active.js), MenuExtension deciding tags
 class MenuBlockCacheTagProvider implements BlockCacheTagProviderInterface
 {
     public function __construct(private readonly MenuExtension $menuExtension)

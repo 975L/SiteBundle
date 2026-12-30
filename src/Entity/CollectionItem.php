@@ -22,7 +22,7 @@ use Symfony\Component\HttpFoundation\File\File;
 use Symfony\Component\Validator\Constraints as Assert;
 use Vich\UploaderBundle\Mapping\Attribute as Vich;
 
-// A single, ready-made "title/description/image/link" item, belonging to a CollectionGroup so one table can back several unrelated collections (e.g. "Projects" on one site, something else on another) - exposed to the "collection" block via CollectionItemSourceProvider. Its own Vich field (rather than a link to UiBundle\Media) reuses the same UiMediaNamer/NestedFileSystemStorage resizing/webp pipeline without depending on UiBundle's Media table, following BookBundle/ShopBundle's own precedent of each domain owning its own uploadable field.
+// title/description/image/link item in a CollectionGroup with its own Vich field, reusing UiMediaNamer without UiBundle's Media table
 #[ORM\Entity(repositoryClass: CollectionItemRepository::class)]
 #[ORM\Table(name: 'site_collection_item')]
 #[ORM\UniqueConstraint(name: 'UNIQ_COLLECTION_ITEM_GROUP_SLUG', columns: ['collection_group_id', 'slug'])]
@@ -48,7 +48,7 @@ class CollectionItem implements VichImageResizableInterface, VichMediaNamableInt
     #[Assert\Length(max: 150)]
     private ?string $title = null;
 
-    // Unique within its own "group" (not globally, unlike Page::$slug) - builds the item's detail URL, /pages/{page}/{slug}, resolved by CollectionItemSourceProvider's "detail" callable (see PageController::resolveCollectionDetail())
+    // Unique within its "group" only, builds the detail URL /pages/{page}/{slug} (PageController::resolveCollectionDetail())
     #[ORM\Column(length: 150)]
     #[Assert\NotBlank]
     #[Assert\Length(max: 150)]
@@ -244,7 +244,7 @@ class CollectionItem implements VichImageResizableInterface, VichMediaNamableInt
         return self::IMAGE_WIDTH;
     }
 
-    // Unique, non-role name in its own collection's subdirectory - id is still null on first upload (Vich's prePersist listener runs before the auto-increment id is assigned), same fallback as UiBundle\Media::getVichMediaPath()
+    // Unique name in its collection's subdirectory, as the id is still null on the first upload
     public function getVichMediaPath(): string
     {
         return 'medias/site/collection-' . $this->collectionGroup?->getSlug() . '-' . ($this->id ?? uniqid());

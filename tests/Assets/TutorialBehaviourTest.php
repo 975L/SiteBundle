@@ -12,8 +12,7 @@ namespace c975L\SiteBundle\Tests\Assets;
 
 use PHPUnit\Framework\Attributes\Group;
 
-// assets/js/tutorial.js over one film of templates/collection/TutorialItem.html.twig, a url carrying its anchor
-// The film is played by the visitor only, never by the dialog opening: play() is counted rather than read back from "paused", a headless browser refusing a play with no gesture and leaving it paused either way
+// tutorial.js on one film: only the visitor plays, counting play() since headless browsers refuse autoplay
 #[Group('browser')]
 class TutorialBehaviourTest extends JsCase
 {

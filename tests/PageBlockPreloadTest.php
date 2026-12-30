@@ -13,7 +13,7 @@ namespace c975L\SiteBundle\Tests;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
-// A page built of containers - flex_columns, cards, a group inside a group - costs a query per container and per slot on every render as long as its nested blocks are left lazy. The counterpart of FooterMenuGroupTest's own check on MenuRepository, read off the source since a repository needs a database to run
+// Lazy nested blocks cost a query per container and slot, checked from source as the repository needs a database
 class PageBlockPreloadTest extends TestCase
 {
     /**

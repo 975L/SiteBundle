@@ -28,7 +28,7 @@ use Symfony\Contracts\Translation\TranslatorInterface;
 
 class DefaultPagesImporter implements EmailTemplateProviderInterface, FormBlockDependencyProviderInterface
 {
-    // name => [type, label, url], one set per locale - the generic "form" Block's FormSubmissionType renders FormField labels as literal text (translation_domain: false, an admin is expected to type real text, not a key) - so these have to be actual words, picked once for kernel.default_locale since Form::$name is unique site-wide (one "contact" Form, not one per locale). No placeholder is ever seeded, a field showing its label alone until an admin types one in the back-office. "url" is only ever set on REGISTER_CORE_FIELDS' "cgu" entry below, appended as a clickable link next to its label (see FormSubmissionType)
+    // name => [type, label, url] per locale, real words as labels are literal; "url" only on the "cgu" field as a link
     private const array CONTACT_CORE_FIELDS = [
         'fr' => [
             'name' => [FormField::TYPE_TEXT, 'Nom', null],
@@ -50,23 +50,11 @@ class DefaultPagesImporter implements EmailTemplateProviderInterface, FormBlockD
         ],
     ];
 
-    // One EmailBlock tuple set per locale, unused positions left null; placeholders are resolved at send time
-    // The languages this bundle ships a catalogue for. Listed rather than read from kernel.enabled_locales: the translator answers every locale by falling back on the default one, so iterating the site's languages would seed a Spanish row holding French sentences
+    // EmailBlock tuples per locale, listing shipped catalogues rather than enabled_locales, which would fall back to French
     private const array EMAIL_LOCALES = ['fr', 'en', 'es'];
 
-    /**
-     * The e-mail the contact form sends, as blocks an admin composes.
-     *
-     * Its heading is the very sentence SendEmailFormAction puts in the subject line, read from the same key: an
-     * admin opening their inbox saw a subject and an e-mail that had drifted apart the day one of the two was
-     * rewritten. The catalogue parameter becomes the "{{ form_name }}" the template substitutes, the two placeholder
-     * syntaxes having to meet somewhere.
-     *
-     * The fields the visitor filled in are a data block, which is why it cannot be deleted from the composed
-     * template: an alert saying a message arrived, without the message, is not the e-mail this is for.
-     *
-     * @return array<string, list<array{0: string, 1: ?string, 2: ?string, 3: ?string, 4: ?string, 5: ?string}>>
-     */
+    // Contact e-mail blocks, heading from the same key as the subject; fields data block is undeletable
+    /** @return array<string, list<array{0: string, 1: ?string, 2: ?string, 3: ?string, 4: ?string, 5: ?string}>> */
     private function contactNotificationBlocks(): array
     {
         $blocks = [];
@@ -105,7 +93,7 @@ class DefaultPagesImporter implements EmailTemplateProviderInterface, FormBlockD
     ) {
     }
 
-    // $onPage, if given, is called for each page not yet in database as fn(array $def): array{import: bool, isPublished: bool} and lets a command decide interactively whether to import it and with which isPublished value. Without it (default), every page is imported using the isPublished value from getDefinitions(). Returns ['created' => int, 'skipped' => int, 'summarised' => list<string>] - the slugs rather than a count for the last one, since it is the only case where the command rewrites content of a page that already existed, and a caller has to be able to name them back to whoever ran it
+    // $onPage lets a command decide import and isPublished per missing page; returns created, skipped and rewritten summary slugs
     public function import(?callable $onPage = null): array
     {
         $counts = ['created' => 0, 'skipped' => 0, 'backfilled' => 0, 'summarised' => 0, 'formBackfilled' => 0];
@@ -117,11 +105,7 @@ class DefaultPagesImporter implements EmailTemplateProviderInterface, FormBlockD
         $definitions = $this->getDefinitions();
         $this->seeded = [];
 
-        // One set only, in the language the site is written in: a page is one page in every language - one row, one
-        // set of blocks - and its other languages live beside it in the translation table (see PageTranslator). One
-        // set per declared locale used to be imported, which gave a bilingual site two rows for one legal notice
-        // ("mentions-legales" and "legal-notice", both pointing at the same model) and, on the one slug the French
-        // and English sets happen to share, two rows for "contact" - a duplicate key that took the whole command down
+        // One page set only, in the writing language, others in translations, as per-locale sets duplicated rows and crashed on "contact"
         foreach ($definitions[$this->definitionLocale($definitions)] as $def) {
             $counters = $this->importDefinition($def, $now, $user, $onPage);
             foreach ($counters as $counter) {
@@ -142,15 +126,8 @@ class DefaultPagesImporter implements EmailTemplateProviderInterface, FormBlockD
         return ['created' => $counts['created'], 'skipped' => $counts['skipped'], 'summarised' => $summarised];
     }
 
-    /**
-     * The language the default pages are written in: the site's own, or the first one it declares this bundle ships
-     * a set for.
-     *
-     * A site whose default language has no set here (say German) would otherwise be given no page at all, where it
-     * used to get whichever declared locale came with one.
-     *
-     * @param array<string, list<array>> $definitions
-     */
+    // Site language, or the first declared one with a set, so unsupported defaults still get pages
+    /** @param array<string, list<array>> $definitions */
     private function definitionLocale(array $definitions): string
     {
         foreach ([$this->defaultLocale, ...$this->enabledLocales] as $locale) {
@@ -162,7 +139,7 @@ class DefaultPagesImporter implements EmailTemplateProviderInterface, FormBlockD
         return array_key_first($definitions);
     }
 
-    // Fills in the meta/og description of a page that already existed, and says whether it did. Outside the legal pages it only ever writes into an empty or whitespace-only field, a description an admin typed never being overwritten. Pages are matched on their slug alone by the caller, so one renamed in the back-office simply matches no definition and is left alone
+    // Fills empty meta/og descriptions of existing pages (legal ones always), matched by slug, returns whether it did
     private function backfillSummary(Page $page, array $def): bool
     {
         if (!isset($def['summary']) || $def['summary'] === $page->getSummarySocialNetwork()) {
@@ -179,8 +156,7 @@ class DefaultPagesImporter implements EmailTemplateProviderInterface, FormBlockD
         return true;
     }
 
-    // The counters import() must increment for this definition, empty when it contributes nothing
-    // @return list<string>
+    // The counters import() must increment for this definition, empty when it contributes nothing @return list<string>
     private function importDefinition(array $def, \DateTimeImmutable $now, ?UserInterface $user, ?callable $onPage): array
     {
         // Skips definitions tied to a bundle that isn't installed (e.g. terms of sales without PaymentBundle)
@@ -228,7 +204,7 @@ class DefaultPagesImporter implements EmailTemplateProviderInterface, FormBlockD
         return ['created'];
     }
 
-    // What each default page says in the site's other languages, read off the English and Spanish sets it was seeded from and matched on what each page is rather than on a slug every language spells its own way. Written only where that language says nothing yet, a legal page's description aside, a translation an admin typed staying theirs
+    // Default page texts for other languages, matched by page role, written only where empty (legal descriptions aside)
     /** @param array<string, list<array<string, mixed>>> $definitions */
     private function translateSeededPages(array $definitions): void
     {
@@ -273,7 +249,7 @@ class DefaultPagesImporter implements EmailTemplateProviderInterface, FormBlockD
         }
     }
 
-    // The translations of the texts a seeded page still carries as they were seeded, a title an admin rewrote staying theirs. The title is written even where it reads the same ("Contact"), a page counting as written in a language the moment its title is (see PageTranslator::translatedLocales)
+    // Translations only for texts still as seeded; title written even if identical, which marks the page as translated
     /**
      * @param array<string, mixed> $def
      * @param array<string, mixed> $translated
@@ -309,9 +285,9 @@ class DefaultPagesImporter implements EmailTemplateProviderInterface, FormBlockD
             ->setChangeFrequency($def['changeFrequency'])
             ->setPriority($def['priority'])
             ->setIsPublished($def['isPublished'])
-            // The meta description AND og:description of the page, see layout.html.twig. Seeded for every default page whose content is standardized enough to describe once here - the legal ones, "contact", and the account ones: left empty they render no description at all, which is one of the reasons a search engine crawls a page and then declines to index it. The account pages get one despite being non-indexable, since og:description is what a messaging app or a social network renders when someone shares the link, and "noindex" does nothing to stop that. Every text is kept within ContentQualityAnalyzer's own 50-160 character window, so a freshly created site doesn't start with a health check warning on the very pages it just seeded. Only "home" is left null: its description belongs to the site itself, not to a bundle default
+            // Seeded meta and og:description (non-indexable account pages too, for link previews), 50-160 chars; "home" null
             ->setSummarySocialNetwork($def['summary'] ?? null)
-            // Only the account-related pages opt out (see the definitions below), every other default page is seeded indexable. It only holds for the pages seeded published: Page::unreferenceWhenUnpublished() unreferences the others at this very flush (the ones defined 'isPublished' => false, and any page the interactive command was answered "no" for above), and publishing one later is where its referencing is decided again - by hand, like for any other page
+            // Account pages opt out of indexing; only holds for published ones, others being unreferenced at flush
             ->setIsIndexable($def['isIndexable'] ?? true)
             ->setCreation($now)
             ->setModification($now);
@@ -347,7 +323,7 @@ class DefaultPagesImporter implements EmailTemplateProviderInterface, FormBlockD
         return $page;
     }
 
-    // Returns the Form name a "form"-kind page definition points at ("contact"/"register"/"reset_password_request"), or null for any other Block kind - shared by buildPage() (page being newly created) and import()'s "page already exists" branch, so a Form/EmailTemplate gets backfilled either way
+    // Returns the Form name a "form" page definition points at, or null, so Forms get backfilled either way
     private function formBlockNameFromPageDef(array $def): ?string
     {
         if ('form' !== ($def['block']['kind'] ?? null)) {
@@ -357,7 +333,7 @@ class DefaultPagesImporter implements EmailTemplateProviderInterface, FormBlockD
         return $def['block']['data']['name'] ?? null;
     }
 
-    // Public wrapper around ensureFormAndEmailTemplateExist(), for a single {kind, data} block array (as found in a Page content export - see PageImportProvider) rather than this class' own $def['block'] shape. Lets a Page pushed from another environment keep a working "contact"/"register"/"reset_password_request" Form even though only the Page+Blocks themselves were exported, not the Form/EmailTemplate content
+    // Public wrapper for a {kind, data} block array from an export, so pushed pages keep working forms
     public function ensureFormBlockDependenciesExist(array $blockData): void
     {
         $formName = 'form' === ($blockData['kind'] ?? null) ? ($blockData['data']['name'] ?? null) : null;
@@ -366,7 +342,7 @@ class DefaultPagesImporter implements EmailTemplateProviderInterface, FormBlockD
         }
     }
 
-    // Idempotent - there's no per-app scaffold controller calling this on every request anymore (register/reset_password_request/contact are all rendered by UiBundle's generic FormController, not a dedicated controller), so import() itself is the only thing that can seed/backfill a Form+EmailTemplate, on both the "page newly created" and "page already exists" paths - otherwise a site whose page already existed before a given Form/EmailTemplate was introduced would never get backfilled, no matter how many times the import command is re-run
+    // Idempotent; only import() seeds Forms and EmailTemplates, on new and existing pages alike, so old sites get backfilled
     private function ensureFormAndEmailTemplateExist(string $formName): void
     {
         match ($formName) {
@@ -377,14 +353,14 @@ class DefaultPagesImporter implements EmailTemplateProviderInterface, FormBlockD
         };
     }
 
-    // The only Form this bundle declares itself - "register"/"reset_password_request" belong to the account flow, so ConfigBundle seeds them (see UserFormSeeder), an app without a site foundation needing them just as much
+    // The only Form this bundle declares; account flow forms are seeded by ConfigBundle's UserFormSeeder
     private function ensureContactFormExists(): void
     {
         $this->formSeeder->ensureForm('contact', self::CONTACT_CORE_FIELDS, 'send_email', ['senderEmailField' => 'email', 'offerReceiveCopy' => true, 'template' => '@c975LSite/emails/contact_notification.html.twig']);
         $this->formSeeder->ensureEmailTemplate('contact_notification', $this->contactNotificationBlocks());
     }
 
-    // Returns the default-locale legal pages' slugs, keyed by model and in the fixed display order below - used by SiteCreateCommand to offer them as footer menu items. A definition whose bundle isn't installed (e.g. terms-of-sales without PaymentBundle, photo-licence without GalleryBundle) is skipped.
+    // Slugs of the default-locale legal pages by model, in display order, skipping those whose bundle is not installed
     public function getLegalPageSlugsByModel(): array
     {
         $order = ['france/legal-notice', 'france/privacy-policy', 'france/data-security', 'france/terms-of-use', 'france/terms-of-sales', 'france/cookies', 'france/copyright', 'france/photo-licence'];

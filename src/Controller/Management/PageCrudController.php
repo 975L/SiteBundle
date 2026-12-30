@@ -106,7 +106,7 @@ class PageCrudController extends AbstractCrudController
     // Overrides batchDelete(): from the trash, the admin role checked before the first row and a single message for the whole selection
     use TrashBatchDeleteTrait;
 
-    // The two actions of the trash are reached by a GET, so their token travels in the url the row buttons carry (see addPageActions()) - a confirmation modal only holds a click back, never a request forged elsewhere
+    // Trash actions are GETs, so their token travels in the url, since a confirmation modal cannot stop forged requests
     public const RESTORE_CSRF_TOKEN = 'page_restore';
     public const DELETE_PERMANENTLY_CSRF_TOKEN = 'page_delete_permanently';
 
@@ -166,7 +166,7 @@ class PageCrudController extends AbstractCrudController
         return Page::class;
     }
 
-    // Removing the very last block also leaves nothing submitted at all for "blocks" (an HTML form can't represent an empty array, only an absent key), which has to be normalized to [] below or Symfony skips add/remove handling entirely for the whole field. A whole page is one form - every block, every nested slot, every media in a single POST - so it is also the one that reaches PHP's max_input_vars first. Past that limit PHP drops the rest of the body silently, and the blocks that fell past the cut arrive as that same absent key: read as "the editor removed them", they are deleted for good. Nothing here can recover what PHP never parsed, so a short body is refused outright and said so, rather than half-saved. BlockType applies the same guard to a container's own slots.
+    // Missing "blocks" normalized to [] after removing the last; bodies cut by max_input_vars are refused, else blocks would be deleted
     #[\Override]
     public function createEditFormBuilder(EntityDto $entityDto, KeyValueStore $formOptions, AdminContext $context): FormBuilderInterface
     {
@@ -198,7 +198,7 @@ class PageCrudController extends AbstractCrudController
         return $formBuilder;
     }
 
-    // Two tabs open on the same page: the one saved last would silently overwrite the other. The page's version moved since this screen was opened, so the save is refused and the form re-rendered with what the editor typed, left for them to copy before reloading
+    // Refuses a save if the page version moved since the screen opened, re-rendering so the editor can copy their text first
     private function guardStaleVersion(FormEvent $event): void
     {
         $data = $event->getData();
@@ -229,7 +229,7 @@ class PageCrudController extends AbstractCrudController
             return;
         }
 
-        // A language screen offers neither "+" nor bin (see configureFields), so nothing can have been removed there - and reading an absent key as a removal is exactly what would delete a page's blocks on a submission carrying only translations
+        // Language screens can't add or remove, so an absent key must not be read as removal or it would delete blocks
         $page = $event->getForm()->getData();
         if (null === $contentLocale && $page instanceof Page) {
             CollectionReconciler::pruneRemoved(
@@ -245,7 +245,7 @@ class PageCrudController extends AbstractCrudController
         }
     }
 
-    // The very same page, offered in the language being written: its own two texts, then its blocks through the form they are always edited with (see BlockType's "translation_locale"). Unmapped, all of them: what is written here belongs to the translation table, and mapped back it would overwrite the text the site itself was written in.
+    // Same page in another language: texts and blocks, all unmapped since they belong to the translation table, not the original
     /** @return iterable<FieldInterface> */
     private function translationFields(Page $page, string $locale): iterable
     {
@@ -265,7 +265,7 @@ class PageCrudController extends AbstractCrudController
             // Opt-in marker read by the block form theme, which is what puts Donovan under a plain textarea
             ->setFormTypeOption('attr', ['data-ai-rephrase' => true]);
 
-        // The share image as this language shows it: its alternative text, and a picture of its own when the image carries words. Only once the page has one, the image itself being chosen for every language at once
+        // Share image alt text and own picture per language, only once the page has an image
         $ogImage = $page->getOgImage();
         if (null !== $ogImage && null !== $this->mediaTranslator) {
             yield Field::new(self::OG_IMAGE_TRANSLATION_FIELD)
@@ -286,7 +286,7 @@ class PageCrudController extends AbstractCrudController
                 ->setFormTypeOptions(['mapped' => false, 'data' => '1']);
         }
 
-        // Neither add nor delete, unlike the collection above: a page is composed once, and a block taken away from a language screen would be taken away from every language at once. Said explicitly, EasyAdmin's CollectionField allowing both by default
+        // No add or delete, as removing a block from a language screen would remove it from every language
         yield CollectionField::new('blocks')
             ->setLabel(t('label.blocks', [], 'ui'))
             ->setColumns('col-12')
@@ -299,7 +299,7 @@ class PageCrudController extends AbstractCrudController
             // Marker on the row: EasyAdmin writes no id on a collection, and SiteGuidedProjectProvider's "site-page-translation" parcours needs something to point at
             ->setFormTypeOption('row_attr', ['data-page-translation-blocks' => '1']);
 
-        // Last, as on the screen the page is written on: the url this language is read at, to open on a phone - the very reason a code is scanned. That screen carries the bare url, this one carries "/xx/..." (see PageQrCodeType and the qrcode action)
+        // Last field: the url this language is read at ("/xx/..."), for opening on a phone by QR code
         yield Field::new('qrcode', false)
             ->setFormType(PageQrCodeType::class)
             ->setFormTypeOption('row_attr', ['data-page-qrcode' => '1'])
@@ -338,7 +338,7 @@ class PageCrudController extends AbstractCrudController
         return !$this->isTrash();
     }
 
-    // The language a page is being written in, when it is not the one the site was written in: read from the url the language selector links to (see page_crud_edit.html.twig), and only ever one the site declares
+    // Language being written when not the original, read from the url the language selector links to and only declared ones
     private function contentLocale(): ?string
     {
         return $this->contentLocaleScreen->locale($this->pageTranslator->getTranslatableLocales());
@@ -352,7 +352,7 @@ class PageCrudController extends AbstractCrudController
         $page = $entity instanceof Page ? $entity : null;
         $isHomePage = null !== $page && 'home' === $page->getSlug();
 
-        // A language screen carries the same fields as the screen the page was written on, in the same order: what a language says is offered in that language, the rest is offered once for all of them (see the assembly below)
+        // Language screen carries the same fields in the same order, language-specific ones per language, the rest once for all
         $contentLocale = Crud::PAGE_EDIT === $pageName ? $this->contentLocale() : null;
 
         // Each field is defined once and assembled below: a multilingual site reads them in two groups, a single-language one in the order it always had
@@ -387,7 +387,7 @@ class PageCrudController extends AbstractCrudController
             ];
         }
 
-        // What a language cannot change comes first, and is painted apart: an editor opening a page in another language sees, before touching anything, which of these fields they would be changing for every language at once (see the "fieldset-all-languages" rule in CoreBundle's back-office stylesheet). The language the page itself is written in is named in its own words: "Dans cette langue (français)" says which one an editor is looking at, a multilingual site having several screens that look alike
+        // Fields a language cannot change come first and are painted apart, with the page's own language named
         return [
             ...$head,
             ...$this->allLanguagesFields($isHomePage),
@@ -417,7 +417,7 @@ class PageCrudController extends AbstractCrudController
         ];
     }
 
-    // Health check. Edit only: the page must exist and have been checked once before there is anything to show. The language the screen was opened on travels with it: that language is read at another url, so it has a bilan of its own (see PageHealthCheckTargets)
+    // Health check, edit only as a check must exist; the screen's language travels with it, each url having its own bilan
     /** @return list<FieldInterface> */
     private function tailFields(?string $contentLocale): array
     {
@@ -435,7 +435,7 @@ class PageCrudController extends AbstractCrudController
         ];
     }
 
-    // The very same group on every screen, and mapped on all of them: what it holds belongs to the page and not to a language, so writing it from the English screen writes it for the French one too - the way the blocks a page is composed of are the same set whichever language they are read in
+    // The same group on every screen, mapped on all, since it belongs to the page and writing it affects every language
     /** @return list<FieldInterface> */
     private function allLanguagesFields(bool $isHomePage): array
     {
@@ -476,7 +476,7 @@ class PageCrudController extends AbstractCrudController
             ->setFormTypeOption('disabled', $isHomePage);
     }
 
-    // Unchecking it drops the layout's own <h1> for this page, for one opened by a block already carrying it (a "hero" left on its h1 level) - the page keeps its title everywhere else (browser tab, share tags, menus), it just stops being printed twice on screen
+    // Unchecking drops the layout's <h1> for pages opened by a block carrying one, keeping the title elsewhere
     private function isTitleDisplayedField(): FieldInterface
     {
         return BooleanField::new('isTitleDisplayed')
@@ -502,21 +502,21 @@ class PageCrudController extends AbstractCrudController
     {
         $isPublishedField = BooleanField::new('isPublished')
             ->setLabel(t('label.is_published', [], 'site'))
-            // Both switches toggle the entity through ajax on the index, where unpublishing a page also unreferences it (see Page::unreferenceWhenUnpublished()) - the "publication-switch" controller unchecks and disables the "isIndexable" one accordingly (and disables it without unchecking it while the row is kept for members), a stale "checked" over a value the database holds as false making the next click send "false" for something already false. Set through setHtmlAttribute() and not on the checkbox: EasyAdmin renders these attributes on the index <td>, which is also where the sibling cell can be reached from
+            // Index ajax switches via "publication-switch" keep "isIndexable" consistent with unpublishing; attributes set on the <td> as EasyAdmin renders them
             ->setHtmlAttribute('data-controller', 'publication-switch');
 
-        // Kept for signed-in visitors, an anonymous one being sent to the login form; such a page is left out of the sitemap while it is, its own "isIndexable" kept (see Page::isReferenced()). A new page takes the site's own default, "site-pages-members-only", so a private site's pages stay private unless opened one by one
+        // Members only: anonymous visitors go to login and the page leaves the sitemap; new pages default to "site-pages-members-only"
         $isMembersOnlyField = BooleanField::new('isMembersOnly')
             ->setLabel(t('label.is_members_only', [], 'site'))
             ->setHelp(t('label.is_members_only_help', [], 'site'));
 
-        // Sitemaps. Unchecking it drops the page from the sitemap and locks the two fields below, read-only rather than disabled so both keep their value. Unchecking "isPublished" above unchecks and locks it in turn, keeping the page for members locks it as it stands, the "sitemap-fields" controller mirroring what Page::unreferenceWhenUnpublished() enforces server-side anyway. Set on the row: EasyAdmin's Switch component drops "attr" entirely, and the event bubbles up anyway
+        // Unchecking drops from sitemap and locks fields read-only (keeping values), mirroring Page::unreferenceWhenUnpublished() on the row
         $isIndexableField = BooleanField::new('isIndexable')
             ->setLabel(t('label.is_indexable', [], 'site'))
             ->setHelp(t('label.is_indexable_help', [], 'site'))
             ->setFormTypeOption('row_attr', ['data-controller' => 'sitemap-fields']);
 
-        // Trashed pages are unpublished, so they are never referenced either (see deleteEntity() and Page::unreferenceWhenUnpublished()) - the column holds "false" for every row of that view. Hidden rather than left there: with "isPublished" gone, the "publication-switch" controller has no cell to mount on, and the switch would stay clickable over a value the server sends straight back to false
+        // Trashed pages are unpublished and never referenced, so hidden as the switch would stay clickable over a value the server resets
         if ($this->isTrash()) {
             $isPublishedField->hideOnIndex();
             $isMembersOnlyField->hideOnIndex();
@@ -572,7 +572,7 @@ class PageCrudController extends AbstractCrudController
     {
         return CollectionField::new('blocks')
             ->setLabel(t('label.blocks', [], 'ui'))
-            // CollectionField's own default is "col-md-8 col-xxl-7" - every nesting level of blocks-in-blocks eats into that same width (EasyAdmin lays each entry out as a 20% label + the rest), so the block editor is given the full row instead of 7/12 of it
+            // Full row for the block editor, since CollectionField's default width shrinks further with each nested block level
             ->setColumns('col-12')
             ->setEntryType(BlockType::class)
             ->allowAdd()
@@ -600,7 +600,7 @@ class PageCrudController extends AbstractCrudController
         ];
     }
 
-    // QR code - needs a saved entity id, and previously only ever rendered on the edit page anyway (a separate template, @c975LSite/management/page_crud_new.html.twig, is used for "new"). Marker on the row: the widget itself is rendered by our own form theme block, which prints no id at all, and SiteGuidedProjectProvider's "site-page-health" parcours needs something to point at
+    // QR code needs a saved id; the row marker is what SiteGuidedProjectProvider's "site-page-health" points at
     private function qrCodeField(): FieldInterface
     {
         return Field::new('qrcode', false)
@@ -623,7 +623,7 @@ class PageCrudController extends AbstractCrudController
 
         $this->addPublishAsReplacementGroup($actions, $role);
 
-        // Exports the checked pages with their Blocks (see exportSelection()/PageImportProvider) as a zip, meant to be re-uploaded elsewhere via ConfigBundle's ContentImportController - restricted to site-role-admin since it's a heavier/less common action than the regular editor permissions
+        // Exports checked pages with Blocks as a zip for ConfigBundle's ContentImportController, restricted to site-role-admin
         $actions->add(Crud::PAGE_INDEX, Action::new('exportSelection', t('action.export_selection', [], 'site'), 'fa fa-file-export')
             ->createAsBatchAction()
             ->linkToCrudAction('exportSelection'));
@@ -662,14 +662,16 @@ class PageCrudController extends AbstractCrudController
             ->createAsGlobalAction();
     }
 
-    // Publishes this page in place of another, one sub-action per page; the target is always the id the link carries. Edit screen only, being a rarer deliberate act; not added at all with no other page, an ActionGroup needing at least one action
+    // Publishes this page in place of another, one sub-action per page with the id in the link; edit only, not added when no other page
     private function addPublishAsReplacementGroup(Actions $actions, string $role): void
     {
         $subActions = [];
         foreach ($this->replaceableTargets() as $target) {
             $targetId = $target->getId();
             $subActionName = 'publishAsReplacement_' . $targetId;
-            $subActions[] = Action::new($subActionName, $target->getTitle())
+
+            // EasyAdmin prints the label of a sub-action raw
+            $subActions[] = Action::new($subActionName, htmlspecialchars((string) $target->getTitle()))
                 ->linkToUrl(fn (Page $page) => $this->adminUrlGenerator
                     ->setController(self::class)
                     ->setAction('publishAsReplacement')
@@ -692,7 +694,7 @@ class PageCrudController extends AbstractCrudController
             ActionGroup::new('publishAsReplacement', t('action.publish_as_replacement', [], 'site'), 'fa fa-exchange-alt')
                 // Neither the home page, whose slug no copy can take over, nor a page already online, which has nothing left to replace
                 ->displayIf(static fn (Page $page): bool => !$page->isDeleted() && 'home' !== $page->getSlug() && !$page->isPublished())
-                // ActionFactory overwrites an ActionGroupDto's cssClass with "btn" - the class goes through addCssClass(), which the factory leaves alone and action_group.html.twig renders separately, so SiteGuidedProjectProvider's ".action-publishAsReplacement" step has something to highlight
+                // ActionFactory overwrites the group's cssClass with "btn", so addCssClass() keeps ".action-publishAsReplacement" for the guided step
                 ->addCssClass('action-publishAsReplacement')
                 ->asWarningActionGroup()
         ));
@@ -715,7 +717,7 @@ class PageCrudController extends AbstractCrudController
     // Every action this CRUD adds on top of EasyAdmin's own built-in ones, and where each of them shows
     private function addPageActions(Actions $actions): Actions
     {
-        // Permanently removes the page, only shown once already in the trash askConfirmation() reuses EasyAdmin's own confirmation modal (the same one shown for "move to trash") instead of a native confirm() - keeps the UI consistent. Built as a url rather than linked to the crud action, so the csrf token the action checks travels with it
+        // Permanent removal from trash only, confirmed with EasyAdmin's modal and built as a url so the csrf token travels
         $deletePermanentlyAction = Action::new('deletePermanently', t('action.delete_permanently', [], 'config'), 'fa fa-trash')
             ->linkToUrl(fn (Page $page): string => $this->trashActionUrl('deletePermanently', $page, self::DELETE_PERMANENTLY_CSRF_TOKEN))
             ->displayIf(static fn (Page $page): bool => $page->isDeleted())
@@ -727,7 +729,7 @@ class PageCrudController extends AbstractCrudController
             ->linkToUrl(fn (Page $page): string => $this->trashActionUrl('restore', $page, self::RESTORE_CSRF_TOKEN))
             ->displayIf(static fn (Page $page): bool => $page->isDeleted());
 
-        // Opens the published page on the public site, in a new tab - hidden for unpublished/trashed pages Split from the preview action (rather than one action with a dynamic label) so each keeps its own icon - the only way to tell them apart once icon-only on the index
+        // Opens the published page in a new tab, separate from preview so each keeps its own icon
         $viewOnSiteAction = Action::new('viewOnSite', t('action.view_on_site', [], 'site'), 'fa fa-external-link-alt')
             ->linkToUrl(fn (Page $page) => $this->pagePath($page))
             ->setHtmlAttributes(['target' => '_blank'])
@@ -739,7 +741,7 @@ class PageCrudController extends AbstractCrudController
             ->setHtmlAttributes(['target' => '_blank'])
             ->displayIf(static fn (Page $page): bool => !$page->isPublished() && !$page->isDeleted());
 
-        // The very same edit screen, opened on another language: the fields are the page's own, filled in that language (see translationFields). Shown only where the site declares more than one - on a single-language site there is nothing to open
+        // Same edit screen in another language with page fields filled in it, only shown when the site declares several languages
         $translateAction = EasyAdminActionHelper::toIconOnly(
             $this->contentLocaleScreen->action('translate', t('action.translate', [], 'site'), 'fa fa-language', $this->pageTranslator->getTranslatableLocales())
                 ->displayIf(fn (Page $page): bool => $this->pageTranslator->isActive() && !$page->isDeleted()),
@@ -757,7 +759,7 @@ class PageCrudController extends AbstractCrudController
             ->displayIf(static fn (Page $page): bool => !$page->isDeleted())
             ->askConfirmation(self::titledConfirmation('confirm.duplicate'));
 
-        // ActionFactory overwrites an ActionGroupDto's cssClass with "btn" - the class goes through addCssClass(), which the factory leaves alone and action_group.html.twig renders separately, so SiteGuidedProjectProvider's ".action-export" step has something to highlight
+        // ActionFactory overwrites the group's cssClass with "btn", so addCssClass() keeps ".action-export" for the guided step
         $exportGroup = ActionGroup::new('export', t('label.export', [], 'site'), 'fa fa-download')
             ->createAsGlobalActionGroup()
             ->addCssClass('action-export')
@@ -803,7 +805,7 @@ class PageCrudController extends AbstractCrudController
         }
 
         return $actions
-            // "exportSelection" leads the list although the rest of it is about row actions, and "batchDelete" is deliberately not named: reorder() turns EasyAdmin's own priority ordering off for the whole page, and without it the batch bar falls back to the order actions were added in - which puts delete first, the dashboard declaring it before any bundle's own. Naming the export alone is enough to put it ahead, and naming delete would throw on a screen that disables it
+            // "exportSelection" leads the list as naming only it keeps batch order; reorder() disables priority and naming delete would throw
             ->reorder(Crud::PAGE_INDEX, ['exportSelection', Action::EDIT, 'viewOnSite', 'preview', 'duplicate'])
             ->reorder(Crud::PAGE_EDIT, ['viewOnSite', 'preview', 'duplicate'])
             ->reorder(Crud::PAGE_DETAIL, ['viewOnSite', 'preview', 'duplicate'])
@@ -830,7 +832,7 @@ class PageCrudController extends AbstractCrudController
     // Everything a page CRUD can do sits behind the same "site-role-editor" role - only "exportSelection" (see configureActions()), the two trash actions and the three table exports below are stricter
     private function applyActionPermissions(Actions $actions, string $role): Actions
     {
-        // Deleting a page only moves it to the trash, which an editor may do - pulling one back out or removing it for good is the bar restore()/deletePermanently() state themselves, as exportSql()/exportCsv()/exportJson() do, and a button leading to their own 403 is a button not to draw
+        // Editors may trash but not restore or delete permanently, so those buttons are hidden rather than leading to their 403
         $adminRole = $this->configService->get('site-role-admin');
 
         return $actions
@@ -842,7 +844,7 @@ class PageCrudController extends AbstractCrudController
             ->setPermission('trash', $role)
             ->setPermission('restore', $adminRole)
             ->setPermission('deletePermanently', $adminRole)
-            // Emptying the trash in a batch is the admin's, like its row button: an editor is not shown a button TrashBatchDeleteTrait would refuse - display only, the real guard being the one of the trait and deleteEntity()
+            // Batch empty of the trash is admin only, display-level, the real guard being TrashBatchDeleteTrait and deleteEntity()
             ->setPermission(Action::BATCH_DELETE, $this->isTrash() ? $adminRole : $role)
             ->setPermission('viewOnSite', $role)
             ->setPermission('preview', $role)
@@ -899,10 +901,10 @@ class PageCrudController extends AbstractCrudController
         };
     }
 
-    // "Modifier « Accueil »", "Modifier « Accueil » (EN)" on a language screen
+    // "Modifier « Accueil »", "Modifier « Accueil » (EN)" on a language screen, the page's own words escaped since EasyAdmin prints a page title raw
     private function editPageTitle(Page $page): TranslatableMessage
     {
-        $title = (string) $page->getTitle();
+        $title = htmlspecialchars((string) $page->getTitle());
         $contentLocale = $this->contentLocale();
         if (null !== $contentLocale) {
             $title .= ' (' . strtoupper($contentLocale) . ')';
@@ -923,7 +925,7 @@ class PageCrudController extends AbstractCrudController
         ;
     }
 
-    // Move to trash: marks page as deleted and unpublished, keeps its content (blocks) intact. One already in the trash is removed for good by the batch "Delete" of the trash, at the admin role only - TrashBatchDeleteTrait checks it before the first row and says once what went
+    // Move to trash marks deleted and unpublished, keeping blocks; permanent removal is the trash's admin-only batch "Delete"
     #[\Override]
     public function deleteEntity(EntityManagerInterface $entityManager, mixed $page): void
     {
@@ -982,7 +984,7 @@ class PageCrudController extends AbstractCrudController
         return $this->redirect($this->trashIndexUrl());
     }
 
-    // Restores a page out of the trash - keeps its content untouched. If it was archived by publishAsReplacement(), tries to reclaim its real slug (free unless something else has since taken it), otherwise keeps the technical one and warns the admin to rename it manually.
+    // Restores from trash, reclaiming the real slug if archived by publishAsReplacement() and free, else warning to rename
     #[AdminRoute('/{entityId}/restore')]
     public function restore(AdminContext $context, Request $request, EntityManagerInterface $entityManager): Response
     {
@@ -1046,7 +1048,7 @@ class PageCrudController extends AbstractCrudController
             ->setSummarySocialNetwork($source->getSummarySocialNetwork())
             ->setPriority($source->getPriority())
             ->setChangeFrequency($source->getChangeFrequency())
-            // isIndexable is deliberately not carried over: the copy is created unpublished, and Page::unreferenceWhenUnpublished() would unreference it at the very next flush anyway. Referencing it is a deliberate call, made when it gets published - or taken over from the page it replaces, see publishAsReplacement(). The whole payload rather than option by option: the copy holds the same blocks, so every display option the source had answered stays true of it - and a new option needs nothing here
+            // Copies payload but not isIndexable, since the unpublished copy would be unreferenced at its first flush
             ->setOptions($source->getOptions())
             ->setIsMembersOnly($source->isMembersOnly())
             ->setIsPublished(false)
@@ -1070,7 +1072,7 @@ class PageCrudController extends AbstractCrudController
         return $copy;
     }
 
-    // Swaps this (unpublished) page in for the one it replaces: the original's slug is archived, this page takes it over and gets published, and the original is moved to trash (recoverable, see restore()). Looked up by id, not slug - the original's slug may have changed since this copy was created (e.g. archived by another draft's own publishAsReplacement()), and an id stays correct regardless. Since the public slug is never held by both rows at once, and never reassigned back to the trashed original, visitors are never routed to a deleted page (no 410) - two separate flushes so the unique constraint on slug is never violated by the swap itself, wrapped in one transaction so a failure between them can't leave neither row holding the live slug. The target's id comes from the "replaces" query param (picked from the $publishAsReplacementGroup dropdown in configureActions()), falling back to getReplaces() for a page that already carries a target and hasn't had its dropdown target overridden.
+    // Swaps this page in for the replaced one by id: two flushes in one transaction so the live slug is never doubled nor lost, original trashed
     #[AdminRoute('/{entityId}/publish-as-replacement')]
     public function publishAsReplacement(AdminContext $context, Request $request, EntityManagerInterface $entityManager): Response
     {
@@ -1095,7 +1097,7 @@ class PageCrudController extends AbstractCrudController
         }
 
         $originalSlug = $original->getSlug();
-        // Read before the swap, like the slug: the first flush below unpublishes the original, and Page::unreferenceWhenUnpublished() drops its isIndexable to false right there - read after, it would always be false
+        // Read before the swap, as the first flush unpublishes the original and resets its isIndexable to false
         $originalIsIndexable = $original->isIndexable();
 
         $entityManager->wrapInTransaction(function () use ($entityManager, $original, $copy, $originalSlug, $originalIsIndexable): void {
@@ -1110,7 +1112,7 @@ class PageCrudController extends AbstractCrudController
             $copy
                 ->setSlug($originalSlug)
                 ->setIsPublished(true)
-                // Taken over along with the slug: the copy becomes the page that url stands for, so it keeps being referenced exactly as the original was. Set here and not in clonePage(), where Page::unreferenceWhenUnpublished() unreferences the copy at its very first flush, being created unpublished - this is the deliberate re-referencing that rule asks for, and without it an indexed url would silently turn noindex the day it's replaced
+                // Re-references the copy with the slug, after creation unreferenced it, else an indexed url would silently turn noindex
                 ->setIsIndexable($originalIsIndexable)
                 ->setReplaces(null)
                 ->setModification(new \DateTimeImmutable());
@@ -1128,7 +1130,7 @@ class PageCrudController extends AbstractCrudController
         );
     }
 
-    // The page the copy takes over, or null once the reason it can't has been flashed. The copy itself is checked first: the home page has no slug to give away (the site root would answer 404), a trashed copy would put a deleted page on the live slug, and a published one would lose its own url with no redirect - the button is hidden for them, a stale or crafted link still lands here
+    // Page to take over, or null after flashing why: home page, trashed or published copies are refused even via a stale link
     private function replacementTarget(Page $copy, Request $request): ?Page
     {
         if ('home' === $copy->getSlug() || $copy->isDeleted() || $copy->isPublished()) {
@@ -1140,7 +1142,7 @@ class PageCrudController extends AbstractCrudController
         $originalId = $request->query->getInt('replaces') ?: $copy->getReplaces();
         $original = null !== $originalId ? $this->pageRepository->find($originalId) : null;
 
-        // Already archived by another draft's own publishAsReplacement() (non-null archivedSlug, not yet restored) - its current slug is the mangled "-archived" one, not the live one this copy was meant to take over. And a page can't replace itself (a stale/crafted "?replaces=<own id>" link): the two-flush swap would leave it both published and deleted at once
+        // Rejects a target already archived (mangled slug) and a page replacing itself, which would leave it published and deleted at once
         if (null === $original || null !== $original->getArchivedSlug() || $original->getId() === $copy->getId()) {
             $this->addFlash('danger', $this->translator->trans('flash.page_to_replace_not_found', [], 'site'));
 
@@ -1180,7 +1182,7 @@ class PageCrudController extends AbstractCrudController
         return $copy;
     }
 
-    // Clones a media row, including its physical file - reusing the existing file as the new Media's upload runs it back through Vich's normal pipeline (see UiMediaNamer/VichImageResizeListener), so the copy ends up with its own independent file rather than sharing the source's. Needs Vich's own ReplacingFile, not a plain File: UploadHandler::hasUploadedFile() only triggers the upload for an UploadedFile or a ReplacingFile, silently ignoring a plain File (leaving filename/size/mimeType null) - ReplacingFile exists precisely for "upload this already-on-disk file programmatically". removeReplacedFile defaults to false, so the source file is left untouched.
+    // Clones a media with its file using Vich's ReplacingFile, a plain File being silently ignored; the source file is left untouched
     private function cloneMedia(Media $source, ?UserInterface $user): Media
     {
         $copy = new Media()
@@ -1212,7 +1214,7 @@ class PageCrudController extends AbstractCrudController
         return $copy;
     }
 
-    // New page opened from a content zone missing its page (see components/Page/Blocks.html.twig): the slug it reads comes prefilled, EasyAdmin's slug field keeping a value it is given instead of following the title. Left unpublished, as any new page: a content holder is only ever read through its zone
+    // New page from a zone missing its page gets the slug prefilled, left unpublished as content holders are read through zones
     #[\Override]
     public function createEntity(string $entityFqcn): Page
     {
@@ -1270,7 +1272,7 @@ class PageCrudController extends AbstractCrudController
         return $responseParameters;
     }
 
-    // Relative path of the page on the public site: preview link if unpublished, otherwise the one the resolver builds - home or its slug, prefixed by the language when it is not the one the site is written in. A preview has no localised route of its own: it is the page as it stands, shown to whoever may see it before it is published, and there is nothing to read it in another language yet.
+    // Public path: preview link if unpublished, else home or slug with language prefix; previews have no localised route
     private function pagePath(Page $page, ?string $locale = null): string
     {
         return $page->isPublished()
@@ -1348,7 +1350,7 @@ class PageCrudController extends AbstractCrudController
         return $this->connection->fetchAllAssociative('SELECT * FROM `site_page` ORDER BY `id`');
     }
 
-    // Exports the checked pages (title/slug/blocks, Media files bundled in the archive) as a downloadable zip, meant to be re-uploaded elsewhere via ConfigBundle's ContentImportController (see PageImportProvider) - restricted to site-role-admin, see configureActions(). Unlike exportSql/exportCsv/exportJson above (a raw site_page table dump), this walks each Page's actual Blocks so a page can be moved between environments without its ids ever needing to match
+    // Exports checked pages with blocks and Media as a zip for PageImportProvider, so ids need not match; restricted to site-role-admin
     #[AdminRoute]
     public function exportSelection(AdminContext $context, BatchActionDto $batchActionDto): Response
     {

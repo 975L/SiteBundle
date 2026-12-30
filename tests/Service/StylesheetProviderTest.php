@@ -15,7 +15,7 @@ use PHPUnit\Framework\TestCase;
 
 class StylesheetProviderTest extends TestCase
 {
-    // Only the bundle's own stylesheet. The compiled theme variables and the uploaded fonts' @font-face sheet are both contributed by UiBundle, alongside the listeners that write them - so a site running Ui without this bundle still gets its theme.
+    // Only the bundle stylesheet; theme variables and font sheet come from UiBundle
     public function testGetStylesheetsReturnsBundleStylesheet(): void
     {
         $this->assertSame(
@@ -26,7 +26,7 @@ class StylesheetProviderTest extends TestCase
         );
     }
 
-    // The list is fixed: there is no theme catalog to pick a second "shape" stylesheet from anymore, a site's own tokens living in its assets/styles/themes/*.css (loaded through the app's own asset pipeline, not contributed here)
+    // Fixed list with no theme catalog, site tokens living in assets/styles/themes/*.css
     public function testGetStylesheetsReadsNoConfig(): void
     {
         $this->assertCount(1, new StylesheetProvider()->getStylesheets());
@@ -55,11 +55,8 @@ class StylesheetProviderTest extends TestCase
         }
     }
 
-    /**
-     * The kinds this bundle registers and the picker offers, read off its own tagged services.
-     *
-     * @return list<string>
-     */
+    // The kinds this bundle registers and the picker offers, read off its own tagged services.
+    /** @return list<string> */
     private function pickableKinds(): array
     {
         $services = (string) file_get_contents(\dirname(__DIR__, 2) . '/config/services.yaml');

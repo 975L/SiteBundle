@@ -15,12 +15,10 @@ use c975L\ConfigBundle\Service\SiteLocales;
 use c975L\UiBundle\Registry\SameAsRegistry;
 use c975L\UiBundle\Service\JsonLdBuilder;
 
-// Builds the schema.org graph the home page publishes: who publishes the site (Organization) and what the site itself is (WebSite).
-// Every bundle already describes its own entities - a book, a product, a photo - and none of them says who stands behind them. This is that missing node, and it is what the "sameAs" profiles hang from: it ties the site, its social accounts and its catalog into a single entity rather than a scattering of unrelated pages.
-// Built from the site's own configuration, so a site publishes it by having filled its back-office rather than by writing any template.
+// Builds the home page's schema.org graph (Organization and WebSite) from configuration, tying site, social accounts and catalog
 class SiteSnippetBuilder
 {
-    // What the site says it is, picked in the back-office (config "site-schema-type"): a publishing house is an Organization, a personal site or a CV is the Person it is about, an agency selling a service is a ProfessionalService, and a business with an address a LocalBusiness. They are not interchangeable - publishing an agency as a Person, or someone's CV as an Organization, is the kind of claim a search engine builds a knowledge panel on. All but Person are Organization subtypes, so they carry the same properties below
+    // Schema type from "site-schema-type": Organization, Person, ProfessionalService or LocalBusiness, which are not interchangeable
     public const array TYPES = ['Organization', 'Person', 'ProfessionalService', 'LocalBusiness'];
 
     public function __construct(
@@ -31,13 +29,8 @@ class SiteSnippetBuilder
     ) {
     }
 
+    // Both nodes as one "@graph" with "@id" so WebSite names its publisher; empty without a site name or url
     /**
-     * The two nodes as one "@graph", which is how schema.org states several entities of one page without repeating
-     * the context - each carrying an "@id" so the WebSite names its publisher rather than describing it twice.
-     *
-     * Empty while the site has no name or no url: the first is what an Organization is identified by, the second what
-     * both "@id" are built on, and a graph missing either indexes nothing.
-     *
      * @param string|null $logoUrl     absolute, resolved by the caller - only a template turns a Media into a url
      * @param string|null $description the home page's own summary, which is already its meta description
      * @param string|null $locale      the language the page is being served in, the writing language when null
@@ -65,11 +58,8 @@ class SiteSnippetBuilder
         ];
     }
 
-    /**
-     * Who stands behind the site, as the node every other one hangs its "@id" on.
-     *
-     * @return array<string, mixed>
-     */
+    // Who stands behind the site, as the node every other one hangs its "@id" on.
+    /** @return array<string, mixed> */
     private function publisher(string $type, string $url, string $siteName, string $image, string $description): array
     {
         $isPerson = 'Person' === $type;
@@ -78,7 +68,7 @@ class SiteSnippetBuilder
         return $this->clean([
             '@type' => $type,
             '@id' => self::publisherId($url, $type),
-            // A personal site is about the person it names, so "site-author" is its subject and not somebody standing behind it - the site's own name is only the fallback, a CV often being titled with the name it is about anyway
+            // A personal site is about "site-author", the site name being only the fallback
             'name' => $isPerson && '' !== $author ? $author : $siteName,
             'url' => $url . '/',
             'description' => $description,
@@ -89,16 +79,13 @@ class SiteSnippetBuilder
             'telephone' => trim((string) $this->configService->get('site-contact-phone')),
             // Only where there is an organization for someone to have founded, and only when that someone is not the entity itself
             'founder' => $isPerson ? null : $this->founder($author, $siteName),
-            // The profiles naming this same publisher elsewhere, contributed by whichever bundle owns them (see SameAsProviderInterface) - the property that tells a search engine the site and those accounts are one entity
+            // Profiles naming the publisher elsewhere (SameAsProviderInterface), telling search engines they are one entity
             'sameAs' => $this->sameAsRegistry->all(),
         ]);
     }
 
-    /**
-     * What the site itself is, naming its publisher rather than describing it twice.
-     *
-     * @return array<string, mixed>
-     */
+    // What the site itself is, naming its publisher rather than describing it twice.
+    /** @return array<string, mixed> */
     private function website(string $type, string $url, string $siteName, string $description, ?string $locale): array
     {
         return $this->clean([
@@ -107,7 +94,7 @@ class SiteSnippetBuilder
             'name' => $siteName,
             'url' => $url . '/',
             'description' => $description,
-            // The language this very page is served in, not the ones the site declares: a WebSite node states one, and the description right above is already read in that language. A localised home page only ever answers for a language it was written in (see PageController::requireTranslated()), so this never names one nothing was translated into
+            // The language this page is served in, which only ever names languages it was written in
             'inLanguage' => null !== $locale && '' !== $locale ? $locale : $this->siteLocales->getDefaultLocale(),
             'publisher' => ['@id' => self::publisherId($url, $type)],
         ]);
@@ -125,15 +112,8 @@ class SiteSnippetBuilder
         return $this->jsonLdBuilder->encode($this->build($logoUrl, $description, $locale));
     }
 
-    /**
-     * The person behind the organization, when one is named and is somebody other than the organization itself - a node
-     * rather than a plain string, so a search engine reads a person and not a label.
-     *
-     * Null when "site-author" repeats the site's own name, which is how a one-person structure fills it: an Organization
-     * founded by an identically named Person is a claim nobody meant to make.
-     *
-     * @return array<string, string>|null
-     */
+    // Person node behind the organization, null when "site-author" repeats the site name, as one-person structures do
+    /** @return array<string, string>|null */
     private function founder(string $author, string $siteName): ?array
     {
         return '' === $author || $author === $siteName ? null : ['@type' => 'Person', 'name' => $author];

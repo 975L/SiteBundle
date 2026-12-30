@@ -14,7 +14,7 @@ use c975L\SiteBundle\Entity\Page;
 use c975L\UiBundle\Management\BlockDataImporter;
 use Doctrine\ORM\EntityManagerInterface;
 
-// A page's share image replaced by an import or by an agent: Page::$ogImage is owned by the page alone, with no listener to orphan-remove it, so the one it held is dropped by hand once its replacement is known
+// Drops the replaced share image by hand, as $ogImage has no orphan-removal listener
 class PageOgImage
 {
     public function __construct(

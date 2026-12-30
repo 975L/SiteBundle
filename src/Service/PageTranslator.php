@@ -16,7 +16,7 @@ use c975L\UiBundle\Service\ContentTranslator;
 use Symfony\Contracts\Cache\ItemInterface;
 use Symfony\Contracts\Cache\TagAwareCacheInterface;
 
-// What a page says in another language: its own two texts, the rest being its blocks' business (see ContentTranslator). A page is one page in every language - one structure, one set of blocks, one row - and its translations live beside it rather than in a second row. A site declaring a single language never reads any of this.
+// Page's own translated texts, one page row for every language, unused on single-language sites
 class PageTranslator
 {
     // The vocabulary this bundle's rows are named with, the way Favorite and Rating name theirs
@@ -52,11 +52,8 @@ class PageTranslator
         return null === $summary ? null : (string) $summary;
     }
 
-    /**
-     * Every language this page has been given, for the screen that writes them.
-     *
-     * @return array<string, array<string, string|null>> locale => field => value
-     */
+    // Every language this page has been given, for the screen that writes them
+    /** @return array<string, array<string, string|null>> locale => field => value */
     public function all(Page $page): array
     {
         return null === $page->getId() ? [] : $this->contentTranslator->all(self::OWNER, $page->getId());
@@ -70,11 +67,8 @@ class PageTranslator
         return null === $id ? null : ($this->contentTranslator->values(self::OWNER, $id, $locale)[$field] ?? null);
     }
 
-    /**
-     * The languages a page may be written in besides the one it was written in.
-     *
-     * @return list<string>
-     */
+    // The languages a page may be written in besides the one it was written in.
+    /** @return list<string> */
     public function getTranslatableLocales(): array
     {
         return $this->contentTranslator->getTranslatableLocales();
@@ -127,7 +121,7 @@ class PageTranslator
         $this->contentTranslator->stage(self::OWNER, $id, $locale, $staged);
     }
 
-    // Writes at once the texts given of a page in a language, an empty one removing it, for a writer with no form flush to ride on (an agent): ContentTranslator stores them and PageLocalesCacheListener drops the languages cached
+    // Writes a page's texts in a language at once, empty removing it, for writers without a form flush (an agent)
     /**
      * @param array<string, string|null> $values field => value, among FIELDS
      */
@@ -141,7 +135,7 @@ class PageTranslator
         $this->contentTranslator->store(self::OWNER, $id, $locale, array_intersect_key($values, array_flip(self::FIELDS)));
     }
 
-    // Reads ahead the translations of a whole set of pages, so asking translatedLocales() or value() of each of them costs one query per language rather than one per page - what the sitemap does over every page of the site.
+    // Preloads translations for a set of pages, so it costs one query per language instead of per page, as the sitemap needs
     /** @param iterable<Page> $pages */
     public function preload(iterable $pages): void
     {
@@ -158,7 +152,7 @@ class PageTranslator
         }
     }
 
-    // The languages this page really exists in, its own included: the ones a "hreflang" group may name and the ones a localised url may answer on. A language counts as written when the page's title has been translated into it, and not merely when the site declares it. Declaring the whole list instead is what had "/en/" serve a page written in French under lang="en" - an alternate a search engine reads as duplicated content rather than as a translation. The title and not the blocks: a page whose blocks were translated while its title stayed French still renders a French <title>, which is the first thing a result page shows. Read through ContentTranslator::values(), whose preload() caches a whole set of pages in one query - the sitemap asks this of every page of the site (see SitePageSitemapProvider).
+    // Languages the page exists in, own included: only those with a translated title, else "/en/" would serve French under lang="en"
     /** @return list<string> */
     public function translatedLocales(Page $page): array
     {

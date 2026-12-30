@@ -15,7 +15,7 @@ use c975L\SiteBundle\Repository\CollectionGroupRepository;
 use c975L\UiBundle\Service\UniqueSlug;
 use Symfony\Component\String\Slugger\SluggerInterface;
 
-// Shared by CollectionItemImportProvider (Sync import) and CollectionItemImportCommand (legacy JSON import) - both used to match an existing collection differently (exact name vs normalized slug), letting the same input name resolve to two different/duplicate CollectionGroup rows depending on which entry point ran the import
+// Shared by both collection item importers, which used to match collections differently and create duplicates
 class CollectionGroupResolver
 {
     public function __construct(
@@ -24,7 +24,7 @@ class CollectionGroupResolver
     ) {
     }
 
-    // Never persists - the caller decides (CollectionItemImportCommand skips persist() on --dry-run). $usedSlugs tracks slugs already allocated to a not-yet-flushed CollectionGroup within the same run, since findOneBySlug() can't see them until flush(). Returns [CollectionGroup, isNew] - both callers need to know whether it's freshly created (never persisted, so deterministically has zero existing items) rather than an existing one just fetched
+    // Never persists; $usedSlugs tracks slugs of unflushed groups findOneBySlug() cannot see; returns [CollectionGroup, isNew]
     public function resolve(string $name, array &$usedSlugs): array
     {
         $slug = strtolower($this->slugger->slug($name)->toString());

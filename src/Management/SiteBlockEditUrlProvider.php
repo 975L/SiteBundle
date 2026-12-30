@@ -59,7 +59,7 @@ class SiteBlockEditUrlProvider implements BlockEditUrlProviderInterface
         return $urls;
     }
 
-    // Two kinds are edited somewhere other than the Page form that carries them, and UiBundle answers where: a legal_model on its wording screen, a form on the Form's own, where its fields are. Anything else - and either of those pointing at something that no longer exists, which would 404 - keeps the Page's form
+    // legal_model and form kinds are edited on their own screens; anything else or missing targets keep the Page form
     private function editUrl(Page $page, Block $block): string
     {
         return FormEditUrl::build($this->adminUrlGenerator, $this->formRepository, $block)
@@ -67,7 +67,7 @@ class SiteBlockEditUrlProvider implements BlockEditUrlProviderInterface
             ?? BlockFocusUrl::build($this->adminUrlGenerator, PageCrudController::class, $page->getId(), $block, $this->contentLocaleParam());
     }
 
-    // The language screen to open when the page is being read in one: an editor clicking "edit" on the English page means that block's English, and landing on the writing language would have them overwrite the source text. The route attribute rather than getLocale(), which a preview leaves on the session's language - the same reading PageLinkLocalizer does.
+    // Opens the edit screen in the page's language via the route attribute, else editors would overwrite the source text
     /** @return array<string, string> */
     private function contentLocaleParam(): array
     {

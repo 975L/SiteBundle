@@ -19,7 +19,7 @@ class SiteMaintenanceTaskProvider implements MaintenanceTaskProviderInterface
     public function getMaintenanceTasks(): array
     {
         return [
-            // Smoke test, hourly: a page broken hours after a deployment (a cache pool emptied under /tutoriels) only mailed once a visitor hit it. A non-zero exit code fails the RunCommandMessage, which Messenger logs as critical - hence Monolog's mail - before sending it to the failure transport
+            // Hourly smoke test, a non-zero exit making Messenger log critical (and mail) instead of waiting for a visitor
             new MaintenanceTask('# * * * *', 'c975l:site:smoke-test'),
         ];
     }

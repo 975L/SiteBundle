@@ -1,4 +1,4 @@
-{# <twig:c975LSite:General:AccountMenu [dropdown] [appOnly] /> - the signed-in visitor's own links, for a site whose navbar carries no "members" dropdown of its own (see Navbar.html.twig). Rendered on every request, outside the cached menu, so the security state is read here rather than through a body class; "dropdown" draws it as the navbar's dropdown menu, a row of links otherwise; "appOnly" keeps that dropdown for the installed app, the site showing its own members' menu #}
+{# AccountMenu for sites without a "members" dropdown, rendered outside the cached menu; "appOnly" for the installed app #}
 {% if app.user %}
     {% set links = [
         {url: path('config_account'), label: 'label.my_account'|trans({}, 'config')},

@@ -47,7 +47,7 @@ class DefaultPagesImporterTest extends TestCase
         return $em;
     }
 
-    // Builds a PageRepository double whose findOneBy() answers according to $existingSlugs - $existingSummary is the description those already-existing pages carry, null standing for the page of a site created before this bundle seeded any
+    // PageRepository double: findOneBy() follows $existingSlugs, $existingSummary being their description (null if pre-seeding)
     private function createPageRepository(array $existingSlugs = [], ?string $existingSummary = null): PageRepository
     {
         $repository = $this->createStub(PageRepository::class);
@@ -64,7 +64,7 @@ class DefaultPagesImporterTest extends TestCase
         return $repository;
     }
 
-    // Builds a FormRepository double - findOneBy(['name' => ...]) reports a Form as already existing (restricted, with the given action already set) for any name present as a key in $existingForms (name => action)
+    // FormRepository double reporting a restricted Form with its action for each name in $existingForms
     private function createFormRepository(array $existingForms = []): FormRepository
     {
         $repository = $this->createStub(FormRepository::class);
@@ -157,7 +157,7 @@ class DefaultPagesImporterTest extends TestCase
         $this->assertContains(['title' => 'Contact', 'summarySocialNetwork' => 'A form to write to us: a question, a request for information or a quote. We answer as quickly as we can.'], $stored['en']);
     }
 
-    // A page an admin already renamed keeps its own title in every language: only the words a page still carries from its seeding are said again in another one - here the description, which this very run fills in
+    // Admin-renamed titles are kept, only still-seeded words are translated, here the description this run fills
     public function testARenamedPageIsNotRetitled(): void
     {
         $pageRepository = $this->createStub(PageRepository::class);
@@ -211,7 +211,7 @@ class DefaultPagesImporterTest extends TestCase
         $this->assertSame('home', $pages[0]->getSlug());
     }
 
-    // A page is one page in every language (see PageTranslator), so a bilingual site gets one set of pages and not two - it used to get one per declared locale, which meant two legal notices pointing at the same model and, on the one slug the French and English sets share, two rows for "contact" that took the whole command down on the flush
+    // One page set per site; per-locale sets once duplicated legal notices and crashed on the shared "contact" slug
     public function testABilingualSiteGetsOneSetOfPagesAndNoDuplicateSlug(): void
     {
         $persisted = [];
@@ -311,7 +311,7 @@ class DefaultPagesImporterTest extends TestCase
         return $summaries;
     }
 
-    // Seeding a description outside ContentQualityAnalyzer's own window would have a fresh site start with a health check warning on the very pages it just created. Read from the definitions rather than from an import, which leaves out the pages of a bundle not installed here
+    // Seeded descriptions must fit the analyzer's window, read from definitions to include pages of absent bundles
     #[TestWith(['fr'])]
     #[TestWith(['en'])]
     #[TestWith(['es'])]
@@ -437,7 +437,7 @@ class DefaultPagesImporterTest extends TestCase
         $this->assertSame('france/legal-notice', $legalNotice->getBlocks()->first()->getData()['model']);
     }
 
-    // register/reset-password pages get a generic "form" Block pointing at the matching Form by name - same mechanism as "contact", not a dedicated Block kind (see RegisterFormAction/ResetPasswordRequestFormAction)
+    // register/reset-password pages get a "form" Block matching the Form by name, like "contact"
     public function testImportAttachesRegisterAndResetPasswordBlocks(): void
     {
         $persisted = [];
@@ -457,7 +457,7 @@ class DefaultPagesImporterTest extends TestCase
         $this->assertSame('reset_password_request', $resetPassword->getBlocks()->first()->getData()['name']);
     }
 
-    // Finds a persisted Form by name - "current(array_filter(...))" alone would just grab whichever Form happens to be seeded first, and register/reset_password_request/contact are now all seeded in the same import
+    // Finds a persisted Form by name, as the first one could be any of the three seeded in this import
     private function findPersistedForm(array $persisted, string $name): ?Form
     {
         foreach ($persisted as $entity) {
@@ -546,7 +546,7 @@ class DefaultPagesImporterTest extends TestCase
         $this->assertSame('send_email', $form->getAction());
     }
 
-    // The register/reset-password-request pages each seed their own restricted Form too, processed by the matching FormActionInterface key (RegisterFormAction/ResetPasswordRequestFormAction, scaffold's own), same mechanism as "contact"'s send_email
+    // register/reset pages seed their own restricted Forms handled by the matching FormActionInterface key
     public function testImportSeedsTheRegisterAndResetPasswordRequestForms(): void
     {
         $persisted = [];
@@ -585,7 +585,7 @@ class DefaultPagesImporterTest extends TestCase
         $this->assertNull($this->findPersistedForm($persisted, 'reset_password_request'));
     }
 
-    // A "register"/"reset_password_request" Form seeded before they gained their own action (see UPGRADE.md) gets backfilled in place on the very next import, even though their pages already exist - no manual DB fix-up needed on an upgrading site
+    // Forms seeded before they had their own action are backfilled on the next import, with no manual fix
     public function testImportBackfillsRegisterAndResetPasswordRequestFormActionsWhenStale(): void
     {
         $persisted = [];
@@ -646,7 +646,7 @@ class DefaultPagesImporterTest extends TestCase
         $this->assertFalse($persisted[0]->isPublished());
     }
 
-    // The indexable default only holds for a page seeded published: a page seeded unpublished (a definition holding 'isPublished' => false like "conditions-generales-de-vente", or one the callback above answered "no" for) is unreferenced by Page::unreferenceWhenUnpublished() at the very flush that creates it - played here as Doctrine would - and publishing it later is where its referencing is decided again, by hand
+    // Indexable default only holds if published; unpublished seeds are unreferenced at flush, replayed here
     public function testAPageSeededUnpublishedIsSeededUnreferencedToo(): void
     {
         $persisted = [];
@@ -723,7 +723,7 @@ class DefaultPagesImporterTest extends TestCase
         $this->assertNull($this->findPersistedEmailTemplate($persisted, 'password_reset'));
     }
 
-    // Both contracts are what the container discovers this service through, and every other test here calls the methods directly - so only an instanceof check catches a "use" line overwritten instead of added, which is how the form-block one was once lost
+    // Container discovers by these contracts, so only an instanceof check catches an overwritten "use" line
     public function testItImplementsBothDiscoveryContracts(): void
     {
         $persisted = [];
@@ -768,7 +768,7 @@ class DefaultPagesImporterTest extends TestCase
         $this->assertSame([], $persisted);
     }
 
-    // SiteCreateCommand offers legal pages as footer menu items, in a fixed reading order rather than definition order - terms-of-sales and photo-licence left out, PaymentBundle and GalleryBundle not being installed here
+    // Legal pages are offered in a fixed order, without those of PaymentBundle and GalleryBundle, not installed here
     public function testGetLegalPageSlugsByModelReturnsSlugsInFixedOrder(): void
     {
         $repository = $this->createPageRepository();

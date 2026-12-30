@@ -3,7 +3,7 @@
 {% block main %}
     <p>{{ ('label.info_collections'|trans({}, 'site')) }}</p>
 
-    {# The collection's own items, so they no longer have to be reached from the collections list - shown above the form so its links are not at the end of a typing gesture, and reordering and deleting stay in CollectionItemCrudController, whose index the "Items" action at the top of this screen opens #}
+    {# Collection items shown above the form so links are not after typing, reorder and delete in "Items" #}
     {% if collection_items is defined %}
         {% set collection_group_id = entity.instance.id %}
 

@@ -1,20 +1,20 @@
-{# The app's own file first, not "@c975LSite/layout.html.twig" directly: it resolves here anyway (it extends ['@c975LSite/layout.html.twig', '@c975LUi/layout.html.twig']), but going through it is what lets a site add its own blocks around the layout and have them apply to its pages too, as they already do to the scaffolded error templates. The bundle's own layout stays as a fallback, for an app that hasn't run the scaffold #}
+{# The app's layout first so site blocks apply to pages, the bundle layout being the fallback without scaffold #}
 {% extends ['layout.html.twig', '@c975LSite/layout.html.twig'] %}
 
 {# The collection item's own title, rather than the parent Page's generic one #}
 {% set title = detailTitle is defined and detailTitle ? detailTitle : page_title(page) %}
 {% set summarySocialNetwork = page_summary(page) %}
 
-{# The other languages of this same page, read by the layout's "hreflang" links; empty on a site declaring a single language. A collection item's detail view declares none: nothing translates the item itself (CollectionItem carries no Translation rows), and the parent Page's group would name languages this url is not written in #}
+{# Other languages for "hreflang", none on single-language sites or collection item views, which are untranslated #}
 {% set alternates = detailHtml is defined and detailHtml ? [] : page_alternates(page) %}
 
-{# The Page the navbar's language menu rewrites the url of, on the same rule as the "hreflang" group above: nothing for a collection item, whose url the Page's languages do not name, and nothing in preview either, where the menu's public urls would take the editor out of the preview and onto a 404 while the Page is unpublished #}
+{# Page for the language menu, none for collection items or previews, where public urls would 404 #}
 {% set navbarPage = (detailHtml is defined and detailHtml) or isPreview|default(false) ? null : page %}
 
 {# Read by layout's "meta" block, which defaults to "index, follow" for every other template #}
 {% set robots = page.isReferenced ? 'index, follow' : 'noindex, follow' %}
 
-{# Who publishes this site and what the site itself is, stated once on the home page: every other page describes its own subject - a book, a product, a photo - and none of them names the publisher behind it. Built by SiteSnippetBuilder from the site's own configuration, so it follows the back-office rather than this template; empty while the site has neither name nor url #}
+{# Publisher and site structured data on the home page only, built from config, empty without name and url #}
 {# The logo is resolved here because only a template turns a Media into an absolute url, and the description is the page's own summary, which is already its meta description #}
 {% if page.slug == 'home' and (detailHtml is not defined or not detailHtml) %}
     {# Captured rather than assigned: a {% set %} capture keeps the function's is_safe marking, the builder escaping what could close the tag #}

@@ -40,7 +40,7 @@ class TutorialFilmController extends AbstractController
     ) {
     }
 
-    // The back office's own films, drawn by the very card and dialog of the public tutorials page - only those of the parcours the reader may follow, each guided project's "Watch the film" linking its anchor (see TutorialFilmUrlProvider::getFilmUrl()). Route names are asked of EasyAdmin, which prefixes them with the dashboard's own
+    // Back office films drawn by the public tutorials card, only for projects the reader may follow; routes asked of EasyAdmin
     #[AdminRoute(path: '/tutorial-films', name: 'tutorial_films', options: ['methods' => ['GET']])]
     public function index(Request $request): Response
     {
@@ -58,7 +58,7 @@ class TutorialFilmController extends AbstractController
         ]);
     }
 
-    // Serves a film only the back office shows, its subtitles and its poster, from private/medias/films: to whoever holds the role of its guided project (GuidedProjectBuilder::isGranted(), asked without building the projects since a <video> seeking fires a Range request after another). The locale is in the path so the url names the very file served
+    // Serves back-office-only films, subtitles and poster from private/medias/films to holders of the project role; locale in the path
     #[AdminRoute(
         path: '/tutorial-film/{locale}/{slug}.{extension}',
         name: 'tutorial_film',
@@ -74,7 +74,7 @@ class TutorialFilmController extends AbstractController
             throw $this->createNotFoundException();
         }
 
-        // Revalidated on each reading, so an account losing the project's role loses the film too: a 304 while the file has not moved (Last-Modified, set by BinaryFileResponse). No ETag, which would hash the whole film on every Range request
+        // Revalidated each read so losing the role loses the film; Last-Modified gives 304, no ETag which would hash the film per Range request
         $response = new BinaryFileResponse($file, headers: ['Content-Type' => self::CONTENT_TYPES[$extension]]);
         $response->setPrivate();
         $response->headers->addCacheControlDirective('no-cache');

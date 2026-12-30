@@ -54,7 +54,7 @@ class CollectionItemSourceProviderTest extends TestCase
         );
     }
 
-    // The tag UiBundle caches a "collection" block under, and CollectionCacheInvalidationListener invalidates - keyed on the id, so renaming a collection doesn't leave its entries unreachable under the old slug
+    // Collection block cache tag, invalidated by id so renaming keeps entries reachable
     public function testEachSourceDeclaresItsOwnCacheTagKeyedOnTheCollectionGroupId(): void
     {
         $projects = $this->withId(new CollectionGroup()->setName('Projects')->setSlug('projects'), 1);
@@ -206,7 +206,7 @@ class CollectionItemSourceProviderTest extends TestCase
         $this->assertNull(($sources['site.collection.projects']['detail'])('unknown-slug'));
     }
 
-    // The unlimited list is fetched once and sliced in-memory for a given $limit, rather than passing it down to findByCollectionGroup() - lets a second call for the same collection (see below) reuse the same query
+    // Unlimited list fetched once and sliced for $limit, so a second call reuses the query
     public function testItemsSlicesToTheGivenLimitWithoutRequeryingFindByCollectionGroup(): void
     {
         $projects = $this->withId(new CollectionGroup()->setName('Projects')->setSlug('projects'), 1);
@@ -233,7 +233,7 @@ class CollectionItemSourceProviderTest extends TestCase
         $this->assertSame('B', $items[1]->title);
     }
 
-    // Two "collection" blocks referencing the same collection (e.g. a teaser and a full listing) must not each trigger their own query - count()/items() are memoized per collection for the provider's lifetime
+    // count()/items() are memoized per collection so two blocks do not each query
     public function testCountAndItemsAreMemoizedPerCollectionGroup(): void
     {
         $projects = $this->withId(new CollectionGroup()->setName('Projects')->setSlug('projects'), 1);

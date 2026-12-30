@@ -15,7 +15,7 @@ use c975L\SiteBundle\Repository\PageRepository;
 use c975L\SiteBundle\Service\PageTranslator;
 use c975L\UiBundle\Management\BlockDataExporter;
 
-// Serializes Pages (title/slug/summary/ogImage/Blocks and their translations, Media files bundled in the archive) into the shape ContentExporter/PageImportProvider expect - shared by PageCrudController::exportSelection() (a checked subset) and exportAll() below (every Page, for the "export sync all" dashboard shortcut, see ConfigBundle's SyncAllExporter)
+// Serializes pages with blocks, translations and Media for ContentExporter, shared by selection and full export
 class PageExportProvider implements ExportProviderInterface
 {
     public function __construct(

@@ -25,11 +25,10 @@ class Menu implements HasBlocksInterface, \Stringable
 {
     use HasBlocksTrait;
 
-    // Site-wide menus, one row per location - enforced at the DB level (see $location). Each owns a single ordered $blocks collection: menu links are the "menu_link" Block kind (see MenuLinkType/MenuExtension::getMenuLinkUrl()), sortable alongside any other block
+    // One menu row per location, enforced by the database, owning ordered $blocks with links as "menu_link" kind
     public const LOCATION_NAVBAR = 'navbar';
 
-    // The line under the site's name in the navigation bar - its tagline, and anything else a site wants to say there.
-    // A location rather than a setting: a sentence a visitor reads has to be said in each of the site's languages, which a config entry cannot do and a block does without being asked (see Navbar.html.twig)
+    // The navbar tagline line, a location rather than config so it can be translated (see Navbar.html.twig)
     public const LOCATION_NAVBAR_BRAND = 'navbar-brand';
 
     public const LOCATION_FOOTER = 'footer';
@@ -40,7 +39,7 @@ class Menu implements HasBlocksInterface, \Stringable
     public const STYLE_INLINE = 'inline';
     public const STYLE_BLOCK = 'block';
 
-    // The third one lays the menu out in columns rather than on a line: a first column holding the blocks placed before the first group - a site's name, its social links - then one column per group of links, which is the shape a footer carrying more than a row of links takes
+    // Third layout style uses columns: first for blocks before the first group, then one column per link group, as footers need
     public const STYLE_COLUMNS = 'columns';
 
     #[ORM\Id]

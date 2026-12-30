@@ -44,7 +44,7 @@ class TutorialFilmControllerTest extends TestCase
         new Filesystem()->remove($this->private);
     }
 
-    // $granted stands for what GuidedProjectBuilder::isGranted() answers for the film's project, and for whether getProjects() lists it - $backOffice for the back office's own gate. The page's view comes back as its template and parameters, to be asserted on
+    // $granted stands for isGranted() and getProjects() for the film, $backOffice for the back-office gate
     private function controller(bool $granted = true, bool $backOffice = true): TutorialFilmController
     {
         $builder = $this->createStub(GuidedProjectBuilder::class);
@@ -73,7 +73,7 @@ class TutorialFilmControllerTest extends TestCase
         return $controller;
     }
 
-    // The page draws the reader's films with the public page's card, their files served by the route checking the project's role, with neither report link nor VideoObject - routes named after whatever the dashboard is called
+    // Back-office films use the public card, files served via role-checked route, no report link or VideoObject
     public function testThePageListsTheFilmsOfTheReaderProjects(): void
     {
         [$view, $itemTemplate, $items, $guidedProjectsUrl] = json_decode((string) $this->controller()->index(new Request())->getContent(), true);

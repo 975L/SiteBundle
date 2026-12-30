@@ -12,8 +12,7 @@ namespace c975L\SiteBundle\Tests\Assets;
 
 use PHPUnit\Framework\Attributes\Group;
 
-// assets/js/basic.js, whose whole job on a page is to give rel="external" links the target the W3C validator refuses to be written by hand
-// It walks every anchor in the document rather than the ones under its own element, which is a thing to be sure of rather than to take on trust: an editor writes rel="external" in a Trix field, and a link in a menu or a footer is not to be opened in a tab nobody asked for. What it does about a missing console is deliberately left out - that shim answers a browser none of the supported ones is, and standing in for it would leave a no-op console behind for everything that runs after
+// basic.js gives rel="external" links a target, document-wide, so check menu and footer links are not caught
 #[Group('browser')]
 class BasicBehaviourTest extends JsCase
 {

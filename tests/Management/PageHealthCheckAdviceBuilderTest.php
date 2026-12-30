@@ -148,7 +148,7 @@ class PageHealthCheckAdviceBuilderTest extends TestCase
         $this->assertSame('line 40: Empty heading.', $advice[$this->key('w3c-html')][1]['items'][1]['text']);
     }
 
-    // Anything that isn't a plain message is skipped rather than rendered as "Array" under the line - the count still comes from the details themselves, so a row holding something unexpected keeps its advice line
+    // Non-plain messages are skipped rather than rendered "Array", the count still coming from the details
     public function testW3cListsOnlyTheMessagesItCanRender(): void
     {
         $result = $this->createResult('w3c-css', ['errors' => ['line 1: Parse error.', ['line' => 2], null], 'warnings' => []]);

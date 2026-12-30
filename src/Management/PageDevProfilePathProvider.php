@@ -16,7 +16,7 @@ use c975L\SiteBundle\Service\PagePublicUrlResolver;
 use c975L\SiteBundle\Service\PageTranslator;
 use Symfony\Component\DependencyInjection\Attribute\When;
 
-// Declares every published page to c975l:dev-profile:run (see DevProfilePathProviderInterface), so the command profiles the same set of pages the health check, the smoke test and the sitemap all work from - the local path only, the pages being rendered by the local kernel, not fetched from the live site
+// Declares published pages to c975l:dev-profile:run, local paths only since the local kernel renders them
 #[When('dev')]
 class PageDevProfilePathProvider implements DevProfilePathProviderInterface
 {

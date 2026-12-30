@@ -25,7 +25,7 @@ use Doctrine\ORM\Event\PreRemoveEventArgs;
 use Doctrine\ORM\Events;
 use Symfony\Contracts\Cache\TagAwareCacheInterface;
 
-// UiBundle's BlockCacheInvalidationListener only invalidates the changed Block's own "block_{id}" tag - it has no idea that an articles_slider block elsewhere renders this Page's "article" blocks (see ArticlesSliderCacheTagProvider for the matching "page_{id}" tag). This listener closes that gap: an article block or its image changing, the page itself (status, slug, members only) or its translated title changing, each empties "page_{id}" once the flush is committed
+// Empties "page_{id}" after flush when article blocks, images, page or translated title change, for articles_slider blocks elsewhere
 #[AsDoctrineListener(event: Events::postPersist)]
 #[AsDoctrineListener(event: Events::postUpdate)]
 #[AsDoctrineListener(event: Events::preRemove)]

@@ -20,7 +20,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Twig\Attribute\AsTwigFunction;
 
-// The function names live in #[AsTwigFunction] attributes alone, which no other test reads: an attribute dropped or misspelled by a refactor would keep the suite green and only fail on the first page rendered
+// Checks #[AsTwigFunction] names, which no other test reads, so a dropped one fails here
 class TwigFunctionRegistrationTest extends TestCase
 {
     /**

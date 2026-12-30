@@ -220,7 +220,7 @@ class SmokeTestClientTest extends TestCase
         $this->assertSame([], $client->findAssets('https://example.com', 'https://example.com'));
     }
 
-    // A run fires dozens of urls at the site itself: without c975LHealthCheck in the agent, HealthCheck::isProbe() no longer matches and the front rate limiter answers 429, which check() reports as a broken page
+    // Without c975LHealthCheck in the agent the rate limiter returns 429, reported as a broken page
     public function testEveryRequestCarriesAProbeUserAgent(): void
     {
         $userAgents = [];

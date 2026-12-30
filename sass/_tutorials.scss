@@ -1,4 +1,10 @@
-// TUTORIALS (templates/collection/TutorialItem.html.twig). The films of the "site.collection.tutorials" source as cards numbered in parcours order, each opening its film in a dialog - laid out by the collection block's own grid
+// (c) 2026: 975L <contact@975l.com>
+// (c) 2026: Laurent Marquet <laurent.marquet@laposte.net>
+//
+// This source file is subject to the MIT license that is bundled
+// with this source code in the file LICENSE.
+
+// Tutorial films as numbered cards opening a dialog, laid out by the collection block's grid
 .tutorial :is(h2, h3, h4) {
     margin: 10px 0 5px;
     font-size: 1.1rem;

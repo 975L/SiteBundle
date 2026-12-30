@@ -95,7 +95,7 @@ class PageTranslationExtensionTest extends TestCase
         $this->assertSame([], $this->createExtension()->getAlternates($this->createPage()));
     }
 
-    // The language menu points at the bare url with "?_locale=xx", never at "/en/..." : a localised route says on its own which language it answers in, and ConfigBundle's LocaleListener leaves the session alone there - the choice would last exactly one page
+    // Language menu links the bare url with "?_locale=xx", since localised routes would keep it for one page only
     public function testTheLanguagesAreSwitchedThroughTheBareUrl(): void
     {
         $languages = $this->createExtension(translatedLocales: ['fr', 'en'])->getLanguages($this->createPage());

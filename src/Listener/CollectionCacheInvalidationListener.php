@@ -22,8 +22,7 @@ use Doctrine\Bundle\DoctrineBundle\Attribute\AsDoctrineListener;
 use Doctrine\ORM\Events;
 use Symfony\Contracts\Cache\TagAwareCacheInterface;
 
-// The other half of CollectionItemSourceProvider's "cacheTags": UiBundle caches a "collection" block and each of its items under the tag the source declared, and this is what invalidates it - editing an item, adding one, removing one, reordering them, renaming the collection they belong to, or translating an item.
-// A CollectionItem's image is a Vich field on the item itself, so replacing it is an update on this very row - no separate Media event to watch, unlike the Block/Media pair BlockCacheInvalidationListener handles.
+// Invalidates the "cacheTags" of collection blocks when items are edited, added, removed, reordered, translated or renamed
 #[AsDoctrineListener(event: Events::postPersist)]
 #[AsDoctrineListener(event: Events::postUpdate)]
 #[AsDoctrineListener(event: Events::preRemove)]

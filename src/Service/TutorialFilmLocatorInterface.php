@@ -10,7 +10,7 @@
 
 namespace c975L\SiteBundle\Service;
 
-// Where the site shows its tutorial films, asked by the film link, the report form and the guided projects: the page holding the "site.collection.tutorials" block by default (see TutorialFilmLocator), a site showing them on pages of its own aliasing this interface to its class
+// Where the site shows tutorial films, by default the page with the "site.collection.tutorials" block, overridable by alias
 interface TutorialFilmLocatorInterface
 {
     // The path of the page listing the films, null when the site shows none

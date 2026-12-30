@@ -18,7 +18,7 @@ use Symfony\Component\HttpFoundation\RequestStack;
 
 class SiteJsonLdExtensionTest extends TestCase
 {
-    // The route attribute and not getLocale(), which PageController switches back to the writing language for the duration of the render - the graph's "inLanguage" has to name the language its description is read in
+    // Uses the route attribute, not getLocale(), so "inLanguage" matches the description's language
     public function testTheGraphIsBuiltInTheLanguageTheRouteIsAnsweringIn(): void
     {
         $request = new Request();

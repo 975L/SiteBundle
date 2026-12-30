@@ -12,7 +12,7 @@ namespace c975L\SiteBundle\Tests;
 
 use PHPUnit\Framework\TestCase;
 
-// Guards scaffold/removed.json, the withdrawn scaffold files ConfigBundle's ScaffoldInstaller deletes from a site - it matches the site's file against the hashes declared here, so a malformed entry silently leaves the obsolete file in place
+// Guards scaffold/removed.json, whose malformed entries would silently leave obsolete files on sites
 class ScaffoldRemovedJsonTest extends TestCase
 {
     /**

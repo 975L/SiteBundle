@@ -78,7 +78,7 @@ class ThemeStylesheetProviderTest extends TestCase
         $this->assertSame([], new ThemeStylesheetProvider($this->projectDir)->getStylesheets());
     }
 
-    // The site's own sheets are registered here too rather than imported from assets/app.js, which would put them in the import map, where AssetMapper addresses a CSS entry by a "data:application/javascript," URL the site's Content-Security-Policy blocks
+    // Site sheets registered here, not imported from app.js, as the import map would use a data: URL the CSP blocks
     public function testTheSiteOwnStylesheetsAreContributedAfterTheThemes(): void
     {
         $this->addTheme('ui.css');

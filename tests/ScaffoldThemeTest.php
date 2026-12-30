@@ -27,7 +27,7 @@ class ScaffoldThemeTest extends TestCase
         '--font-family-accent',
     ];
 
-    // Deliberately re-declared with this bundle's own default rather than UiBundle's, whose secondary is a light orange where this one is an azure carrying a white label: the scaffold cannot hold two values for one name, ui.css already offering it
+    // Own default because UiBundle's secondary is light orange and this one azure, the scaffold holding only one
     private const array RE_DEFAULTED = [
         '--button-secondary-color',
         '--button-secondary-icon-invert',
@@ -39,7 +39,7 @@ class ScaffoldThemeTest extends TestCase
         '--slider-freeflow-vw',
     ];
 
-    // Read, but never off :root either: the "--c975l-" pair is what the backoffice compiles into site-theme.css, the "--bs-" ones belong to EasyAdmin, as do "--body-bg", "--text-color", "--gray-100" and "--color-primary" the back office's films page reads (see sass/management-tutorials.scss), and the "--flex-columns-" ones are set on the row and on each column's own span modifier - one value in :root would size every column alike. Same for "--flip-card-ratio", named by each ".flip-card-ratio-*" modifier, a value in :root shaping every flip card alike including the "free" one that declares no class at all. Same for "--slider-freeflow-item", "--contact-details-gutter" and "--calculator-gutter", declared on ".slider-freeflow", ".contact-details" and ".calculator" themselves, where the local declaration beats anything inherited from :root. Same for "--bottom-bar-height", an optional token another bundle sets on the body when it fixes a bar at the bottom of the viewport - a value in :root would raise the scroll buttons on every site, bar or not
+    // Variables read but set elsewhere (backoffice, EasyAdmin or component rules), a :root value would flatten all variants
     private const array NOT_THEMABLE = [
         '--bottom-bar-height',
         '--c975l-button-color',
@@ -84,7 +84,7 @@ class ScaffoldThemeTest extends TestCase
         '--slider-freeflow-item',
     ];
 
-    // Set inside each ".section--bg-*" rule, mixed out of that flat's own background - one value in :root would collapse the three variants into a single look (the scaffold's own header says as much). Same for the card trio and for "--flip-card-accent", set inside each ".card--accent-*" and ".flip-card-accent-*" rule out of that hue's own token: a value in :root would head every unaccented card with it, and the text color and icon inversion that go with it only hold for the four light hues that carry dark text. What a design retunes is the twelve "--block-accent-*" the scaffold does offer, the hues these four merely point at. Same for "--block-radius" and "--block-shadow", pointed by each ".block-radius-*" and ".block-shadow-*" step at one of the "--block-radius-small/medium/large" and "--block-shadow-small/medium/large" the scaffold does offer - a value in :root would round and shade every block alike, the one left on "theme" (no class at all) included. Same for "--rating-icon-on", set inside each ".rating--*" rule out of that sign's own color - golden for a star, red for a heart - where a value in :root would paint the four glyphs alike. A site wanting its own accent on all of them sets "--rating-on", which the scaffold does offer and which wins over the four
+    // Set inside each variant rule from its own hue, so a :root value would give every block or rating one look
     private const array PER_VARIANT = [
         '--section-background',
         '--section-text',
@@ -103,7 +103,7 @@ class ScaffoldThemeTest extends TestCase
         '--block-shadow',
     ];
 
-    // UiBundle's own directory, located through its bundle class rather than through "vendor/c975l/ui-bundle": it ships inside c975l/core-bundle, one directory deeper than that guess ever looked - same reasoning as ConfigBundle's BundleLocator, which reads it off the kernel at runtime
+    // UiBundle's directory located through its class, as it ships inside c975l/core-bundle
     public static function uiBundleDir(): string
     {
         return dirname((string) new \ReflectionClass(c975LUiBundle::class)->getFileName(), 2);
@@ -176,11 +176,8 @@ class ScaffoldThemeTest extends TestCase
         ));
     }
 
-    /**
-     * Every "var(--x, …)" this bundle and UiBundle read, the fallback being where such a token's default lives.
-     *
-     * @return array<string, true>
-     */
+    // Every "var(--x, …)" this bundle and UiBundle read, the fallback being where such a token's default lives.
+    /** @return array<string, true> */
     private function tokensReadFromSass(): array
     {
         $roots = [dirname(__DIR__) . '/sass', self::uiBundleDir() . '/sass'];
@@ -217,18 +214,15 @@ class ScaffoldThemeTest extends TestCase
         return $tokens;
     }
 
-    /**
-     * Declarations of the compiled token block - the defaults actually served, rather than the sass that produced them.
-     *
-     * @return array<string, string>
-     */
+    // Declarations of the compiled token block - the defaults actually served, rather than the sass that produced them.
+    /** @return array<string, string> */
     private function compiledRoot(): array
     {
         $path = dirname(__DIR__) . '/public/css/styles.css';
         $this->assertFileExists($path, 'styles.css is missing, the sass has not been compiled.');
 
         $css = (string) file_get_contents($path);
-        // The selector is the contract itself, hence matched whole rather than on ":root" alone: a token declared on ":root" only is resolved once against the root's palette, so an element opening an ambiance of its own would read values computed for the one it sits in (see ThemeScopeTest)
+        // Selector matched whole, since ":root" alone would resolve once against the root palette in scoped ambiances
         $start = strpos($css, ':root, [data-theme] {');
         $this->assertNotFalse($start, 'styles.css carries no ":root, [data-theme]" block.');
 
@@ -237,23 +231,20 @@ class ScaffoldThemeTest extends TestCase
         return $this->declarations($block);
     }
 
-    // One theme file per bundle, each listing what that bundle reads: this bundle's chrome in site.css, and everything UiBundle reads in its own ui.css, which travels with it so a site running it without. SiteBundle still gets a catalogue. Both are asserted together - what matters to a design is that the union covers the surface, not which file a given token landed in.
+    // One theme file per bundle (site.css, ui.css), asserted together since the union must cover the surface
     /** @return list<string> */
     private function scaffoldPaths(): array
     {
         $ui = self::uiBundleDir() . '/scaffold/assets/styles/themes/ui.css';
 
-        // Half of the catalogue lives there, and composer requires a UiBundle that ships it: a missing file is an installed vendor predating the split, an anomaly to report rather than a half-blind pass - skipping instead would leave every assertion below silent for as long as the vendor lags behind
+        // A missing UiBundle file means an outdated vendor, reported rather than skipped, which would silence all assertions
         $this->assertFileExists($ui, sprintf('"%s" is missing: the installed c975l/core-bundle predates the theme split, so the two halves of the catalogue cannot be checked together - run "composer update c975l/core-bundle".', $ui));
 
         return [dirname(__DIR__) . '/scaffold/assets/styles/themes/site.css', $ui];
     }
 
-    /**
-     * Declarations of the scaffold, commented ones included - being all commented out is the point of the file.
-     *
-     * @return array<string, string>
-     */
+    // Declarations of the scaffold, commented ones included - being all commented out is the point of the file.
+    /** @return array<string, string> */
     private function scaffoldTokens(): array
     {
         $tokens = [];

@@ -152,7 +152,7 @@ class SitePageHealthCheckProviderTest extends TestCase
         $provider->runChecks();
     }
 
-    // PSI answers by loading the page itself, so batching every page's request() up front had Google hitting this site with as many simultaneous loads as it has pages - inflating the TTFB it was measuring and dragging every score down. analyze() blocks until each page is done before the next one starts, which is the whole point; request()/read() being used again here would silently bring the batching back
+    // analyze() runs pages one at a time, as batching request()/read() makes PSI hit the site at once and skews scores
     public function testRunChecksAnalysesOnePageAtATime(): void
     {
         $pageSpeedInsightsClient = $this->createMock(PageSpeedInsightsClient::class);
@@ -376,7 +376,7 @@ class SitePageHealthCheckProviderTest extends TestCase
         $this->assertSame('label.health_check_page_not_found', $result['summary']);
     }
 
-    // A not-found page in the middle of the list must not shuffle the rows after it to the bottom - PSI requests are fired concurrently (a not-found page skips firing one), but rows must still come back keyed to their own page's position
+    // A missing page mid-list keeps its row position despite concurrent PSI requests
     public function testRunChecksKeepsRowsInPageOrderWhenAMiddlePageIsNotFound(): void
     {
         $pageSpeedInsightsClient = $this->createStub(PageSpeedInsightsClient::class);

@@ -45,7 +45,7 @@ use Symfony\Contracts\Translation\TranslatorInterface;
 
 use function Symfony\Component\Translation\t;
 
-// Manages the site-wide menus (navbar, footer, email-footer), each owning a single ordered collection of Block rows - see Menu::LOCATION_*. Menu links are the "menu_link" Block kind (MenuLinkType), sortable alongside any other block
+// Manages site menus (navbar, footer, email-footer), each with ordered Blocks; links are the "menu_link" Block kind
 class MenuCrudController extends AbstractCrudController
 {
     // The bundle's own locations, the variants an app declares joining them in MenuLocations, which every screen naming a menu reads
@@ -77,7 +77,7 @@ class MenuCrudController extends AbstractCrudController
         return Menu::class;
     }
 
-    // Removing the very last block also leaves nothing submitted at all for "blocks" (an HTML form can't represent an empty array, only an absent key), which has to be normalized to [] below or Symfony skips add/remove handling entirely for the field (see PageCrudController for the same trick)
+    // Removing the last block submits no "blocks" key, normalized to [] or Symfony skips add/remove (see PageCrudController)
     #[\Override]
     public function createEditFormBuilder(EntityDto $entityDto, KeyValueStore $formOptions, AdminContext $context): FormBuilderInterface
     {
@@ -126,7 +126,7 @@ class MenuCrudController extends AbstractCrudController
         // Lets the admin back out of a create/edit without saving
         $cancelAction = EasyAdminActionHelper::cancel($this->translator->trans('action.cancel', [], 'EasyAdminBundle'));
 
-        // The screen that writes a menu's own labels in another language, showing only where the site declares more than one: an item taking its label from the page it points at is translated with that page, not here (see TranslationController)
+        // Translates a menu's own labels, only with several languages; items labelled from their page are translated with it
         $translateAction = EasyAdminActionHelper::toIconOnly(
             Action::new('translate', $this->translator->trans('action.translate', [], 'site'), 'fa fa-language')
                 ->linkToUrl(fn (Menu $menu) => $this->generateUrl('management_menu_translate', ['id' => $menu->getId()]))
@@ -160,7 +160,7 @@ class MenuCrudController extends AbstractCrudController
         $fields = [
             IdField::new('id')->onlyOnIndex(),
 
-            // Never editable: a row's location is set once by create() and fixed for good, only reassignable by deleting and recreating the row - which is also what keeps the DB-level unique constraint on Menu::$location out of reach
+            // Location is set once by create() and never editable, keeping the unique constraint on Menu::$location out of reach
             ChoiceField::new('location')
                 ->setLabel(t('label.location', [], 'site'))
                 ->setTranslatableChoices($this->menuLocations->all())
@@ -215,7 +215,7 @@ class MenuCrudController extends AbstractCrudController
         return $responseParameters;
     }
 
-    // Creates the row for the posted location and opens it straight away: a menu's only own field is that location, so asking for it in a form would only repeat what the clicked button already says. Idempotent - a location already created (double submit, stale index in another tab) just opens the existing row instead of hitting the DB-level unique constraint on Menu::$location
+    // Creates the row for the posted location and opens it; idempotent on double submit, avoiding the unique constraint error
     #[AdminRoute(path: '/create', options: ['methods' => ['POST']])]
     public function create(Request $request, EntityManagerInterface $entityManager): Response
     {

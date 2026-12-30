@@ -1,10 +1,10 @@
-{# The "Translate" screen of a menu: one field per label, the original underneath as a landmark. A page has its own - its very edit screen, opened on another language (see PageCrudController::translationFields) #}
+{# Menu translation screen with one field per label and the original below #}
 {% extends '@EasyAdmin/page/content.html.twig' %}
 
 {% block main %}
     <twig:ea:PageHeader title="{{ subject.heading|trans({}, 'site') ~ ' — ' ~ subject.title }}" description="{{ subject.description|trans({}, 'site') }}" />
 
-    {# "not empty" and not "more than one": these are the languages a content is translated into, the site's own being excluded (see ContentTranslator::getTranslatableLocales), so a bilingual site has exactly one and was shown no bar at all #}
+    {# Uses "not empty", as translatable languages exclude the site's own and bilingual sites showed no bar #}
     {% if locales is not empty %}
         <ul class="nav nav-pills mb-3" data-site-content-locales>
             {% for code, name in locales %}

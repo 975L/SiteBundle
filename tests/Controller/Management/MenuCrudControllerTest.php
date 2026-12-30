@@ -161,8 +161,7 @@ class MenuCrudControllerTest extends TestCase
 
     // --- configureActions --------------------------------------------------------------------------------
 
-    // Detail adds no information beyond what edit already shows, and New is replaced by the index's own per-location buttons (see create()) - a Cancel action lets the admin back out of an edit without saving
-    // A real builder over stubs: what these tests assert is the row_attr a field ends up carrying, not the builder's own wiring (covered by UiBundle)
+    // Detail adds nothing and New is replaced by per-location buttons; a Cancel action exits without saving
     private function createBlockMoveRowAttrBuilder(string $url = '/admin/ui/block/move', string $token = 'token123'): BlockMoveRowAttrBuilder
     {
         $urlGenerator = $this->createStub(UrlGeneratorInterface::class);
@@ -343,7 +342,7 @@ class MenuCrudControllerTest extends TestCase
         $this->assertSame([], $blocks->getAsDto()->getFormTypeOptions()['row_attr'] ?? null);
     }
 
-    // Editing an already-saved menu - the "blocks" field's row_attr carries what UiBundle's ea-sortable.js/BlockMoveController needs to relocate a Block into/out of a container (see UiBundle's BlockMoveRowAttrBuilder)
+    // Edit "blocks" row_attr carries what ea-sortable.js/BlockMoveController need to move Blocks in containers
     public function testConfigureFieldsBlocksFieldRowAttrCarriesBlockMoveDataOnEditPage(): void
     {
         $menu = new Menu()->setLocation(Menu::LOCATION_NAVBAR);

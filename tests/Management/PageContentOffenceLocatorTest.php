@@ -19,7 +19,7 @@ use PHPUnit\Framework\TestCase;
 
 class PageContentOffenceLocatorTest extends TestCase
 {
-    // The locator only decides whether the source is a page of this bundle and which language it was read in, the tracing itself being PageBlockLocator's - so the double just echoes back what it was asked about, the language included
+    // The double echoes what it was asked, language included, since the locator only decides ownership and PageBlockLocator traces
     private function createLocator(): PageContentOffenceLocator
     {
         $pageBlockLocator = $this->createStub(PageBlockLocator::class);

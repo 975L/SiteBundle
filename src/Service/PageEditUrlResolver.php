@@ -25,7 +25,7 @@ class PageEditUrlResolver
     ) {
     }
 
-    // unsetAll() first: the generator keeps its route parameters, leaking the previous entityId otherwise. $locale opens the screen that language is written on, where a health check row about the English page sends its reader - the writing language keeps the url it always had (see PageCrudController::contentLocale)
+    // unsetAll() first, or the generator leaks the previous entityId; $locale opens that language's screen
     public function resolve(Page $page, ?string $locale = null): string
     {
         $urlGenerator = $this->adminUrlGenerator->unsetAll()

@@ -220,8 +220,8 @@ From then on `/pages/{page}/{itemSlug}` calls the source's `detail($itemSlug)`; 
 renders the detail page's blocks with a `collectionItem` Twig global exposing it for that one render
 (`CollectionItemContext`). A `twig_content` block reads it as
 `{% include templatePath with collectionItem.get() %}`, its `templatePath` being one of the app's own
-templates. A null result falls through to a 404, and so does a detail page unpublished or in the trash, a
-preview alone still drawing a draft. **Nothing is persisted per item.**
+templates. A null result falls through to a 404, and so does a detail page unpublished or in the trash, or a
+`collection` block hidden or out of its dates, a preview alone still drawing them. **Nothing is persisted per item.**
 
 **The language is confirmed before the detail renders.** `PageController::display()` runs its gate — deleted,
 unpublished, untranslated, asked-in-another-language — on the parent page *before* resolving the item, because

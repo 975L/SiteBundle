@@ -19,7 +19,7 @@ use PHPUnit\Framework\TestCase;
 
 class PageBlockLocatorTest extends TestCase
 {
-    // Every setter returns the generator itself (BlockFocusUrl chains them), and generateUrl() echoes back every parameter that was set - all this test cares about is which block was pointed at, and on which language screen
+    // Setters return the generator and generateUrl() echoes parameters, as the test only cares which block and language were pointed at
     private function createLocator(): PageBlockLocator
     {
         $parameters = [];

@@ -31,7 +31,7 @@ class FooterItemsStyleTest extends TestCase
     {
         $css = $this->stylesheet($file);
 
-        // Retuning the two tokens rather than writing flex-direction itself is what keeps one class enough: the "footer .menu-items" rule reads them, and the ".blocks" child inherits them. Declared on the element itself, they also beat whatever the theme left on :root, which is only ever inherited
+        // Retunes two tokens instead of flex-direction, so one class suffices and theme :root values are overridden
         $this->assertStringContainsString(
             'footer .menu-items--inline{--footer-items-direction:row;--footer-items-justify:center',
             $css,
@@ -57,7 +57,7 @@ class FooterItemsStyleTest extends TestCase
         $this->assertStringContainsString('justify-content:var(--footer-items-justify)', $css);
     }
 
-    // The third style writes a grid on top of that retuning, its first column stacking the blocks placed before the first group - so what has to hold is the grid itself, and the span leaving that column to them
+    // Third style adds a grid with the first column stacking pre-group blocks, so the grid and span are checked
     #[\PHPUnit\Framework\Attributes\DataProvider('stylesheetProvider')]
     public function testTheColumnsStyleLaysTheFooterOutAsAGrid(string $file): void
     {
@@ -70,7 +70,7 @@ class FooterItemsStyleTest extends TestCase
             sprintf('"%s" no longer lays out a footer menu picked as columns from the breakpoint up.', $file)
         );
 
-        // The base below it, where four tracks would leave a column per word - the band it takes is the same at both widths, a flex item sized on its own content being as narrow stacked as it is beside fr tracks
+        // Below that width one column per word, the band staying the same width at both sizes
         $this->assertStringContainsString(
             'footer .menu-items--columns .blocks{flex:1 1 100%;flex-direction:column;--footer-group-flex:0 0 auto',
             $css,

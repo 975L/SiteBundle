@@ -102,7 +102,7 @@ class W3cValidatorClientTest extends TestCase
         $this->assertSame([], $result['benignWarnings']);
     }
 
-    // The real case behind this: six errors on nine pages of one site for a correct stylesheet - a property the validator's profile predates, and two type verdicts on values made of variables it has just said it does not resolve
+    // Regression: nine pages errored on correct CSS with a newer property and unresolved variable verdicts
     public function testValidateCssSplitsOffTheErrorsTheValidatorCannotJudge(): void
     {
         $httpClient = new MockHttpClient(
@@ -126,7 +126,7 @@ class W3cValidatorClientTest extends TestCase
         $this->assertCount(3, $result['benignErrors']);
     }
 
-    // The real case behind this: 88 errors on every page of a site whose cards are sized in container units - the validator names neither the unit nor the value, so the line is read back from the stylesheet, once for all the errors it carries
+    // Regression: 88 errors from container units, the line being read back from the stylesheet since unnamed
     public function testValidateCssExcusesTheContainerQueryUnitsReadOnTheLineTheyAreOn(): void
     {
         $sheetRequests = 0;
@@ -249,7 +249,7 @@ class W3cValidatorClientTest extends TestCase
         $this->assertSame(['line 14: Invalid type: “100% - var(--gap)”'], $result['benignErrors']);
     }
 
-    // The real case behind this: one error on every page of a site for a font-size written min(var(...), calc(var(...) / ...)) - a value rejected for its property is excused only when written with a variable of a sheet declared unresolved
+    // Regression: font-size min(var(...), calc(...)) is excused only with a variable of an unresolved sheet
     public function testAValueVerdictOnAVariableIsExcusedOnlyOnASheetTheValidatorDidNotResolve(): void
     {
         $httpClient = new MockHttpClient(

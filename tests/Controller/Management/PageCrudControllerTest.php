@@ -91,7 +91,7 @@ use Symfony\Component\Translation\TranslatableMessage;
 use Symfony\Contracts\Translation\TranslatableInterface;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
-// App\Entity\User (the type Page::setUser() actually requires) belongs to the consuming application, not to this standalone bundle checkout - so Security::getUser() is always stubbed to null here, covering the "nobody logged in" branch only, same limitation as UiBundle's BlockUserListenerTest
+// App User belongs to the consuming app, so getUser() is stubbed null and only the logged-out branch is covered
 class PageCrudControllerTest extends TestCase
 {
     private function createContainer(array $services): Container
@@ -197,8 +197,7 @@ class PageCrudControllerTest extends TestCase
         );
     }
 
-    // Default collaborators; the page repository is read from the overrides first, so an overridden one also backs the export provider
-    // What the page and each of its blocks say in the site's other languages go with its copy, written once it is saved (see TranslationCopier)
+    // Default collaborators, page repository overridable also backs export; translations are copied after save
     public function testTheCopyOfAPageCarriesItsTranslations(): void
     {
         $copied = [];
@@ -468,7 +467,7 @@ class PageCrudControllerTest extends TestCase
         $this->assertNotNull($page->getModification());
     }
 
-    // A page in the trash must never stay referenced: the sitemap, llms.txt and the crawlers would keep pointing at a url that now answers 410. Carried by the unpublishing above, which Page::unreferenceWhenUnpublished() turns into an unreferencing at that very flush - played here as Doctrine would
+    // Trashed pages must never stay referenced, carried by unpublishing at flush, replayed here
     public function testDeleteEntityUnreferencesTheTrashedPage(): void
     {
         $page = new Page()->setTitle('Old Page')->setSlug('old-page')->setIsPublished(true)->setIsIndexable(true);
@@ -923,7 +922,7 @@ class PageCrudControllerTest extends TestCase
         );
     }
 
-    // The original is looked up by id (not slug, since a concurrent draft's own publishAsReplacement() may have since changed it), its slug is archived first (own flush) so the unique constraint on slug is never violated, then the copy takes it over, gets published, and "replaces" is cleared
+    // Original found by id, slug archived in its own flush first for the unique constraint, then the copy takes it
     public function testPublishAsReplacementSwapsSlugsPublishesCopyAndTrashesOriginal(): void
     {
         $original = new Page()->setTitle('Home')->setSlug('home')->setIsPublished(true);
@@ -960,7 +959,7 @@ class PageCrudControllerTest extends TestCase
         $this->assertNull($copy->getReplaces());
     }
 
-    // The copy takes the original's referencing state over along with its slug, so an indexed url doesn't silently turn noindex the day the page behind it is replaced. The value has to be read before the swap: the first flush unpublishes the original and Page::unreferenceWhenUnpublished() drops its own isIndexable right there - the callback below plays that PreFlush rule on each flush, as Doctrine would
+    // Copy takes the original's referencing state, read before the swap, with the PreFlush rule replayed on each flush
     public function testPublishAsReplacementCarriesOverIsIndexableFromTheOriginal(): void
     {
         $original = new Page()->setTitle('Home')->setSlug('home')->setIsPublished(true)->setIsIndexable(true);
@@ -1017,7 +1016,7 @@ class PageCrudControllerTest extends TestCase
         $this->assertFalse($copy->isPublished());
     }
 
-    // A page can't replace itself - only reachable via a crafted/stale "?replaces=<own id>" URL (the dropdown's own displayIf() already hides this option) - without this guard, $original and $copy resolve to the same entity and the two-flush swap would leave it both published and deleted at once
+    // A crafted "?replaces=<own id>" must not swap a page with itself, leaving it published and deleted
     public function testPublishAsReplacementFlashesErrorWhenTargetIsItself(): void
     {
         $page = new Page()->setTitle('Home')->setSlug('home')->setIsPublished(true);
@@ -1044,7 +1043,7 @@ class PageCrudControllerTest extends TestCase
         $this->assertFalse($page->isDeleted());
     }
 
-    // Two drafts created (via duplicate()) from the same original before either is published: the first publish archives the original (non-null archivedSlug, mangled slug). The second draft's own publishAsReplacement() must not take over that mangled slug - it's treated the same as "original not found" instead of silently publishing under a garbage URL
+    // A second draft must not take over the archived mangled slug, treated as original not found
     public function testPublishAsReplacementFlashesErrorWhenOriginalAlreadyArchivedByAnotherDraft(): void
     {
         $original = new Page()->setTitle('Home')->setSlug('home-archived')->setArchivedSlug('home');
@@ -1252,7 +1251,7 @@ class PageCrudControllerTest extends TestCase
 
     // --- configureActions / configureFields / configureFilters / createIndexQueryBuilder ------------------
 
-    // RequestStack simulating being on a given EasyAdmin CRUD page (INDEX/EDIT/DETAIL...) - the "publishAsReplacement" dropdown's own every-non-deleted-page query only ever runs on PAGE_EDIT (see configureActions(), which reads the crudAction request attribute directly since the AdminContext isn't attached to the request yet at that point). It's a route default merged into attributes by Symfony's router itself, not a query param
+    // Simulates a CRUD page via the crudAction attribute, since the dropdown query only runs on PAGE_EDIT
     private function createRequestStackOnPage(string $pageName): RequestStack
     {
         $request = new Request();
@@ -1311,7 +1310,7 @@ class PageCrudControllerTest extends TestCase
         }
     }
 
-    // tuneIndexActions()'s own reorder() turns EasyAdmin's automatic ordering off for the whole page, and the batch bar then falls back to the order actions were added in - which puts the dashboard's "batchDelete" ahead of the export, delete reading first
+    // reorder() disables auto ordering, so batch actions would otherwise list "batchDelete" before export
     public function testConfigureActionsPutsTheExportAheadOfDeleteInTheBatchBar(): void
     {
         $actions = $this->createController()->configureActions(
@@ -1330,7 +1329,7 @@ class PageCrudControllerTest extends TestCase
         $this->assertLessThan(array_search(Action::BATCH_DELETE, $names, true), array_search('exportSelection', $names, true));
     }
 
-    // Deleting a page only moves it to the trash, which an editor may do - pulling one back out or removing it for good is what restore()/deletePermanently() deny below site-role-admin, and a button leading to their own 403 is a button not to draw
+    // Editors may trash but restore and permanent delete need site-role-admin, so buttons leading to 403 are hidden
     public function testConfigureActionsGivesTheTwoTrashActionsTheAdminBarTheirOwnMethodsState(): void
     {
         // One value per key: the stub answering the same thing everywhere would let an action ask for the wrong role unnoticed
@@ -1360,7 +1359,7 @@ class PageCrudControllerTest extends TestCase
         $this->assertSame('ROLE_EDITOR', $permissions[Action::DELETE]);
     }
 
-    // Deleting a page only moves it to the trash (see deleteEntity()), so it must carry its own confirmation message: left at the default "true", EasyAdmin's ActionFactory would show its delete_modal.content, telling the admin the action cannot be undone
+    // Trashing needs its own confirmation, not the default delete modal saying it cannot be undone
     public function testConfigureActionsGivesDeleteATrashConfirmationRatherThanEasyAdminsIrreversibleOne(): void
     {
         $actions = $this->createController()->configureActions(
@@ -1402,7 +1401,7 @@ class PageCrudControllerTest extends TestCase
         $this->assertInstanceOf(Actions::class, $actions);
     }
 
-    // On the edit screen, but no other page to offer as a target: the dropdown is built from pageRepository's own query (see configureActions()), which must come back an empty array, not PHPUnit's default null-for-mixed-return-type - otherwise the group would end up with zero actions, which EasyAdmin's ActionGroup rejects
+    // No other target page: the query must return an empty array, else the group gets zero actions and fails
     public function testConfigureActionsBuildsWithoutErrorOnEditPageWithNoOtherPage(): void
     {
         $queryBuilder = $this->createStub(QueryBuilder::class);
@@ -1457,10 +1456,10 @@ class PageCrudControllerTest extends TestCase
         $this->assertInstanceOf(Actions::class, $actions);
     }
 
-    // ActionFactory only gives an ActionDto its default "action-<name>" class, so the group has to state its own - SiteGuidedProjectProvider's revision parcours highlights ".action-publishAsReplacement"
-    public function testPublishAsReplacementGroupCarriesItsOwnCssClass(): void
+    // ActionFactory only gives an ActionDto its default "action-<name>" class, so the group has to state its own, and EasyAdmin prints the labels of its sub-actions raw
+    public function testPublishAsReplacementGroupCarriesItsOwnCssClassAndEscapesTitles(): void
     {
-        $other = new Page()->setTitle('Other')->setSlug('other');
+        $other = new Page()->setTitle('<img src=x>Other')->setSlug('other');
         new \ReflectionProperty(Page::class, 'id')->setValue($other, 99);
 
         $queryBuilder = $this->createStub(QueryBuilder::class);
@@ -1489,6 +1488,7 @@ class PageCrudControllerTest extends TestCase
 
         // Read on the added class, not on cssClass, which ActionFactory overwrites with "btn" before the group is rendered
         $this->assertSame('action-publishAsReplacement', $group->getAddedCssClass());
+        $this->assertSame('&lt;img src=x&gt;Other', $group->getActions()[0]->getLabel());
     }
 
     public function testConfigureFiltersBuildsWithoutError(): void
@@ -1532,7 +1532,7 @@ class PageCrudControllerTest extends TestCase
         return null;
     }
 
-    // The "title-confirm" Stimulus controller (UiBundle's assets/js/title-confirm.js) reuses EasyAdmin's confirmation modal, which isn't rendered on the "new" crud page (only edit/index/detail) - and there's no existing slug to preserve yet anyway, so the field must stay plain there
+    // "title-confirm" uses EasyAdmin's modal, absent on "new", where there is no slug to preserve either
     public function testConfigureFieldsDoesNotAddTitleConfirmAttributesOnNewPage(): void
     {
         $fields = $this->createController()->configureFields(Crud::PAGE_NEW);
@@ -1549,7 +1549,7 @@ class PageCrudControllerTest extends TestCase
         $this->assertSame('title-confirm', $title->getAsDto()->getFormTypeOptions()['attr']['data-controller'] ?? null);
     }
 
-    // "sitemap-fields" must sit on the row, not on the checkbox: EasyAdmin renders a BooleanField as a <twig:ea:Switch> component that only forwards id/name/value/checked/disabled/required/variant and silently drops "attr", so a data-controller set there never reaches the DOM and changeFrequency/priority stay enabled
+    // "sitemap-fields" sits on the row because EasyAdmin's Switch drops "attr", leaving fields enabled
     public function testConfigureFieldsAddsSitemapFieldsControllerOnIsIndexableRow(): void
     {
         $fields = $this->createController()->configureFields(Crud::PAGE_EDIT);
@@ -1559,7 +1559,7 @@ class PageCrudControllerTest extends TestCase
         $this->assertArrayNotHasKey('data-controller', $isIndexable->getAsDto()->getFormTypeOptions()['attr'] ?? []);
     }
 
-    // Both switches toggle the entity through ajax on the index, where unpublishing also unreferences (see Page::unreferenceWhenUnpublished()) - "publication-switch" is what keeps the "isIndexable" one from showing a value the database no longer holds. Set as an html attribute: that's what EasyAdmin renders on the index <td>, form type options never reaching it
+    // "publication-switch" keeps the index "isIndexable" consistent, set as html attribute since form options never reach the <td>
     public function testConfigureFieldsAddsPublicationSwitchControllerOnIsPublishedCell(): void
     {
         $fields = $this->createController()->configureFields(Crud::PAGE_INDEX);
@@ -1577,7 +1577,7 @@ class PageCrudControllerTest extends TestCase
         $this->assertSame([], $blocks->getAsDto()->getFormTypeOptions()['row_attr'] ?? null);
     }
 
-    // Editing an already-saved page - the "blocks" field's row_attr carries what UiBundle's ea-sortable.js/BlockMoveController needs to relocate a Block into/out of a container (see UiBundle's BlockMoveRowAttrBuilder)
+    // Edit "blocks" row_attr carries what UiBundle's sortable and BlockMoveController need
     public function testConfigureFieldsBlocksFieldRowAttrCarriesBlockMoveDataOnEditPage(): void
     {
         $page = new Page()->setTitle('x')->setSlug('about');
@@ -1601,7 +1601,7 @@ class PageCrudControllerTest extends TestCase
         $this->assertSame('token123', $rowAttr['data-ui-move-csrf-token']);
     }
 
-    // The anti-data-loss guard of the whole design: a language screen offers neither "+" nor bin, so an absent "blocks" key there is a submission that carried only translations - read as a removal, it would delete the page's blocks for good
+    // Anti data-loss guard: an absent "blocks" key on a language screen must not be read as removal
     public function testALanguageScreenNeverReadsAMissingBlocksKeyAsARemoval(): void
     {
         $page = $this->pageWithOneBlock();
@@ -1657,6 +1657,17 @@ class PageCrudControllerTest extends TestCase
         $this->assertInstanceOf(TranslatableMessage::class, $title);
         $this->assertSame('label.page_edit', $title->getMessage());
         $this->assertSame('Nos ateliers', $title->getParameters()['%title%']);
+    }
+
+    // EasyAdmin prints the title of a screen raw: a page named with markup would run it in the session of whoever opens it
+    public function testTheEditScreenEscapesTheTitleOfThePage(): void
+    {
+        $page = new Page()->setTitle('<img src=x onerror=alert(1)>');
+
+        $title = $this->createController()->configureCrud(Crud::new())->getAsDto()->getCustomPageTitle(Crud::PAGE_EDIT, $page);
+
+        $this->assertInstanceOf(TranslatableMessage::class, $title);
+        $this->assertSame('&lt;img src=x onerror=alert(1)&gt;', $title->getParameters()['%title%']);
     }
 
     // On a language screen the same page is open once per language, so the language is named too
@@ -1804,11 +1815,8 @@ class PageCrudControllerTest extends TestCase
         $this->assertContains('slug', array_map(static fn ($field) => $field->getAsDto()->getProperty(), $fields));
     }
 
-    /**
-     * The fields the edit screen yields when it is opened on a language.
-     *
-     * @return iterable<mixed>
-     */
+    // The fields the edit screen yields when it is opened on a language.
+    /** @return iterable<mixed> */
     private function translationScreenFields(string $asked = 'es', ?Media $ogImage = null, ?MediaTranslator $mediaTranslator = null): iterable
     {
         $page = new Page()->setTitle('Nos ateliers')->setSlug('ateliers')->setOgImage($ogImage);
@@ -1855,7 +1863,7 @@ class PageCrudControllerTest extends TestCase
         return new MediaTranslator($contentTranslator);
     }
 
-    // A page with a share image offers it in the language on screen, right under the texts that go with it on a network: the language's alternative text, and a picture of its own when the image carries words
+    // A page with a share image offers per-language alt text and picture under its network texts
     public function testConfigureFieldsOnALanguageScreenOffersTheShareImageOfThatLanguage(): void
     {
         $ogImage = $this->createOgImage();
@@ -1914,7 +1922,7 @@ class PageCrudControllerTest extends TestCase
         $this->assertSame([], $staged);
     }
 
-    // The "Health check" tab and its panel field only make sense once the page exists and has been checked at least once (see PageHealthCheckExtension) - onlyWhenUpdating() keeps both off the "new" page entirely
+    // Health check tab and field only on edit (onlyWhenUpdating()), never on "new"
     public function testConfigureFieldsHealthCheckTabAndPanelAreOnlyDisplayedWhenEditing(): void
     {
         $fields = $this->createController()->configureFields(Crud::PAGE_EDIT);
@@ -1948,7 +1956,7 @@ class PageCrudControllerTest extends TestCase
         $this->assertTrue($isIndexable->getAsDto()->isDisplayedOn(Crud::PAGE_INDEX));
     }
 
-    // Both columns hold the same value for every row of the trash (see deleteEntity()), and "isIndexable" would stay clickable there with no "isPublished" cell left for the "publication-switch" controller to disable it from
+    // Trash rows all hold the same value, and "isIndexable" would stay clickable without an "isPublished" cell
     public function testConfigureFieldsHidesPublicationColumnsInTheTrash(): void
     {
         $requestStack = new RequestStack([new Request(['trash' => 1])]);

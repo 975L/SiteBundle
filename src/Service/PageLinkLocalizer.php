@@ -17,13 +17,13 @@ use c975L\SiteBundle\Twig\MenuExtension;
 use c975L\UiBundle\Contract\InternalLinkLocalizerInterface;
 use Symfony\Component\HttpFoundation\RequestStack;
 
-// Rewrites this site's own page links into the language the page around them is being read in - the very rule MenuExtension applies to a menu item, applied to everything else a visitor can click: a portfolio card, a call to action, a word linked inside a rich text. Without it a visitor reading "/en/" is sent back into the writing language at the first click, since PageController answers "/pages/{slug}" in that language alone
+// Rewrites page links into the current language, else "/en/" visitors drop back to the writing language
 class PageLinkLocalizer implements InternalLinkLocalizerInterface
 {
-    // What this rewrites, and nothing else: a link of this site to a page of this site, alone in its value or inside an href. An external url, a mailto, a bare anchor and every other path are given back untouched
+    // Only rewrites this site's page links, alone or in an href, leaving external, mailto and anchors
     private const string PAGE_PATH = '#^/pages/(?<slug>[a-zA-Z0-9_-]+)(?<rest>[/?\#].*)?$#';
 
-    // A target picked in a block's link field ("page:12#offer-34", "route:shop_index"), the very value a menu link stores: turned into its url in every language, the writing one included, so a page renamed since keeps being reached
+    // Block link targets are resolved to urls in every language, so renamed pages keep being reached
     private const string TARGET = '#^(?:page|route):#';
 
     // Lowercased slug => the Page it names, every page of the site read once at the first link met in another language: a page of ten blocks linking to different pages would otherwise cost a query per block
@@ -80,7 +80,7 @@ class PageLinkLocalizer implements InternalLinkLocalizerInterface
         return $this->menuExtension?->getMenuLinkUrl(html_entity_decode($target, \ENT_QUOTES)) ?? $target;
     }
 
-    // The language being read, when it is one the site declares besides the one it was written in. The route attribute rather than getLocale(), which PageController switches back for the duration of the render - the same reading MenuExtension does
+    // Current non-writing declared language from the route attribute, since PageController switches getLocale() back
     private function readingLocale(): ?string
     {
         $locale = $this->requestStack->getCurrentRequest()?->attributes->get('_locale');
@@ -88,7 +88,7 @@ class PageLinkLocalizer implements InternalLinkLocalizerInterface
         return \is_string($locale) && '' !== $locale && $locale !== $this->siteLocales->getDefaultLocale() ? $locale : null;
     }
 
-    // Only a page really written in that language: a localised url answers for nothing else (PageController::requireTranslated() 404s it), so an untranslated page keeps the writing language's link rather than one the visitor lands on a 404 from
+    // Only pages really translated get localised links, else visitors would hit a 404
     private function localizePath(string $path, ?string $locale): string
     {
         if (null === $locale || 1 !== preg_match(self::PAGE_PATH, $path, $matches)) {

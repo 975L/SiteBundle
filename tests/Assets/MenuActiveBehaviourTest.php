@@ -12,7 +12,7 @@ namespace c975L\SiteBundle\Tests\Assets;
 
 use PHPUnit\Framework\Attributes\Group;
 
-// assets/js/menu-active.js, which marks the menu item of the page being read now that the menu's html is cached once for every page - the rule MenuLink.html.twig applied before: the link's own path, or a page under it
+// menu-active.js marks the current page's menu item, since menu html is cached, matching the path or a page under it
 #[Group('browser')]
 class MenuActiveBehaviourTest extends JsCase
 {

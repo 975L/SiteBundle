@@ -25,7 +25,7 @@ use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 
 class TutorialFilmUrlProviderTest extends TestCase
 {
-    // "site-own" has a public film, "back-office" a private one in French, "both" a private one in French and a public one in English. $backOffice stands for the back office's gate, $projectRole for GuidedProjectBuilder::isGranted(), $dashboard for whether a dashboard carries the films' page
+    // Fixtures: "site-own" public, "back-office" private French, "both" private French and public English; flags stand for the gates
     private function provider(?Page $page, bool $dashboard = true, bool $backOffice = true, bool $projectRole = true, string $locale = 'fr'): TutorialFilmUrlProvider
     {
         $catalog = $this->createStub(TutorialCatalog::class);

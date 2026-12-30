@@ -1,12 +1,18 @@
+// (c) 2026: 975L <contact@975l.com>
+// (c) 2026: Laurent Marquet <laurent.marquet@laposte.net>
+//
+// This source file is subject to the MIT license that is bundled
+// with this source code in the file LICENSE.
+
 /* MENU */
 
-// One class per site-navbar-position value, instead of a style="--navbar-position: x" on the <nav>: a style="" attribute never applies under a nonced style-src, and the value set is closed (see Navbar.html.twig, which validates the config against that same list). "static" never reaches here: the template rewrites it to "relative", the mobile dropdown needing a positioned .menu (see NavbarHeightTest). Doubled with .menu so the admin's choice keeps beating any site stylesheet setting --navbar-position on .menu, the way the inline style used to
+// Position classes replace style="", void under a nonced style-src, doubled with .menu so the admin choice beats site sheets
 .menu.menu-position-relative { --navbar-position: relative; }
 .menu.menu-position-sticky { --navbar-position: relative; }
 .menu.menu-position-fixed { --navbar-position: fixed; }
 .menu.menu-position-absolute { --navbar-position: absolute; }
 
-// A bar that overlaps the page has to be painted above it, and "auto" doesn't do that: sticky opens a stacking context whatever its z-index, so the mobile dropdown's own z-index: 1000 stays trapped inside the bar and any block painted after it - a hero, a card, a section with a z-index of its own - covers the open menu and swallows the taps meant for it. .menu-fixed already carried that 1000 for the fixed case, these two are the other positions taking the bar out of the page's own flow. Left alone for "relative", where the bar never overlaps anything and the dropdown competes with the page directly
+// Overlapping bars need z-index, as sticky traps the dropdown's own and later blocks would cover the open menu
 .menu.menu-position-sticky,
 .menu.menu-position-absolute { --navbar-z-index: 1000; }
 
@@ -21,14 +27,13 @@
     background-color: var(--navbar-background);
     box-shadow: var(--shadow-nav);
     border-bottom: var(--border-nav);
-    // Breaks out of body's measure (_general.scss) so the bar spans the full viewport, same technique and same token pair already used by footer (_footer.scss) - .menu-header/.menu-items keep their own gutter, so only the background/shadow/border reach the edges
+    // Breaks out of body's measure like the footer, so the bar spans the full viewport while its contents keep their gutter
     margin-left: var(--navbar-margin-x);
     margin-right: var(--navbar-margin-x);
     width: var(--navbar-width);
 }
 
-// A sticky box only ever travels inside its own containing block, and that block is the <header> layout.html.twig wraps the bar in - a box measuring exactly the bar itself, so it had nowhere to travel and scrolled away with the page, "sticky" ending up indistinguishable from "relative". The header takes the collage instead, its own containing block being <body>, and keeps the same 1000 as the bar so the page still passes underneath. The :only-child keeps this to the header this bundle's own layout writes: a header an app filled with more than the navigation would stick as a whole block, which is not what a sticky navbar asks for
-// A sticky bar only once the screen is tall enough to spare it: on a phone held in landscape it would eat a third of what is left to read, so it scrolls away with the page there
+// <header> takes sticky since the bar fills it exactly; only when :only-child and the screen is tall enough
 @media (min-height: 500px) {
     .menu.menu-position-sticky { --navbar-position: sticky; }
 
@@ -63,7 +68,7 @@ body.navbar-fixed {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    // The floor keeps the bar the same height once the burger leaves at the desktop breakpoint, and the padding is what holds the brand off the top edge - same value below it, so the line reads centered (see the tokens in _variables.scss)
+    // Floor keeps the bar height once the burger is gone, and the padding holds the brand off the top edge
     min-height: var(--navbar-height);
     padding: var(--navbar-padding-y) 15px;
 }
@@ -81,7 +86,7 @@ body.navbar-fixed {
     align-items: center;
 }
 
-// The single link wrapping the logo and the site name (see Navbar.html.twig). _links.scss repaints every hovered link in --link-color and underlines it; the brand is a label, not a body link, and the underline would otherwise be drawn through the name inside. ":visited:hover" is repeated here because the generic rule carries it too, and would otherwise outweigh a single pseudo-class
+// The brand link gets no hover color or underline, ":visited:hover" repeated to outweigh the generic rule
 .menu-brand-link {
     min-width: 0;
     display: flex;
@@ -106,7 +111,7 @@ body.navbar-fixed {
     }
 }
 
-// The pair of logos, one drawn for a light page and one for a dark one: both are written, the stylesheet paints one, and a site that uploaded no dark logo gets neither class. Written as "img.class" so the ".menu-logo img" rule above does not win over it and show both at once
+// Both light and dark logos are written and CSS paints one, "img.class" so ".menu-logo img" does not show both
 img.menu-logo__on-dark {
     display: none;
 }
@@ -157,7 +162,7 @@ img.menu-logo__on-dark {
     font-weight: normal;
     color: var(--navbar-site-tagline-color);
     margin-bottom: 5px;
-    // A block of the "navbar-brand" menu arrives with a page section's own markup (see Navbar.html.twig): the shared gutter and measure, plus - for the "text_hook" kind a tagline is usually written as - a lead-in paragraph's scale and its accent bar. Each one is a custom property with a fallback, which is what lets them be turned off here rather than fought with "!important"
+    // "navbar-brand" blocks carry section styling, turned off here through custom property fallbacks rather than "!important"
     --section-wrap-gutter: 0;
     --section-wrap-max-width: none;
     --text-hook-size: inherit;
@@ -243,8 +248,7 @@ img.menu-logo__on-dark {
     padding: 0;
 }
 
-// Navbar's collapsible mobile dropdown (scoped to .menu so it doesn't leak into footer's .menu-items)
-// Hangs off the navbar itself rather than off a hardcoded viewport offset, so it follows the bar's real height whatever the brand block holds (a tagline, a site name) and stays attached to it once the page is scrolled. It anchors on .menu, which --navbar-position leaves "relative" by default and turns "fixed"/"sticky"/"absolute" on demand - all of them positioned, "static" being rewritten to "relative" in Navbar.html.twig
+// Mobile dropdown anchored to the navbar, not a fixed viewport offset, so it follows the bar height and stays attached on scroll
 .menu .menu-items {
     display: none;
     flex-direction: column;
@@ -256,7 +260,7 @@ img.menu-logo__on-dark {
     width: 100%;
     z-index: 1000;
     box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-    // Scrolls within the screen under the bar: a sticky or fixed bar never moves, so a list taller than the screen - the installed app's "About" and the languages ending it - was out of reach. "contain" keeps the page behind from scrolling once the list reaches its end
+    // Scrolls under the bar, as a fixed bar never moves, with "contain" keeping the page behind from scrolling
     max-height: calc(100dvh - var(--navbar-height));
     overflow-y: auto;
     overscroll-behavior: contain;
@@ -271,7 +275,7 @@ img.menu-logo__on-dark {
     flex-direction: column;
 }
 
-// Scoped to ".menu", the class only the navbar's own <nav> carries (see templates/components/General/Navbar.html.twig): the footer builds its rows out of the very same "menu-item"/"menu-link"/"menu-label" blocks, so anything left unscoped here paints the footer too - with the navbar's own tokens, which the footer has its own pair of. The rule below is the mobile dropdown's separator and its active wash, neither of which a footer wants
+// Scoped to ".menu" since the footer reuses these block classes and needs neither separator nor active wash
 .menu .menu-item {
     border-top: 1px solid color-mix(in srgb, var(--button-color) 20%, transparent);
 
@@ -295,13 +299,13 @@ img.menu-logo__on-dark {
     }
 }
 
-// The mobile dropdown's own ink, the same as .menu-label's below, so an icon or a caret drawn in currentColor reads on its --primary background - outweighing ".menu.is-scrolled .menu-link" above, the dropdown keeping that background once the page is scrolled
+// Dropdown ink matching .menu-label, outweighing the scrolled state since the dropdown keeps its background
 .menu .menu-items .menu-link,
 .menu .menu-items .menu-dropdown__summary {
     color: var(--button-color);
 }
 
-// A hovered or focused line of the mobile dropdown is washed toward its ink: --navbar-active-color, which the desktop bar gives the label below, is --primary itself in light mode and vanished on the dropdown's background
+// Washes hovered lines toward the ink, as --navbar-active-color is --primary and vanished on the dropdown
 .menu .menu-link:hover,
 .menu .menu-link:focus,
 .menu .menu-dropdown__summary:hover,
@@ -341,12 +345,12 @@ img.menu-logo__on-dark {
     color: var(--navbar-btn-color);
 }
 
-// The lighter emphasis: the label alone is bolded, so the item keeps its place in the row instead of taking a button's room. Set on the label rather than on the item, .menu-label being what carries the typography - and it stacks on a --primary item, whose button then reads bolder
+// Bolds only the .menu-label, which carries the typography, so the item keeps its place in the row
 .menu-item--strong .menu-label {
     font-weight: bold;
 }
 
-// A link meant for one half of the visitors only (see MenuLinkType's "visibility"), hidden through the class the layout sets on <body> from the security state: the menu's html is cached once for everyone, so the choice cannot be made while rendering it. "display: none" takes it away from screen readers too. "body" raises the selector above ".menu .menu-item", which the mobile dropdown redeclares further down
+// Visibility links hidden by a <body> class since menu html is cached for all, "body" raising specificity for mobile
 body.is-guest .menu-item--members,
 body.is-member .menu-item--guests {
     display: none;
@@ -363,14 +367,14 @@ body:not(.has-back-office) .menu-item--back-office {
     align-items: center;
 }
 
-// The ink UiBundle derives from --primary (white on a dark one, black on a light one), not --white which dark mode swaps with --black: the mobile dropdown keeps its --primary background in both modes - see the desktop override below, where the navbar's own light background needs dark text instead
+// UiBundle's --primary ink, not --white which dark mode swaps, as the dropdown keeps its --primary background
 .menu-label {
     font-family: var(--font-family-title);
     font-size: 1rem;
     color: var(--button-color);
 }
 
-// The install button (see Navbar.html.twig), written hidden and shown by UiBundle's "pwa" controller once the browser offers to install - the display only applies to a shown one, or it would override the "hidden" attribute. It takes the free space of the header, which leaves it right beside the tools
+// Display applies only to a shown install button, else it would override the "hidden" attribute
 .menu .menu-install:not([hidden]) {
     display: inline-flex;
     align-items: center;
@@ -436,7 +440,7 @@ body:not(.has-back-office) .menu-item--back-office {
             padding-right: 0.5rem;
         }
 
-        // A bar holding more items than its width fits wraps them onto a second line, flush right like the first, until menu-collapse.js folds it: left on one line, they ran past the viewport, where the root's "overflow-x: clip" cut them away with no way left to reach them. Scoped to the navbar, the footer laying its own row out in _footer.scss
+        // Extra items wrap to a second line until menu-collapse.js folds them, else "overflow-x: clip" made them unreachable
         .menu-items .blocks {
             flex-direction: row;
             flex-wrap: wrap;
@@ -453,7 +457,7 @@ body:not(.has-back-office) .menu-item--back-office {
             color: var(--navbar-text-scrolled);
         }
 
-        // The bar keeps its own background: no wash, the hover reads on the label instead, underlined in its ink rather than in the link's text colour - restated for the pill, whose own hover fill the reset would take away
+        // No hover wash, the label is underlined in its own ink, restated for the pill whose hover fill would be removed
         .menu-link:hover,
         .menu-link:focus,
         .menu-dropdown__summary:hover,
@@ -472,7 +476,7 @@ body:not(.has-back-office) .menu-item--back-office {
             }
         }
 
-        // .menu-label sets its own color, so the hover has to target the label rather than the link. Scoped to the navbar like the item above: unscoped it beat the footer's own "footer a:hover .menu-label" and repainted a footer link in --navbar-active-color on hover - invisible on the default band, that color being what paints it, and a stray brand color on any footer given one of its own
+        // Hover targets .menu-label, which sets its color, scoped to the navbar so it does not repaint footer links
         .menu-link:hover .menu-label,
         .menu-link:focus .menu-label,
         .menu-dropdown__summary:hover .menu-label,
@@ -480,7 +484,7 @@ body:not(.has-back-office) .menu-item--back-office {
             color: var(--navbar-active-color);
         }
 
-        // The pill keeps its own ink under the pointer: the rule above weighs as much as the pill's own hover and comes after it, which painted its label in --navbar-active-color - the primary on a primary ground, a button going blank when hovered
+        // Keeps the pill's ink on hover, the rule above otherwise painting primary text on a primary ground
         .menu-item--primary .menu-link:hover .menu-label,
         .menu-item--primary .menu-link:focus .menu-label {
             color: var(--navbar-btn-color);
@@ -517,26 +521,26 @@ body:not(.has-back-office) .menu-item--back-office {
         }
     }
 
-    // The underline treatment above doesn't suit a filled pill button, set apart from the plain links. Left unscoped where the rules above are not: its border reset is a no-op outside the navbar now that the underline is scoped, and its margin is what keeps a footer's own "primary" pill spaced exactly as it was
+    // Left unscoped, the border reset being inert outside the navbar and the margin keeping footer pill spacing
     .menu-item--primary {
         margin-left: 0.75rem;
         border-bottom: none;
     }
 }
 
-// Language menu (see templates/components/General/Languages.html.twig): one field rather than a row of links - a site declaring a third language used to take a line of the bar with it, and a fourth would take two. Drawn as a menu entry and not as a form control: the bar reads as a row of words, and a bordered box in the middle of it reads as a stray widget. Classes of its own rather than the "menu-item"/"menu-link" pair, whose underline and hover wash say "this is the page you are on" - a language is not a page
+// Language menu as one field looking like a menu entry, with its own classes since a language is not the current page
 .menu-languages {
     display: flex;
     align-items: center;
     // Neither grows nor shrinks: the bar's items row distributes its free space, and a field taking a share of it would have pulled the whole row off the right edge it is aligned on
     flex: 0 0 auto;
-    // Undoes what UiBundle gives every form - "min(--form-width, 100%)" and an auto margin, the measure a form has when it has the page to itself (see UiBundle's _forms.scss). This one is three words in a navigation bar: it took 70vw of the bar, pushed the menu off its right edge and left the whole row looking centred
+    // Undoes UiBundle's form width and auto margin, which would take 70vw of the bar and off-center the row
     width: auto;
     margin: 0;
     padding: 0;
 }
 
-// The arrow the browser draws is kept - it is what says the field opens - and everything else it draws around it is not: the navbar's own type and colour, on no border and no fill, so the field sits on the bar exactly where the links it replaces sat
+// Keeps the browser's select arrow and drops border and fill, so the field sits like the links it replaces
 .menu-languages-select,
 .menu-languages-submit {
     padding: 0.5rem 1rem;
@@ -548,7 +552,7 @@ body:not(.has-back-office) .menu-item--back-office {
     cursor: pointer;
 }
 
-// Underlined where the select is not: it is a button, and nothing else on the bar would say so once the border is gone. It only ever shows where javascript does not run, the controller taking it away otherwise
+// Underlined to show it is a button, visible only without javascript since the controller removes it
 .menu-languages-submit {
     text-decoration: underline;
 }
@@ -561,7 +565,7 @@ body:not(.has-back-office) .menu-item--back-office {
     outline: none;
 }
 
-// The list a select opens is drawn by the browser on a surface of its own, which no navbar colour reaches: its entries take the page's own ink and paper rather than the bar's, which would be white on white
+// Select options use page ink and paper, as the browser draws them on its own surface where bar colors give white on white
 .menu-languages-select option {
     color: var(--text);
     background-color: var(--background);
@@ -572,7 +576,7 @@ body:not(.has-back-office) .menu-item--back-office {
     justify-content: center;
 }
 
-// The "menu_dropdown" block (see blocks/MenuDropdown.html.twig): on a phone a heading among the burger's links, kept open by menu-dropdown.js, its links set in under it. Its <summary> is drawn as a "menu-link" above without carrying the class, which UiBundle's menu.js would close the burger on
+// "menu_dropdown" is an open heading on phones, its <summary> styled as "menu-link" without the class that closes the burger
 .menu-dropdown__summary {
     list-style: none;
     cursor: pointer;
@@ -639,7 +643,7 @@ body:not(.has-back-office) .menu-item--back-office {
     }
 }
 
-// The languages drawn as a dropdown (see components/General/Languages.html.twig): the GET form freed from UiBundle's centered form width, each language a submit button reset to read as the links around it, the language being read in bold
+// Languages dropdown frees the GET form from centered width and styles submit buttons as links, current in bold
 form.menu-dropdown__items {
     width: auto;
     margin: 0;
@@ -658,7 +662,7 @@ form.menu-dropdown__items {
     font-weight: bold;
 }
 
-// The languages beside the magnifier (see Languages.html.twig): a pill holding the code of the language being read, its list hanging under it on the navbar's own background at every width - in the bar's ink rather than the burger's, the pill never going into it. Written after the dropdown rules above so it wins the ties with them
+// Languages pill in bar ink, never in the burger, written after the dropdown rules to win ties
 .menu .menu-languages-dropdown {
     position: relative;
 }

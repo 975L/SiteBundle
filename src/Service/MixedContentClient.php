@@ -15,7 +15,7 @@ use c975L\ConfigBundle\Service\SiteUrlResolver;
 use Symfony\Component\HttpClient\NoPrivateNetworkHttpClient;
 use Symfony\Contracts\HttpClient\HttpClientInterface;
 
-// Scans a page's rendered HTML for resources fetched over plain http:// - exactly what a browser's own "mixed content" warning flags on an https:// page. A lightweight regex over the handful of resource-bearing attributes that matter, not a full DOM parse - no extra dependency needed for this. Never matches <a href>: a plain hyperlink isn't fetched by the browser, so it's never "mixed content"
+// Regex scan for http:// resources as browsers flag them, never <a href> which is not fetched
 class MixedContentClient
 {
     private const string RESOURCE_TAG_PATTERN = '/<(?:img|script|iframe|source|audio|video)\b[^>]*\bsrc\s*=\s*["\'](http:\/\/[^"\']+)["\']/i';

@@ -47,7 +47,7 @@ class MenuDropdownTypeTest extends TypeTestCase
         );
     }
 
-    // The "hideInApp" field (see MenuDropdown.html.twig / _navbar.scss's .menu-item--web-only) leaves the whole menu out of the installed app - optional, so a menu saved before it existed stays everywhere, and told by its own help
+    // Optional "hideInApp" hides the menu in the installed app, older menus staying everywhere
     public function testHideInAppFieldIsPresentAndOptional(): void
     {
         $form = $this->factory->create(MenuDropdownType::class);

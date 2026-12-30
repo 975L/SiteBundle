@@ -12,7 +12,7 @@ namespace c975L\SiteBundle\Management;
 
 use Symfony\Contracts\HttpClient\ResponseInterface;
 
-// Validates each published page's HTML markup (W3C Nu Html Checker) - unrelated to Lighthouse's own "best-practices" category, which never checks actual spec conformance. See AbstractW3cValidationHealthCheckProvider
+// Validates each published page's HTML with the W3C Nu checker, unrelated to Lighthouse's best-practices
 class W3cHtmlHealthCheckProvider extends AbstractW3cValidationHealthCheckProvider
 {
     public function getKind(): string

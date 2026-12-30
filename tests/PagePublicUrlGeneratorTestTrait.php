@@ -17,7 +17,7 @@ use Symfony\Component\Routing\RequestContext;
 use Symfony\Component\Routing\Route;
 use Symfony\Component\Routing\RouteCollection;
 
-// Shared by every test constructing a real PagePublicUrlResolver - a real UrlGenerator against the same route shapes as PageController, so tests exercise the actual routing rather than a hand-duplicated string (see PagePublicUrlResolverTest, the original of this helper)
+// Shared real PagePublicUrlResolver with a real UrlGenerator on PageController's route shapes, to test real routing
 trait PagePublicUrlGeneratorTestTrait
 {
     private function createUrlGenerator(): UrlGenerator
@@ -33,7 +33,7 @@ trait PagePublicUrlGeneratorTestTrait
         return new UrlGenerator($routes, new RequestContext());
     }
 
-    // The languages a page was written in, which is what gates its "hreflang" group. A double and not the real service: reading them means a database, and only the tests about the group itself care what it answers - the others take the writing language alone, whose group is empty
+    // Double for a page's written languages, which gate "hreflang"; others take the writing language alone for an empty group
     private function createPageTranslator(array $translatedLocales = ['fr']): PageTranslator
     {
         $pageTranslator = $this->createStub(PageTranslator::class);

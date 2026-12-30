@@ -35,7 +35,7 @@ class FooterMenuGroupTest extends TestCase
         ];
     }
 
-    // Without its full width the group would just be one more item of the footer's own flex row, which is what it exists to break out of - a line of its own by default, and a share of the row for a footer laid out in columns, which is all --footer-group-flex says
+    // Full width takes the group out of the footer flex row, sharing a row per --footer-group-flex in columns
     #[\PHPUnit\Framework\Attributes\DataProvider('stylesheetProvider')]
     public function testEachStylesheetGivesAFooterGroupItsOwnLine(string $file): void
     {
@@ -46,7 +46,7 @@ class FooterMenuGroupTest extends TestCase
         );
     }
 
-    // UiBundle's Block.html.twig wraps a block in a div of its own as soon as it carries an animation or an editor's edit-url, and it is that wrapper the footer's flex row then lays out - the group itself is no longer the item
+    // Block.html.twig wraps animated or editable blocks, so the flex row lays out the wrapper
     #[\PHPUnit\Framework\Attributes\DataProvider('stylesheetProvider')]
     public function testTheRuleReachesTheGroupThroughABlockWrapper(string $file): void
     {
@@ -99,8 +99,7 @@ class FooterMenuGroupTest extends TestCase
         $this->assertStringContainsString('footerItems|filter(', $template);
     }
 
-    // The blocks are cached across requests, and a lazy collection cached uninitialized comes back empty - a group would then render no slot at all, and a block carrying a media would lose its image
-    // The slots are preloaded rather than joined since a join only ever answered for the first level of them, a group nested in a group coming back empty just the same (see BlockRepository::preloadSlots)
+    // Slots and medias are preloaded, since cached lazy collections come back empty and joins answer only one level
     public function testTheMenuQueryTakesTheMediasAndPreloadsTheSlots(): void
     {
         $repository = (string) file_get_contents(dirname(__DIR__) . '/src/Repository/MenuRepository.php');

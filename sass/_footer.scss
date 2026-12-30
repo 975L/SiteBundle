@@ -1,3 +1,9 @@
+// (c) 2026: 975L <contact@975l.com>
+// (c) 2026: Laurent Marquet <laurent.marquet@laposte.net>
+//
+// This source file is subject to the MIT license that is bundled
+// with this source code in the file LICENSE.
+
 /* FOOTER */
 // Color set on the band itself, so plain text a block prints there (e.g. SocialBundle's intro) doesn't inherit body's --text
 footer {
@@ -21,33 +27,29 @@ footer .menu-items .blocks {
     gap: 0.5rem 1.5rem;
 }
 
-// A "menu_group" placed in the footer menu takes a line of its own inside the flex row above, so a footer can stack its social links, then its links, then whatever else, instead of running all of its blocks on one line.
-// Only its width is set here: how the group lays its own blocks out is the group's business (see UiBundle's sass/_blocks-group.scss), and a footer with no group at all goes on rendering exactly as it did.
-// The second selector is the flex item itself: UiBundle's Block.html.twig wraps a block in a div of its own as soon as it carries an animation or an editor's edit-url, and it is that wrapper, not the group, which the row then lays out - matched through ":has()" rather than by class, so a third wrapper would be covered too
-// Read through a token rather than stated: a footer laying its links out in columns - one group per column - is the very same markup, and only this one length tells the two apart
+// A "menu_group" takes its own footer line, also via ":has()" on UiBundle's wrapper div, the width token allowing columns
 footer .menu-items .blocks-group,
 footer .menu-items .blocks > :has(> .blocks-group) {
     flex: var(--footer-group-flex, 0 0 100%);
 }
 
-// The layout picked in the backoffice for the footer menu (see Menu::STYLE_*, applied by Footer.html.twig) - it retunes the very two tokens the rule above reads rather than writing flex-direction itself, so a class only ever has to carry the pair that makes its look work, and a site whose theme sets neither goes on getting the column default as long as no style is picked
+// Footer style choice retunes the two layout tokens, so themes with no style picked keep the column default
 footer .menu-items--inline {
     --footer-items-direction: row;
     --footer-items-justify: center;
 }
 
-// The third token goes with the pair: "--footer-group-flex" is a basis on the main axis, so the width a theme gives a group to make it a column of a row footer becomes a height once the footer stacks, and the groups are laid out 200px tall each instead of on their own content. A column has no use for a basis at all, hence "auto"
+// Resets "--footer-group-flex" to "auto", since in a column the group's width basis would become a height
 footer .menu-items--block {
     --footer-items-direction: column;
     --footer-items-justify: flex-start;
     --footer-group-flex: 0 0 auto;
 }
 
-// The third style lays the menu out in columns instead of on a line - it retunes the direction like the two above, then writes a grid the two of them have no use for, because its first column holds several blocks the markup gives no wrapper for: a menu's own container ("menu_group") only ever takes links, so that column is drawn by the layout rather than by a block around them.
-// Only the ".blocks" child is that grid, the ".menu-items" wrapper staying the flex row the token now makes it - it holds the blocks and the fallback copyright line side by side, and a grid there would give the track list that line rather than the blocks
+// Third style, in columns: only ".blocks" becomes a grid, ".menu-items" staying a flex row beside the fallback copyright line
 footer .menu-items--columns {
     --footer-items-direction: row;
-    // The pair, like the two styles above: the ".blocks" grid takes the whole band whatever the justification, but the fallback copyright line sits beside it as a flex item of its own, and left to "flex-start" it would hang from the edge under a centered stack
+    // Centers the fallback copyright line too, a flex item beside the ".blocks" grid
     --footer-items-justify: center;
 }
 
@@ -57,7 +59,7 @@ footer .menu-items--columns .blocks {
     flex: 1 1 100%;
     // The direction the wrapper retuned to a row is the one this child inherits, and the stack is what it falls back to
     flex-direction: column;
-    // Same trap the "block" style above guards against: the width a theme gave a group to make it a column becomes a height once the footer stacks. Declared on the container, which is what the groups read it through - and inert once the grid takes over, a grid item having no flex basis to read
+    // Resets the group basis on the container, or it would become a height once the footer stacks; inert in grid
     --footer-group-flex: 0 0 auto;
 }
 
@@ -74,14 +76,13 @@ footer .menu-items--columns .blocks {
         align-items: start;
     }
 
-    // A group takes a column of its own, whole - the grid counterpart of "--footer-group-flex" above, and what leaves the blocks preceding it stacked in the first column instead of pushing every group one row down.
-    // Same two selectors as that rule, for the same reason: UiBundle's Block.html.twig wraps a block as soon as it carries an animation or an editor's edit-url, and it is that wrapper the grid then lays out
+    // Each group takes its own grid column, also matching UiBundle's wrapper div, earlier blocks staying in the first one
     footer .menu-items--columns .blocks-group,
     footer .menu-items--columns .blocks > :has(> .blocks-group) {
         grid-row: 1 / -1;
     }
 
-    // A group laid out as a column inside a columns footer hangs from its column's edge rather than from its middle: centered, a list of links of uneven lengths reads as a ragged block, where the whole point of the style is a run of aligned columns. Only the column direction is touched, a group left as a row still centering its blocks on their line - and below the breakpoint the centering ".blocks-group" ships with is the one that holds, each group being on its own width there
+    // Column groups in a columns footer align to the column edge, as centered lists of uneven links look ragged
     footer .menu-items--columns .blocks-group--column {
         align-items: flex-start;
     }
@@ -108,7 +109,7 @@ footer .menu-link {
     padding: 0.25rem;
 }
 
-// .menu-link's own hover/focus background (_menu.scss, meant for the colored navbar dropdown) isn't scoped to it - this footer-scoped rule wins on specificity alone (0,2,1) > (0,2,0) regardless of stylesheet order, so a plain/minimal footer template can turn it off (transparent) independently
+// Footer override wins by specificity (0,2,1) over .menu-link hover background, so plain footers can turn it off
 footer .menu-link:hover,
 footer .menu-link:focus {
     background-color: var(--footer-link-hover-background);

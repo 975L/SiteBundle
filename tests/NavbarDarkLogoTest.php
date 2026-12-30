@@ -13,7 +13,7 @@ namespace c975L\SiteBundle\Tests;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
-// A site uploading a logo drawn for a dark page has both images written by Navbar.html.twig, and the stylesheet is what paints one of the two - which one depends on the visitor's own system when theme-mode is "auto", so nothing but a media query can pick it. This locks that switch in both compiled sheets: dropped, the two logos would show at once on every page
+// With theme-mode "auto" only a media query can pick the logo, so both compiled sheets are locked to it
 class NavbarDarkLogoTest extends TestCase
 {
     /**

@@ -15,7 +15,7 @@ use Doctrine\ORM\Mapping as ORM;
 use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
 use Symfony\Component\Validator\Constraints as Assert;
 
-// Named, slugified grouping of CollectionItems (e.g. "Projects") - its slug is what CollectionItemSourceProvider exposes as a "site.collection.{slug}" source, pickable in a page's "Collection" block. Created explicitly here via CollectionCrudController (rather than free-typed on the item itself, as before) so a typo can no longer silently spawn a brand-new, unrelated collection - see CollectionItemCrudController, scoped to one CollectionGroup at a time.
+// Named, slugified group exposed as "site.collection.{slug}" source, created explicitly so typos cannot spawn new collections
 #[ORM\Entity(repositoryClass: CollectionGroupRepository::class)]
 #[ORM\Table(name: 'site_collection_group')]
 #[UniqueEntity(fields: ['name'])]

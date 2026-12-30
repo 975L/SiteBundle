@@ -20,7 +20,7 @@ use c975L\UiBundle\Service\ContentTranslator;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\KernelBrowser;
 
-// What every site checks of its own pages and redirects, for its ContentAccessTest (shipped by the scaffold) to use on top of its FunctionalTestCase. In src/ because a site cannot autoload a bundle's tests
+// Page and redirect checks for each site's ContentAccessTest, in src/ since sites cannot autoload bundle tests
 trait ContentAccessTestTrait
 {
     private KernelBrowser $client;
@@ -30,7 +30,7 @@ trait ContentAccessTestTrait
         $this->client = $this->createAuthenticatedClient();
     }
 
-    // Checks every published page is accessible on its canonical (slashless) url ('home' redirects to the site root instead, see PageController::display()): real ones (if any) plus a fabricated one, so this code path is always exercised even on a site publishing no page at all, a back-office only one for instance
+    // Checks published pages answer on their canonical url, real ones plus a fabricated one so the path always runs
     public function testAllPublishedPagesAreAccessible(): void
     {
         $this->persistTemporaryPublishedPage();
@@ -49,7 +49,7 @@ trait ContentAccessTestTrait
         $this->assertEmpty($failures, implode("\n", $failures));
     }
 
-    // Checks the trailing slash form redirects to the canonical url instead of serving the same content twice, on a fabricated published page so it holds on a site publishing none ('home' is left out on purpose: it reaches the site root in one hop instead, see PageController::display())
+    // Checks trailing slash redirects to the canonical url, on a fabricated page ('home' excluded)
     public function testTrailingSlashRedirectsToCanonicalUrl(): void
     {
         $url = '/pages/' . $this->persistTemporaryPublishedPage()->getSlug();
@@ -60,7 +60,7 @@ trait ContentAccessTestTrait
         $this->assertSame($url, $response->headers->get('Location'));
     }
 
-    // Checks a visitor whose browser asks for a language is moved to that language's url only where the page really exists in it: an untranslated page is served on "/pages/<slug>", one whose title is written in that language redirects to "/<locale>/pages/<slug>" (see PageController::writingLanguage() and PageTranslator::translatedLocales()). On a fabricated page and the first language the site translates into, so it holds whatever the site's content and languages - on a site declaring a single one, the browser's language changes nothing and no localized url exists
+    // Checks browser language redirects only where the page exists in it, on a fabricated page and the first translated language
     public function testBrowserLanguageRedirectsToItsLocalizedUrl(): void
     {
         $siteLocales = static::getContainer()->get(SiteLocales::class);
@@ -91,7 +91,7 @@ trait ContentAccessTestTrait
         $this->assertSame(200, $this->client->getResponse()->getStatusCode());
     }
 
-    // Checks every stored redirect answers as declared, plus fabricated temporary and "gone" ones so both code paths are always exercised even on a site with no such row right now (DAMA rolls them back after the test)
+    // Checks stored redirects plus fabricated temporary and "gone" ones, rolled back by DAMA
     public function testAllRedirectsPointToTheirTarget(): void
     {
         $entityManager = static::getContainer()->get(EntityManagerInterface::class);
@@ -139,7 +139,7 @@ trait ContentAccessTestTrait
         $this->assertEmpty($failures, implode("\n", $failures));
     }
 
-    // Checks every deleted page returns 410 Gone: real ones (if any) plus a fabricated one, so this code path is always exercised even on a site with no deleted page right now. A deleted page whose url is covered by a redirect row is skipped, see isCoveredByRedirect(), and so is 'home', which redirects to the site root whatever its state (see PageController::display())
+    // Checks deleted pages return 410 (real plus fabricated), skipping redirected urls and 'home'
     public function testDeletedPagesReturn410(): void
     {
         $entityManager = static::getContainer()->get(EntityManagerInterface::class);
@@ -173,7 +173,7 @@ trait ContentAccessTestTrait
         $this->assertEmpty($failures, implode("\n", $failures));
     }
 
-    // Checks every draft (unpublished, not deleted) page returns 404: real ones (if any) plus a fabricated one, so this code path is always exercised even once every real draft has been published. A draft whose url is covered by a redirect row is skipped, see isCoveredByRedirect(), and so is 'home', which redirects to the site root whatever its state (see PageController::display())
+    // Checks drafts return 404 (real plus fabricated), skipping redirected urls and 'home'
     public function testUnpublishedPagesReturn404(): void
     {
         $entityManager = static::getContainer()->get(EntityManagerInterface::class);
@@ -207,7 +207,7 @@ trait ContentAccessTestTrait
         $this->assertEmpty($failures, implode("\n", $failures));
     }
 
-    // A single-language site serves the page whatever the browser asks for, and has no "/<locale>/pages/<slug>" to send it to: the "_locale" pattern matches nothing there (see c975LSiteBundle::loadExtension())
+    // A single-language site serves the page whatever the browser asks, with no localised route
     private function assertBrowserLanguageIsIgnored(string $defaultLocale): void
     {
         $locale = 'en' === $defaultLocale ? 'fr' : 'en';
@@ -244,7 +244,7 @@ trait ContentAccessTestTrait
         return $page;
     }
 
-    // Tells whether a redirect row answers for the url, exactly or through a "*" prefix one. The RedirectSubscriber runs before the router (priority 33), so such a page never reaches PageController and answers with the redirect instead of its own 410/404 - which is the point of the row, the content moved somewhere else. Those rows are covered on their own by testAllRedirectsPointToTheirTarget()
+    // Whether a redirect (exact or "*" prefix) answers the url, as RedirectSubscriber runs before the router (priority 33)
     /** @param Redirect[] $redirects */
     private function isCoveredByRedirect(string $url, array $redirects): bool
     {

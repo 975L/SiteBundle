@@ -20,14 +20,7 @@ use Doctrine\ORM\Event\PostRemoveEventArgs;
 use Doctrine\ORM\Event\PreRemoveEventArgs;
 use Doctrine\ORM\Events;
 
-// Takes a page's translations away with the page, and a collection item's with the item, the way UiBundle's TranslationPurgeListener does for a block.
-//
-// Translations name their owner rather than pointing at it (see Translation), so no foreign key takes them along:
-// a page deleted for good - PageCrudController::deletePermanently(), a fixture, a command - would leave its
-// translated title in the table, and a new page landing on the same id would inherit it. Ids survive an
-// export/import round trip (see PageCrudController::exportSql()), so that id is one a site really does hand out again.
-//
-// A site declaring one language never gets here with anything to delete, having stored none.
+// Purges translations with their page or item, since no foreign key does and a reused id (kept by export/import) would inherit them
 #[AsDoctrineListener(event: Events::preRemove)]
 #[AsDoctrineListener(event: Events::postRemove)]
 class PageTranslationPurgeListener

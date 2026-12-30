@@ -40,7 +40,7 @@ class ContentQualityHealthCheckProviderTest extends TestCase
     private const string GOOD_DESCRIPTION = 'Une description de test suffisamment longue pour passer le seuil minimal recommandé.';
     private const array GOOD_SOCIAL_TAGS = ['og:title' => 'T', 'og:description' => 'D', 'og:image' => '/media/og.png'];
 
-    // Every analysis a test doesn't say otherwise about is a clean one - each test overrides only the key it is actually about (see the "+ self::GOOD_ANALYSIS" unions below), so adding a check here doesn't turn every other test's page orange
+    // Default analysis is clean, each test overriding its key so new checks do not turn other tests orange
     private const array GOOD_ANALYSIS = ['title' => self::GOOD_TITLE, 'description' => self::GOOD_DESCRIPTION, 'hasDescription' => true, 'h1Count' => 1, 'imagesWithoutAlt' => [], 'socialTags' => self::GOOD_SOCIAL_TAGS, 'internalLinks' => [], 'externalLinks' => [], 'linkTexts' => []];
 
     private function createPage(string $slug): Page
@@ -94,7 +94,7 @@ class ContentQualityHealthCheckProviderTest extends TestCase
         return $response;
     }
 
-    // Configures a ContentQualityClient stub/mock's request()/read() pair to behave like a synchronous analyze(), for tests that don't otherwise need to distinguish the two calls. Each page declares as canonical the very url that was asked for - what a page served by the layout does (see CanonicalUrlExtension), and what keeps a clean page clean now that the analyzer reports a missing or foreign canonical; a test about the canonical itself overrides the key
+    // Stubs request()/read() as a synchronous analyze(), declaring the requested url as canonical
     private function stubAnalyze(ContentQualityClient $client, array $analysis): void
     {
         $client->method('request')->willReturn($this->stubResponse());
@@ -169,7 +169,7 @@ class ContentQualityHealthCheckProviderTest extends TestCase
         $this->assertSame('content-quality', $provider->getKind());
     }
 
-    // What the Page declares travels with its url: the analyzer only reports a page asking crawlers to drop a url its own site declares as indexable (see ContentQualityAnalyzer). Every published page is checked here, indexable or not, and the ones deliberately kept out of search engines carry their noindex on purpose
+    // Declared indexability travels with the url, deliberately noindexed pages staying noindex
     public function testRunChecksCarriesEachPagesOwnIndexableFlag(): void
     {
         $private = $this->createPage('compte');
@@ -259,7 +259,7 @@ class ContentQualityHealthCheckProviderTest extends TestCase
         $this->assertSame('/media/a.jpg', $result['details']['imagesWithoutAlt'][0]['src']);
     }
 
-    // The command runs against production's own database (see the readme), so a page listed in the sitemap that answers 404 is a real defect - it used to be reported as "not tested" (STATUS_SKIPPED), which raised no dashboard alert at all and hid the very 404s Search Console reports
+    // Run on production data, a sitemap url answering 404 is a real defect, no longer skipped
     public function testRunChecksReturnsAnErrorRowWhenAPageAnswersNotFound(): void
     {
         $client = $this->createMock(ContentQualityClient::class);
@@ -300,7 +300,7 @@ class ContentQualityHealthCheckProviderTest extends TestCase
         $this->assertSame('label.health_check_url_gone', $result['summary']);
     }
 
-    // No status at all: the host never answered, which is not the same as it answering 404 - reported as unreachable rather than as a page that isn't there, and as a warning: nothing was read, so nothing says the page is broken
+    // No status (host silent) is reported as unreachable warning, not as a missing page
     public function testRunChecksReportsAnUnreachableHostAsSuch(): void
     {
         $provider = $this->createProvider(
@@ -399,7 +399,7 @@ class ContentQualityHealthCheckProviderTest extends TestCase
         $this->assertSame(HealthCheckResult::STATUS_OK, $results[1]['status']);
     }
 
-    // A not-found page in the middle of the list must not shuffle the rows after it to the bottom - requests are fired concurrently (not-found pages skip firing one), but rows must still come back keyed to their own page's position
+    // A missing page mid-list keeps its row position despite concurrent requests
     public function testRunChecksKeepsRowsInPageOrderWhenAMiddlePageIsNotFound(): void
     {
         $client = $this->createStub(ContentQualityClient::class);
@@ -583,7 +583,7 @@ class ContentQualityHealthCheckProviderTest extends TestCase
         $this->assertSame(7, $result['details']['titleLength']);
     }
 
-    // The lower bound is editorial, not a search engine rule: a title long enough to say what the page is must not be flagged just for sitting under an SEO tool's conventional 30 characters (see ContentQualityAnalyzer::TITLE_MIN_LENGTH)
+    // A title long enough to say what the page is is not flagged below an SEO 30 characters
     public function testRunChecksAcceptsAShortButExplicitTitle(): void
     {
         $client = $this->createStub(ContentQualityClient::class);

@@ -19,12 +19,12 @@ use c975L\SiteBundle\Entity\Menu;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Action;
 use EasyCorp\Bundle\EasyAdminBundle\Router\AdminUrlGeneratorInterface;
 
-// This bundle's guided projects, running the 2000 block GuidedProjectProviderInterface reserves them - the same docblock stating every other bundle's, so a range is read there rather than recopied here. They are ordered by the task a site lives through (Collections, Pages, then Menus), not by the sidebar, and the projects sharing a screen follow each other in the order a page lives: created, made findable, checked, then reworked. Only the opening step of each project carries an url: from there the parcours walks the screen the user is on, each step highlighting the button or the field they are meant to use next - a button they click themselves, which brings the panel back on the very step that pointed at it (see guided-project.js resume())
+// Guided projects of this bundle (reserved 2000 block), ordered by site lifecycle; only opening steps carry a url
 class SiteGuidedProjectProvider extends AbstractGuidedProjectProvider
 {
     protected const string TRANSLATION_DOMAIN = 'site';
 
-    // The page's or menu's own blocks collection: a container's "slots" collection carries the same sorting group, and would be the one found first on an entity not saved yet, whose own collection is left unmarked
+    // The owner's own blocks collection, as a container's "slots" shares the sorting group and could be found first
     private const string BLOCK_COLLECTION = '[data-ui-sort-group="block"]:not([data-ui-move-target])';
 
     public function __construct(
@@ -126,7 +126,7 @@ class SiteGuidedProjectProvider extends AbstractGuidedProjectProvider
         ]);
     }
 
-    // The films of the guided projects, shown on a page of the site: an ordinary page holding a collection block on the tutorials source, the contact page taking the reports (see TutorialCollectionSourceProvider)
+    // Guided project films shown on an ordinary page with a tutorials collection block, reports going to the contact page
     private function tutorialsPageProject(): array
     {
         return self::project('tutorials_page', 2027, $this->configService->get('site-role-editor'), [
@@ -180,7 +180,7 @@ class SiteGuidedProjectProvider extends AbstractGuidedProjectProvider
             ['key' => 'summary', 'highlight' => '#Page_summarySocialNetwork'],
             // Shown only once the page has a share image, the image itself being chosen for every language at once (see PageCrudController::translationFields)
             ['key' => 'og_image', 'highlight' => '#Page_' . PageCrudController::OG_IMAGE_TRANSLATION_FIELD],
-            // The marker the controller puts on the collection's row, EasyAdmin writing no id on it, and not its sort group: a language screen renders the blocks without the reordering markup, a page not being reordered from a translation of it (see translationFields). The step names the repeated texts a block holds too - a question and its answer, a card, a step, an item of a bar, the name of a map point - which are written entry by entry inside the block rather than on a screen of their own (see UiBundle's BlockRegistry::getTranslatableCollections())
+            // Targets a row marker (not the sort group, absent on language screens) and names repeated block texts edited entry by entry
             ['key' => 'blocks', 'highlight' => '[data-page-translation-blocks]'],
             // The marker UiBundle's BlockType puts on each media translation sub-form: the pictures' own texts hang under the blocks, with no id of their own to point at (see MediaTranslationType)
             ['key' => 'medias', 'highlight' => '[data-media-translation]'],
@@ -199,7 +199,7 @@ class SiteGuidedProjectProvider extends AbstractGuidedProjectProvider
             ['key' => 'edit', 'highlight' => '.action-edit'],
             // The QR code comes before the tab below, and not after it: it sits in the "Data" tab, the one already open, so the parcours never sends the user back and forth between the two
             ['key' => 'qrcode', 'highlight' => '[data-page-qrcode]'],
-            // The tab link itself, the user opening the pane by clicking it: highlight() only expands the sidebar's own submenu (see guided-ui.js), so a step pointing straight into an inactive tab would outline something nobody sees
+            // Clicks the tab link, since highlight() only expands the sidebar and an inactive tab's content is unseen
             ['key' => 'tab', 'highlight' => '#tablist-' . PageCrudController::TAB_HEALTH_CHECK],
             // ConfigBundle's own health check table, included as-is by PageHealthCheckPanelType's widget (see page_crud_form_theme.html.twig)
             ['key' => 'table', 'highlight' => '[data-controller="health-check-table"]'],
@@ -226,7 +226,7 @@ class SiteGuidedProjectProvider extends AbstractGuidedProjectProvider
     // Deleting a page is never final here, and knowing that is what lets an editor delete one at all
     private function trashProject(): array
     {
-        // Deleting only moves a page to the trash, which an editor may do - emptying it or pulling a page back out is "site-role-admin" (see PageCrudController::restore()/deletePermanently()), so the whole parcours takes that role rather than ending on an access-denied page
+        // The whole parcours takes "site-role-admin", as emptying or restoring the trash needs it
         return self::project('trash', 2060, $this->configService->get('site-role-admin'), [
             ['key' => 'open', 'url' => $this->indexUrl(PageCrudController::class)],
             ['key' => 'delete', 'highlight' => '.action-delete'],
@@ -259,7 +259,7 @@ class SiteGuidedProjectProvider extends AbstractGuidedProjectProvider
     {
         return self::project('page_menu', 2080, $this->configService->get('site-role-editor'), [
             ['key' => 'open', 'url' => $this->indexUrl(MenuCrudController::class)],
-            // One create button per location not created yet, so the value is what tells the navbar's apart - and nothing is highlighted on a site already holding it, which is what the step's own description says to do
+            // One create button per missing location, the value telling the navbar's apart; nothing highlighted if it exists
             ['key' => 'create', 'highlight' => sprintf('button[name="location"][value="%s"]', Menu::LOCATION_NAVBAR)],
             // The row marker menu_crud_index.html.twig writes, the index carrying no default sort: ".action-edit" alone would take the first row, whichever menu was created first
             ['key' => 'edit', 'highlight' => sprintf('[data-menu-location="%s"] .action-edit', Menu::LOCATION_NAVBAR)],
@@ -269,7 +269,7 @@ class SiteGuidedProjectProvider extends AbstractGuidedProjectProvider
             ['key' => 'dropdown', 'highlight' => '[data-kind-row]'],
             ['key' => 'save', 'description' => null, 'highlight' => '.action-saveAndReturn'],
             ['key' => 'check'],
-            // Back on the same screen, for the location under the site's name: what a site says under its own name is blocks of this menu, and used to be the "site-tagline" setting. Same button as the navbar step above - nothing is highlighted on a site already holding the row, which is what the step's description says
+            // Same for the menu under the site's name (formerly "site-tagline"), nothing highlighted if it exists
             ['key' => 'brand', 'highlight' => sprintf('button[name="location"][value="%s"]', Menu::LOCATION_NAVBAR_BRAND)],
             ['key' => 'brand_edit', 'highlight' => sprintf('[data-menu-location="%s"] .action-edit', Menu::LOCATION_NAVBAR_BRAND)],
             ['key' => 'brand_write', 'highlight' => self::BLOCK_COLLECTION],

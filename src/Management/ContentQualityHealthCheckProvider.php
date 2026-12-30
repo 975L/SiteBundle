@@ -13,7 +13,7 @@ namespace c975L\SiteBundle\Management;
 use c975L\ConfigBundle\Management\ContentQualityAnalyzer;
 use c975L\ConfigBundle\Management\HealthCheckExhaustiveInterface;
 
-// Runs the content-quality checks (see ConfigBundle's ContentQualityAnalyzer, which does the actual work and is shared with DeclaredUrlsHealthCheckProvider) over this bundle's own published pages. Only the url list is this class's business: each page is carried along with its url as the entry's 'source', with the language it was read in (see PageLocaleSource), which PageContentOffenceLocator turns back into the block holding each offence found in the rendered html
+// Runs ContentQualityAnalyzer over published pages, passing each with url and language so PageContentOffenceLocator can find the offending block
 class ContentQualityHealthCheckProvider implements HealthCheckExhaustiveInterface
 {
     public function __construct(
@@ -30,9 +30,9 @@ class ContentQualityHealthCheckProvider implements HealthCheckExhaustiveInterfac
     public function runChecks(): array
     {
         $pages = [];
-        // One entry per page and per language it was written in: read in another language a page has another title, another prose and another set of links, so it is another thing to check (see PageHealthCheckTargets)
+        // One entry per page and language, each translation having its own title, prose and links
         foreach ($this->targets->all() as $target) {
-            // 'indexable' carries what the Page itself declares, and is what lets the analyzer report a page asking crawlers to drop a url the sitemap declares (see ContentQualityAnalyzer): every published page is checked here, including the ones deliberately kept out of search engines (the account ones), and those carry their noindex on purpose - reporting it would leave them red forever with nothing to fix
+            // 'indexable' lets the analyzer flag sitemap urls asking to be dropped, except deliberately noindexed pages like account ones
             $pages[] = [
                 'url' => $target['url'],
                 'label' => $target['label'],

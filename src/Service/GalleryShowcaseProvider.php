@@ -42,7 +42,7 @@ class GalleryShowcaseProvider implements GalleryShowcaseProviderInterface
         ];
     }
 
-    // Reuses UiBundle's showcase placeholder pool, so the three articles don't share one photo. That pool is whatever the app declares (see PlaceholderMediaProviderInterface) and is empty on an app declaring none - no photo to build a slide around then, so the preview is skipped rather than rendered with broken images
+    // Uses UiBundle's placeholder pool for distinct photos, skipping the preview when the app declares none
     private function articlesSliderVariant(): string
     {
         $slides = [];

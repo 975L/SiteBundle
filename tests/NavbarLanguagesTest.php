@@ -16,7 +16,7 @@ use Twig\Loader\ArrayLoader;
 use Twig\TwigFilter;
 use Twig\TwigFunction;
 
-// The language menu is markup on one url and silence on every other: a component rendered without a Page, or under a url the Page's languages do not name, must offer nothing at all - and nothing else in the suite would show that as a failure
+// The language menu must offer nothing without a Page or under an unnamed url, which nothing else would catch
 class NavbarLanguagesTest extends TestCase
 {
     private function template(string $name): string
@@ -64,7 +64,7 @@ class NavbarLanguagesTest extends TestCase
         $this->assertSame('', trim($this->renderLanguages([])));
     }
 
-    // With no Page behind the screen the bar is built from the screen's own languages instead: a shop listing, a product sheet, a campaign, a basket are the owning bundle's interface and answer in every language the site declares
+    // With no Page (shop, campaign, basket screens) the bar uses the screen's languages, those of the owning bundle
     public function testAScreenWithNoPageOffersTheLanguagesItAnswersIn(): void
     {
         $rendered = $this->renderLanguages(['page' => null], screenLanguages: ['fr' => '/shop?_locale=fr', 'en' => '/shop?_locale=en']);
@@ -87,7 +87,7 @@ class NavbarLanguagesTest extends TestCase
         $this->assertStringContainsString('<option value="fr" lang="fr" selected>FR</option>', $rendered);
     }
 
-    // In the navbar the languages are a dropdown like a "menu_dropdown" block: the language being read as its title, each language a submit button of the same GET form - still no link, and what the visitor reads under still riding along
+    // Navbar languages are a dropdown of GET form submit buttons, still with no links and keeping the query
     public function testTheDropdownSubmitsEachLanguageWithoutALink(): void
     {
         $rendered = $this->renderLanguages(['page' => 'a-page', 'dropdown' => true], ['fr' => '/a?_locale=fr', 'en' => '/a?_locale=en'], [], ['page' => 2]);
@@ -136,7 +136,7 @@ class NavbarLanguagesTest extends TestCase
         $this->assertStringNotContainsString('<a ', $this->renderLanguages(['page' => 'a-page'], ['fr' => '/a?_locale=fr', 'en' => '/a?_locale=en']));
     }
 
-    // A GET submission drops the query string the action carries, so what the visitor is reading under - a page number, a filter - is written as fields; the language they are leaving is not, the field itself carrying it
+    // A GET submission drops the action's query string, so page and filters are written as fields, the old language not
     public function testWhatTheVisitorIsReadingUnderRidesAlong(): void
     {
         $rendered = $this->renderLanguages(
@@ -159,7 +159,7 @@ class NavbarLanguagesTest extends TestCase
         $this->assertStringContainsString('data-languages-target="submit"', $rendered);
     }
 
-    // The urls come from page_languages() alone, which builds them out of the routes: the fragment this replaces rewrote the current url by hand ("/fr/" replaced with "/en/"), which broke on any url the language code appeared twice in
+    // Urls come only from page_languages() and routes, replacing string rewriting that broke on repeated language codes
     public function testTheUrlsAreTheOnesTheFunctionAnswers(): void
     {
         $template = $this->template('components/General/Languages.html.twig');

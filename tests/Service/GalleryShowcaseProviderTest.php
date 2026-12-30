@@ -64,7 +64,7 @@ class GalleryShowcaseProviderTest extends TestCase
         $this->assertSame('menu_link', $showcases['label.gallery_showcase_menu_link']['kind']);
     }
 
-    // UiBundle ships no placeholder image of its own anymore - an app declaring none has no photo to build a slide around, so that preview is skipped rather than rendered with broken images. The menu_link one, needing no photo, still renders.
+    // Without placeholder images the slider preview is skipped, while menu_link still renders
     public function testArticlesSliderPreviewIsSkippedWhenNoPlaceholderImageIsAvailable(): void
     {
         $showcases = $this->createProvider(hasPlaceholderImages: false)->getShowcases();

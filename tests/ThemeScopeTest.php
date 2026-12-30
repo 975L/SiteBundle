@@ -12,9 +12,7 @@ namespace c975L\SiteBundle\Tests;
 
 use PHPUnit\Framework\TestCase;
 
-// A token is declared on ":root, [data-theme]", never on ":root" alone - the contract UiBundle's sass/_tokens.scss states and this bundle holds up
-// A var() written in a custom property's value is substituted on the element carrying the declaration, not where the token is read: declared on ":root" only, every derived token (--title-color, --surface-alt, the --footer-* and --navbar-* pairs) resolves once against the root's palette and descends already computed, so an element opening an ambiance of its own repaints --background and --text and gets the rest computed for the ambiance it sits in
-// Nothing fails when the selector narrows back: the page keeps rendering exactly as before and only a scoped ambiance goes silently wrong, which is why it is locked here
+// Tokens declared on ":root, [data-theme]", else scoped ambiances silently get values computed for the outer one
 class ThemeScopeTest extends TestCase
 {
     // Both compiled sheets, the minified one being what a site actually serves
@@ -31,7 +29,7 @@ class ThemeScopeTest extends TestCase
         }
     }
 
-    // The dark half of the same contract: a scope asking for dark gets the dark tokens, and under an OS-dark preference a scope keeps them unless it asks for light - scoped to ":root", both would redeclare the light palette on a dark page
+    // Dark scopes get dark tokens and keep them under OS dark unless asked light, not scoped to ":root"
     public function testTheDarkTokensReachAScopeToo(): void
     {
         foreach (['public/css/styles.css', 'public/css/styles.min.css'] as $file) {
@@ -50,7 +48,7 @@ class ThemeScopeTest extends TestCase
         }
     }
 
-    // The site's own theme file has to carry the same selector, or a value a design sets there loses to the bundle's default inside a scope: the default is declared on the very element the site's ":root" rule only reaches by inheritance
+    // Site theme file needs the same selector, else its value loses to the bundle default inside a scope
     public function testTheScaffoldedThemeCarriesTheSameSelector(): void
     {
         $this->assertMatchesRegularExpression(

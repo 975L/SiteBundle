@@ -12,7 +12,7 @@ namespace c975L\SiteBundle\Tests;
 
 use PHPUnit\Framework\TestCase;
 
-// The size body copy is read at is a token, and it only means anything as long as the headings stay out of it: in "em" they would ride it, and a design opening up its paragraphs would drag every title along with them
+// Body text size is a token, so headings must not use "em" or they would scale with paragraphs
 class BodyFontSizeTest extends TestCase
 {
     private const array HEADINGS = ['h1', 'h2', 'h3', 'h4', 'h5', 'h6'];

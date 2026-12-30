@@ -13,7 +13,7 @@ namespace c975L\SiteBundle\Management;
 use c975L\SiteBundle\Entity\CollectionItem;
 use Symfony\Component\Validator\Validator\ValidatorInterface;
 
-// Shared by CollectionItemImportProvider (Sync import) and CollectionItemImportCommand (legacy JSON import), which write straight to the entity: an imported url goes through the constraints of CollectionItem::$url as a typed one does - a path of the site or a page target staying, unlike what an http-only check would leave
+// Imported urls pass the constraints of CollectionItem::$url like typed ones, keeping site paths and page targets
 class CollectionItemUrlWriter
 {
     public function __construct(

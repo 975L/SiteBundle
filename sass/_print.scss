@@ -1,3 +1,9 @@
+// (c) 2026: 975L <contact@975l.com>
+// (c) 2026: Laurent Marquet <laurent.marquet@laposte.net>
+//
+// This source file is subject to the MIT license that is bundled
+// with this source code in the file LICENSE.
+
 /* PRINT */
 @page {
     size: A4;
@@ -5,13 +11,12 @@
 }
 
 @media print {
-    // A step down for paper, declared once on the root. Written on "*" it landed on every element instead, and a percentage font-size resolves against the parent - so it multiplied itself at each level of nesting, a label eight levels deep printing at 9px where a top-level heading printed at 14
+    // Print size step declared on the root only, since a percentage on "*" compounds at each nesting level
     html {
         font-size: 95%;
     }
 
-    // Black ink on white paper whatever the color mode the page was read in, stated with "!important" on the elements themselves as the dark theme restates the tokens at a higher specificity - pseudo-elements included, a hero's dark voile among them
-    // ".print-exact" and everything under it is left out: it marks a design whose ground *is* what gets printed - a playing card, a certificate, a coupon, a badge - which this reset would send to the press as a blank sheet. Nothing carries the class unless a site writes it, so every page printed until now prints exactly as it did
+    // Print forces black on white with "!important" over dark tokens, except ".print-exact" designs that would print blank
     html,
     body,
     *:not(.print-exact, .print-exact *),
@@ -31,8 +36,7 @@
         print-color-adjust: exact;
     }
 
-    // The paper, painted after the reset above as both rules land on "html" with the same specificity and "!important" - source order alone keeps it white
-    // No width nor height with it: "@page" already sizes the sheet, where a hardcoded 210×297 mm pinned the document to an A4 whatever format the site actually prints on - a card, a label, an A5 booklet
+    // Paints paper after the reset, source order deciding, with no size since "@page" sets the sheet format
     html,
     body {
         background-color: #fff !important;

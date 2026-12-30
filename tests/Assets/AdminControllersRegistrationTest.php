@@ -12,8 +12,7 @@ namespace c975L\SiteBundle\Tests\Assets;
 
 use PHPUnit\Framework\TestCase;
 
-// Guards assets/controllers-admin.js, the back-office Stimulus barrel - the repository has no browser to load it in, so a register line pointing at a file that isn't shipped only breaks in a consuming app, and it breaks the whole admin app at once
-// Guards with it what the bundle no longer registers itself but opts into through markup, UiBundle answering for it
+// Guards controllers-admin.js, where a registration of a missing file breaks the whole admin in consuming apps, plus markup opt-ins
 class AdminControllersRegistrationTest extends TestCase
 {
     private const string ADMIN_BARREL = 'assets/controllers-admin.js';
@@ -41,7 +40,7 @@ class AdminControllersRegistrationTest extends TestCase
         }
     }
 
-    // Moved to UiBundle, whose own admin app is loaded on every back-office page - registering it here too would have both apps answer the same identifier, and PageCrudController still writes it as a plain data-controller string
+    // Registered by UiBundle's admin app on every page, so registering here would double it
     public function testTheTitleConfirmControllerIsLeftToUiBundle(): void
     {
         $barrel = $this->read(self::ADMIN_BARREL);

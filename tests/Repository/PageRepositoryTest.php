@@ -99,7 +99,7 @@ class PageRepositoryTest extends TestCase
         $this->assertSame($page, $this->repository->findOneByBlockKind('hero'));
     }
 
-    // Each lookup by block, and the one by ids a menu runs for its anchors, hands back its pages with all their blocks read in its own query - the legal pages, forms, edit buttons and anchors walking them would otherwise cost one query per page
+    // Block and id lookups return pages with all blocks in one query, avoiding one query per page
     public function testALookupByBlockReadsEveryBlockOfItsPagesUpFront(): void
     {
         $page = new Page()->setTitle('form')->setSlug('form')->setCreation(new \DateTimeImmutable())->setModification(new \DateTimeImmutable())->setIsPublished(true)->setIsIndexable(true);

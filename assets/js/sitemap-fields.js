@@ -7,7 +7,7 @@
  */
 import { Controller } from '@hotwired/stimulus';
 
-// Keeps the sitemap fields consistent with what's above them (see PageCrudController): unpublishing the page unchecks and locks "isIndexable" - an unpublished page is never referenced, a rule Page::unreferenceWhenUnpublished() enforces server-side whatever the entry point, mirrored here so it's seen before saving instead of discovered after - keeping it for members locks it without unchecking it - the page is left out while it is (Page::isReferenced()), its own value kept for the day it is opened again - and a non-indexable page locks changeFrequency/priority, which would then be meaningless. Mounted on the "isIndexable" row, not on the checkbox itself: EasyAdmin renders a BooleanField as a <twig:ea:Switch> component that drops the field's "attr". Deliberately not "disabled": a disabled control isn't submitted, so the locked values would be wiped on every single save of a non-indexable page (renaming a title on the seeded "creer-un-compte" would silently drop them). "readonly" keeps them submitted, and since it's a no-op on changeFrequency's <select>, interaction is blocked on top of it. Fields are matched by an id suffix rather than a full id, as EasyAdmin prefixes them with the entity name (eg. "Page_priority")
+// Mirrors server rules on sitemap fields on the row, using readonly and blocking since disabled would wipe values
 export default class extends Controller {
     static SUFFIXES = ['_changeFrequency', '_priority'];
 
@@ -61,8 +61,7 @@ export default class extends Controller {
         // Kept out of reach of the keyboard too
         field.tabIndex = locked ? -1 : 0;
 
-        // Blocked and dimmed on the whole row (label and help text included) rather than on the input alone: "readonly" is a no-op on a <select>, and clicking a switch's own <label> toggles it just as well as clicking the input
-        // A class rather than an inline style: EasyAdmin's layout puts a nonce on style-src, which makes any style written from JS a no-op. .ui-field-locked comes from UiBundle (management/_form-fields.scss)
+        // Dims the whole row with .ui-field-locked, a class since the CSP nonce voids JS styles and readonly fails on <select>
         const group = field.closest('.form-group') ?? field;
         group.classList.toggle('ui-field-locked', locked);
     }

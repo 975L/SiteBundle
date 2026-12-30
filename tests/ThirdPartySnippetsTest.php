@@ -12,8 +12,7 @@ namespace c975L\SiteBundle\Tests;
 
 use PHPUnit\Framework\TestCase;
 
-// The cookie banner and the Matomo snippet both live in core-bundle, which owns their configs, writes the legal text naming the instance and renders them from the layout this one extends
-// What is caught here is a copy coming back: rendered again from the footer a site is free to override, they would either double up or vanish with it, and a guard re-added beside them would read a key this bundle no longer declares
+// Cookie banner and Matomo belong to core-bundle, so a copy in the footer would double or vanish
 class ThirdPartySnippetsTest extends TestCase
 {
     // Rendered by the layout core-bundle owns, so a site overriding its footer keeps its tracking and its cookie banner

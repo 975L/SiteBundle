@@ -13,7 +13,7 @@ namespace c975L\SiteBundle\Management;
 use c975L\ConfigBundle\Management\ContentOffenceLocatorInterface;
 use c975L\SiteBundle\Service\PageTranslator;
 
-// Hands ContentQualityAnalyzer (ConfigBundle) the block behind an image or a link it found on a page, so the Health check panel links straight to what has to be fixed. All the tracing itself is PageBlockLocator's - this only says "that source is a page of mine", which is the one thing ConfigBundle can't know, and in which language it was read
+// Gives ContentQualityAnalyzer the block behind an image or link, saying only that the source is a page and its language
 class PageContentOffenceLocator implements ContentOffenceLocatorInterface
 {
     public function __construct(

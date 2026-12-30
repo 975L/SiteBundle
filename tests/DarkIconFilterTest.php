@@ -13,7 +13,7 @@ namespace c975L\SiteBundle\Tests;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
-// --icon-filter is UiBundle's, read by its own images sheet and defaulting to "none"; the dark value is this bundle's to give, dark mode living here in full. An icon laid on the page itself - a basket count, a list marker - otherwise keeps the black fill of its file on the #121212 page
+// --icon-filter dark value is given here, else black icons on the #121212 page stay black
 class DarkIconFilterTest extends TestCase
 {
     /**

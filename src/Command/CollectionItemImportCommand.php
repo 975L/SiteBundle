@@ -27,7 +27,7 @@ use Symfony\Component\Console\Style\SymfonyStyle;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\String\Slugger\SluggerInterface;
 
-// One-off migration helper: imports a legacy JSON array of items (e.g. an app's own hand-maintained projects.json) into CollectionItem rows, so an app that used to hand-roll its own JSON-driven list can switch to the "collection" block + this CRUD instead. Expected JSON shape: a plain array of objects, each with "title" (required), and optionally "description", "url", "image" (a path to an existing image file, resolved against --images-dir).
+// One-off migration importing a JSON array into CollectionItem rows: "title" required, "description", "url", "image" (under --images-dir) optional
 #[AsCommand(
     name: 'c975l:site:collection-item:import',
     description: 'Import a legacy JSON array of items into CollectionItem rows for a given group'
@@ -119,8 +119,7 @@ class CollectionItemImportCommand extends Command
         return $rows;
     }
 
-    // Resolved by normalized slug, so re-running with different casing hits the same collection instead of duplicating it
-    // @return array{0: CollectionGroup, 1: array} - the collection, and what the row loop starts from
+    // Resolved by normalized slug so re-runs hit the same collection @return array{0: CollectionGroup, 1: array}, collection and loop start state
     private function resolveTarget(string $groupName, bool $dryRun): array
     {
         $groupUsedSlugs = [];
@@ -162,7 +161,7 @@ class CollectionItemImportCommand extends Command
         return [$created, $skipped];
     }
 
-    // One JSON row as an item, or null when there's nothing to import from it (no title, or a title the collection already holds) - $state carries the titles/slugs already taken and where the next item goes, updated as rows go through
+    // One JSON row as an item, or null if no title or already held; $state tracks taken titles, slugs and next position
     private function buildItem(array $row, CollectionGroup $collectionGroup, array &$state, SymfonyStyle $io, string $imagesDir): ?CollectionItem
     {
         $title = $row['title'] ?? null;

@@ -12,8 +12,7 @@ namespace c975L\SiteBundle\Tests\Assets;
 
 use PHPUnit\Framework\TestCase;
 
-// What SitemapFieldsBehaviourTest cannot see about assets/js/sitemap-fields.js: it mounts markup of its own, so a class the controller writes is a class it also invents, and a style silently dropped by the back-office nonce looks in a scenario exactly like a style that applied
-// Everything the scenarios do prove - the readonly, the aria, the tab order, the dimming - was taken out of here rather than asserted twice
+// Covers what SitemapFieldsBehaviourTest cannot: its own markup invents classes and nonce-dropped styles
 class SitemapFieldsLockTest extends TestCase
 {
     private const string CONTROLLER = 'assets/js/sitemap-fields.js';

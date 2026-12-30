@@ -14,7 +14,7 @@ use c975L\SiteBundle\Repository\PageRepository;
 use c975L\UiBundle\Contract\FormPageUrlProviderInterface;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 
-// Answers UiBundle's "form_url" with the real Page carrying the matching "form" Block - an admin-editable, per-locale slug rather than the bare "ui_form_submit" route. Auto-registered by FormPageUrlProviderPass (scans every service implementing the interface), nothing to wire in services.yaml
+// Answers UiBundle's "form_url" with the real Page carrying the "form" Block, auto-registered by FormPageUrlProviderPass
 class SiteFormPageUrlProvider implements FormPageUrlProviderInterface
 {
     public function __construct(

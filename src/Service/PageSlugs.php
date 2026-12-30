@@ -19,7 +19,7 @@ use c975L\UiBundle\Service\UniqueSlug;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\String\Slugger\SluggerInterface;
 
-// A page's slug and the urls it is read at, kept in order wherever a page is written - the back office (see PageCrudController) and an agent (see SiteMcpProvider) - so neither can leave a url behind the other would have redirected
+// Keeps page slug and urls consistent from back office and agent, so neither leaves a url unredirected
 class PageSlugs
 {
     // Page::$slug is VARCHAR(100): a generated base is cut so UniqueSlug's "-N" suffix still fits
@@ -69,7 +69,7 @@ class PageSlugs
         $this->releasePaths($entityManager, $page);
     }
 
-    // Normalizes the slug entered by the user (removes accents, spaces, uppercase...) and appends -2, -3... when another page holds it: the UniqueEntity check ran on the slug as typed, or before a title change recomputed it
+    // Normalizes the slug and appends -2, -3 if taken, since UniqueEntity checked it before normalization or title changes
     public function normalize(Page $page): void
     {
         $slug = $page->getSlug();
@@ -103,7 +103,7 @@ class PageSlugs
         return $paths;
     }
 
-    // The page wins over a redirect: one left on its urls by a removed page ("gone") or a renamed one would answer before the router ever reaches it (see RedirectSubscriber), and a redirect from the new slug back would loop (prestations -> prestations-2, then renamed back)
+    // Page wins over redirects, else a "gone" or renamed one answers first, or a redirect back would loop
     private function releasePaths(EntityManagerInterface $entityManager, Page $page): void
     {
         foreach ($this->paths($page, (string) $page->getSlug()) as $path) {
@@ -114,7 +114,7 @@ class PageSlugs
         }
     }
 
-    // Redirects each old url of the page, in every language it is read in, to the new one, reusing an existing redirect if the old slug already had one, and points straight there those that led to the old url, so no visitor goes through two redirects
+    // Redirects each old url in all languages, reusing redirects and repointing earlier ones to avoid chains
     private function redirectChange(EntityManagerInterface $entityManager, Page $page, string $oldSlug, string $newSlug): void
     {
         $toUrls = $this->paths($page, $newSlug);

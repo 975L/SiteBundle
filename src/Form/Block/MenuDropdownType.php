@@ -17,7 +17,7 @@ use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\Validator\Constraints\NotBlank;
 
-// The "menu_dropdown" block: the title the navbar shows, its links being the block's slots, and who sees the whole of it - the same choice as a link's (see MenuLinkType::VISIBILITIES), so an account menu is hidden from guests in one go
+// "menu_dropdown" block: navbar title, links as slots, one visibility for the whole (see MenuLinkType::VISIBILITIES)
 class MenuDropdownType extends AbstractBlockType
 {
     protected const string TRANSLATION_DOMAIN = 'site';

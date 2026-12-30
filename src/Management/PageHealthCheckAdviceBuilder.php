@@ -17,16 +17,16 @@ use c975L\ConfigBundle\Management\HealthCheckAdviceProviderInterface;
 use Psr\Log\LoggerInterface;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
-// Turns a page's own HealthCheckResult rows into short, actionable advice lines - the Health check panel already shows *what* was found (via the shared table/gauges), this says *what to do about it*. Reads each provider's own "details" array rather than parsing the (already translated) summary text, see each *HealthCheckProvider's buildRow()/checkPage() for what "details" holds per kind. Each line also carries an optional direct link to the external tool's own report for this page (eg. the W3C validators, PageSpeed Insights, securityheaders.com) - none of these are called from here, they're just the public web UI for the same check already run
+// Turns HealthCheckResult "details" into advice lines on what to do, with optional links to external reports
 class PageHealthCheckAdviceBuilder implements HealthCheckAdviceProviderInterface
 {
-    // Kinds another bundle already writes advice for through its own HealthCheckAdviceProvider (here ConfigBundle's BackupHealthCheckAdviceProvider and ObservatoryHealthCheckAdviceProvider) - skipped silently rather than logged as unmapped, unknownKindAdvice() being there to catch a kind *nobody* advises on, not one this bundle simply has no business advising on
+    // Kinds advised by other bundles' providers are skipped silently, as unknownKindAdvice() is for kinds nobody advises
     private const array KINDS_ADVISED_ELSEWHERE = ['backup', 'observatory'];
 
-    // Page property behind the meta description, as the form names it - what the "focusField" param carries so the advice line lands on that very textarea (see fieldFocusUrl(), and PageCrudController for the field itself)
+    // Page property behind the meta description, as named in the form, so "focusField" lands on it
     private const string DESCRIPTION_FIELD_NAME = 'summarySocialNetwork';
 
-    // Same threshold PageSpeed/Lighthouse itself uses for its own green/orange split - a score in the orange band is still worth calling out, only red (<50) is truly urgent, but both get advice here since either falls short of "good"
+    // Same green/orange threshold as PageSpeed/Lighthouse; orange and red both get advice
     private const int PAGESPEED_GOOD_THRESHOLD = 90;
 
     private const array PAGESPEED_CATEGORY_LABELS = [
@@ -42,7 +42,7 @@ class PageHealthCheckAdviceBuilder implements HealthCheckAdviceProviderInterface
     ) {
     }
 
-    // Keyed per result (HealthCheckAdviceBuilder::key(), ie. kind + url) rather than by kind alone - the Health check panel renders each result's advice inside that row's own "Résumé" cell (see page_crud_form_theme.html.twig), and the dashboard's own page lists one row per page *and* per kind, so keying by kind had every page's content-quality row showing the last checked page's advice
+    // Keyed per result (kind + url), else every content-quality row showed the last page's advice
     public function buildAdvice(array $results): array
     {
         $advice = [];
@@ -68,7 +68,7 @@ class PageHealthCheckAdviceBuilder implements HealthCheckAdviceProviderInterface
         return $advice;
     }
 
-    // Still no advice line for a kind this builder doesn't know about - the Health check panel has no guidance text to show either way. Only a log line, so a newly-registered HealthCheckProviderInterface kind (this bundle's own future addition, or another bundle's) doesn't silently show results with no advice and no visible sign anything is missing
+    // Unknown kinds only log a line, so new providers do not silently show results without advice
     private function unknownKindAdvice(HealthCheckResult $result): array
     {
         $this->logger?->warning(sprintf('No advice mapped for health check kind "%s" - add a case to PageHealthCheckAdviceBuilder::build().', $result->getKind()), ['kind' => $result->getKind()]);
@@ -76,7 +76,7 @@ class PageHealthCheckAdviceBuilder implements HealthCheckAdviceProviderInterface
         return [];
     }
 
-    // $items: the individual offenders behind a "%count% of them" advice line (see contentQualityAdvice()), rendered by the shared table as a collapsed list under the line rather than as more advice lines - a page with a dozen images without alt text would otherwise bury every other row of the table
+    // $items: offenders behind a "%count% of them" line, shown as a collapsed list to avoid burying other rows
     private function line(string $translationId, array $params, ?string $url, array $items = []): array
     {
         return ['text' => $this->translator->trans($translationId, $params, 'site'), 'url' => $url, 'items' => $items];
@@ -154,7 +154,7 @@ class PageHealthCheckAdviceBuilder implements HealthCheckAdviceProviderInterface
         return $advice;
     }
 
-    // The validator's own messages ("line N: text", see W3cValidatorClient::messageLine()), listed under their count so the row says *which* errors were found - and says it for the run it displays. The "full report" link cannot: it revalidates live, so a page fixed since the run reads as the validator contradicting the dashboard. No editUrl on these, unlike contentQualityAdvice()'s offenders: a validator message points at a line of rendered html, which no single block owns
+    // Lists the validator messages of this run, since the live "full report" may disagree; no editUrl as they target rendered lines
     private function messageItems(mixed $messages): array
     {
         return array_map(
@@ -163,7 +163,7 @@ class PageHealthCheckAdviceBuilder implements HealthCheckAdviceProviderInterface
         );
     }
 
-    // No external validator for this one - it's this bundle's own local check, there's no third-party report to link to. Each image/link is listed individually under its advice line instead, linking to the block holding it (see ContentQualityAnalyzer::describeImages()/describeLinks())
+    // Local check with no external report; each image or link is listed with a link to its block
     private function contentQualityAdvice(HealthCheckResult $result): array
     {
         $details = $result->getDetails() ?? [];
@@ -204,7 +204,7 @@ class PageHealthCheckAdviceBuilder implements HealthCheckAdviceProviderInterface
         ], null)];
     }
 
-    // A description that isn't there at all gets "add one" rather than "make it longer", same split as the summary's own. Unlike the other lines this one links back into the back office instead of out to an external report: the fix is a single form field, so the link lands straight on it (see fieldFocusUrl()). $editUrl is null for a url with no Page behind it (another bundle's declared url, see DeclaredUrlsHealthCheckProvider), which leaves the line unlinked rather than pointing at a form that doesn't exist
+    // Missing description says "add one"; links into the form field, or unlinked when no Page is behind the url
     private function descriptionAdvice(array $details, ?string $editUrl): array
     {
         $field = ['%field%' => $this->translator->trans(ContentQualityAnalyzer::DESCRIPTION_FIELD_LABEL, [], 'config')];
@@ -224,7 +224,7 @@ class PageHealthCheckAdviceBuilder implements HealthCheckAdviceProviderInterface
         ], $url)];
     }
 
-    // Adds the "focusField" param UiBundle's field-focus.js reads, opening the field's own tab, scrolling to it and focusing it - same idea as the "focusBlock" one the offender lists already use, for a plain form field rather than a block row
+    // Adds the "focusField" param read by field-focus.js to open the field's tab, scroll and focus it
     private function fieldFocusUrl(?string $editUrl, string $field): ?string
     {
         if (null === $editUrl) {
@@ -254,7 +254,7 @@ class PageHealthCheckAdviceBuilder implements HealthCheckAdviceProviderInterface
         return $tags ? [$this->line('label.health_check_advice_social_tags', ['%tags%' => implode(', ', $tags)], null)] : [];
     }
 
-    // The three details holding a list of individual offenders, each rendered as one "%count% of them" line expandable into that list. Broken external links are worded as "check them" rather than "fix them": the page they point at may well be back tomorrow, and the fix (drop the link, point it elsewhere) is a call only the author can make
+    // Details with offender lists shown as expandable lines; broken external links say "check" as the page may return
     private function offendersAdvice(array $details): array
     {
         $offenders = [

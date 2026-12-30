@@ -106,8 +106,7 @@ class TranslationHealthCheckProviderTest extends TestCase
         );
     }
 
-    // A site declaring a single language has nothing to report: the dashboard shows no such row at all
-    // Throws rather than skipping every page: the kind is exhaustive, so the empty list that would leave would tell HealthCheckRunner to clear every stored row of it
+    // Single-language sites show no row; throws rather than skip all, since an empty exhaustive run would clear stored rows
     public function testRunChecksThrowsWithoutASiteUrl(): void
     {
         $provider = $this->createProvider(['en'], siteUrl: null);

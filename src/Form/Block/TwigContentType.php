@@ -28,7 +28,7 @@ class TwigContentType extends AbstractBlockType
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         $builder
-            // A Twig template path/name (e.g. "block_showcase/bundle.html.twig"), one this site wrote for itself - the installed bundles' own templates are refused (see TwigContentTemplateChecker). Not limited to a collection's detail Page: any Page can use this block. When it does sit on a detail Page, "collectionItem" (see TwigContent.html.twig, PageController::resolveCollectionDetail()) is passed to it - see SiteBundle's README ("Item detail pages", under "Collection entries") for that recipe.
+            // Twig template of the site's own, bundle templates refused; usable on any page, receiving "collectionItem" on detail pages
             ->add('templatePath', TextType::class, [
                 'label' => 'label.template_path',
                 'help' => 'label.template_path_help',

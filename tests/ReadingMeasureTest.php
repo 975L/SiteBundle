@@ -68,11 +68,8 @@ class ReadingMeasureTest extends TestCase
         return (string) preg_replace('/\s+/', ' ', $css);
     }
 
-    /**
-     * The body of the one rule carrying every selector, all of them being meant to stay in a single rule.
-     *
-     * @param list<string> $selectors
-     */
+    // The body of the one rule carrying every selector, all of them being meant to stay in a single rule.
+    /** @param list<string> $selectors */
     private function declarationsOf(string $css, array $selectors, string $file): string
     {
         preg_match_all('/([^{}]+)\{([^{}]*)\}/', $css, $matches, PREG_SET_ORDER);

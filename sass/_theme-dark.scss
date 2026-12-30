@@ -1,3 +1,9 @@
+// (c) 2026: 975L <contact@975l.com>
+// (c) 2026: Laurent Marquet <laurent.marquet@laposte.net>
+//
+// This source file is subject to the MIT license that is bundled
+// with this source code in the file LICENSE.
+
 /* DARK MODE */
 @mixin dark-tokens {
     // The dark palette for what the browser renders itself: autofill, scrollbars, date pickers
@@ -17,22 +23,21 @@
     --input-focus-border-color: rgb(96, 165, 250);
     --input-focus-shadow-color: rgba(96, 165, 250, 0.45);
     --input-icon-filter: invert(1);
-    // Same reason one step wider: an icon dropped on the page itself (the basket count, a list marker) keeps the black fill of its file while everything around it is lightened. Flattened then inverted, so a two-tone file turns into one white silhouette rather than its own negative
+    // Flattens then inverts page icons, so two-tone files become a white silhouette rather than their negative
     --icon-filter: brightness(0) invert(1);
     // Lightened off the danger red, which reads at 4.14:1 on the #121212 page - under the 4.5:1 WCAG AA asks of body text, and this message is set at 0.9rem
     --input-invalid-text-color: color-mix(in srgb, var(--button-background-danger) 55%, #fff);
-    // The alerts are deliberately absent from this palette: an alert warns, and a warning wearing the ambience of the page around it is no longer read as one - so the tints of _variables.scss stand in both modes
-    // Only takes effect if the admin filled theme-color-primary/-secondary-dark-mode; otherwise falls back to the same chain --primary/--secondary use in _variables.scss. Can't write "var(--primary)" as the fallback here - since this rule can itself win the cascade for --primary, that would be a self-reference (cyclic = invalid), not a fallback to the light value
+    // Alerts keep their tints in both modes; dark colors fall back to theme values, as var(--primary) would be self-referencing
     --primary: var(--c975l-color-primary-dark-mode, var(--c975l-color-primary, var(--button-background-primary)));
     --secondary: var(--c975l-color-secondary-dark-mode, var(--c975l-color-secondary, var(--button-background-secondary)));
-    // The ink follows the surface just above: the two colours are read by the backoffice, which publishes what is legible on each (see UiBundle's ThemeVariablesCssListener), and a site that set no dark colour falls back on what its light palette was given. Without this, a pale blue picked for the dark mode carried the white label of the deep blue it replaced - 1.97:1, the first thing an accessibility audit reports
+    // Ink follows the surface color, so a pale dark-mode blue never carries the old white label (1.97:1)
     --button-color: var(--c975l-button-color-dark-mode, var(--c975l-button-color, #fff));
     --button-link-color: var(--c975l-button-link-color-dark-mode, var(--c975l-button-link-color, #fff));
     --button-icon-invert: var(--c975l-button-icon-invert-dark-mode, var(--c975l-button-icon-invert, 1));
-    // The last fallback is this bundle's own, not UiBundle's: its secondary is a light orange carrying black, where the azure below carries black at 4.38:1 - under the 4.5:1 WCAG AA asks of a button's label. The pair goes together, a black label beside a white icon being the same button written twice
+    // Own fallback since UiBundle's orange secondary with black passes while azure with black is under 4.5:1
     --button-secondary-color: var(--c975l-button-secondary-color-dark-mode, var(--c975l-button-secondary-color, #fff));
     --button-secondary-icon-invert: var(--c975l-button-secondary-icon-invert-dark-mode, var(--c975l-button-secondary-icon-invert, 1));
-    // --primary is left alone, being a surface everywhere else (the primary button, a "primary" flat, the footer band) where --button-color is derived from it and needs it unchanged; lightening the one token every ink goes through reaches --link-color, --title-color, the two navbar tokens and everything UiBundle paints with it at once, where four declarations left the rest behind - a deep brand blue reads at 1.43:1 on the #121212 page, and theme-color-primary-dark-mode is followed here too, the mix taking whatever --primary resolved to
+    // Lightens --primary-ink only, since --primary is a surface needing --button-color contrast, and it covers every ink
     --primary-ink: color-mix(in srgb, var(--primary) 55%, #fff);
 
     // The icon of an alert follows the tint it sits on rather than the page: the background having stayed light, the white silhouette --icon-filter draws on a dark page would be invisible on it
@@ -41,12 +46,12 @@
     }
 }
 
-// theme-mode = "dark": the admin fixed the site to dark for every visitor. Not scoped to :root, the light palette being declared on ":root, [data-theme]" - any element opening a dark ambience (a UiBundle Card, a band) gets the dark tokens too
+// theme-mode "dark" not scoped to :root, so any element opening a dark ambience gets the dark tokens too
 [data-theme="dark"] {
     @include dark-tokens;
 }
 
-// theme-mode = "auto" (no data-theme attribute set): follows the visitor's OS preference. A scope inside it keeps that preference unless it explicitly asks for light, or it would redeclare the light palette on an otherwise dark page
+// theme-mode "auto" follows the OS preference, and inner scopes keep it unless they explicitly ask for light
 @media (prefers-color-scheme: dark) {
     :root:not([data-theme]),
     [data-theme]:not([data-theme="light"]) {

@@ -13,10 +13,10 @@ namespace c975L\SiteBundle\Tests;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
-// Paper is white and the ink is black, whatever the color mode the page was read in. The print sheet writes those two on the elements themselves rather than answering the site's own tokens: a theme file restates them at a higher specificity (:root[data-theme="dark"]) and later in the compiled stylesheet, so a token set here would lose. See sass/_print.scss.
+// Print sheet sets white paper and black ink on elements, since theme files override tokens with higher specificity
 class PrintInkTest extends TestCase
 {
-    // The reset's own selector, as it reads once every space has been stripped out of the sheet - ".print-exact *" losing its combinator along the way. Held here rather than spelled out four times, the three assertions below all having to follow it together
+    // The reset selector as read with spaces stripped, held once since three assertions follow it
     private const string RESET_SELECTOR = 'html,body,*:not(.print-exact,.print-exact*),*:not(.print-exact,.print-exact*)::before,*:not(.print-exact,.print-exact*)::after{';
 
     /**
@@ -73,7 +73,7 @@ class PrintInkTest extends TestCase
         );
     }
 
-    // A design whose ground is the content itself - a playing card, a certificate, a coupon - opts its subtree out of the reset and prints as it reads on screen. Without it the ink rules above, "!important" on the universal selector, are unreachable by any rule a site or another bundle could write
+    // Content designs (card, certificate) can opt out of the print reset, otherwise unreachable by any rule
     #[DataProvider('stylesheetProvider')]
     public function testAPrintExactSubtreeKeepsItsOwnInkAndGrounds(string $file): void
     {
@@ -93,7 +93,7 @@ class PrintInkTest extends TestCase
         );
     }
 
-    // Two ways of writing the same intent that are not the same rule at all: on "*" a percentage font-size resolves against the parent and multiplies itself at each level of nesting, and a hardcoded sheet size pins the document to an A4 whatever format the site prints on
+    // Percentage font-size on "*" compounds per nesting level, and a hardcoded sheet size pins A4
     #[DataProvider('stylesheetProvider')]
     public function testThePaperIsSizedByThePageAndTheTypeStepsDownOnlyOnce(string $file): void
     {

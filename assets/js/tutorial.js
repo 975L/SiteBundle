@@ -7,7 +7,7 @@
  */
 import { Controller } from "@hotwired/stimulus";
 
-// Opens a tutorial film (see templates/collection/TutorialItem.html.twig) in its dialog when the page anchor names it, and binds the film to its steps: the step playing is highlighted, a clicked step seeks the film to its start, a step with no start (film shot on an older parcours) is never highlighted
+// Opens a tutorial film dialog from the page anchor and syncs steps with playback; steps without start not highlighted
 export default class extends Controller {
     static targets = ['dialog', 'video', 'step'];
 

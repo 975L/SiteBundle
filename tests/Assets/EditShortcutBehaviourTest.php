@@ -12,7 +12,7 @@ namespace c975L\SiteBundle\Tests\Assets;
 
 use PHPUnit\Framework\Attributes\Group;
 
-// assets/js/edit-shortcut.js, three quick clicks on the footer's "©" leading to the login form and back to the page being read. The navigation itself is cancelled through the "open" event, the shared tab having to stay on the fixture
+// edit-shortcut.js: three clicks on the footer "©" open login, navigation cancelled via the "open" event
 #[Group('browser')]
 class EditShortcutBehaviourTest extends JsCase
 {

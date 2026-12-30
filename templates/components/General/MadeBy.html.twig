@@ -18,7 +18,7 @@
         above="true"
     />
 {% elseif showName %}
-    {# No logo to hang the label on, and Image:Link needs a src - a plain link says the same thing. Same rule as that component for the url: without one this must not render as an <a> at all, a href="" being a dead link that still looks clickable #}
+    {# Plain link when no logo, and no <a> without a url since href="" is a dead link that looks clickable #}
     {% set tag = madeByUrl ? 'a' : 'span' %}
     <p class="text-center">
         <{{ tag }}{% if madeByUrl %} href="{{ madeByUrl }}" target="_blank"{% endif %}>{{ label }}</{{ tag }}>

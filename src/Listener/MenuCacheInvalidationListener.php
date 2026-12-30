@@ -18,7 +18,7 @@ use Doctrine\Bundle\DoctrineBundle\Attribute\AsDoctrineListener;
 use Doctrine\ORM\Events;
 use Symfony\Contracts\Cache\TagAwareCacheInterface;
 
-// A Menu's own row is never touched by adding/removing/reordering/editing one of its blocks (that ManyToMany's join table isn't Menu's own mapped state, see MenuRepository::findOneByLocation()) - but every one of those actions is a lifecycle event on the Block itself instead: adding one persists a new Block (cascade, see Menu::$blocks), removing one is a cascade-remove (see BlockRemovalListener), and reordering/editing updates its position/data column. Listening on Block here is what catches all of them for MenuExtension::loadMenuBlocks()'s own cache
+// Listens on Block since changing a menu's blocks never touches the Menu row, to clear MenuExtension::loadMenuBlocks()'s cache
 #[AsDoctrineListener(event: Events::postPersist)]
 #[AsDoctrineListener(event: Events::postUpdate)]
 #[AsDoctrineListener(event: Events::preRemove)]
@@ -39,7 +39,7 @@ class MenuCacheInvalidationListener extends AbstractBlockCacheInvalidationListen
         return $this->cache;
     }
 
-    // The Menu row is watched for its own layout style (see Menu::$style), which no Block event signals. Every Block kind is watched, not "menu_link"/"menu_group" alone: a footer and the "navbar-brand" menu take any kind and a Block does not know its owner, so a removed tagline stayed cached for good - a page block saved only costs the menus one lookup on the next request
+    // Watches the Menu style and every Block kind, as footers take any kind and a Block doesn't know its owner
     protected function invalidate(object $entity): void
     {
         if ($entity instanceof Menu || $entity instanceof Block) {

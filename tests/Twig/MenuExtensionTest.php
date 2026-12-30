@@ -34,7 +34,7 @@ use Symfony\Contracts\Cache\TagAwareCacheInterface;
 
 class MenuExtensionTest extends TestCase
 {
-    // Real in-memory tag-aware pool (not a stub): storeSerialized stays at its default (true), the same as the production filesystem-backed pool, so a test would catch a Block that doesn't actually survive a cache round-trip
+    // Real tag-aware in-memory pool with storeSerialized true, so non round-trippable Blocks are caught
     private function createCache(): TagAwareCacheInterface
     {
         return new TagAwareAdapter(new ArrayAdapter());
@@ -166,11 +166,8 @@ class MenuExtensionTest extends TestCase
         return new LocalizedUrlGenerator($router, new SiteLocales(['fr', 'en'], 'fr'), $requestStack);
     }
 
-    /**
-     * One stub per collaborator a test says nothing about.
-     *
-     * @return array<string, object>
-     */
+    // One stub per collaborator a test says nothing about.
+    /** @return array<string, object> */
     private function defaultCollaborators(): array
     {
         return [
@@ -184,7 +181,7 @@ class MenuExtensionTest extends TestCase
         ];
     }
 
-    // The title a menu item derives from the page it points at, read in the language the page is being read in - untranslated, which is the page's own title. The languages default to a page written in both, which is what every test saying nothing about them expects of its links; a test of an untranslated page hands over the writing language alone.
+    // Menu title from the target page in the read language, untranslated; defaults to both languages written
     /** @param array<int, string> $translatedLocales */
     private function createPageTranslator(?string $translated = null, array $translatedLocales = ['fr', 'en']): PageTranslator
     {
@@ -331,7 +328,7 @@ class MenuExtensionTest extends TestCase
         $this->assertSame(Menu::STYLE_BLOCK, $this->createExtension($this->createRegistry([]), [], $menuRepository, $cache)->getMenuStyle(Menu::LOCATION_FOOTER));
     }
 
-    // getMenuBlocks() preloads every "menu_link" block's target Page in one findBy() call, those reached through an anchor in one findByIdsWithBlocks() call, so the per-link getMenuLinkUrl()/getMenuLinkLabel() calls that follow (as a template would make, one pair per link) resolve from memory instead of one find() call each
+    // getMenuBlocks() preloads targets in one findBy() (anchored ones by findByIdsWithBlocks()), avoiding per-link find()
     public function testGetMenuBlocksPreloadsAllMenuLinkTargetPagesInOneBatchQuery(): void
     {
         $pageA = new Page()->setTitle('About')->setSlug('about')->setIsPublished(true);
@@ -415,7 +412,7 @@ class MenuExtensionTest extends TestCase
         $this->assertSame('Contact', $extension->getMenuLinkLabel('page:44'));
     }
 
-    // A target whose Page id yields no row (deleted since the menu_link was saved) must still be cached as null - otherwise it would fall back to one individual find() per resolution call instead of being resolved once for the whole request
+    // Ids with no row are cached as null, else each resolution would find() again
     public function testGetMenuBlocksCachesAMissingPreloadedPageAsNull(): void
     {
         $menu = new Menu()->setLocation(Menu::LOCATION_NAVBAR);
@@ -568,7 +565,7 @@ class MenuExtensionTest extends TestCase
         $this->assertSame('', $extension->getMenuLinkLabel('route:gone'));
     }
 
-    // A "page:ID#anchor-blockId" target resolves to that section's own label (its block's title, see MenuLinkType's picker), not the page's own title - otherwise two different anchored links on the same page would render with the same identical label
+    // Anchored targets take the section's label, not the page title, so links differ
     public function testGetMenuLinkLabelReturnsTheSectionsOwnTitleForTargetWithAnchor(): void
     {
         $block = new Block();
@@ -596,7 +593,7 @@ class MenuExtensionTest extends TestCase
         $this->assertSame('contact', $extension->getMenuLinkLabel('page:42#contact-7'));
     }
 
-    // A section nested in a container ("flex_columns" and its slots), targeted by its own "slug"-based id - resolved through the very collector MenuLinkType lists its choices with, so a link offered by the picker is always labelled here
+    // Nested sections with "slug" ids resolve via the picker's collector, so offered links are labelled
     public function testGetMenuLinkLabelResolvesASectionNestedInAContainer(): void
     {
         $section = new Block()->setKind('text_section')->setData(['slug' => 'le-manifeste', 'title' => 'Le manifeste']);
@@ -740,7 +737,7 @@ class MenuExtensionTest extends TestCase
         $this->assertSame('/page_display/ateliers', $extension->getMenuLinkUrl('page:42'));
     }
 
-    // A page nobody translated keeps the writing language's url even in the menu of a localised page: the localised one answers 404 (see PageController::requireTranslated()), so linking to it would break the navigation of a partly translated site
+    // Untranslated pages keep the writing url in localised menus, as the localised one is a 404
     public function testGetMenuLinkUrlKeepsTheBareUrlForAPageThatLanguageWasNotWrittenIn(): void
     {
         $page = new Page()->setTitle('Contact')->setSlug('contact')->setIsPublished(true);
@@ -773,7 +770,7 @@ class MenuExtensionTest extends TestCase
         $this->assertSame('/shop_index_localized/en', $extension->getMenuLinkUrl('route:shop_index'));
     }
 
-    // The same rule the page items follow, for an entry standing for a row of another bundle's data: a shop category or a campaign not translated yet has a localised route that matches and answers 404, so the item keeps the bare url rather than being written as a link that breaks
+    // Untranslated rows of other bundles' data keep the bare url, since the localised route would 404
     public function testGetMenuLinkUrlKeepsTheBareUrlForARouteThatLanguageAnswersNothingIn(): void
     {
         $request = new Request();
@@ -890,7 +887,7 @@ class MenuExtensionTest extends TestCase
         $this->assertNull($extension->getMenuLinkCacheTags('route:legacy_row', null));
     }
 
-    // Keyed by getLocale() while the urls follow the "_locale" attribute: a browser's language on an unprefixed route (contact, search...) renders the writing language's urls, which must not be stored for the "/{_locale}/..." pages
+    // Writing-language urls rendered for another browser language must not be cached for "/{_locale}/" pages
     public function testAMenuLinkIsRenderedLiveWhenTheLanguageIsNotTheRoutes(): void
     {
         $browser = new Request();

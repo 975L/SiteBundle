@@ -208,7 +208,7 @@ class CollectionItemImportProviderTest extends TestCase
         $this->assertSame('new-collection', $collectionGroups[0]->getSlug());
     }
 
-    // A freshly created CollectionGroup has no id until flushed - findOneByCollectionGroupAndSlug() binds it as a query parameter right after, which Doctrine rejects for an entity with no identifier value (ORMInvalidArgumentException) unless it was flushed first
+    // A new CollectionGroup must be flushed before being bound as a query parameter
     public function testImportFlushesANewlyCreatedCollectionGroupBeforeQueryingItsItems(): void
     {
         $em = $this->createMock(EntityManagerInterface::class);
@@ -242,7 +242,7 @@ class CollectionItemImportProviderTest extends TestCase
         ]]);
     }
 
-    // Resolving by normalized slug rather than exact name means a name that only differs in casing/punctuation still matches the existing collection instead of creating a duplicate - see CollectionItemImportCommand's own equivalent test, both now share CollectionGroupResolver
+    // Names differing only in casing or punctuation match the existing collection (CollectionGroupResolver)
     public function testImportMatchesAnExistingCollectionGroupBySlugRegardlessOfNameVariation(): void
     {
         $projects = new CollectionGroup()->setName('Projects')->setSlug('projects');
@@ -303,7 +303,7 @@ class CollectionItemImportProviderTest extends TestCase
         $this->assertSame($items[0]->getCollectionGroup(), $items[1]->getCollectionGroup());
     }
 
-    // Two different names slugifying to the same value within one batch must not both get the plain slug - findOneBySlug() can't see the first one until flush(), only the in-batch $usedSlugs guard catches this
+    // Same-slug names in one batch are told apart by $usedSlugs, unflushed ones being invisible
     public function testImportSuffixesTwoDifferentNamesCollidingOnTheSameSlugWithinTheSameBatch(): void
     {
         $persisted = [];

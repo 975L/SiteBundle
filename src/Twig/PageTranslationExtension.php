@@ -17,7 +17,7 @@ use c975L\UiBundle\Entity\Media;
 use c975L\UiBundle\Service\MediaTranslator;
 use Twig\Attribute\AsTwigFunction;
 
-// The page's own two texts, said in the language being served. Two functions rather than a translated entity: an entity whose title was replaced in memory is one Doctrine would happily write back on the next flush.
+// Translated page texts as functions, since an entity with replaced title would be written back on flush
 class PageTranslationExtension
 {
     public function __construct(
@@ -28,7 +28,7 @@ class PageTranslationExtension
     ) {
     }
 
-    // The page's share image as the language being served shows it: its own file and alternative text when that language was given some, the image's otherwise. MediaTranslator's overlay is never persisted, unlike a title replaced in memory
+    // Page share image per language with alt text, the MediaTranslator overlay never persisted
     #[AsTwigFunction('page_og_image')]
     public function getOgImage(Page $page): ?Media
     {
@@ -52,18 +52,15 @@ class PageTranslationExtension
         return $this->pageTranslator->getSummarySocialNetwork($page);
     }
 
-    /**
-     * The same page in every declared language, itself included - what the layout writes its "hreflang" links from.
-     *
-     * @return array<string, string> hreflang => absolute url
-     */
+    // The page in every declared language, for "hreflang" links
+    /** @return array<string, string> hreflang => absolute url */
     #[AsTwigFunction('page_alternates')]
     public function getAlternates(Page $page): array
     {
         return $this->pagePublicUrlResolver->resolveAlternates($page);
     }
 
-    // The languages this page can be read in, each with the bare url carrying "?_locale=xx" and never that language's own "/en/...": ConfigBundle's LocaleListener returns early on a localised route, so a link straight to it would serve that one page in that language and hand the writing language back on the next click, where the query is kept in session and PageController::writingLanguage() redirects to the localised url itself. Empty on a page written in a single language, whose other urls would answer 404 (see PageController::requireTranslated())
+    // Page languages as bare url with "?_locale=xx" (session kept), never "/en/" links; empty for single-language pages
     /** @return array<string, string> locale => the url that switches to it */
     #[AsTwigFunction('page_languages')]
     public function getLanguages(Page $page): array

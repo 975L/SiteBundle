@@ -173,7 +173,7 @@ class W3cHtmlHealthCheckProviderTest extends TestCase
         $this->assertSame(HealthCheckResult::STATUS_OK, $results[1]['status']);
     }
 
-    // A not-found page in the middle of the list must not shuffle the rows after it to the bottom - requests are fired concurrently (a not-found page skips firing one), but rows must still come back keyed to their own page's position
+    // A missing page mid-list keeps its row position despite concurrent requests
     public function testRunChecksKeepsRowsInPageOrderWhenAMiddlePageIsNotFound(): void
     {
         $client = $this->createClient(['errors' => [], 'warnings' => []]);

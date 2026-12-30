@@ -12,7 +12,7 @@ namespace c975L\SiteBundle\Tests;
 
 use PHPUnit\Framework\TestCase;
 
-// --primary is the brand color as a fill, painted on the page; --primary-ink is that same color as ink, read against it. The two part company in dark mode, where sass/_theme-dark.scss lightens the ink and leaves the fill its hue, so a rule writing text, an outline or a rule with --primary stays the dark brand hue on a dark ground. UiBundle carries the same scan over its own sass, this one covering the site's chrome
+// Ink uses --primary-ink since dark mode lightens ink and keeps --primary fill, scanned here for site chrome
 class PrimaryInkRoleTest extends TestCase
 {
     // The properties that put a color on the page as ink rather than as a fill
@@ -46,11 +46,8 @@ class PrimaryInkRoleTest extends TestCase
         ));
     }
 
-    /**
-     * Walked rather than globbed, so any directory opened under sass/ later is covered too.
-     *
-     * @return string[]
-     */
+    // Walked rather than globbed, so new subdirectories are covered too
+    /** @return string[] */
     private function sassFiles(): array
     {
         $files = [];

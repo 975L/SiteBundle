@@ -34,10 +34,10 @@ use Twig\Attribute\AsTwigFunction;
 
 class MenuExtension
 {
-    // Keyed by pageId (string, as found in a "page:ID" target) - filled in bulk by preloadPages() so getMenuLinkUrl()/getMenuLinkLabel() resolve every link of a rendered menu from memory instead of one find() call per link
+    // Keyed by pageId, filled by preloadPages() so menu links resolve without one find() per link
     private array $pageCache = [];
 
-    // Per-location memoization: Navbar.html.twig calls menu_blocks('navbar') twice in the same render (once to check "is not empty", once to actually render) - keeps that to one lookup per location per request even when it's a cache hit below
+    // Memoized per location, as Navbar.html.twig calls menu_blocks('navbar') twice per render
     private array $menuBlocksCache = [];
 
     // Keyed by pageId (string) - the "fragment => label" map of a target page's own anchors, see findSectionLabel()
@@ -46,7 +46,7 @@ class MenuExtension
     // Per-location memoization of the layout an admin picked, same reasoning as $menuBlocksCache above
     private array $menuStyleCache = [];
 
-    // Per-location memoization of the Menu row itself, keyed by location and holding the null of a location no menu was created for - the two cache entries above are read under keys of their own, so a request finding both cold (right after a menu was saved, or after a deploy) went through findOneByLocation() twice for the same footer, and that query joins the menu's blocks, their slots and everyone's medias
+    // Memoizes the Menu row per location (null included), else a cold cache ran the heavy findOneByLocation() twice
     /** @var array<string, ?Menu> */
     private array $menuCache = [];
 
@@ -78,7 +78,7 @@ class MenuExtension
         return $this->menuBlocksCache[$location];
     }
 
-    // What an e-mail's menu prints: a group's links taken out of it, and every link left to guests, to members or leading to a page kept for members dropped - an e-mail has no visitor to show them to, and render_block() of a group would print its slots unfiltered from its cached html (see emails/footer.html.twig)
+    // Menu for e-mails: groups flattened and links for guests, members or private pages dropped, as e-mails have no visitor
     /** @return list<Block> */
     #[AsTwigFunction('menu_email_blocks')]
     public function getEmailMenuBlocks(string $location): array
@@ -92,7 +92,7 @@ class MenuExtension
             && !$this->isMenuLinkMembersOnly($block->getData()['target'] ?? null)));
     }
 
-    // The layout an admin picked for that menu's items in the back-office (see Menu::STYLE_*), empty string when it was left to the site's theme - only the footer offers the choice, see MenuCrudController. Cached like the blocks are (its own key rather than a second value under theirs, so nothing has to deal with a cache entry saved in the previous shape), invalidated by the same tag
+    // Admin-chosen menu layout (footer only), '' for theme default, cached under its own key with the same tag
     #[AsTwigFunction('menu_style')]
     public function getMenuStyle(string $location): string
     {
@@ -104,7 +104,7 @@ class MenuExtension
         });
     }
 
-    // Cross-request cache: a menu's items barely ever change but are read on every single page - cached as the Block entities themselves (invalidated by MenuCacheInvalidationListener whenever a Block of any kind is saved/removed). The entities being cached whole, every relation a template may read has to be initialized before they go in, which is what MenuRepository::findOneByLocation() joins its slots and its medias for: a lazy collection cached uninitialized comes back detached and empty. Only "user" is left lazy, no menu template reading it, and Block::__serialize() leaves it out: serialize() would otherwise load it, and throw on every page once that account was deleted
+    // Cross-request cache of Block entities, so relations must be initialized first; "user" stays lazy and unserialized
     private function loadMenuBlocks(string $location): array
     {
         return $this->cache->get('menu_' . $location, function (ItemInterface $item) use ($location): array {
@@ -125,7 +125,7 @@ class MenuExtension
         return $this->menuCache[$location];
     }
 
-    // Resolves a "menu_link" block's raw target ("page:ID", "page:ID#anchor-blockId" or "route:NAME", see MenuLinkType) into an actual URL - empty string if it no longer resolves (page unpublished/deleted, route no longer registered by a LinkableRouteProviderInterface, or target never set on an incomplete block), so the template can skip rendering it
+    // Resolves "page:ID", anchor or "route:NAME" to a URL, empty if unresolvable so the template skips it
     #[AsTwigFunction('menu_link_url')]
     public function getMenuLinkUrl(?string $target): string
     {
@@ -150,7 +150,7 @@ class MenuExtension
             return '';
         }
 
-        // The home page's only canonical url is the site root - PageController 301s "/pages/home" there, so going through page_display would cost a redirect hop on every single menu click (same rule as PagePublicUrlResolver and PageCrudController::pagePath()). Only the "home" slug: every other menu target keeps its own "/pages/{slug}" url. Read in another language, the whole menu is written in that language's urls: generating the writing language's ones would send the visitor back into it at the first click (PageController answers "/" and "/pages/{page}" in the writing language alone). The route attribute rather than getLocale(), which PageController switches back for the duration of the render. Only for a page really written in that language: a localised url answers for nothing else (PageController::requireTranslated() 404s it), so an untranslated page keeps the writing language's url rather than a link the visitor lands on a 404 from. The && short-circuits, so the writing language costs no lookup at all
+        // Home links to "/" (not "/pages/home"), and pages translated into the read language get localised urls, else the writing one
         $locale = $this->requestStack->getCurrentRequest()?->attributes->get('_locale');
         $localized = \is_string($locale) && '' !== $locale && $locale !== $this->defaultLocale
             && \in_array($locale, $this->pageTranslator->translatedLocales($page), true);
@@ -171,7 +171,7 @@ class MenuExtension
             return '';
         }
 
-        // Read in another language, a menu item pointing at a route another bundle declares twice - "/shop" and "/{_locale}/shop" - is written in that language's url too, the same rule the page items above follow, and the very one a template applies through "localized_path". The entry's own "locales" say where that holds: a twin exists for every row of a bundle's data, and generating one for a row not translated yet would write the item as a url that 404s. Generated rather than stored: an entry standing for a database row (a gallery category...) carries the parameters it is reached by, read again at each render, so renaming that row's slug keeps the item pointing at it. Caught for the same reason as an entry dropped from the registry: an entry whose route was renamed, or whose parameters no longer fit its placeholders, drops the item rather than 500-ing every page through the navbar
+        // Routes with a localised twin use the current language's url where declared, dropping the item on a broken route instead of 500
         try {
             return $this->localizedUrlGenerator->path($entry['route'], $entry['params'], $entry['locales']);
         } catch (RoutingExceptionInterface) {
@@ -179,7 +179,7 @@ class MenuExtension
         }
     }
 
-    // Whether the link leads to a page kept for members: written for everyone like a "members" link, and hidden from a guest the same way, the link's html being cached once for every visitor (see MenuLink.html.twig)
+    // Whether the link leads to a members page, hidden from guests like a "members" link as html is cached for all
     #[AsTwigFunction('menu_link_members_only')]
     public function isMenuLinkMembersOnly(?string $target): bool
     {
@@ -192,7 +192,7 @@ class MenuExtension
         return 'page' === $parsed['type'] && true === $this->resolvePage($parsed['pageId'])?->isMembersOnly();
     }
 
-    // The menu links of a rendered html written "nofollow" when asked, for the links of a members' dropdown, cached once for everyone like a members' link (see MenuDropdown.html.twig) - an unsafe input is escaped first
+    // Marks menu links "nofollow" when asked, for members' dropdowns cached for everyone; unsafe input is escaped first
     #[AsTwigFilter('menu_links_nofollow', isSafe: ['html'], preEscape: 'html')]
     public static function nofollowMenuLinks(string $html, bool $nofollow = true): string
     {
@@ -222,7 +222,7 @@ class MenuExtension
             return '';
         }
 
-        // No fragment (whole-page target) and this is the site's own "Copyright" legal page: shows the live computed copyright instead of the page's own title, so a footer's "Copyright" link doubles as the copyright notice instead of showing both side by side - a label given to the link in the menu still wins (see MenuLink.html.twig)
+        // The "Copyright" page's link shows the computed copyright notice, unless the menu gives it a label
         if (null === $parsed['fragment'] && $this->isCopyrightPage($page)) {
             return $this->copyrightExtension->getCopyright(false);
         }
@@ -279,7 +279,7 @@ class MenuExtension
         return $page->getSlug() === ($this->defaultPagesImporter->getLegalPageSlugsByModel()['france/copyright'] ?? null);
     }
 
-    // The tags a "menu_link" block is cached under, or null to render it live (see MenuBlockCacheTagProvider). "menus_all" is emptied by any block saved, which covers a section label read off another page's blocks; the page's own languages tag by any page saved or translated, which covers its slug, its publication and its title. Live: a request read out of its route's language (see isLocaleOutOfItsRoute()), a link to the copyright page whose label is left to the page (the computed notice holds the year), and a route standing for a database row whose provider cannot say when it changes
+    // Cache tags of a "menu_link" block, null to render it live: route out of its language, computed copyright, or a route with no known change
     /** @return string[]|null */
     public function getMenuLinkCacheTags(?string $target, ?string $label): ?array
     {
@@ -296,7 +296,7 @@ class MenuExtension
         };
     }
 
-    // A request read in another language than its route says - a browser's language on an unprefixed route (contact, search, login...). The cache is keyed by getLocale() while the urls follow the "_locale" attribute, so storing that render would serve the writing language's urls on every "/{_locale}/..." page
+    // Request language differing from the route's is not cached, or writing-language urls would serve on "/{_locale}/" pages
     private function isLocaleOutOfItsRoute(): bool
     {
         $request = $this->requestStack->getCurrentRequest();
@@ -306,7 +306,7 @@ class MenuExtension
             && $request->getLocale() !== $this->defaultLocale;
     }
 
-    // A route of the bundle's own is cached with the menus; one standing for a database row under the tags its provider declares, emptied with the row - or live when it declares none (see ConfigBundle's LinkableRouteCacheTagsInterface)
+    // Bundle routes cached with menus, database-backed ones under provider tags, or live if none
     /** @return string[]|null */
     private function routeLinkCacheTags(string $key): ?array
     {
@@ -342,7 +342,7 @@ class MenuExtension
         return ['type' => $type, 'value' => $value, 'pageId' => $pageId, 'fragment' => $fragment];
     }
 
-    // Batches every "menu_link" block's target Page into a single query instead of one find() call per link (see resolvePage()) - parses each block's raw target the same way getMenuLinkUrl()/getMenuLinkLabel() do, but only to collect ids upfront
+    // Loads all "menu_link" target pages in one query
     private function preloadPages(Collection $blocks): void
     {
         $ids = $this->collectPageIds($blocks);
@@ -367,13 +367,13 @@ class MenuExtension
         }
     }
 
-    // The ids of every "page:ID" target of the given blocks not already cached, as keys (deduped), true when one of its links carries an anchor - a block of another kind, a "route:" target or an incomplete one contributes nothing
+    // Uncached "page:ID" ids as keys, true when a link has an anchor; other blocks contribute nothing
     /** @return array<string, bool> */
     private function collectPageIds(Collection $blocks): array
     {
         $ids = [];
         foreach ($blocks as $block) {
-            // A container's own slots hold links too (a footer's links grouped in a "menu_group"), and one left out here would fall back to an individual find() at render time, which is exactly what this batch exists to avoid
+            // Includes container slot links, else they fall back to a find() at render
             foreach ($this->collectPageIds($block->getSlots()) as $pageId => $anchored) {
                 $ids[$pageId] = $anchored || ($ids[$pageId] ?? false);
             }
@@ -391,7 +391,7 @@ class MenuExtension
         return $ids;
     }
 
-    // Single point of Page lookup for both getMenuLinkUrl()/getMenuLinkLabel() - the first page asked for batches every page the menus read so far point at (see preloadPages()), so a menu whose links are all served from the cache reads none. An individual find() stays the fallback for a target reached without going through getMenuBlocks()
+    // Single Page lookup, batching all menus' targets on first use, find() as fallback
     private function resolvePage(?string $pageId): ?Page
     {
         if (null === $pageId) {
@@ -409,7 +409,7 @@ class MenuExtension
             : $this->pageCache[$pageId] = $this->pageRepository->find($pageId);
     }
 
-    // Resolves an in-page fragment back to the label of the block declaring it - through the very collector MenuLinkType builds its picker choices with, so both stay in sync (nested container slots and "slug"-based ids included). Memoized per page: a menu often carries several anchors of the same page, each one otherwise re-walking its whole block tree. Null for a fragment no block declares any more (section removed since the menu_link was saved), which getMenuLinkLabel() falls back from to the page's own title
+    // Resolves a fragment to its block label via the picker's collector, memoized per page, null if gone
     private function findSectionLabel(Page $page, string $fragment): ?string
     {
         $anchors = $this->pageAnchorsCache[(string) $page->getId()] ??= $this->anchorCollector->collect($page->getBlocks());

@@ -15,7 +15,7 @@ use c975L\UiBundle\Model\CollectionItem;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\HttpFoundation\RequestStack;
 
-// The guided projects' films as a source of the "collection" block: a page holding that block is the site's tutorials page, at whatever address its editor gives it. Each film is drawn by TutorialItem.html.twig, its card opening the film in a dialog. No cache tag: a film published is a file dropped in public/medias/films, which no Doctrine listener sees, and reading its small manifest at every render costs nothing
+// Films as a "collection" source, its holding page being the tutorials page; no cache tag since films are dropped files
 class TutorialCollectionSourceProvider implements CollectionSourceProviderInterface
 {
     public const string SOURCE = 'site.collection.tutorials';
@@ -42,7 +42,7 @@ class TutorialCollectionSourceProvider implements CollectionSourceProviderInterf
         ];
     }
 
-    // The films as items, numbered in parcours order, each knowing the one before and after for its dialog's own navigation. Public so an app grouping its films differently (by bundle, by theme) draws them with the very same card, and so does the back office for its own films - which says $public false: no report link, no VideoObject for a page no search engine reads
+    // Films as items in order with previous and next, public so apps and back office reuse the card ($public false: no report or VideoObject)
     /**
      * @param list<array<string, mixed>> $tutorials
      *

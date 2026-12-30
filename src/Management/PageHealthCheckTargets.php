@@ -21,7 +21,7 @@ use Symfony\Component\Intl\Locales;
 use Symfony\Component\Security\Core\Authorization\Voter\AuthenticatedVoter;
 use Symfony\Component\Security\Http\AccessMapInterface;
 
-// What every page-level health check walks: one row per page and per language it was written in, rather than one row per page. A page read at "/en/pages/nos-ateliers" is another page to a crawler, a validator and a performance report - another title, another prose, another set of links - and a single row could only ever report one of them. Held here rather than repeated in each provider: the url, the label and the link back to the right language screen are the same three things whichever check is running
+// One row per page per language, since each translation is a different page to crawlers and validators
 class PageHealthCheckTargets
 {
     public function __construct(
@@ -34,7 +34,7 @@ class PageHealthCheckTargets
     ) {
     }
 
-    // Every page in every language it says something in. Throws rather than giving back nothing when "site-url" is unconfigured: these kinds are exhaustive, so an empty run tells HealthCheckRunner every stored row is stale and clears them - and an unconfigured site url says nothing about the pages already checked. The runner catches it and leaves the kind untouched.
+    // Throws when "site-url" is unset, as an empty exhaustive run would clear all stored rows
     /** @return list<array{url: string, label: string, editUrl: string, locale: string, page: Page}> */
     public function all(): array
     {
@@ -73,7 +73,7 @@ class PageHealthCheckTargets
         return $targets;
     }
 
-    // Whether an anonymous visitor may read the url, as the firewall's access_control says. A page a rule keeps for members answers the checks with the login form or a redirect to it - judging that form under the page's name reported a missing description and a redirect on every private page of a members' site, about a page no check can ever see
+    // Whether anonymous users may read the url per access_control, so login forms are not judged as the page
     private function isPublic(string $url): bool
     {
         $attributes = $this->accessMap?->getPatterns(Request::create($url))[0] ?? null;
@@ -81,7 +81,7 @@ class PageHealthCheckTargets
         return null === $attributes || [] === array_diff($attributes, [AuthenticatedVoter::PUBLIC_ACCESS]);
     }
 
-    // The page's own title in the language the row is about, named in that language's own words where it is not the one the site is written in - "Nos ateliers" and "Our workshops (English)" being two rows of the same dashboard, told apart at a glance. Public, so the dev-profile paths - which walk the languages themselves, having no use for "site-url" - name their rows the same way
+    // Page title in the row's language, named in it when not the writing one; public for dev-profile paths
     public function label(Page $page, string $locale, ?string $title = null): string
     {
         $title ??= (string) ($this->pageTranslator->value($page, $locale, 'title') ?? $page->getTitle());

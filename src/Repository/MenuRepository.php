@@ -28,8 +28,7 @@ class MenuRepository extends ServiceEntityRepository
         parent::__construct($registry, Menu::class);
     }
 
-    // Eager-joins blocks so MenuExtension::getMenuBlocks() doesn't trigger a second query for the lazy-loaded ManyToMany collection (see PageRepository's own findOneBySlugForDisplay(), same pattern) - ordering comes from Menu::$blocks' own #[ORM\OrderBy], applied automatically to the joined collection
-    // The whole tree of slots is then preloaded rather than joined here, for a second reason on top of that one: MenuExtension caches these very entities across requests, and a lazy collection left uninitialized comes back from that cache detached and empty - a container block (a "menu_group" holding a footer's links) would render nothing at all, and any kind carrying a media (a menu is not restricted to "menu_link", see MenuCrudController's own context) would lose its image on the render following its edit. A join only ever answered for the first level of it, see BlockRepository::preloadSlots()
+    // Eager-joins blocks, then preloads slot trees, since cached lazy collections come back detached and empty
     public function findOneByLocation(string $location): ?Menu
     {
         $menu = $this->createQueryBuilder('m')
@@ -60,7 +59,7 @@ class MenuRepository extends ServiceEntityRepository
         return $menu;
     }
 
-    // The menus owning any of the given Block rows - what MenuBlockEditUrlProvider points the front-end "Edit" hover button at, PageRepository::findByBlockIds() being its Page counterpart. Filtered through EXISTS, never a fetch-join on the ids, which would leave a menu read later in the request holding those blocks alone and MenuExtension caching it so, every block of each menu then joined unfiltered for the caller walking them
+    // Menus owning the given blocks, via EXISTS to avoid a filtered collection that MenuExtension would cache
     public function findByBlockIds(array $blockIds): array
     {
         if ([] === $blockIds) {

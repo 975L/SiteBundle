@@ -35,7 +35,7 @@ class DefaultPagesImportCommand extends Command
 
         $result = $this->defaultPagesImporter->import();
 
-        // Named one by one rather than counted: this is the only thing the command rewrites on a page that already existed, so whoever runs it has to see exactly which content changed - a silent edit spread over every site running this bundle is the kind that only gets noticed months later
+        // Lists each changed page by name, as this is the only rewrite of existing pages and silent edits go unnoticed for months
         if ([] !== $result['summarised']) {
             $io->section(sprintf('%d description(s) filled in on existing pages', \count($result['summarised'])));
             $io->listing($result['summarised']);

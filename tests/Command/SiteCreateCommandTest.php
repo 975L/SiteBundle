@@ -75,7 +75,7 @@ class SiteCreateCommandTest extends TestCase
         );
     }
 
-    // The guard must read the file on disk rather than call class_exists(): in a real app the class is autoloadable from the moment ConfigBundle's scaffold has been installed, and autoloading it here would freeze that pre-scaffold version in memory for the whole process
+    // Guard must read the file rather than class_exists(), which would autoload and freeze the pre-scaffold User
     public function testExecuteFailsWhenUserEntityFileIsMissing(): void
     {
         $tester = new CommandTester($this->createCommand());
@@ -99,7 +99,7 @@ class SiteCreateCommandTest extends TestCase
         $this->assertStringContainsString('Ce site a déjà été créé', $tester->getDisplay());
     }
 
-    // The wizard requires App\Entity\User to exist, so "make:user" has always just written a src/Entity/User.php and a src/Repository/UserRepository.php the scaffold ships its own version of. Left to its no-force default, "c975l:scaffold:install" keeps any file its manifest does not vouch for - both of those - and the wizard would go on to create the admin account against the bare skeleton User. A first install has nothing to preserve: everything is delivered, and what was there goes to existingFiles/.
+    // A first install must force scaffold delivery over make:user's User files, else the admin uses the bare User
     public function testExecuteInstallsTheScaffoldForcefully(): void
     {
         file_put_contents($this->projectDir . '/src/Entity/User.php', '<?php');
@@ -121,7 +121,7 @@ class SiteCreateCommandTest extends TestCase
         $this->assertTrue($forced, 'The site-creation wizard installed the scaffold without --force, leaving make:user\'s own User entity in place.');
     }
 
-    // No confirmation prompt, the password being echoed; the stream's third answer must stay unread. What the account itself ends up holding (hashing, roles, verified/enabled) is ConfigBundle's AdminUserCreator's own business, covered by its own test
+    // No confirmation prompt and the third stream answer stays unread; account contents are tested by AdminUserCreator
     public function testCreateAdminUserDoesNotAskForPasswordConfirmation(): void
     {
         $adminUserCreator = $this->createMock(AdminUserCreator::class);
@@ -324,7 +324,7 @@ class SiteCreateCommandTest extends TestCase
         $this->assertSame('', trim($display));
     }
 
-    // A sensitive flag not yet synced by "c975l:config:load-all" would otherwise abort the whole wizard over a value ConfigService::loadAll() never decrypts, so the check mirrors its condition rather than testing isEncrypted() alone.
+    // Unsynced sensitive flags must not abort the wizard, mirroring ConfigService::loadAll()'s condition
     public function testEnsureConfigDecryptableIgnoresValuesLoadAllNeverDecrypts(): void
     {
         $display = $this->callEnsureConfigDecryptable([

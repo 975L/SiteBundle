@@ -7,7 +7,7 @@
  */
 import { Controller } from "@hotwired/stimulus";
 
-// The language menu is a GET form, so it works with no javascript at all: pick a language, press the button (see components/General/Languages.html.twig). This is the enhancement - the choice is sent as soon as it is made, and the button that would then be a second click goes away
+// Language menu works without javascript; this submits on choice and removes the button
 export default class extends Controller {
     static targets = ["submit"];
 

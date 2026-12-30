@@ -14,17 +14,7 @@ use c975L\UiBundle\Contract\EmailTemplateProviderInterface;
 use c975L\UiBundle\Entity\EmailBlock;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
-/**
- * The four sentences that wrap every e-mail this site sends: the anti-spam note, the greeting, the closing and the
- * signature (see templates/emails/fullLayout.html.twig, which reads them by name).
- *
- * They used to be four config entries - "email-text-no-spam" and the rest - which meant a bilingual site said them
- * in one language to everyone. A template is one row per language, written on the screen where the rest of a site's
- * e-mails are written, so the recipient reads them in theirs (see EmailTemplateRenderer::renderNamedBody).
- *
- * One template apiece rather than four slots of a single one: an e-mail block's "label" is a button's own wording,
- * editable, so it cannot serve as the key a layout looks a fragment up by - a name can, and a restricted row keeps it.
- */
+// Anti-spam, greeting, closing and signature sentences, one template each per language, looked up by name
 class EmailLayoutTemplateProvider implements EmailTemplateProviderInterface
 {
     // Where fullLayout.html.twig puts each of them => the catalogue key its default wording is written under
@@ -35,7 +25,7 @@ class EmailLayoutTemplateProvider implements EmailTemplateProviderInterface
         'layout_sent_by' => 'text.email_layout_sent_by',
     ];
 
-    // The languages this bundle ships a catalogue for - listed rather than read from the site's own, the translator answering every locale by falling back on the default one and a Spanish row would hold French sentences
+    // Shipped catalogue languages listed, not the site's, or fallback would seed French sentences as Spanish
     private const array LOCALES = ['fr', 'en', 'es'];
 
     public function __construct(
@@ -49,8 +39,7 @@ class EmailLayoutTemplateProvider implements EmailTemplateProviderInterface
 
         foreach (self::TEMPLATES as $name => $key) {
             foreach (self::LOCALES as $locale) {
-                // One html block and nothing else: these are sentences, not composed e-mails - an admin is free to add to them, and the layout renders whatever the row holds
-                // Html rather than text because the signature carries a line break and the site's name in bold, which a text block would escape
+                // One html block each, html because the signature has a line break and bold site name a text block would escape
                 $templates[$name][$locale] = [
                     [EmailBlock::TYPE_HTML, null, null, $this->translator->trans($key, [], 'site', $locale), null, null],
                 ];

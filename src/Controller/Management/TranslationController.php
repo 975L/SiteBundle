@@ -25,9 +25,7 @@ use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Intl\Locales;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
-// The screen that says a menu again in another language.
-// A page has its own: the very edit screen it is composed on, opened on another language, each text in the place it is read (see PageCrudController::translationFields). A menu has no such screen - it is a list of labels and nothing else - so it keeps this one, flat on purpose: one field per label, the original underneath as a landmark.
-// Its items' labels are read on every page of the site, so a site translated everywhere but in its navbar would still be half in the language it was written in. One screen per menu, not per page: a menu is site-wide, and translated once.
+// Flat screen translating a menu's labels, one field per label with the original below, since menus have no edit screen per language
 class TranslationController extends AbstractController
 {
     public function __construct(
@@ -67,9 +65,8 @@ class TranslationController extends AbstractController
         );
     }
 
+    // The screen the action above renders: the language to write in, then a field per text.
     /**
-     * The screen the action above renders: the language to write in, then a field per text.
-     *
      * @param list<array{name: string, owner: string, ownerId: int, field: string, label: string, reference: string, rich: bool}> $rows
      * @param array{title: string, heading: string, description: string, route: string, id: int, backController: class-string}    $subject
      */
@@ -105,9 +102,8 @@ class TranslationController extends AbstractController
         ]);
     }
 
+    // What the form sent back, handed to each owner it belongs to: one row per text, the empty ones erased rather than stored empty.
     /**
-     * What the form sent back, handed to each owner it belongs to: one row per text, the empty ones erased rather than stored empty.
-     *
      * @param list<array{name: string, owner: string, ownerId: int, field: string}>                                            $rows
      * @param array{title: string, heading: string, description: string, route: string, id: int, backController: class-string} $subject
      */
@@ -181,9 +177,8 @@ class TranslationController extends AbstractController
         }
     }
 
+    // What has already been written in that language, one entry per form row
     /**
-     * What has already been written in that language, one entry per row of the form.
-     *
      * @param list<array{name: string, owner: string, ownerId: int, field: string}> $rows
      *
      * @return array<string, string|null> row name => value

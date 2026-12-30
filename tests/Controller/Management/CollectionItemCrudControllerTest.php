@@ -42,10 +42,7 @@ class CollectionItemCrudControllerTest extends TestCase
 {
     use ControllerContainerTestTrait;
 
-    // AdminUrlGenerator is final - can't be mocked, so it's built for real with stubbed interface collaborators, same pattern as PageCrudControllerTest
-    // Everything on this screen is scoped by a "?collectionGroup=", and EasyAdmin's own url generator carries none of
-    // it: without this, "Nouveau" opened a new() with no collection to attach to, which bounces back to the list of
-    // collections - what an admin got instead of the form they asked for
+    // AdminUrlGenerator is final so built for real; without "?collectionGroup=" preservation "Nouveau" bounced back
     public function testTheNewActionCarriesTheCollectionTheScreenIsScopedBy(): void
     {
         $parameters = [];

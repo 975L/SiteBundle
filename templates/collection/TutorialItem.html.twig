@@ -1,4 +1,4 @@
-{# One film of the "site.collection.tutorials" source (TutorialCollectionSourceProvider), and the dialog it opens. Every link to a film is its page anchor, so a card, "previous / next" and a shared url all open it the same way. A click on one is UiBundle's scrollButtons pushing the anchor, with no hashchange: it says so with "anchor:scroll" #}
+{# A tutorial film and its dialog opened by page anchor, a scrollButtons click signaling "anchor:scroll" #}
 {# The page's own path, carried by every anchor and by the film's absolute url in the JSON-LD #}
 {% set here = app.request.baseUrl ~ app.request.pathInfo %}
 {# The heading the collection block asks for, matched against the offered levels and never interpolated, same rule as the block's own #}
@@ -15,7 +15,7 @@
         <p class="tutorial-description">{{ tutorial.description }}</p>
     {% endif %}
 
-    {# The date the film was shot, not the one it was narrated or published: a parcours that did not change is not shot again, so an old date says the film still shows the screen as it is, and the version it was shot on says the same #}
+    {# The filming date, not narration or publication, so an old date still means the screen is as shown #}
     {% set meta %}
         <p class="tutorial-meta text-muted">
             {{ tutorial.shotOn ? 'text.tutorial_shot_on_version'|trans({'%date%': tutorial.shotAt|date('d/m/Y'), '%version%': tutorial.shotOn}, 'site') : 'text.tutorial_shot_on'|trans({'%date%': tutorial.shotAt|date('d/m/Y')}, 'site') }} · {{ (tutorial.narrated ? 'label.tutorial_narrated' : 'label.tutorial_subtitled')|trans({}, 'site') }}
@@ -23,7 +23,7 @@
     {% endset %}
     {{ meta }}
 
-    {# The film as the VideoObject a video result is drawn from: named, with its poster, dated by the day it was shot - the date the card prints, the only one the manifest keeps. None for a film only the back office shows #}
+    {# VideoObject for video results, dated by the filming day, none for films shown only in the back office #}
     {% if public|default(true) %}
         {% set videoJsonLd = {
             '@context': 'https://schema.org',

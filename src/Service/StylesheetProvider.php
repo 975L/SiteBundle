@@ -20,11 +20,10 @@ class StylesheetProvider implements BundleStylesheetProviderInterface, BundleSty
         return [
             'bundles/c975lsite/css/styles.min.css',
         ];
-        // The compiled theme variables (bundles/build/site-theme.css) are contributed by UiBundle's own ThemeVariablesStylesheetProvider, alongside the listener that writes them - loaded after every bundle's sheet, this one included, so the admin's values win the cascade
-        // Nothing else: a site's own design tokens live in its assets/styles/themes/*.css, one file per installed c975L bundle, copied once by the scaffold and owned by the app from then on (see readme "Themes"). They are contributed by the app's own App\Service\ThemeStylesheetProvider, also scaffolded - not from here, which would have this bundle name files belonging to the site and to bundles it knows nothing about
+        // Theme variables come from UiBundle's provider (loaded last so admin values win); site theme files come from the app's own provider
     }
 
-    // The silhouettes of this bundle's block kinds (see sass/block-thumbs.scss), for the visual picker of the back-office. A site showing them on a public page - a block showcase - contributes the same file through its own stylesheet provider, rather than every site carrying it on every page for the one that has such a page.
+    // Block kind silhouettes for the back-office picker, also usable on a public showcase through its stylesheet provider
     public function getManagementStylesheets(): array
     {
         return [

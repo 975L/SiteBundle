@@ -12,7 +12,7 @@ namespace c975L\SiteBundle\Management;
 
 use Symfony\Component\DependencyInjection\Attribute\AutoconfigureTag;
 
-// Implemented by an app whose pages fall into parts with a navigation of their own (a members' area, a catalog): each variant it declares gets a navbar and a footer to compose in the back office, which a template picks by setting "menuVariant", the site's own menus showing wherever it does not or the variant's menu holds nothing
+// Implemented by apps with parts having own navigation: each variant gets its navbar and footer, site menus showing otherwise
 #[AutoconfigureTag(self::TAG)]
 interface MenuVariantProviderInterface
 {

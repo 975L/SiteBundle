@@ -12,7 +12,7 @@ namespace c975L\SiteBundle\Tests\Assets;
 
 use PHPUnit\Framework\TestCase;
 
-// startStimulusApp() also registers whatever the consuming app's controllers.json enables, "live" among them, so a page loading several barrels each starting their own built those controllers once per barrel - read off the source, the repository having no browser to catch it in
+// startStimulusApp() registers controllers.json entries per barrel, so checks by source that none is built twice
 class StimulusAppSharingTest extends TestCase
 {
     private const array BARRELS = ['assets/controllers.js', 'assets/controllers-admin.js'];

@@ -22,7 +22,7 @@ use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\HttpFoundation\RequestStack;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 
-// Sends a guided project's "Watch the film" link to this site's own film: the back office's page of its own films for one only the back office shows, the public page showing them for the others when the site has one - the rest keep the ecosystem's (see TutorialFilmUrlProviderInterface)
+// Sends "Watch the film" to this site's film, back office or public page, others keeping the ecosystem's
 class TutorialFilmUrlProvider implements TutorialFilmUrlProviderInterface
 {
     public function __construct(
@@ -58,7 +58,7 @@ class TutorialFilmUrlProvider implements TutorialFilmUrlProviderInterface
         return null !== $this->filmLocator->indexPath($locale) ? $this->urlGenerator->generate('site_tutorial_film', ['slug' => $slug]) : null;
     }
 
-    // The film's card on the back office's page, its anchor opening the dialog - only to a reader the page lets in and whose roles open the parcours, as the route serving its files asks (see TutorialFilmController::film()): an AI assistant answering a visitor reads every project (GuidedProjectBuilder::getAllProjects()). Null otherwise, or when no dashboard carries the page (the first dashboard asked, the ecosystem having one), the project then keeping the next link
+    // Film card anchor only for readers allowed by page and project roles, else null and the next link is used
     private function privateFilmUrl(string $slug): ?string
     {
         if (!$this->security->isGranted(BackOfficeAccessVoter::ACCESS) || !$this->guidedProjectBuilder->isGranted($slug)) {

@@ -27,9 +27,10 @@ use Symfony\Component\HttpKernel\Exception\GoneHttpException;
 use Symfony\Component\Routing\Attribute\Route;
 use Twig\Environment;
 
+use function Symfony\Component\Clock\now;
+
+// Public pages of the site
 /**
- * Main Site Controller class.
- *
  * @author Laurent Marquet <laurent.marquet@laposte.net>
  * @copyright 2026 975L <contact@975l.com>
  */
@@ -48,7 +49,7 @@ class PageController extends AbstractController
     ) {
     }
 
-    // A localised url answers only for a page that language was really written in: the routes exist for every language the site declares, but a page nobody translated has nothing to serve there but the writing language's own text under another "lang" attribute. Nothing links to those urls - they are declared neither in the head nor in the sitemap (see PagePublicUrlResolver::resolveAlternates()), and a menu writes the writing language's url for a page nobody translated (see MenuExtension::pageUrl()) - so a 404 is what they always should have answered, and a redirect would only buy a crawler a hop
+    // Localised urls answer only for pages actually translated, else 404, since nothing links to untranslated ones and a redirect wastes a hop
     private function requireTranslated(Request $request, Page $page): void
     {
         if (!$this->negotiator->isTranslated($request, $this->pageTranslator->translatedLocales($page))) {
@@ -56,7 +57,7 @@ class PageController extends AbstractController
         }
     }
 
-    // The same route, in the language the request is being answered in. Without it a redirect - the home page, a trailing slash - would drop a visitor reading in one language back into the one the site was written in, and hand a crawler a redirect across languages.
+    // Same route in the request's language, else redirects would drop visitors back into the writing language
     /**
      * @param array<string, string> $parameters
      *
@@ -71,14 +72,14 @@ class PageController extends AbstractController
             : [$route, $parameters];
     }
 
-    // The writing language's own urls, asked for in another language: the visitor is sent to that language's url instead. "/" and "/pages/{page}" are what the sitemap and the hreflang groups declare as the writing language's versions (see PagePublicUrlResolver::resolvePath()), so they may only ever answer in it. A visitor whose own language the site has been translated into is redirected to that language's url rather than served another language here, and anyone else is served the writing language for good - the locale is switched back to it, LocaleListener having already handed the translator whatever the browser asked for. Null when there is nothing to redirect to, which is every request of a site declaring a single language, every localised url, one having already said in its path which language it answers in, and every page this language was never written in - sending a visitor to an untranslated "/en/" would only hand them the French page under lang="en" (see PageTranslator::translatedLocales()).
+    // Redirects writing-language urls to the visitor's translated language; null if single language, localised url or untranslated page
     /** @param array<string, string> $parameters */
     private function writingLanguage(Request $request, Page $page, string $route, array $parameters = []): ?Response
     {
         return $this->negotiator->redirectToAskedLanguage($request, $this->pageTranslator->translatedLocales($page), $route, $parameters);
     }
 
-    // What a non-prefixed url answers depends on the language the browser asks for - that language's url for a visitor the site has been translated for, the page itself for everyone else - which a shared cache has to be told, or the first visitor's answer would be handed to every one after them. The redirect carries it as much as the page does: a cached 302 would send every visitor into one visitor's language
+    // Non-prefixed urls vary by browser language, which shared caches must be told, redirects included, else one visitor's answer spreads
     private function varyOnLanguage(Request $request, Response $response): Response
     {
         return $this->negotiator->vary($request, $response);
@@ -106,7 +107,7 @@ class PageController extends AbstractController
         return $this->redirectToRoute('page_home', [], 303);
     }
 
-    // HOME. The same home page, in another language: the writing language keeps "/" byte for byte, the others go through "/{_locale}/". The pattern holds the languages the site declares beside the one it is written in, and matches nothing while there are none (see c975LSiteBundle::loadExtension()), so a single-language site only ever answers on the second
+    // Home per language: "/" for the writing one, "/{_locale}/" for others, matching nothing on single-language sites
     #[Route(
         path: '/{_locale}/',
         name: 'page_home_localized',
@@ -123,7 +124,7 @@ class PageController extends AbstractController
         // The row alone, the blocks being rendered through one cache entry - the same lookup as any other page, the status checked here rather than in the query
         $homePage = $this->pageService->findForDisplay('home');
         if (null !== $homePage && $homePage->isPublished() && !$homePage->isDeleted()) {
-            // No "page" route parameter on "/" (unlike page_display's "/pages/{page}") - set it manually so a "collection" block rendered on the home page can still resolve its own items' detail links (see UiBundle's CollectionExtension::buildDetailUrl())
+            // "/" has no "page" route parameter, so set it manually for "collection" blocks on home to build detail links
             $request->attributes->set('page', 'home');
 
             // A home page kept for members sends an anonymous visitor to the login form, as any other page does: on a private site, the first thing a visitor meets
@@ -191,7 +192,7 @@ class PageController extends AbstractController
             return $this->redirectToRoute($route, $parameters, 301);
         }
 
-        // "/pages/slug/" used to answer 200 with the exact same content as "/pages/slug", leaving the crawler two urls for one page - a 301 to the slashless form (the one the sitemap declares) settles it, where the canonical link alone is only a hint. Checked after the 'home' case above, so "/pages/home/" reaches the site root in a single hop rather than through a redirect chain
+        // 301 from "/pages/slug/" to the slashless form, avoiding duplicate urls; after the 'home' case so "/pages/home/" reaches root in one hop
         if ($page !== $slug) {
             [$route, $parameters] = $this->sameLanguage('page_display', ['page' => $slug]);
 
@@ -200,7 +201,7 @@ class PageController extends AbstractController
 
         $pageObject = $this->pageService->findForDisplay($slug);
 
-        // The database collation finds a page whatever the case its slug is written in, so "/pages/About" would answer the very content of "/pages/about" - two urls for one page, and a way around an access rule a site writes on the stored slug. A 301 to the stored slug settles both, before anything of the page is rendered. A draft is left to the gate's 404, and a page kept for members to the gate's login form when the visitor is anonymous, so the redirect never tells an unpublished or private slug exists
+        // 301 to the stored slug since collation ignores case, avoiding duplicates and access bypass, without revealing drafts or private slugs
         if (null !== $pageObject && $pageObject->isPublished() && $pageObject->getSlug() !== $slug && (!$pageObject->isMembersOnly() || $this->isGranted('IS_AUTHENTICATED'))) {
             [$route, $parameters] = $this->sameLanguage('page_display', ['page' => (string) $pageObject->getSlug()]);
 
@@ -214,7 +215,7 @@ class PageController extends AbstractController
         if (null === $pageObject && str_contains($slug, '/')) {
             $parentPage = $this->parentPageOf($slug);
 
-            // Resolving the detail renders its blocks and their internal links (see UiBundle's BlockExtension::localizeLinks): the gate confirms the language the response is read in, and turns a deleted or unpublished page away, before anything of the detail is rendered
+            // The gate confirms response language and rejects deleted or unpublished pages before the detail's blocks and links are rendered
             if (null !== $parentPage) {
                 $answered = $this->gate($request, $parentPage, $slug);
                 if (null !== $answered) {
@@ -232,7 +233,7 @@ class PageController extends AbstractController
         return $this->renderPage($request, $pageObject, $slug, $detailHtml, $detailTitle);
     }
 
-    // What a page's url has to pass before anything of it is rendered: a deleted page is gone for good, an unpublished one was never there, one kept for members sends an anonymous visitor to the login form (the firewall's entry point), and a request written in another language is answered in that one. A response back is the answer to return as is; null means the request may be served here. Called twice on an item detail - once in display() before the detail is rendered, once through renderPage() - the second run being the same computation on a page that has already passed
+    // Gate before rendering: deleted gone, unpublished 404, members login, other language redirect; null serves here, called twice on details
     private function gate(Request $request, Page $page, string $slug): ?Response
     {
         if ($page->isDeleted()) {
@@ -276,7 +277,7 @@ class PageController extends AbstractController
         return $this->pageService->findForDisplay(substr($slug, 0, (int) strrpos($slug, '/')));
     }
 
-    // Tries, on a parent page its caller has already found and gated, the slug's last segment as a "collection" block's item slug, resolved against the block's own source, then rendered via a separate Page (the block's "detailPage") whose own blocks render normally, with "collectionItem" (see CollectionItemContext) set for the duration of this render - no Page/Block row persisted per item (see README, "Item detail pages"); tries each "collection" block on the page independently, so only the one whose source resolves this item slug wins; @return array{0: ?Page, 1: ?string, 2: ?string}
+    // Tries the slug's last segment as a "collection" item on a gated parent, rendering its detailPage; @return array{0: ?Page, 1: ?string, 2: ?string}
     private function resolveCollectionDetail(Page $parentPage, string $slug, bool $isPreview = false): array
     {
         $itemSlug = substr($slug, (int) strrpos($slug, '/') + 1);
@@ -291,10 +292,15 @@ class PageController extends AbstractController
         return [null, null, null];
     }
 
-    // One block's own attempt at the item slug - null as soon as anything doesn't line up (a block of another kind, an incomplete "collection" block, an item its source doesn't know, a detail page since unpublished), so the caller simply moves on to the next block; @return array{0: string, 1: ?string}|null - the rendered detail page and the item's own title
+    // One block's attempt at the item slug, null if anything fails to line up; @return array{0: string, 1: ?string}|null, rendered page and title
     private function renderCollectionDetail(Block $block, string $itemSlug, bool $isPreview): ?array
     {
         if ('collection' !== $block->getKind()) {
+            return null;
+        }
+
+        // A block hidden, or out of its dates, publishes no item page either, an editor's preview alone reading it
+        if (!$isPreview && !$block->isShownAt(now())) {
             return null;
         }
 
@@ -323,7 +329,7 @@ class PageController extends AbstractController
         ];
     }
 
-    // The page a collection item is rendered through, gated as that page itself would be, whatever page the block sits on: none when deleted or unpublished, the item then answering as if it had no page - an editor's preview alone seeing a draft - and kept for members as gate() does
+    // The item's detail page, gated like itself: none if deleted or unpublished (editor preview excepted), members kept as gate() does
     private function findDetailPage(string $slug, bool $isPreview): ?Page
     {
         $detailPage = $this->pageService->findWithBlocks($slug);
@@ -352,7 +358,7 @@ class PageController extends AbstractController
     {
         $this->denyAccessUnlessGranted($this->configService->get('site-role-editor'));
 
-        // Before anything is rendered: a preview has to show what was just saved, and its own html is not the public one - a "collection" block here builds its items' links against this very preview route (see BlockRenderContext)
+        // Set before rendering: previews must show fresh saves, with collection links built against the preview route (BlockRenderContext)
         $this->blockRenderContext->disableCache();
 
         $slug = rtrim($page, '/');

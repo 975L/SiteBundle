@@ -32,14 +32,8 @@ use Symfony\Component\Console\Style\SymfonyStyle;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
+// Interactive wizard creating a site: scaffolds, default config, admin user, essential values and default pages
 /**
- * Interactive wizard that bootstraps a new c975L site: installs every installed bundle's
- * scaffold (backing up files it would overwrite), loads the default config, creates the
- * admin user, asks for the essential config values, and imports the default pages.
- *
- * Replaces the scaffold-copy loop and the manual config:load-all/pages:import-defaults
- * steps previously run by hand from SymfonyNewProject.sh.
- *
  * @author Laurent Marquet <laurent.marquet@laposte.net>
  * @copyright 2026 975L <contact@975l.com>
  */
@@ -75,7 +69,7 @@ class SiteCreateCommand extends Command
     {
         $io = new SymfonyStyle($input, $output);
 
-        // Filesystem check, not class_exists(): autoloading App\Entity\User here would freeze the pre-scaffold version in memory for the whole process, and the scaffold's own User.php (installed below) would never be the one used
+        // Filesystem check, since autoloading App\Entity\User would freeze the pre-scaffold class for the whole process
         if (!is_file($this->projectDir . '/src/Entity/User.php')) {
             $io->error('App\\Entity\\User introuvable. Lance d\'abord "php bin/console make:user", puis relance cette commande.');
 
@@ -91,7 +85,7 @@ class SiteCreateCommand extends Command
         $this->banner($io);
 
         $io->section('1/7 — Installation du scaffold');
-        // Forced: a first install has nothing of the site's own to preserve, and whatever was there goes to existingFiles/. Left to the installer's no-force default, every file absent from its manifest would stay in place - starting with the src/Entity/User.php and src/Repository/UserRepository.php "make:user", required above, has just written - and the wizard would go on to create the admin account against the bare skeleton User
+        // Forced on first install, else files absent from the manifest, like make:user's User.php, stay and the admin uses the bare skeleton
         $scaffold = $this->scaffoldInstaller->install(force: true);
         $io->text(sprintf(
             '  ✓ %d fichier(s) copié(s), %d sauvegardé(s) dans existingFiles/, %d déjà à jour',
@@ -129,7 +123,7 @@ class SiteCreateCommand extends Command
 
         $io->section('5/7 — Pages par défaut');
         $this->importPages($io);
-        // Same pattern as "c975l:config:load-all" above - lets a new site start with UiBundle's FormFieldTemplate catalog (email, phone, cgu...) already filled in, instead of every field being composed by hand the first time
+        // Loads UiBundle's FormFieldTemplate catalog (email, phone, cgu...) so new sites need not compose each field by hand
         $this->getApplication()?->find('c975l:ui:form-field-template:import-defaults')->run(new ArrayInput([]), $output);
 
         $io->section('6/7 — Menu du footer');
@@ -148,7 +142,7 @@ class SiteCreateCommand extends Command
         $io->block(['', '  c975L — Création interactive du site  ', ''], null, 'fg=white;bg=blue;options=bold', '  ', true);
     }
 
-    // Regenerates C975L_VAULT_KEY into .env.local if missing. The VaultEncryptor injected by the container already froze the (empty) env value at boot, so a freshly-built instance is needed to actually use the new key within this same run.
+    // Regenerates C975L_VAULT_KEY in .env.local if missing, using a new VaultEncryptor since the injected one froze the empty value
     private function ensureVaultKey(SymfonyStyle $io): VaultEncryptor
     {
         if ($this->vaultEncryptor->isKeyDefined()) {
@@ -165,7 +159,7 @@ class SiteCreateCommand extends Command
         return new VaultEncryptor($key);
     }
 
-    // Stops on config left over from an earlier run of the wizard, encrypted with a C975L_VAULT_KEY that no longer exists (a fresh key was generated above, or the database was reused with another site's .env.local). Step 4/7 reads every config through ConfigService, which decrypts the whole sensitive set at once: a single unreadable value aborts the wizard on a bare "Decryption failed" thrown from inside the vault, with nothing pointing at the database. Mirrors ConfigService::loadAll()'s own condition, so it catches exactly what would make it fail
+    // Stops on config encrypted with a lost C975L_VAULT_KEY, which would abort step 4/7 with a bare "Decryption failed" (as ConfigService::loadAll())
     private function ensureConfigDecryptable(SymfonyStyle $io, VaultEncryptor $vaultEncryptor): bool
     {
         $unreadable = [];
@@ -297,7 +291,7 @@ class SiteCreateCommand extends Command
         $io->text('  ⚠ Firewall "main" introuvable dans security.yaml, ' . $manual);
     }
 
-    // Declares /management as off-limits to anonymous visitors, which sends them to the login form instead of a bare 403. On the skeleton's "lazy: true" firewall it also makes the token resolve up front, without which c975l/config-bundle's dashboard runs before the firewall has restored it. IS_AUTHENTICATED_FULLY rather than an admin role: which role grants the back-office is site-role-admin, editable from the dashboard, so the controllers check it themselves. Same plain-text edit approach as addToMainFirewall(), for the same reason.
+    // Makes /management off-limits to anonymous users, resolving the token early; IS_AUTHENTICATED_FULLY since controllers check the editable admin role
     private function ensureManagementAccessControl(SymfonyStyle $io): void
     {
         $path = $this->projectDir . '/config/packages/security.yaml';
@@ -442,7 +436,7 @@ class SiteCreateCommand extends Command
         $io->text(sprintf('  ✓ %d page(s) créée(s), %d déjà existante(s) ignorée(s)', $result['created'], $result['skipped']));
     }
 
-    // Offers every bundle-contributed route (see LinkableRouteRegistry, only present if the contributing bundle is installed) plus the legal pages just imported, in the fixed order expected in a footer (legal notice, privacy policy, data security, terms of use, terms of sales, cookies, copyright, photo licence), each as a "menu_link" Block (see MenuLinkType). Re-running the command never creates duplicate entries, since existing targets are skipped.
+    // Offers the bundles' routes and the imported legal pages as footer links in a fixed order, skipping existing ones so a new run duplicates nothing
     private function buildFooterMenu(SymfonyStyle $io): void
     {
         $menu = $this->menuRepository->findOneByLocation(Menu::LOCATION_FOOTER) ?? new Menu()->setLocation(Menu::LOCATION_FOOTER);
@@ -473,7 +467,7 @@ class SiteCreateCommand extends Command
         $io->text(sprintf('  ✓ %d élément(s) dans le menu du footer', $menu->getBlocks()->count()));
     }
 
-    // Asks about one target and appends it as a "menu_link" Block when accepted - a target the menu already carries is never offered again, which is what keeps re-running the command from creating duplicates
+    // Asks about one target and adds a "menu_link" Block if accepted; targets already in the menu are not offered again
     private function offerFooterLink(SymfonyStyle $io, Menu $menu, string $target, array $existingTargets, int &$position, string $question, bool $default = true): void
     {
         if (\in_array($target, $existingTargets, true) || !$io->confirm($question, $default)) {

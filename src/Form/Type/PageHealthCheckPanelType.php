@@ -15,7 +15,7 @@ use Symfony\Component\Form\FormInterface;
 use Symfony\Component\Form\FormView;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 
-// Not bound to any real Page property - renders entirely through its own form theme block (c975l_page_health_check_panel_widget in page_health_check_panel_form_theme.html.twig), which computes everything itself from the entity via the page_health_check() Twig function. Same "mapped: false" pattern EasyAdmin's own FormField::addTab()/addPanel() use for their own non-property fields
+// Unmapped: renders through its form theme block, computing all from the entity via page_health_check()
 class PageHealthCheckPanelType extends AbstractType
 {
     #[\Override]
@@ -24,7 +24,7 @@ class PageHealthCheckPanelType extends AbstractType
         return 'c975l_page_health_check_panel';
     }
 
-    // The language the bilan is asked for, handed to the theme rather than read from the request there: a page read at "/en/pages/..." is another url, so it carries a bilan of its own - another prose, another links, another report.
+    // Bilan language passed to the theme, as a "/en/pages/..." url has its own prose, links and report
     #[\Override]
     public function buildView(FormView $view, FormInterface $form, array $options): void
     {

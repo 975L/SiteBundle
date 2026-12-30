@@ -13,7 +13,7 @@ namespace c975L\SiteBundle\Tests;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
-// A heading and a link at rest were both painted --primary directly, which left a design no way to move either without repainting the brand - and kept the lightened value the dark page gives them (see DarkThemeTextTokensTest) from ever reaching them
+// Headings and links had painted --primary directly, blocking retuning and the dark page's lightened value
 class TextInkTokensTest extends TestCase
 {
     /**
