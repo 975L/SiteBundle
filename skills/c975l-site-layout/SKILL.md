@@ -209,7 +209,8 @@ email template extends this one; an unset `site-url` leaves the paths untouched.
 
 `fullLayout`'s own copy is four `EmailTemplate` rows — `layout_no_spam`, `layout_hello`,
 `layout_closing`, `layout_sent_by` — declared by `EmailLayoutTemplateProvider` and seeded by
-`c975l:ui:email-templates:ensure`, **one row per declared language**, read through
+`c975l:ui:email-templates:ensure`, **one row per language the site offers and the bundle ships**
+(ConfigBundle's `CatalogueLocalesInterface::shipping('site')`), read through
 `email_template_body('layout_hello', {}, locale)`. Each is an `html` block, so a line break or a bold
 word survives the send. The last two take a `{{ site }}` placeholder. They were the `email-text-*`
 config entries until 02/09/2026.

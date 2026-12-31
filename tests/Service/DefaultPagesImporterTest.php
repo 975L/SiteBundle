@@ -11,6 +11,7 @@
 namespace c975L\SiteBundle\Tests\Service;
 
 use c975L\ConfigBundle\Management\ContentQualityAnalyzer;
+use c975L\ConfigBundle\Service\CatalogueLocalesInterface;
 use c975L\ConfigBundle\Service\UserFormSeeder;
 use c975L\SiteBundle\Entity\Page;
 use c975L\SiteBundle\Repository\PageRepository;
@@ -102,6 +103,7 @@ class DefaultPagesImporterTest extends TestCase
         ?FormRepository $formRepository = null,
         ?EmailTemplateRepository $emailTemplateRepository = null,
         ?ContentTranslator $contentTranslator = null,
+        array $shippedLocales = ['fr', 'en', 'es'],
     ): DefaultPagesImporter {
         $security = $this->createStub(Security::class);
         $security->method('getUser')->willReturn(null);
@@ -116,16 +118,20 @@ class DefaultPagesImporterTest extends TestCase
             $defaultLocale,
         );
 
+        $catalogueLocales = $this->createStub(CatalogueLocalesInterface::class);
+        $catalogueLocales->method('shipping')->willReturnMap([['config', $shippedLocales], ['ui', $shippedLocales]]);
+
         return new DefaultPagesImporter(
             $em,
             $pageRepository,
             $formSeeder,
-            new UserFormSeeder($formSeeder, $em, self::translator('config', __DIR__ . '/../../vendor/c975l/core-bundle/ConfigBundle/translations')),
+            new UserFormSeeder($formSeeder, $em, self::translator('config', __DIR__ . '/../../vendor/c975l/core-bundle/ConfigBundle/translations'), $catalogueLocales),
             $security,
             $defaultLocale,
             $enabledLocales,
             self::translator('ui', __DIR__ . '/../../vendor/c975l/core-bundle/UiBundle/translations'),
             $contentTranslator ?? $this->createStub(ContentTranslator::class),
+            $catalogueLocales,
         );
     }
 
@@ -703,6 +709,18 @@ class DefaultPagesImporterTest extends TestCase
         $this->assertCount(4, $passwordReset->getBlocks());
         $urls = array_map(static fn ($block) => $block->getUrl(), $passwordReset->getBlocks()->toArray());
         $this->assertContains('{{ reset_url }}', $urls);
+    }
+
+    // The contact e-mail is declared in the languages the site offers alone, each worded from its own catalogue
+    public function testTheContactEmailIsDeclaredInTheLanguagesOfTheSite(): void
+    {
+        $persisted = [];
+        $importer = $this->createImporter($this->createPageRepository(), $this->createEntityManager($persisted), shippedLocales: ['en', 'es']);
+
+        $blocks = $importer->getEmailTemplates()['contact_notification'];
+
+        $this->assertSame(['en', 'es'], array_keys($blocks));
+        $this->assertNotSame($blocks['en'][0][1], $blocks['es'][0][1]);
     }
 
     // Re-running the import must not re-seed an EmailTemplate that already exists

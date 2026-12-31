@@ -11,6 +11,7 @@
 namespace c975L\SiteBundle\Service;
 
 use c975L\ConfigBundle\Contract\UserInterface;
+use c975L\ConfigBundle\Service\CatalogueLocalesInterface;
 use c975L\ConfigBundle\Service\UserFormSeeder;
 use c975L\SiteBundle\Entity\Page;
 use c975L\SiteBundle\Repository\PageRepository;
@@ -50,15 +51,12 @@ class DefaultPagesImporter implements EmailTemplateProviderInterface, FormBlockD
         ],
     ];
 
-    // EmailBlock tuples per locale, listing shipped catalogues rather than enabled_locales, which would fall back to French
-    private const array EMAIL_LOCALES = ['fr', 'en', 'es'];
-
     // Contact e-mail blocks, heading from the same key as the subject; fields data block is undeletable
     /** @return array<string, list<array{0: string, 1: ?string, 2: ?string, 3: ?string, 4: ?string, 5: ?string}>> */
     private function contactNotificationBlocks(): array
     {
         $blocks = [];
-        foreach (self::EMAIL_LOCALES as $locale) {
+        foreach ($this->catalogueLocales->shipping('ui') as $locale) {
             $blocks[$locale] = [
                 [EmailBlock::TYPE_HEADING, $this->translator->trans('label.form_new_message', ['%form%' => '{{ form_name }}'], 'ui', $locale), EmailBlock::LEVEL_H2, null, null, null],
                 [EmailBlock::TYPE_FIELDS_TABLE, null, null, null, null, null],
@@ -90,6 +88,7 @@ class DefaultPagesImporter implements EmailTemplateProviderInterface, FormBlockD
         private readonly array $enabledLocales,
         private readonly TranslatorInterface $translator,
         private readonly ContentTranslator $contentTranslator,
+        private readonly CatalogueLocalesInterface $catalogueLocales,
     ) {
     }
 

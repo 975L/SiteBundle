@@ -10,6 +10,7 @@
 
 namespace c975L\SiteBundle\Tests\Service;
 
+use c975L\ConfigBundle\Service\CatalogueLocalesInterface;
 use c975L\SiteBundle\Service\EmailLayoutTemplateProvider;
 use c975L\UiBundle\Entity\EmailBlock;
 use PHPUnit\Framework\TestCase;
@@ -17,16 +18,21 @@ use Symfony\Contracts\Translation\TranslatorInterface;
 
 class EmailLayoutTemplateProviderTest extends TestCase
 {
-    private function createProvider(): EmailLayoutTemplateProvider
+    // Answers for the "site" domain alone, so asking for another one fails
+    /** @param list<string> $locales */
+    private function createProvider(array $locales = ['fr', 'en', 'es']): EmailLayoutTemplateProvider
     {
         $translator = $this->createStub(TranslatorInterface::class);
         $translator->method('trans')->willReturnCallback(static fn (string $id, array $parameters, ?string $domain, ?string $locale): string => $id . '@' . $locale);
 
-        return new EmailLayoutTemplateProvider($translator);
+        $catalogueLocales = $this->createStub(CatalogueLocalesInterface::class);
+        $catalogueLocales->method('shipping')->willReturnMap([['site', $locales]]);
+
+        return new EmailLayoutTemplateProvider($translator, $catalogueLocales);
     }
 
-    // The four sentences fullLayout.html.twig reads by name, each seeded in every language this bundle ships a catalogue for
-    public function testEveryLayoutTemplateIsDeclaredInThreeLocales(): void
+    // The four sentences fullLayout.html.twig reads by name, each seeded in every language the site offers and this bundle ships
+    public function testEveryLayoutTemplateIsDeclaredInEachShippedLanguage(): void
     {
         $templates = $this->createProvider()->getEmailTemplates();
 
@@ -34,6 +40,14 @@ class EmailLayoutTemplateProviderTest extends TestCase
 
         foreach ($templates as $name => $byLocale) {
             $this->assertSame(['fr', 'en', 'es'], array_keys($byLocale), sprintf('"%s" does not ship every locale', $name));
+        }
+    }
+
+    // A language the site does not offer gets no row
+    public function testOnlyTheLanguagesOfTheSiteAreDeclared(): void
+    {
+        foreach ($this->createProvider(['en'])->getEmailTemplates() as $name => $byLocale) {
+            $this->assertSame(['en'], array_keys($byLocale), sprintf('"%s" is declared in a language the site does not offer', $name));
         }
     }
 

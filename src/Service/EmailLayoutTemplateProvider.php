@@ -10,6 +10,7 @@
 
 namespace c975L\SiteBundle\Service;
 
+use c975L\ConfigBundle\Service\CatalogueLocalesInterface;
 use c975L\UiBundle\Contract\EmailTemplateProviderInterface;
 use c975L\UiBundle\Entity\EmailBlock;
 use Symfony\Contracts\Translation\TranslatorInterface;
@@ -25,20 +26,19 @@ class EmailLayoutTemplateProvider implements EmailTemplateProviderInterface
         'layout_sent_by' => 'text.email_layout_sent_by',
     ];
 
-    // Shipped catalogue languages listed, not the site's, or fallback would seed French sentences as Spanish
-    private const array LOCALES = ['fr', 'en', 'es'];
-
     public function __construct(
         private readonly TranslatorInterface $translator,
+        private readonly CatalogueLocalesInterface $catalogueLocales,
     ) {
     }
 
     public function getEmailTemplates(): array
     {
         $templates = [];
+        $locales = $this->catalogueLocales->shipping('site');
 
         foreach (self::TEMPLATES as $name => $key) {
-            foreach (self::LOCALES as $locale) {
+            foreach ($locales as $locale) {
                 // One html block each, html because the signature has a line break and bold site name a text block would escape
                 $templates[$name][$locale] = [
                     [EmailBlock::TYPE_HTML, null, null, $this->translator->trans($key, [], 'site', $locale), null, null],

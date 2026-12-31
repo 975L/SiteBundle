@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+**Seeded e-mails follow the languages of the site**: `contact_notification` and the four `layout_*` templates
+are declared in the languages the site offers (`framework.enabled_locales`) and the bundle ships, no longer
+always in French, English and Spanish. Rows already there stay. A site serving several languages names them
+all in `enabled_locales`. **Constructors**: `DefaultPagesImporter` and `EmailLayoutTemplateProvider` also take
+ConfigBundle's `CatalogueLocalesInterface`: nothing to do with autowiring.
+
 **`ContentAccessTest` now only uses `c975L\SiteBundle\Test\ContentAccessTestTrait`.** Run
 `c975l:scaffold:install --path=tests/Controller/ContentAccessTest.php`: an untouched copy is replaced. One
 the site customized is left alone and keeps working as it is.
