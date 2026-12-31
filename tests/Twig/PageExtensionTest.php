@@ -14,18 +14,19 @@ use c975L\SiteBundle\Entity\Page;
 use c975L\SiteBundle\Repository\PageRepository;
 use c975L\SiteBundle\Service\DefaultPagesImporter;
 use c975L\SiteBundle\Service\PageEditUrlResolver;
+use c975L\SiteBundle\Service\PageTranslator;
 use c975L\SiteBundle\Twig\PageExtension;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Security\Core\Authorization\AuthorizationCheckerInterface;
 
 class PageExtensionTest extends TestCase
 {
-    private function extension(PageRepository $repository, ?PageEditUrlResolver $resolver = null, ?DefaultPagesImporter $importer = null, bool $authenticated = false): PageExtension
+    private function extension(PageRepository $repository, ?PageEditUrlResolver $resolver = null, ?DefaultPagesImporter $importer = null, bool $authenticated = false, ?PageTranslator $pageTranslator = null): PageExtension
     {
         $authorizationChecker = $this->createStub(AuthorizationCheckerInterface::class);
         $authorizationChecker->method('isGranted')->willReturn($authenticated);
 
-        return new PageExtension($repository, $resolver ?? $this->createStub(PageEditUrlResolver::class), $importer ?? $this->createStub(DefaultPagesImporter::class), $authorizationChecker);
+        return new PageExtension($repository, $resolver ?? $this->createStub(PageEditUrlResolver::class), $importer ?? $this->createStub(DefaultPagesImporter::class), $authorizationChecker, $pageTranslator ?? $this->createStub(PageTranslator::class));
     }
 
     // A content holder is meant to stay unpublished: the zone reads it whatever its status, through the same row-alone lookup as a page display
@@ -104,6 +105,18 @@ class PageExtensionTest extends TestCase
 
         $this->assertSame([$open], $this->extension($repository)->getLegalPages());
         $this->assertSame([$kept, $open], $this->extension($repository, authenticated: true)->getLegalPages());
+    }
+
+    // The "About" menu draws each page as a link: their titles are announced together, those left out not being read
+    public function testGetLegalPagesAnnouncesTheTitlesOfThePagesItReturns(): void
+    {
+        $open = new Page()->setSlug('mentions-legales');
+        $repository = $this->createStub(PageRepository::class);
+        $repository->method('findByLegalModels')->willReturn([new Page()->setIsMembersOnly(true), $open]);
+        $pageTranslator = $this->createMock(PageTranslator::class);
+        $pageTranslator->expects($this->once())->method('defer')->with([$open]);
+
+        $this->extension($repository, pageTranslator: $pageTranslator)->getLegalPages();
     }
 
     // The models name their annexes inside a render cached once for everyone: a page kept for members stays out of it, whoever opened it first

@@ -1,5 +1,14 @@
 # Changelog
 
+## v8.53.0
+
+Danish and Polish, default pages included
+
+- Interface in Danish and Polish, the spoken narrations staying in English, French and Spanish (31/12/2026)
+- Default pages and contact form: created in Danish and Polish (31/12/2026)
+- Menus and legal pages: translated titles read in one query, no longer one per link (31/12/2026)
+- Procedures: page creation quoting the buttons under their real names, "Duplicate" replacing the removed "Templates" (31/12/2026)
+
 ## v8.52.0
 
 Seven more languages, default pages included

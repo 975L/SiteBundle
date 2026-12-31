@@ -22,7 +22,10 @@ use c975L\SiteBundle\Service\DefaultPagesImporter;
 use c975L\SiteBundle\Service\PageTranslator;
 use c975L\SiteBundle\Twig\MenuExtension;
 use c975L\UiBundle\Entity\Block;
+use c975L\UiBundle\Repository\TranslationRepository;
 use c975L\UiBundle\Service\BlockAnchorCollector;
+use c975L\UiBundle\Service\ContentTranslator;
+use Doctrine\ORM\EntityManagerInterface;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Cache\Adapter\ArrayAdapter;
 use Symfony\Component\Cache\Adapter\TagAwareAdapter;
@@ -801,6 +804,66 @@ class MenuExtensionTest extends TestCase
         );
 
         $this->assertSame('Our workshops', $extension->getMenuLinkLabel('page:42'));
+    }
+
+    // The titles of every page a menu points at are read in one query, not one per link
+    public function testMenuLabelsReadTheirTranslatedTitlesInOneQuery(): void
+    {
+        $menu = new Menu()->setLocation(Menu::LOCATION_NAVBAR);
+        $menu->addBlock(new Block()->setKind('menu_link')->setData(['target' => 'page:42']));
+        $menu->addBlock(new Block()->setKind('menu_link')->setData(['target' => 'page:43']));
+
+        $request = new Request();
+        $request->setLocale('en');
+        $siteLocales = new SiteLocales(['fr', 'en'], 'fr');
+
+        $translationRepository = $this->createMock(TranslationRepository::class);
+        $translationRepository->expects($this->once())
+            ->method('findValues')
+            ->with(PageTranslator::OWNER, [42, 43], 'en')
+            ->willReturn([42 => ['title' => 'Our workshops'], 43 => ['title' => 'Our prices']]);
+        $contentTranslator = new ContentTranslator(
+            $translationRepository,
+            $this->createStub(EntityManagerInterface::class),
+            new RequestStack([$request]),
+            $siteLocales,
+        );
+
+        $extension = $this->createExtension(
+            $this->createRegistry([]),
+            [
+                '42' => new Page()->setTitle('Nos ateliers')->setSlug('ateliers')->setIsPublished(true),
+                '43' => new Page()->setTitle('Nos tarifs')->setSlug('tarifs')->setIsPublished(true),
+            ],
+            $this->createMenuRepository($menu),
+            pageTranslator: new PageTranslator($contentTranslator, $siteLocales, $this->createCache()),
+        );
+        $extension->getMenuBlocks(Menu::LOCATION_NAVBAR);
+
+        $this->assertSame('Our workshops', $extension->getMenuLinkLabel('page:42'));
+        $this->assertSame('Our prices', $extension->getMenuLinkLabel('page:43'));
+    }
+
+    // A kernel serving several requests: the second one announces its titles again, the translator having forgotten the first's
+    public function testResetMakesTheNextRequestReadItsMenuAgain(): void
+    {
+        $menu = new Menu()->setLocation(Menu::LOCATION_NAVBAR);
+        $menu->addBlock(new Block()->setKind('menu_link')->setData(['target' => 'page:42']));
+        $pageTranslator = $this->createMock(PageTranslator::class);
+        $pageTranslator->expects($this->exactly(2))->method('defer');
+        $pageTranslator->method('getTitle')->willReturn('Our workshops');
+
+        $extension = $this->createExtension(
+            $this->createRegistry([]),
+            ['42' => new Page()->setTitle('Nos ateliers')->setSlug('ateliers')->setIsPublished(true)],
+            $this->createMenuRepository($menu),
+            pageTranslator: $pageTranslator,
+        );
+        foreach (range(1, 2) as $ignored) {
+            $extension->getMenuBlocks(Menu::LOCATION_NAVBAR);
+            $extension->getMenuLinkLabel('page:42');
+            $extension->reset();
+        }
     }
 
     // A menu served from the cache reads no page: the batch waits for the first link actually resolved

@@ -139,6 +139,28 @@ class PageTranslator
     /** @param iterable<Page> $pages */
     public function preload(iterable $pages): void
     {
+        $ids = $this->ids($pages);
+
+        foreach ($this->contentTranslator->getTranslatableLocales() as $locale) {
+            $this->contentTranslator->preload(self::OWNER, $ids, $locale);
+        }
+    }
+
+    // Announces pages whose title may be read next, without a query: the first title asked for reads them all
+    /** @param iterable<Page> $pages */
+    public function defer(iterable $pages): void
+    {
+        $this->contentTranslator->defer(self::OWNER, $this->ids($pages));
+    }
+
+    // Ids of the saved pages among those given
+    /**
+     * @param iterable<Page> $pages
+     *
+     * @return list<int>
+     */
+    private function ids(iterable $pages): array
+    {
         $ids = [];
         foreach ($pages as $page) {
             $id = $page->getId();
@@ -147,9 +169,7 @@ class PageTranslator
             }
         }
 
-        foreach ($this->contentTranslator->getTranslatableLocales() as $locale) {
-            $this->contentTranslator->preload(self::OWNER, $ids, $locale);
-        }
+        return $ids;
     }
 
     // Languages the page exists in, own included: only those with a translated title, else "/en/" would serve French under lang="en"

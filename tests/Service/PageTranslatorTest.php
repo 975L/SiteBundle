@@ -134,6 +134,16 @@ class PageTranslatorTest extends TestCase
         $this->assertSame(['fr', 'en'], $translator->translatedLocales($this->createPage()));
     }
 
+    // Pages about to be linked are announced by their ids, one never saved having none, and nothing is read yet
+    public function testDeferringAnnouncesTheSavedPagesWithoutReadingThem(): void
+    {
+        $contentTranslator = $this->createMock(ContentTranslator::class);
+        $contentTranslator->expects($this->once())->method('defer')->with(PageTranslator::OWNER, [12]);
+        $contentTranslator->expects($this->never())->method('preload');
+
+        new PageTranslator($contentTranslator, new SiteLocales(['en'], 'fr'), new TagAwareAdapter(new ArrayAdapter()))->defer([$this->createPage(), new Page()]);
+    }
+
     // An entry opened then left blank counts as nothing written, the same rule ContentTranslator applies when rendering
     public function testATitleLeftBlankDoesNotCountAsWritten(): void
     {

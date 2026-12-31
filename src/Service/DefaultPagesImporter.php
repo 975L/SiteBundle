@@ -91,6 +91,18 @@ class DefaultPagesImporter implements EmailTemplateProviderInterface, FormBlockD
             'subject' => [FormField::TYPE_TEXT, 'Aihe', null],
             'message' => [FormField::TYPE_TEXTAREA, 'Viesti', null],
         ],
+        'da' => [
+            'name' => [FormField::TYPE_TEXT, 'Navn', null],
+            'email' => [FormField::TYPE_EMAIL, 'E-mail', null],
+            'subject' => [FormField::TYPE_TEXT, 'Emne', null],
+            'message' => [FormField::TYPE_TEXTAREA, 'Besked', null],
+        ],
+        'pl' => [
+            'name' => [FormField::TYPE_TEXT, 'Imię i nazwisko', null],
+            'email' => [FormField::TYPE_EMAIL, 'E-mail', null],
+            'subject' => [FormField::TYPE_TEXT, 'Temat', null],
+            'message' => [FormField::TYPE_TEXTAREA, 'Wiadomość', null],
+        ],
     ];
 
     // What each default page is, whatever its language, by the role PAGE_WORDS names it under, in the order they are created
@@ -253,6 +265,34 @@ class DefaultPagesImporter implements EmailTemplateProviderInterface, FormBlockD
             'register' => ['Luo tili', 'luo-tili', 'Luo tili hetkessä, niin pääset omaan tilaasi ja voit seurata pyyntöjäsi.'],
             'reset_password_request' => ['Unohtuiko salasana?', 'unohtuiko-salasana', 'Unohtuiko salasana? Anna sähköpostiosoitteesi, niin saat palautuslinkin ja pääset taas tilillesi.'],
             'contact' => ['Yhteystiedot', 'yhteystiedot', 'Kirjoita meille lomakkeella: kysymys, tietopyyntö tai tarjouspyyntö. Vastaamme mahdollisimman pian.'],
+        ],
+        'da' => [
+            'home' => ['Forside', 'home'],
+            'legal-notice' => ['Juridiske oplysninger', 'juridiske-oplysninger', 'Webstedets juridiske oplysninger: udgiver, ansvarshavende udgiver, host og kontaktoplysninger i overensstemmelse med gældende regler.'],
+            'privacy-policy' => ['Privatlivspolitik', 'privatlivspolitik', 'Hvordan dine personoplysninger indsamles, bruges og opbevares, og hvordan du udøver din ret til indsigt, berigtigelse og sletning.'],
+            'data-security' => ['Datasikkerhed', 'datasikkerhed', 'Sådan beskyttes dine data på dette websted: login, adgangskoder, sikkerhedskopier, opdateringer, og hvordan du melder en sårbarhed.'],
+            'terms-of-use' => ['Brugsvilkår', 'brugsvilkar', 'Webstedets brugsvilkår: adgang til tjenesten, hver parts rettigheder og pligter, immaterielle rettigheder og ansvar.'],
+            'terms-of-sales' => ['Handelsbetingelser', 'handelsbetingelser', 'Handelsbetingelserne: ordre, priser, betaling, levering, fortrydelsesret og de garantier, der gælder for køb på dette websted.'],
+            'cookies' => ['Brug af cookies', 'brug-af-cookies', 'Hvilke cookies dette websted sætter, hvad de bruges til, hvor længe de gemmes, og hvordan du accepterer, afviser eller ændrer dit valg.'],
+            'copyright' => ['Ophavsret', 'ophavsret', 'Vilkårene for genbrug af indholdet på dette websted: tekster, billeder og dokumenter, ophavsret, og hvordan du beder om tilladelse.'],
+            'photo-licence' => ['Fotolicens', 'fotolicens', 'Hvordan galleriernes fotos må bruges: alle rettigheder forbeholdes eller Creative Commons-licens, kreditering, anmodning om licens og print.'],
+            'register' => ['Opret en konto', 'opret-en-konto', 'Opret din konto på få øjeblikke for at få adgang til dit personlige område og følge dine henvendelser.'],
+            'reset_password_request' => ['Glemt adgangskode', 'glemt-adgangskode', 'Har du glemt din adgangskode? Angiv din e-mailadresse for at få et link til nulstilling og igen få adgang til din konto.'],
+            'contact' => ['Kontakt', 'kontakt', 'En formular til at skrive til os: spørgsmål, ønske om oplysninger eller et tilbud. Vi svarer dig hurtigst muligt.'],
+        ],
+        'pl' => [
+            'home' => ['Strona główna', 'home'],
+            'legal-notice' => ['Nota prawna', 'nota-prawna', 'Nota prawna witryny: wydawca, osoba odpowiedzialna za publikację, firma hostingowa i dane kontaktowe, zgodnie z obowiązującymi przepisami.'],
+            'privacy-policy' => ['Polityka prywatności', 'polityka-prywatnosci', 'Jak zbieramy, wykorzystujemy i przechowujemy Twoje dane osobowe oraz jak skorzystać z prawa dostępu, sprostowania i usunięcia.'],
+            'data-security' => ['Bezpieczeństwo danych', 'bezpieczenstwo-danych', 'Środki chroniące Twoje dane w tej witrynie: logowanie, hasła, kopie zapasowe, aktualizacje oraz sposób zgłaszania luk w zabezpieczeniach.'],
+            'terms-of-use' => ['Regulamin', 'regulamin', 'Regulamin witryny: dostęp do usługi, prawa i obowiązki każdej ze stron, własność intelektualna i odpowiedzialność.'],
+            'terms-of-sales' => ['Ogólne warunki sprzedaży', 'ogolne-warunki-sprzedazy', 'Ogólne warunki sprzedaży: zamówienie, ceny, płatność, dostawa, prawo odstąpienia od umowy i gwarancje dotyczące zakupów w tej witrynie.'],
+            'cookies' => ['Korzystanie z plików cookie', 'korzystanie-z-plikow-cookie', 'Jakie pliki cookie zapisuje ta witryna, do czego służą, jak długo są przechowywane oraz jak zaakceptować, odrzucić lub zmienić swój wybór.'],
+            'copyright' => ['Copyright', 'copyright', 'Warunki ponownego wykorzystania treści tej witryny: teksty, obrazy i dokumenty, prawa autorskie oraz sposób uzyskania zgody.'],
+            'photo-licence' => ['Licencja na zdjęcia', 'licencja-na-zdjecia', 'Jak można korzystać ze zdjęć z galerii: wszelkie prawa zastrzeżone lub licencja Creative Commons, podanie autora, wniosek o licencję i odbitki.'],
+            'register' => ['Utwórz konto', 'utworz-konto', 'Utwórz konto w kilka chwil, aby uzyskać dostęp do swojej strefy i śledzić swoje zgłoszenia.'],
+            'reset_password_request' => ['Nie pamiętam hasła', 'nie-pamietam-hasla', 'Nie pamiętasz hasła? Podaj swój adres e-mail, aby otrzymać link do resetowania i odzyskać dostęp do konta.'],
+            'contact' => ['Kontakt', 'kontakt', 'Formularz kontaktowy: pytanie, prośba o informacje lub wycenę. Odpowiadamy najszybciej, jak to możliwe.'],
         ],
     ];
 

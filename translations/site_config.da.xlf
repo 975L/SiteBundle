@@ -1,0 +1,63 @@
+<?xml version="1.0"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+    <file source-language="en" target-language="da" datatype="plaintext" original="site_config.fr.xlf">
+        <body>
+            <trans-unit id="o3sVBy1">
+                <source>description.email_debug</source>
+                <target>Hvis slået til, ser en ROLE_SUPER_ADMIN en forhåndsvisning i stedet for den rigtige afsendelse</target>
+            </trans-unit>
+            <trans-unit id="ysqN9bN">
+                <source>description.healthcheck_pagespeed_api_key</source>
+                <target>Valgfri - hæver Google PageSpeed Insights-kvoten for kommandoen c975l:health-check:run. Fås på https://developers.google.com/speed/docs/insights/v5/get-started</target>
+            </trans-unit>
+            <trans-unit id="Mnh5Cya">
+                <source>description.site_navbar_position</source>
+                <target>Navigationslinjens CSS-placering: relative (standard), sticky, fixed, static...</target>
+            </trans-unit>
+            <trans-unit id="sZpIxHm">
+                <source>description.site_navbar_show_name</source>
+                <target>Vis navnet (og sloganet) ved siden af logoet i navigationslinjen</target>
+            </trans-unit>
+            <trans-unit id="Y63vkP7">
+                <source>description.site_pages_members_only</source>
+                <target>Sætter som standard flueben ved ”Kun for medlemmer” på en ny side, der oprettes i administrationen: slå det til på et privat websted, så en side kun bliver offentlig, hvis man åbner den. Standardsiderne (login, juridiske oplysninger…) og forsiden er fortsat offentlige.</target>
+            </trans-unit>
+            <trans-unit id="ah0x8VP">
+                <source>description.site_preconnect</source>
+                <target>Oprindelser, der skal forbindes til på forhånd (JSON-array), f.eks. ["https://example.com"] - nyttigt, hvis logoer i krediteringen/Matomo ligger på et tredjepartsdomæne</target>
+            </trans-unit>
+            <trans-unit id="t_.BnHf">
+                <source>description.site_schema_type</source>
+                <target>Det, webstedet erklærer at være i sine strukturerede data: Organization for en virksomhed eller et forlag, Person for et personligt websted eller et CV</target>
+            </trans-unit>
+            <trans-unit id=".HY9J1w">
+                <source>label.email_debug</source>
+                <target>Fejlfindingstilstand for e-mails</target>
+            </trans-unit>
+            <trans-unit id="wkcUWqy">
+                <source>label.healthcheck_pagespeed_api_key</source>
+                <target>API-nøgle til PageSpeed Insights</target>
+            </trans-unit>
+            <trans-unit id="xYIFis1">
+                <source>label.site_navbar_position</source>
+                <target>Navigationslinjens placering</target>
+            </trans-unit>
+            <trans-unit id="GKSaIC2">
+                <source>label.site_navbar_show_name</source>
+                <target>Vis webstedets navn i navigationslinjen</target>
+            </trans-unit>
+            <trans-unit id="fe6CVsN">
+                <source>label.site_pages_members_only</source>
+                <target>Nye sider kun for medlemmer</target>
+            </trans-unit>
+            <trans-unit id="MhX0IMV">
+                <source>label.site_preconnect</source>
+                <target>URL’er til forhåndsforbindelse</target>
+            </trans-unit>
+            <trans-unit id="o9mIRYE">
+                <source>label.site_schema_type</source>
+                <target>Type for den enhed, der udgiver webstedet</target>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

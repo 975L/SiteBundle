@@ -29,10 +29,11 @@ use Symfony\Component\Routing\Exception\ExceptionInterface as RoutingExceptionIn
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 use Symfony\Contracts\Cache\ItemInterface;
 use Symfony\Contracts\Cache\TagAwareCacheInterface;
+use Symfony\Contracts\Service\ResetInterface;
 use Twig\Attribute\AsTwigFilter;
 use Twig\Attribute\AsTwigFunction;
 
-class MenuExtension
+class MenuExtension implements ResetInterface
 {
     // Keyed by pageId, filled by preloadPages() so menu links resolve without one find() per link
     private array $pageCache = [];
@@ -65,6 +66,16 @@ class MenuExtension
         #[Autowire(param: 'kernel.default_locale')]
         private readonly string $defaultLocale = 'fr',
     ) {
+    }
+
+    // Forgets what one request read, a kernel serving several would hand its pages and menus to the next
+    public function reset(): void
+    {
+        $this->pageCache = [];
+        $this->menuBlocksCache = [];
+        $this->pageAnchorsCache = [];
+        $this->menuStyleCache = [];
+        $this->menuCache = [];
     }
 
     /** @return Collection<int, Block> */
@@ -360,6 +371,9 @@ class MenuExtension
         foreach ($pages as $page) {
             $this->pageCache[(string) $page->getId()] = $page;
         }
+
+        // Labels left to the page's title read its translation, one query per link otherwise
+        $this->pageTranslator->defer($pages);
 
         // Any id that yielded no row (deleted since the menu was saved) still needs a cache entry, otherwise resolvePage() would retry it with an individual find() on every call
         foreach (array_keys($ids) as $pageId) {

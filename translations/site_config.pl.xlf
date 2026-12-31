@@ -1,0 +1,63 @@
+<?xml version="1.0"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+    <file source-language="en" target-language="pl" datatype="plaintext" original="site_config.fr.xlf">
+        <body>
+            <trans-unit id="o3sVBy1">
+                <source>description.email_debug</source>
+                <target>Po włączeniu ROLE_SUPER_ADMIN widzi podgląd zamiast rzeczywistej wysyłki</target>
+            </trans-unit>
+            <trans-unit id="ysqN9bN">
+                <source>description.healthcheck_pagespeed_api_key</source>
+                <target>Opcjonalnie - zwiększa limit Google PageSpeed Insights dla polecenia c975l:health-check:run. Do uzyskania na https://developers.google.com/speed/docs/insights/v5/get-started</target>
+            </trans-unit>
+            <trans-unit id="Mnh5Cya">
+                <source>description.site_navbar_position</source>
+                <target>Pozycja CSS paska nawigacji: relative (domyślnie), sticky, fixed, static...</target>
+            </trans-unit>
+            <trans-unit id="sZpIxHm">
+                <source>description.site_navbar_show_name</source>
+                <target>Pokaż nazwę (i hasło) obok logo na pasku nawigacji</target>
+            </trans-unit>
+            <trans-unit id="Y63vkP7">
+                <source>description.site_pages_members_only</source>
+                <target>Domyślnie zaznacza „Tylko dla członków” na nowej stronie tworzonej w panelu administracyjnym: do włączenia w witrynie prywatnej, aby strona stawała się publiczna dopiero po celowym udostępnieniu jej wszystkim. Strony domyślne (logowanie, nota prawna…) i strona główna pozostają publiczne.</target>
+            </trans-unit>
+            <trans-unit id="ah0x8VP">
+                <source>description.site_preconnect</source>
+                <target>Źródła do wstępnego połączenia (tablica JSON), np. ["https://example.com"] - przydatne, jeśli loga autorów/Matomo są w innej domenie</target>
+            </trans-unit>
+            <trans-unit id="t_.BnHf">
+                <source>description.site_schema_type</source>
+                <target>Czym witryna deklaruje się w swoich danych strukturalnych: Organization dla firmy lub wydawnictwa, Person dla strony osobistej lub CV</target>
+            </trans-unit>
+            <trans-unit id=".HY9J1w">
+                <source>label.email_debug</source>
+                <target>Tryb debugowania e-maili</target>
+            </trans-unit>
+            <trans-unit id="wkcUWqy">
+                <source>label.healthcheck_pagespeed_api_key</source>
+                <target>Klucz API PageSpeed Insights</target>
+            </trans-unit>
+            <trans-unit id="xYIFis1">
+                <source>label.site_navbar_position</source>
+                <target>Pozycja paska nawigacji</target>
+            </trans-unit>
+            <trans-unit id="GKSaIC2">
+                <source>label.site_navbar_show_name</source>
+                <target>Pokaż nazwę witryny na pasku nawigacji</target>
+            </trans-unit>
+            <trans-unit id="fe6CVsN">
+                <source>label.site_pages_members_only</source>
+                <target>Nowe strony tylko dla członków</target>
+            </trans-unit>
+            <trans-unit id="MhX0IMV">
+                <source>label.site_preconnect</source>
+                <target>Adresy URL do wstępnego połączenia</target>
+            </trans-unit>
+            <trans-unit id="o9mIRYE">
+                <source>label.site_schema_type</source>
+                <target>Typ podmiotu publikującego witrynę</target>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

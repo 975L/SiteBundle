@@ -194,7 +194,7 @@ class DefaultPagesImporterTest extends TestCase
     {
         $translator = new Translator('fr');
         $translator->addLoader('xlf', new XliffFileLoader());
-        foreach (['fr', 'en', 'es', 'it', 'no', 'pt', 'sv', 'nl', 'de', 'fi'] as $locale) {
+        foreach (['fr', 'en', 'es', 'it', 'no', 'pt', 'sv', 'nl', 'de', 'fi', 'da', 'pl'] as $locale) {
             $translator->addResource('xlf', $dir . '/' . $domain . '.' . $locale . '.xlf', $locale, $domain);
         }
 
@@ -328,6 +328,8 @@ class DefaultPagesImporterTest extends TestCase
     #[TestWith(['nl'])]
     #[TestWith(['de'])]
     #[TestWith(['fi'])]
+    #[TestWith(['da'])]
+    #[TestWith(['pl'])]
     public function testTheSeededDescriptionsRespectTheContentQualityThresholds(string $locale): void
     {
         $persisted = [];

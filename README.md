@@ -1340,7 +1340,7 @@ Run once after setting up a new site to pre-populate the database with common pa
 php bin/console c975l:site:pages:import-defaults
 ```
 
-One set of pages is created, written in `%kernel.default_locale%`; the other locales listed in `framework.enabled_locales` become translations of those same pages. Titles, slugs and descriptions ship in ten languages: French, English, Spanish, Italian, German, Portuguese, Dutch, Swedish, Norwegian and Finnish. The table gives the first three, the others being in `DefaultPagesImporter::PAGE_WORDS`:
+One set of pages is created, written in `%kernel.default_locale%`; the other locales listed in `framework.enabled_locales` become translations of those same pages. Titles, slugs and descriptions ship in twelve languages: French, English, Spanish, Italian, German, Portuguese, Dutch, Swedish, Norwegian, Finnish, Danish and Polish. The table gives the first three, the others being in `DefaultPagesImporter::PAGE_WORDS`:
 
 | Slug (fr) | Slug (en) | Slug (es) | Title (fr) | Block |
 | --- | --- | --- | --- | --- |

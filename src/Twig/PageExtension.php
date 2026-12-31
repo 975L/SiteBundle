@@ -14,6 +14,7 @@ use c975L\SiteBundle\Entity\Page;
 use c975L\SiteBundle\Repository\PageRepository;
 use c975L\SiteBundle\Service\DefaultPagesImporter;
 use c975L\SiteBundle\Service\PageEditUrlResolver;
+use c975L\SiteBundle\Service\PageTranslator;
 use Symfony\Component\Security\Core\Authorization\AuthorizationCheckerInterface;
 use Twig\Attribute\AsTwigFunction;
 
@@ -24,6 +25,7 @@ class PageExtension
         private readonly PageEditUrlResolver $pageEditUrlResolver,
         private readonly DefaultPagesImporter $defaultPagesImporter,
         private readonly AuthorizationCheckerInterface $authorizationChecker,
+        private readonly PageTranslator $pageTranslator,
     ) {
     }
 
@@ -62,10 +64,13 @@ class PageExtension
     public function getLegalPages(?array $models = null): array
     {
         $pages = $this->pageRepository->findByLegalModels($models ?? array_keys($this->defaultPagesImporter->getLegalPageSlugsByModel()));
-        if (null === $models && $this->authorizationChecker->isGranted('IS_AUTHENTICATED')) {
-            return $pages;
+        if (null !== $models || !$this->authorizationChecker->isGranted('IS_AUTHENTICATED')) {
+            $pages = array_values(array_filter($pages, static fn (Page $page): bool => !$page->isMembersOnly()));
         }
 
-        return array_values(array_filter($pages, static fn (Page $page): bool => !$page->isMembersOnly()));
+        // Each page is drawn as a link reading its translated title, one query per page otherwise
+        $this->pageTranslator->defer($pages);
+
+        return $pages;
     }
 }
