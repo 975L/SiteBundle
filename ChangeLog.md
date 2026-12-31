@@ -1,5 +1,13 @@
 # Changelog
 
+## v8.52.0
+
+Seven more languages, default pages included
+
+- Interface in Italian, German, Portuguese, Dutch, Swedish, Norwegian and Finnish, the spoken narrations staying in English, French and Spanish (31/12/2026)
+- Default pages and contact form: created in the ten languages (31/12/2026)
+- Procedures: collections menu quoted under its real name (31/12/2026)
+
 ## v8.51.5
 
 Seeded e-mails follow the languages of the site

@@ -1,0 +1,63 @@
+<?xml version="1.0"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+    <file source-language="en" target-language="de" datatype="plaintext" original="site_config.fr.xlf">
+        <body>
+            <trans-unit id="o3sVBy1">
+                <source>description.email_debug</source>
+                <target>Wenn aktiviert, sieht ein ROLE_SUPER_ADMIN eine Vorschau statt des tatsächlichen Versands</target>
+            </trans-unit>
+            <trans-unit id="ysqN9bN">
+                <source>description.healthcheck_pagespeed_api_key</source>
+                <target>Optional – erhöht das Kontingent von Google PageSpeed Insights für den Befehl c975l:health-check:run. Erhältlich unter https://developers.google.com/speed/docs/insights/v5/get-started</target>
+            </trans-unit>
+            <trans-unit id="Mnh5Cya">
+                <source>description.site_navbar_position</source>
+                <target>CSS-Position der Navigationsleiste: relative (Standard), sticky, fixed, static...</target>
+            </trans-unit>
+            <trans-unit id="sZpIxHm">
+                <source>description.site_navbar_show_name</source>
+                <target>Namen (und Slogan) neben dem Logo in der Navigationsleiste anzeigen</target>
+            </trans-unit>
+            <trans-unit id="Y63vkP7">
+                <source>description.site_pages_members_only</source>
+                <target>Kreuzt „Nur für Mitglieder“ bei einer neuen, im Backoffice erstellten Seite standardmäßig an: auf einer privaten Website zu aktivieren, damit eine Seite nur öffentlich wird, wenn man sie wieder freigibt. Die Standardseiten (Anmeldung, Impressum…) und die Startseite bleiben öffentlich.</target>
+            </trans-unit>
+            <trans-unit id="ah0x8VP">
+                <source>description.site_preconnect</source>
+                <target>Ursprünge für die Vorabverbindung (JSON-Array), z. B. ["https://example.com"] – nützlich, wenn die Logos der Mitwirkenden oder Matomo auf einer fremden Domain liegen</target>
+            </trans-unit>
+            <trans-unit id="t_.BnHf">
+                <source>description.site_schema_type</source>
+                <target>Was die Website in ihren strukturierten Daten zu sein angibt: Organization für ein Unternehmen oder einen Verlag, Person für eine persönliche Website oder einen Lebenslauf</target>
+            </trans-unit>
+            <trans-unit id=".HY9J1w">
+                <source>label.email_debug</source>
+                <target>Debug-Modus für E-Mails</target>
+            </trans-unit>
+            <trans-unit id="wkcUWqy">
+                <source>label.healthcheck_pagespeed_api_key</source>
+                <target>API-Schlüssel für PageSpeed Insights</target>
+            </trans-unit>
+            <trans-unit id="xYIFis1">
+                <source>label.site_navbar_position</source>
+                <target>Position der Navigationsleiste</target>
+            </trans-unit>
+            <trans-unit id="GKSaIC2">
+                <source>label.site_navbar_show_name</source>
+                <target>Namen der Website in der Navigationsleiste anzeigen</target>
+            </trans-unit>
+            <trans-unit id="fe6CVsN">
+                <source>label.site_pages_members_only</source>
+                <target>Neue Seiten nur für Mitglieder</target>
+            </trans-unit>
+            <trans-unit id="MhX0IMV">
+                <source>label.site_preconnect</source>
+                <target>URLs für die Vorabverbindung</target>
+            </trans-unit>
+            <trans-unit id="o9mIRYE">
+                <source>label.site_schema_type</source>
+                <target>Art des Betreibers der Website</target>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

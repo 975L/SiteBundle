@@ -1,0 +1,63 @@
+<?xml version="1.0"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+    <file source-language="en" target-language="no" datatype="plaintext" original="site_config.fr.xlf">
+        <body>
+            <trans-unit id="o3sVBy1">
+                <source>description.email_debug</source>
+                <target>Hvis dette er slått på, ser en ROLE_SUPER_ADMIN en forhåndsvisning i stedet for at e-posten faktisk sendes</target>
+            </trans-unit>
+            <trans-unit id="ysqN9bN">
+                <source>description.healthcheck_pagespeed_api_key</source>
+                <target>Valgfritt - øker kvoten hos Google PageSpeed Insights for kommandoen c975l:health-check:run. Fås på https://developers.google.com/speed/docs/insights/v5/get-started</target>
+            </trans-unit>
+            <trans-unit id="Mnh5Cya">
+                <source>description.site_navbar_position</source>
+                <target>CSS-posisjonen til navigasjonslinjen: relative (standard), sticky, fixed, static...</target>
+            </trans-unit>
+            <trans-unit id="sZpIxHm">
+                <source>description.site_navbar_show_name</source>
+                <target>Vis navnet (og slagordet) ved siden av logoen i navigasjonslinjen</target>
+            </trans-unit>
+            <trans-unit id="Y63vkP7">
+                <source>description.site_pages_members_only</source>
+                <target>Krysser som standard av for «Bare for medlemmer» på en ny side som opprettes i administrasjonen: slå det på for et privat nettsted, så en side bare blir offentlig hvis noen åpner den. Standardsidene (innlogging, juridisk informasjon …) og forsiden er fortsatt offentlige.</target>
+            </trans-unit>
+            <trans-unit id="ah0x8VP">
+                <source>description.site_preconnect</source>
+                <target>Opprinnelser det skal kobles til på forhånd (JSON-array), f.eks. ["https://example.com"] - nyttig hvis logoer i krediteringen eller Matomo ligger på et tredjepartsdomene</target>
+            </trans-unit>
+            <trans-unit id="t_.BnHf">
+                <source>description.site_schema_type</source>
+                <target>Det nettstedet oppgir å være i de strukturerte dataene sine: Organization for en bedrift eller et forlag, Person for et personlig nettsted eller en CV</target>
+            </trans-unit>
+            <trans-unit id=".HY9J1w">
+                <source>label.email_debug</source>
+                <target>Feilsøkingsmodus for e-post</target>
+            </trans-unit>
+            <trans-unit id="wkcUWqy">
+                <source>label.healthcheck_pagespeed_api_key</source>
+                <target>API-nøkkel for PageSpeed Insights</target>
+            </trans-unit>
+            <trans-unit id="xYIFis1">
+                <source>label.site_navbar_position</source>
+                <target>Posisjon for navigasjonslinjen</target>
+            </trans-unit>
+            <trans-unit id="GKSaIC2">
+                <source>label.site_navbar_show_name</source>
+                <target>Vis navnet på nettstedet i navigasjonslinjen</target>
+            </trans-unit>
+            <trans-unit id="fe6CVsN">
+                <source>label.site_pages_members_only</source>
+                <target>Nye sider bare for medlemmer</target>
+            </trans-unit>
+            <trans-unit id="MhX0IMV">
+                <source>label.site_preconnect</source>
+                <target>URL-er for forhåndstilkobling</target>
+            </trans-unit>
+            <trans-unit id="o9mIRYE">
+                <source>label.site_schema_type</source>
+                <target>Hva slags enhet som publiserer nettstedet</target>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

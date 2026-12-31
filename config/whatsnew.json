@@ -1,5 +1,15 @@
 [
     {
+        "date": "2026-12-31",
+        "description": [
+            {
+                "en": "The pages supplied with a new site, legal pages and contact form included, are now also written in Italian, German, Portuguese, Dutch, Swedish, Norwegian and Finnish",
+                "fr": "Les pages fournies avec un nouveau site, pages légales et formulaire de contact compris, sont désormais rédigées aussi en italien, allemand, portugais, néerlandais, suédois, norvégien et finnois",
+                "es": "Las páginas incluidas con un sitio nuevo, páginas legales y formulario de contacto incluidos, están ahora escritas también en italiano, alemán, portugués, neerlandés, sueco, noruego y finés"
+            }
+        ]
+    },
+    {
         "date": "2026-12-30",
         "description": [
             {

@@ -1,0 +1,2727 @@
+<?xml version="1.0"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+    <file source-language="en" target-language="pt" datatype="plaintext" original="site.en.xlf">
+        <body>
+            <trans-unit id="ml8DK6j">
+                <source>action.add_collection_item</source>
+                <target>Adicionar um elemento</target>
+            </trans-unit>
+            <trans-unit id="IzBoXOt">
+                <source>action.duplicate</source>
+                <target>Duplicar</target>
+            </trans-unit>
+            <trans-unit id="DYrEVzQ">
+                <source>action.export_selection</source>
+                <target>Exportar a seleção</target>
+            </trans-unit>
+            <trans-unit id="OVrqPFV">
+                <source>action.preview</source>
+                <target>Pré-visualizar</target>
+            </trans-unit>
+            <trans-unit id="jNBmJGy">
+                <source>action.publish_as_replacement</source>
+                <target>Publicar no lugar de...</target>
+            </trans-unit>
+            <trans-unit id="KrzhzB_">
+                <source>action.restore</source>
+                <target>Restaurar</target>
+            </trans-unit>
+            <trans-unit id="80bO76v">
+                <source>action.save</source>
+                <target>Guardar</target>
+            </trans-unit>
+            <trans-unit id="VOwL1H0">
+                <source>action.translate</source>
+                <target>Traduzir</target>
+            </trans-unit>
+            <trans-unit id="8w7xgsI">
+                <source>action.trash</source>
+                <target>Lixo</target>
+            </trans-unit>
+            <trans-unit id="CTyRVpC">
+                <source>action.view_on_site</source>
+                <target>Ver no site</target>
+            </trans-unit>
+            <trans-unit id="h_n2JrK">
+                <source>block.articles_slider</source>
+                <target>Carrossel de artigos</target>
+            </trans-unit>
+            <trans-unit id="oQH.wPQ">
+                <source>block.articles_slider_description</source>
+                <target>Carrossel que põe em destaque uma seleção de artigos</target>
+            </trans-unit>
+            <trans-unit id="L6JMx5c">
+                <source>block.menu_dropdown</source>
+                <target>Menu pendente</target>
+            </trans-unit>
+            <trans-unit id="RPW_Whk">
+                <source>block.menu_dropdown_description</source>
+                <target>Um título na barra de navegação sob o qual se abrem links (ex. «A minha conta»: os meus elementos, a minha conta, terminar sessão) - sempre aberto no telemóvel</target>
+            </trans-unit>
+            <trans-unit id="32ypfjD">
+                <source>block.menu_group</source>
+                <target>Grupo de menu</target>
+            </trans-unit>
+            <trans-unit id="AUyz4nM">
+                <source>block.menu_group_description</source>
+                <target>Agrupa vários elementos de um menu numa linha própria (ex. os links das redes sociais por cima dos links do rodapé)</target>
+            </trans-unit>
+            <trans-unit id="PizX88K">
+                <source>block.menu_link</source>
+                <target>Link de menu</target>
+            </trans-unit>
+            <trans-unit id="0unMBlV">
+                <source>block.menu_link_description</source>
+                <target>Link para uma página ou uma rota, ordenável com os outros blocos (barra de navegação, rodapé, email)</target>
+            </trans-unit>
+            <trans-unit id="bkUdInz">
+                <source>block.register</source>
+                <target>Formulário de registo</target>
+            </trans-unit>
+            <trans-unit id="Vu6G154">
+                <source>block.register_description</source>
+                <target>Insere o formulário de criação de conta</target>
+            </trans-unit>
+            <trans-unit id="9qSD.K2">
+                <source>block.reset_password_request</source>
+                <target>Formulário de palavra-passe esquecida</target>
+            </trans-unit>
+            <trans-unit id="U0aVf7M">
+                <source>block.reset_password_request_description</source>
+                <target>Insere o formulário "esqueceu-se da palavra-passe"</target>
+            </trans-unit>
+            <trans-unit id="mwZQzCN">
+                <source>block.twig_content</source>
+                <target>Conteúdo Twig</target>
+            </trans-unit>
+            <trans-unit id="y3dxozy">
+                <source>block.twig_content_description</source>
+                <target>Inclui um template Twig existente através do seu caminho</target>
+            </trans-unit>
+            <trans-unit id="X4j.TeG">
+                <source>confirm.delete_permanently</source>
+                <target>Esta ação é irreversível e eliminará definitivamente a página «%title%» e o seu conteúdo. Continuar?</target>
+            </trans-unit>
+            <trans-unit id="gtzKxeG">
+                <source>confirm.duplicate</source>
+                <target>Vai ser criada uma cópia não publicada da página «%title%» e de todo o seu conteúdo (blocos, ficheiros multimédia). Continuar?</target>
+            </trans-unit>
+            <trans-unit id="dm8sVDz">
+                <source>confirm.move_to_trash</source>
+                <target>A página «%title%» vai ser movida para o lixo: deixará de estar publicada, mas o seu conteúdo é conservado e poderá restaurá-la. Continuar?</target>
+            </trans-unit>
+            <trans-unit id="AJcGJ1z">
+                <source>confirm.publish_as_replacement</source>
+                <target>Esta página vai ser publicada no lugar de «%title%»: ficará com o endereço dela, e a original será movida para o lixo (recuperável). Continuar?</target>
+            </trans-unit>
+            <trans-unit id="RYfKbzg">
+                <source>confirm.title_change</source>
+                <target>Modificar o título alterará o URL da página (slug); será criado automaticamente um redirecionamento. Continuar?</target>
+            </trans-unit>
+            <trans-unit id="g1ySJ94">
+                <source>description.essential_action_fonts</source>
+                <target>Pelo menos um tipo de letra para os textos do site</target>
+            </trans-unit>
+            <trans-unit id="gHAPNMC">
+                <source>description.essential_action_menus</source>
+                <target>Os links de navegação apresentados no topo e no fundo de cada página</target>
+            </trans-unit>
+            <trans-unit id="X4UVRD3">
+                <source>description.essential_action_pages</source>
+                <target>A página a que cada visitante chega em primeiro lugar</target>
+            </trans-unit>
+            <trans-unit id="5evvDmw">
+                <source>description.guided_project_block</source>
+                <target>Escolher o que um bloco é e, depois, definir o que ele propõe: um mapa que lista os seus locais em menu, os créditos de uma foto isolada…</target>
+            </trans-unit>
+            <trans-unit id="CU5AyIK">
+                <source>description.guided_project_collection</source>
+                <target>Agrupar conteúdos que se repetem (equipa, trabalhos, eventos) e mostrá-los numa página</target>
+            </trans-unit>
+            <trans-unit id="2DBltYc">
+                <source>description.guided_project_collection_translation</source>
+                <target>Cada elemento de uma coleção diz-se depois nas línguas do site, no seu próprio ecrã de edição aberto numa delas.</target>
+            </trans-unit>
+            <trans-unit id="CRY4jVY">
+                <source>description.guided_project_content_export</source>
+                <target>Levar páginas num zip, com os seus blocos, as suas imagens e as suas traduções, para as carregar noutro site ou as guardar fora do servidor</target>
+            </trans-unit>
+            <trans-unit id="p7fr9hn">
+                <source>description.guided_project_email_menus</source>
+                <target>Dar forma ao que cada email enviado pelo site mostra no topo e no fundo, à parte dos menus do site</target>
+            </trans-unit>
+            <trans-unit id="f6.RLP4">
+                <source>description.guided_project_footer</source>
+                <target>Dar forma ao rodapé de todas as páginas: os seus links, os links das redes sociais, repartidos pelas linhas que quiser. Na aplicação instalada, estes links aparecem também no menu «Sobre» da barra de navegação</target>
+            </trans-unit>
+            <trans-unit id="AfNoLl.">
+                <source>description.guided_project_menu_translation</source>
+                <target>Um menu diz as suas próprias etiquetas em cada língua a partir de um ecrã só seu; um item que vai buscar a etiqueta à página de destino traduz-se com essa página.</target>
+            </trans-unit>
+            <trans-unit id="zYKbnmM">
+                <source>description.guided_project_page_creation</source>
+                <target>Criar uma página, dar-lhe conteúdo, publicá-la e vê-la online</target>
+            </trans-unit>
+            <trans-unit id="txsRbuU">
+                <source>description.guided_project_page_health</source>
+                <target>O que o ecrã de uma página oferece para a verificar, mais do que para a escrever: o código QR, para a abrir tal como está num telemóvel, e o diagnóstico, que diz o que lhe falta.</target>
+            </trans-unit>
+            <trans-unit id="lRbEz1o">
+                <source>description.guided_project_page_menu</source>
+                <target>Adicionar um link para uma página na barra de navegação, para que os seus visitantes a encontrem</target>
+            </trans-unit>
+            <trans-unit id="wu5WCSH">
+                <source>description.guided_project_page_revision</source>
+                <target>Trabalhar uma página publicada numa cópia e pô-la depois online de uma só vez, sem nunca mostrar uma versão a meio</target>
+            </trans-unit>
+            <trans-unit id="2te_0ZO">
+                <source>description.guided_project_page_seo</source>
+                <target>O que um motor de pesquisa e uma rede social mostram de uma página: o endereço, o resumo, a imagem.</target>
+            </trans-unit>
+            <trans-unit id="xUoJWyS">
+                <source>description.guided_project_page_translation</source>
+                <target>Uma página escrita e referenciada diz-se depois em cada uma das línguas do site, no seu próprio ecrã de edição aberto numa delas.</target>
+            </trans-unit>
+            <trans-unit id="HQvuvco">
+                <source>description.guided_project_trash</source>
+                <target>Retirar uma página do site sem a perder e, depois, repô-la no lugar ou apagá-la de vez</target>
+            </trans-unit>
+            <trans-unit id="usxuvdL">
+                <source>description.guided_project_tutorials_page</source>
+                <target>Uma página do site que apresenta os vídeos dos seus projetos guiados, cada um com os seus passos; os problemas são comunicados através da página de contacto.</target>
+            </trans-unit>
+            <trans-unit id="hx79f8B">
+                <source>description.guided_step_block_add</source>
+                <target>Acrescente um bloco, ou abra um que a página já contenha. Os passos seguintes mostram o primeiro bloco da página: as definições estão no mesmo sítio no seu.</target>
+            </trans-unit>
+            <trans-unit id="CIjMxdx">
+                <source>description.guided_step_block_edit</source>
+                <target>Serve qualquer página já guardada. O botão destacado é o da primeira linha: clique no da sua página.</target>
+            </trans-unit>
+            <trans-unit id="3PHL1c5">
+                <source>description.guided_step_block_kind</source>
+                <target>Cada tipo diz o que faz. Um tipo que já não é proposto neste local é assinalado por um aviso.</target>
+            </trans-unit>
+            <trans-unit id="rm_q3Do">
+                <source>description.guided_step_block_open</source>
+                <target>Os blocos de uma página definem-se no seu próprio ecrã de edição.</target>
+            </trans-unit>
+            <trans-unit id="JydBHlL">
+                <source>description.guided_step_block_options</source>
+                <target>Cada tipo tem as suas próprias definições, logo abaixo: um mapa pode listar os seus locais em menu, um carrossel mostra os créditos de uma foto isolada.</target>
+            </trans-unit>
+            <trans-unit id="oFduWS3">
+                <source>description.guided_step_block_schedule</source>
+                <target>As datas «Mostrar a partir de» e «Mostrar até», à hora do site, fazem aparecer e depois desaparecer o bloco por si só: um vídeo publicado às 8 h, um anúncio de época.</target>
+            </trans-unit>
+            <trans-unit id="o0zeSR4">
+                <source>description.guided_step_block_view</source>
+                <target>Verifique no site o aspeto do bloco com as suas opções. O botão destacado é o da primeira linha: clique no da sua página.</target>
+            </trans-unit>
+            <trans-unit id="QO2ehIE">
+                <source>description.guided_step_collection_add_item</source>
+                <target>Título, texto, imagem, link: preencha o que precisar, deixe o resto vazio. Num site em várias línguas, o botão Traduzir da lista abre o mesmo elemento noutra língua.</target>
+            </trans-unit>
+            <trans-unit id="zRhb8OX">
+                <source>description.guided_step_collection_display</source>
+                <target>Volte a uma página, acrescente-lhe um bloco de coleção e escolha a que acaba de criar.</target>
+            </trans-unit>
+            <trans-unit id="3dSmc_k">
+                <source>description.guided_step_collection_item_save</source>
+                <target>Volta à lista dos elementos da coleção.</target>
+            </trans-unit>
+            <trans-unit id="DCpQpEZ">
+                <source>description.guided_step_collection_item_title</source>
+                <target>É o nome que o cartão mostra em primeiro lugar. O texto, a imagem e o link preenchem-se logo abaixo.</target>
+            </trans-unit>
+            <trans-unit id="XYbqA8D">
+                <source>description.guided_step_collection_items</source>
+                <target>A coleção é um recipiente: são os seus elementos que têm o conteúdo.</target>
+            </trans-unit>
+            <trans-unit id="4d.y7pE">
+                <source>description.guided_step_collection_name</source>
+                <target>O nome é o que encontrará nos blocos: «Equipa», «Trabalhos»…</target>
+            </trans-unit>
+            <trans-unit id="n7v3zVC">
+                <source>description.guided_step_collection_open</source>
+                <target>Uma coleção reúne uma lista de elementos parecidos, em vez de outras tantas páginas construídas à mão.</target>
+            </trans-unit>
+            <trans-unit id="sESmPiI">
+                <source>description.guided_step_collection_order</source>
+                <target>Pegue numa linha pela pega para a mover: é essa a ordem que a página mostrará.</target>
+            </trans-unit>
+            <trans-unit id="FjMe48o">
+                <source>description.guided_step_collection_translation_action</source>
+                <target>Na linha do elemento. O botão só aparece se o site declarar mais do que uma língua: caso contrário, não há nada para abrir. O botão destacado é o da primeira linha: clique no do seu elemento.</target>
+            </trans-unit>
+            <trans-unit id="WPgj3Nv">
+                <source>description.guided_step_collection_translation_check</source>
+                <target>A página que mostra a coleção, lida nessa língua, já apresenta o elemento traduzido.</target>
+            </trans-unit>
+            <trans-unit id="Evudhcf">
+                <source>description.guided_step_collection_translation_items</source>
+                <target>Na linha da sua coleção: o botão destacado é o da primeira.</target>
+            </trans-unit>
+            <trans-unit id="p8CoCA9">
+                <source>description.guided_step_collection_translation_locale</source>
+                <target>A barra no topo do ecrã: cada língua do site tem nela o seu separador, e o ecrã de edição abre-se nele.</target>
+            </trans-unit>
+            <trans-unit id="2krCaUs">
+                <source>description.guided_step_collection_translation_open</source>
+                <target>A lista das coleções, de onde parte a tradução dos seus elementos.</target>
+            </trans-unit>
+            <trans-unit id="Jb_EpLx">
+                <source>description.guided_step_collection_translation_write</source>
+                <target>O texto original é apresentado entre parênteses retos: um campo que o mantenha tal como está não conta como escrito.</target>
+            </trans-unit>
+            <trans-unit id="aUJzndC">
+                <source>description.guided_step_content_export_formats</source>
+                <target>SQL, CSV ou JSON, desta vez para todas as páginas de uma só vez: para as ler numa folha de cálculo ou guardar uma cópia, não para as repor noutro site.</target>
+            </trans-unit>
+            <trans-unit id="2iD1cWu">
+                <source>description.guided_step_content_export_import</source>
+                <target>No outro site, o ecrã «Importar conteúdo» das definições aceita este zip. Os identificadores nunca têm de corresponder: as páginas são reconstruídas a partir do que o zip contém.</target>
+            </trans-unit>
+            <trans-unit id="EY6vDYf">
+                <source>description.guided_step_content_export_open</source>
+                <target>A exportação parte desta lista, sejam quais forem as páginas que merecem ser guardadas.</target>
+            </trans-unit>
+            <trans-unit id="NNz0Te1">
+                <source>description.guided_step_content_export_run</source>
+                <target>É transferido um zip com cada página, os seus blocos, as imagens que estes utilizam e as suas traduções.</target>
+            </trans-unit>
+            <trans-unit id="W6.DZUN">
+                <source>description.guided_step_content_export_select</source>
+                <target>Esta caixa assinala-os todos; também pode assinalá-los um a um. O botão de exportação só aparece depois de assinalada uma caixa.</target>
+            </trans-unit>
+            <trans-unit id="Cldg3pr">
+                <source>description.guided_step_email_menus_footer_create</source>
+                <target>De volta aos menus, o mesmo botão para o rodapé dos emails. Se já estiver na lista, avance para o passo seguinte.</target>
+            </trans-unit>
+            <trans-unit id="k6IdFfY">
+                <source>description.guided_step_email_menus_footer_edit</source>
+                <target>Se acaba de o criar, já está nele. Caso contrário, é a linha cuja localização é «Rodapé do email».</target>
+            </trans-unit>
+            <trans-unit id="2.D2KqT">
+                <source>description.guided_step_email_menus_footer_items</source>
+                <target>Uma fila discreta de links, centrada, em letra pequena: as suas páginas úteis, um link de contacto.</target>
+            </trans-unit>
+            <trans-unit id="Md91kp1">
+                <source>description.guided_step_email_menus_header_create</source>
+                <target>Um botão por cada localização ainda não criada. Se o cabeçalho dos emails já estiver na lista, avance para o passo seguinte.</target>
+            </trans-unit>
+            <trans-unit id="fVW.RC_">
+                <source>description.guided_step_email_menus_header_edit</source>
+                <target>Se acaba de o criar, já está nele. Caso contrário, é a linha cuja localização é «Cabeçalho do email».</target>
+            </trans-unit>
+            <trans-unit id="IMus9xb">
+                <source>description.guided_step_email_menus_header_items</source>
+                <target>Blocos, como numa página: um logótipo, um link para o site. Um link reservado aos visitantes com sessão iniciada, ou aos que não a têm, não aparece aqui: um email não tem visitante.</target>
+            </trans-unit>
+            <trans-unit id="WYMLQdC">
+                <source>description.guided_step_email_menus_legal</source>
+                <target>Por baixo do seu rodapé, cada email nomeia o editor do site e remete para a sua política de privacidade, a partir das definições: não tem de os escrever. Os seus links levam ao site se o endereço deste estiver indicado nas definições.</target>
+            </trans-unit>
+            <trans-unit id="Yds3BBY">
+                <source>description.guided_step_email_menus_open</source>
+                <target>O cabeçalho e o rodapé dos emails são dois menus à parte: o que lá puser não afeta o site, e vice-versa.</target>
+            </trans-unit>
+            <trans-unit id="Crku_2z">
+                <source>description.guided_step_footer_check</source>
+                <target>Abra o site noutro separador: o rodapé tem as suas linhas, pela ordem que lhes deu.</target>
+            </trans-unit>
+            <trans-unit id="se8H3oF">
+                <source>description.guided_step_footer_create</source>
+                <target>Um botão por cada localização ainda não criada. Se o rodapé já estiver na lista, avance para o passo seguinte.</target>
+            </trans-unit>
+            <trans-unit id="tnho7ce">
+                <source>description.guided_step_footer_edit</source>
+                <target>Se acaba de o criar, já está nele. Caso contrário, é a linha cuja localização é «Rodapé».</target>
+            </trans-unit>
+            <trans-unit id="4q9NQZY">
+                <source>description.guided_step_footer_group</source>
+                <target>Acrescente um «Grupo de menu» por linha e arraste para dentro dele os blocos já existentes: os links das redes sociais numa linha, os links noutra, sem nada para voltar a criar.</target>
+            </trans-unit>
+            <trans-unit id=".D_f8F3">
+                <source>description.guided_step_footer_items</source>
+                <target>Um rodapé é feito de blocos, como uma página: os seus links, mas também um texto ou uma imagem, se quiser um aí.</target>
+            </trans-unit>
+            <trans-unit id="TmVqMFG">
+                <source>description.guided_step_footer_open</source>
+                <target>Um menu por cada localização do site, da barra de navegação ao rodapé dos emails: cada um cria-se uma única vez.</target>
+            </trans-unit>
+            <trans-unit id="DA2Cl33">
+                <source>description.guided_step_footer_shortcuts</source>
+                <target>No site, três cliques rápidos no rodapé, fora dos seus links - no «©» dos direitos de autor, por exemplo - levam ao início de sessão e depois de volta à página, onde aparecem os botões de edição.</target>
+            </trans-unit>
+            <trans-unit id="ikDcfg4">
+                <source>description.guided_step_footer_style</source>
+                <target>Lado a lado, uns por baixo dos outros, ou em colunas. Se ficar vazio, é o ficheiro de tema do site que decide.</target>
+            </trans-unit>
+            <trans-unit id="bX5tvhC">
+                <source>description.guided_step_menu_translation_action</source>
+                <target>O botão só aparece se o site declarar mais do que uma língua. O botão destacado é o da primeira linha: clique no do seu menu.</target>
+            </trans-unit>
+            <trans-unit id="0CVNo.U">
+                <source>description.guided_step_menu_translation_locale</source>
+                <target>Um separador por cada língua declarada pelo site.</target>
+            </trans-unit>
+            <trans-unit id="hL7Z7x1">
+                <source>description.guided_step_menu_translation_open</source>
+                <target>A lista dos menus do site.</target>
+            </trans-unit>
+            <trans-unit id="1opWYNb">
+                <source>description.guided_step_menu_translation_write</source>
+                <target>O texto original é apresentado por baixo de cada campo, nunca dentro dele: um campo pré-preenchido seria guardado tal como está e o menu pareceria traduzido sem o estar.</target>
+            </trans-unit>
+            <trans-unit id="0u_15J4">
+                <source>description.guided_step_page_creation_blocks</source>
+                <target>O conteúdo de uma página é feito de blocos: texto, imagem, galeria, formulário… Acrescente um e preencha-o.</target>
+            </trans-unit>
+            <trans-unit id="RqVhLXQ">
+                <source>description.guided_step_page_creation_members</source>
+                <target>Se estiver assinalada, só quem tiver sessão iniciada pode ler a página, que sai do mapa do site enquanto estiver reservada. Deixe-a por assinalar para uma página pública.</target>
+            </trans-unit>
+            <trans-unit id="ot0jQxm">
+                <source>description.guided_step_page_creation_new</source>
+                <target>O botão no topo da lista abre o formulário de criação.</target>
+            </trans-unit>
+            <trans-unit id="B.A2wZj">
+                <source>description.guided_step_page_creation_open</source>
+                <target>Todas as páginas do site estão aqui, publicadas ou não.</target>
+            </trans-unit>
+            <trans-unit id="RGI0ZHq">
+                <source>description.guided_step_page_creation_publish</source>
+                <target>Enquanto este interruptor estiver desligado, a página só é visível para si, em pré-visualização.</target>
+            </trans-unit>
+            <trans-unit id="ZLl62rT">
+                <source>description.guided_step_page_creation_reopen</source>
+                <target>Arrastar e largar blocos exige uma página já guardada: abra-a de novo para a preencher. O botão destacado é o da primeira linha: clique no da sua página.</target>
+            </trans-unit>
+            <trans-unit id="aWU8xC0">
+                <source>description.guided_step_page_creation_report</source>
+                <target>Os visitantes podem comunicar um problema por baixo da página, uma vez ativadas as comunicações nas definições do site. Deixe «Como a definição geral» para seguir a de todas as páginas, ou abra e feche apenas esta.</target>
+            </trans-unit>
+            <trans-unit id="Fu7HfYi">
+                <source>description.guided_step_page_creation_save</source>
+                <target>Volta à lista: a página existe, ainda vazia e por publicar.</target>
+            </trans-unit>
+            <trans-unit id="FVLV7Pr">
+                <source>description.guided_step_page_creation_title</source>
+                <target>O endereço da página preenche-se sozinho a partir do título e continua a poder ser alterado.</target>
+            </trans-unit>
+            <trans-unit id="YNn0aYh">
+                <source>description.guided_step_page_creation_title_displayed</source>
+                <target>Desmarque-a se um bloco de cabeçalho («hero») já tiver o título: assim, não aparecerá duas vezes. A página conserva o seu título em todos os outros sítios (separador do navegador, partilhas, menus).</target>
+            </trans-unit>
+            <trans-unit id="ZGnJv64">
+                <source>description.guided_step_page_creation_view</source>
+                <target>A página já é pública: este botão abre-a tal como os seus visitantes a veem. O botão destacado é o da primeira linha: clique no da sua página.</target>
+            </trans-unit>
+            <trans-unit id="MRmz1hF">
+                <source>description.guided_step_page_health_edit</source>
+                <target>Nenhum dos dois aparece numa página em criação: precisam de uma página guardada. O botão destacado é o da primeira linha: clique no da sua página.</target>
+            </trans-unit>
+            <trans-unit id="HfXsIEx">
+                <source>description.guided_step_page_health_open</source>
+                <target>Escolha uma página já online: ambos se leem a partir do que está guardado.</target>
+            </trans-unit>
+            <trans-unit id="fWFnc2N">
+                <source>description.guided_step_page_health_qrcode</source>
+                <target>Contém o endereço público da página. Leia-o com o telemóvel para a ver nesse ecrã, ou clique com o botão direito para guardar a imagem e a pôr num cartaz ou num folheto.</target>
+            </trans-unit>
+            <trans-unit id="irINoKJ">
+                <source>description.guided_step_page_health_run</source>
+                <target>Uma tabela vazia significa que o diagnóstico nunca foi executado nesta página. Inicia-se a partir do ecrã «Diagnóstico» das definições, que percorre todo o site de uma só vez.</target>
+            </trans-unit>
+            <trans-unit id="afZEoUx">
+                <source>description.guided_step_page_health_tab</source>
+                <target>Clique nele: o separador contém as verificações desta página em concreto e só aparece numa página guardada. Cada ecrã de língua tem o seu, que verifica o endereço dessa língua.</target>
+            </trans-unit>
+            <trans-unit id="Fk.cUv.">
+                <source>description.guided_step_page_health_table</source>
+                <target>Uma linha por verificação — um resumo em falta, uma imagem sem texto alternativo, html inválido — cada uma com o conselho que indica o campo a preencher. Uma página nunca verificada ainda não tem tabela: clique primeiro em «Executar o diagnóstico» na página Diagnóstico do painel.</target>
+            </trans-unit>
+            <trans-unit id="vqEaHFx">
+                <source>description.guided_step_page_menu_add_link</source>
+                <target>Um menu é feito de blocos, como uma página: acrescente um do tipo «Link de menu».</target>
+            </trans-unit>
+            <trans-unit id="i0tTiPz">
+                <source>description.guided_step_page_menu_brand</source>
+                <target>De volta aos menus: a localização «Sob o nome do site» contém o que o site diz por baixo do seu próprio nome. Se já existir, nada é destacado.</target>
+            </trans-unit>
+            <trans-unit id="_44YT0Z">
+                <source>description.guided_step_page_menu_brand_edit</source>
+                <target>Se acaba de o criar, já está nele. Caso contrário, é a linha cuja localização é «Sob o nome do site».</target>
+            </trans-unit>
+            <trans-unit id="7bcgCUX">
+                <source>description.guided_step_page_menu_brand_write</source>
+                <target>Um bloco como qualquer outro, portanto escrito e traduzido como o resto do site — ao passo que o slogan era uma definição que falava uma única língua a toda a gente.</target>
+            </trans-unit>
+            <trans-unit id="vYT2I9L">
+                <source>description.guided_step_page_menu_check</source>
+                <target>Abra o site noutro separador: o link está na barra de navegação, no lugar que lhe deu.</target>
+            </trans-unit>
+            <trans-unit id="GRaA0Fy">
+                <source>description.guided_step_page_menu_create</source>
+                <target>Um botão por cada localização ainda não criada. Se a barra de navegação já estiver na lista, avance para o passo seguinte.</target>
+            </trans-unit>
+            <trans-unit id="xxeTGY_">
+                <source>description.guided_step_page_menu_dropdown</source>
+                <target>O bloco «Menu pendente» mostra um título na barra, «Os nossos serviços» por exemplo, e os seus links abrem-se por baixo. Acrescente-lhe os links como no menu.</target>
+            </trans-unit>
+            <trans-unit id=".hlSfo_">
+                <source>description.guided_step_page_menu_edit</source>
+                <target>Se acaba de o criar, já está nele. Caso contrário, é a linha cuja localização é «Barra de navegação».</target>
+            </trans-unit>
+            <trans-unit id="_YVF1At">
+                <source>description.guided_step_page_menu_open</source>
+                <target>Um menu por cada localização do site, da barra de navegação ao rodapé dos emails: cada um cria-se uma única vez.</target>
+            </trans-unit>
+            <trans-unit id="TkXHcvz">
+                <source>description.guided_step_page_menu_target</source>
+                <target>O link pode apontar para uma página do site, uma das suas âncoras ou um endereço externo.</target>
+            </trans-unit>
+            <trans-unit id="LgdEHnw">
+                <source>description.guided_step_page_menu_visibility</source>
+                <target>Por predefinição, toda a gente o vê. «Visível para» reserva-o aos visitantes sem sessão iniciada, para um link «Iniciar sessão», ou aos membros com sessão iniciada. A barra já propõe aos membros um menu «A minha área»: um menu pendente reservado aos membros substitui-o e recebe o link «Gestão». A caixa «Ocultar na aplicação instalada» retira o link da aplicação, mantendo-o no site.</target>
+            </trans-unit>
+            <trans-unit id="dr5AYYx">
+                <source>description.guided_step_page_revision_done</source>
+                <target>A original continua a poder ser recuperada no lixo enquanto não a eliminar definitivamente.</target>
+            </trans-unit>
+            <trans-unit id="xQXwn1q">
+                <source>description.guided_step_page_revision_duplicate</source>
+                <target>A cópia retoma todo o conteúdo da original, mas não está publicada: abre-se diretamente. O botão destacado é o da primeira linha: clique no da sua página.</target>
+            </trans-unit>
+            <trans-unit id="3eae6FD">
+                <source>description.guided_step_page_revision_open</source>
+                <target>Localize a página online que quer retrabalhar.</target>
+            </trans-unit>
+            <trans-unit id="ltTRPzw">
+                <source>description.guided_step_page_revision_preview</source>
+                <target>Uma página não publicada continua visível apenas para si, neste endereço de pré-visualização.</target>
+            </trans-unit>
+            <trans-unit id="ZHZyEGA">
+                <source>description.guided_step_page_revision_replace</source>
+                <target>A cópia fica com o endereço da original e passa a estar online; a original vai para o lixo.</target>
+            </trans-unit>
+            <trans-unit id="aYYJ_YC">
+                <source>description.guided_step_page_revision_rework</source>
+                <target>Leve o tempo que for preciso: entretanto, os seus visitantes continuam a ver a original.</target>
+            </trans-unit>
+            <trans-unit id="Z8kSvf2">
+                <source>description.guided_step_page_seo_check</source>
+                <target>A página está agora no sitemap.xml, e colar o seu endereço em qualquer lado mostra o título, o resumo e a imagem que acaba de definir. Mas atenção: uma rede social guarda na memória a primeira pré-visualização que viu deste endereço - a nota por baixo do formulário dá o link para lhe pedir que releia a página.</target>
+            </trans-unit>
+            <trans-unit id="bfIpkLz">
+                <source>description.guided_step_page_seo_edit</source>
+                <target>Estes campos estão todos no separador «Dados». O botão destacado é o da primeira linha: clique no da sua página.</target>
+            </trans-unit>
+            <trans-unit id="Ve53OEd">
+                <source>description.guided_step_page_seo_frequency</source>
+                <target>Esta e a prioridade logo abaixo são as duas indicações que o mapa do site contém, nada mais: uma página inicial declara-se alterada com mais frequência do que um aviso legal.</target>
+            </trans-unit>
+            <trans-unit id="bvwooY0">
+                <source>description.guided_step_page_seo_image</source>
+                <target>A imagem mostrada ao lado do link quando a página é partilhada. Se ficar vazia, serve a do site.</target>
+            </trans-unit>
+            <trans-unit id="QlsKKaU">
+                <source>description.guided_step_page_seo_indexable</source>
+                <target>Se for desmarcada, a página sai do sitemap.xml e as duas definições abaixo ficam bloqueadas. Deixe-a assinalada, a não ser que a página não tenha lugar nos resultados (criação de conta, palavra-passe esquecida). Uma página reservada aos membros não é indexada enquanto o for: a caixa fica bloqueada, e a página volta ao mapa do site assim que se torna de novo pública.</target>
+            </trans-unit>
+            <trans-unit id="4R0skS1">
+                <source>description.guided_step_page_seo_open</source>
+                <target>Escolha uma página já online: nenhuma destas definições mexe no seu conteúdo, apenas no que dela se mostra noutros sítios.</target>
+            </trans-unit>
+            <trans-unit id="QSCJqVU">
+                <source>description.guided_step_page_seo_slug</source>
+                <target>O slug é o que vem depois do nome de domínio e segue o título sozinho. Alterá-lo numa página já online cria automaticamente um redirecionamento a partir do endereço antigo: os links existentes continuam a funcionar.</target>
+            </trans-unit>
+            <trans-unit id="dS6xslk">
+                <source>description.guided_step_page_seo_summary</source>
+                <target>Duas ou três frases: um motor de pesquisa mostra-as por baixo do título, uma rede social por baixo da pré-visualização do link. O diagnóstico também as exige.</target>
+            </trans-unit>
+            <trans-unit id="2i_xxw5">
+                <source>description.guided_step_page_translation_action</source>
+                <target>O botão só aparece se o site declarar mais do que uma língua: caso contrário, não há nada para abrir. O botão destacado é o da primeira linha: clique no da sua página.</target>
+            </trans-unit>
+            <trans-unit id="HNEB.MS">
+                <source>description.guided_step_page_translation_blocks</source>
+                <target>Os mesmos blocos da página de origem, a dizer na nova língua: a composição não muda, só mudam as palavras. Os textos que um bloco repete (uma pergunta e a sua resposta, um cartão, uma etapa, um elemento de uma barra, o nome de um ponto do mapa) escrevem-se também aí, entrada a entrada.</target>
+            </trans-unit>
+            <trans-unit id="wvdruZT">
+                <source>description.guided_step_page_translation_check</source>
+                <target>A página traduzida abre-se no endereço prefixado pela língua, e a barra de navegação passa a propor essa língua aos visitantes.</target>
+            </trans-unit>
+            <trans-unit id="lDGUvtG">
+                <source>description.guided_step_page_translation_common</source>
+                <target>O bloco com fundo colorido pertence à página e não à língua: o endereço, a publicação, a indexação, a imagem de partilha. Alterá-los aqui altera-os para todas as línguas ao mesmo tempo.</target>
+            </trans-unit>
+            <trans-unit id="d7wYwPo">
+                <source>description.guided_step_page_translation_locale</source>
+                <target>A barra no topo do ecrã: cada língua do site tem nela o seu separador, e o ecrã de edição abre-se nele.</target>
+            </trans-unit>
+            <trans-unit id="eG66BlX">
+                <source>description.guided_step_page_translation_media_file</source>
+                <target>Uma imagem que contenha texto, como uma captura ou uma faixa, ou um vídeo falado pode receber a sua própria versão: substitui a original apenas nessa língua. Um vídeo mantém o formato do original.</target>
+            </trans-unit>
+            <trans-unit id="y4W.h8Y">
+                <source>description.guided_step_page_translation_medias</source>
+                <target>Uma legenda, o título e o texto de um cartão, a alternativa que um leitor de ecrã anuncia: as palavras que acompanham uma imagem dizem-se também na nova língua.</target>
+            </trans-unit>
+            <trans-unit id="qnzxIvb">
+                <source>description.guided_step_page_translation_og_image</source>
+                <target>A imagem que as redes mostram quando este endereço é partilhado: o seu texto alternativo nesta língua, e uma imagem própria quando a original contém palavras. Nada aparece enquanto a página não tiver imagem de partilha.</target>
+            </trans-unit>
+            <trans-unit id="WWYrbp2">
+                <source>description.guided_step_page_translation_open</source>
+                <target>A lista das páginas, de onde parte cada tradução. Também pode partir da página lida no site: o botão «editar este bloco» abre diretamente o ecrã da língua que está a ler.</target>
+            </trans-unit>
+            <trans-unit id="rB3x4bd">
+                <source>description.guided_step_page_translation_summary</source>
+                <target>O texto que o Facebook e o LinkedIn mostram quando esse endereço é partilhado: sem ele, a página inglesa partilha-se com o resumo francês.</target>
+            </trans-unit>
+            <trans-unit id="ouWxTAi">
+                <source>description.guided_step_page_translation_title</source>
+                <target>O texto original é apresentado entre parênteses retos: um campo que o mantenha tal como está não conta como escrito. É o título que abre o endereço prefixado pela língua: sem ele, a página não existe nessa língua.</target>
+            </trans-unit>
+            <trans-unit id="TNnaa8j">
+                <source>description.guided_step_trash_back</source>
+                <target>Uma página no lixo nunca está no site, nunca num menu e nunca no mapa do site - o lixo pode ficar tal como está.</target>
+            </trans-unit>
+            <trans-unit id="gbOCxHj">
+                <source>description.guided_step_trash_delete</source>
+                <target>Nada é apagado: a página sai do site e dos seus menus e espera no lixo. O botão destacado é o da primeira linha: clique no da sua página. Assinale várias páginas para as «Mover para o lixo» em conjunto.</target>
+            </trans-unit>
+            <trans-unit id="ARUi17r">
+                <source>description.guided_step_trash_delete_permanently</source>
+                <target>Esta não tem volta atrás e leva consigo os blocos da página - é-lhe pedida uma confirmação. O botão destacado é o da primeira linha: clique no da sua página. Assinale várias páginas para esvaziar o lixo de uma só vez.</target>
+            </trans-unit>
+            <trans-unit id="mkzu0PB">
+                <source>description.guided_step_trash_open</source>
+                <target>Escolha uma página que possa retirar do site por um instante sem consequências.</target>
+            </trans-unit>
+            <trans-unit id="kytWD5h">
+                <source>description.guided_step_trash_open_trash</source>
+                <target>Depois, o mesmo botão leva de volta às páginas.</target>
+            </trans-unit>
+            <trans-unit id="YPAShtT">
+                <source>description.guided_step_trash_restore</source>
+                <target>Volta por publicar: cabe-lhe a si decidir quando reaparece no site. O botão destacado é o da primeira linha: clique no da sua página.</target>
+            </trans-unit>
+            <trans-unit id="a5JigYy">
+                <source>description.guided_step_tutorials_page_blocks</source>
+                <target>Os filmes cabem todos num único bloco; acrescente outros à volta se a página tiver de dizer mais alguma coisa.</target>
+            </trans-unit>
+            <trans-unit id="OWGWo7I">
+                <source>description.guided_step_tutorials_page_kind</source>
+                <target>O bloco de coleção apresenta uma lista de elementos sob a forma de cartões.</target>
+            </trans-unit>
+            <trans-unit id="wMIjCIT">
+                <source>description.guided_step_tutorials_page_new</source>
+                <target>Uma nova página, que acolherá os filmes.</target>
+            </trans-unit>
+            <trans-unit id="5kSZ6Bl">
+                <source>description.guided_step_tutorials_page_open</source>
+                <target>Os filmes são apresentados numa página comum: o endereço, o título e o que os rodeia continuam a ser seus.</target>
+            </trans-unit>
+            <trans-unit id="uyQWKyV">
+                <source>description.guided_step_tutorials_page_publish</source>
+                <target>Enquanto este interruptor estiver desligado, a página só é visível para si, em pré-visualização.</target>
+            </trans-unit>
+            <trans-unit id="8RsU7.A">
+                <source>description.guided_step_tutorials_page_reopen</source>
+                <target>Os blocos acrescentam-se depois de guardada a página. O botão destacado é o da primeira linha: clique no da sua página.</target>
+            </trans-unit>
+            <trans-unit id="4dHA5eZ">
+                <source>description.guided_step_tutorials_page_report</source>
+                <target>Cada passo e cada filme propõem então um link «Comunicar um problema», assim que as comunicações forem ativadas nas definições do site: as comunicações recebidas chegam por email e ao ecrã Problemas comunicados.</target>
+            </trans-unit>
+            <trans-unit id="otPWBas">
+                <source>description.guided_step_tutorials_page_source</source>
+                <target>Cada filme torna-se um cartão, que o abre com os seus passos; um clique num passo leva o filme até ele. Os filmes são os colocados em public/medias/films/&lt;língua&gt;/: sem filme, a página fica vazia.</target>
+            </trans-unit>
+            <trans-unit id="wfdzbRF">
+                <source>description.guided_step_tutorials_page_title</source>
+                <target>«Tutoriais», por exemplo: o endereço da página resulta daí.</target>
+            </trans-unit>
+            <trans-unit id="GNe8Ekz">
+                <source>description.guided_step_tutorials_page_view</source>
+                <target>Verifique no site se os filmes aparecem, cada um com o seu cartão. O botão destacado é o da primeira linha: clique no da sua página.</target>
+            </trans-unit>
+            <trans-unit id="Cmewuhh">
+                <source>description.menu_translation</source>
+                <target>Um menu tem uma única estrutura: os seus elementos e a respetiva ordem editam-se na língua de escrita. Só as etiquetas introduzidas à mão se dizem de novo aqui — um elemento que usa o título da página de destino traduz-se com essa página.</target>
+            </trans-unit>
+            <trans-unit id="oTYtHKl">
+                <source>description.tutorial_guided_tour</source>
+                <target>A volta ao back-office, ecrã a ecrã, antes de abrir os tutoriais de cada bundle.</target>
+            </trans-unit>
+            <trans-unit id="vT9nfCC">
+                <source>flash.page_cannot_replace</source>
+                <target>A página inicial, uma página já online ou uma página no lixo não pode substituir outra: nada foi publicado.</target>
+            </trans-unit>
+            <trans-unit id="gVKF2E6">
+                <source>flash.page_deleted_permanently</source>
+                <target>A página foi eliminada definitivamente.</target>
+            </trans-unit>
+            <trans-unit id="zRezukK">
+                <source>flash.page_duplicated</source>
+                <target>A página foi duplicada.</target>
+            </trans-unit>
+            <trans-unit id="SUsKJ.K">
+                <source>flash.page_replaced</source>
+                <target>A página foi publicada no lugar da original, que está agora no lixo.</target>
+            </trans-unit>
+            <trans-unit id="LsypGAl">
+                <source>flash.page_restored</source>
+                <target>A página foi restaurada.</target>
+            </trans-unit>
+            <trans-unit id="pmCocef">
+                <source>flash.page_restored_slug_taken</source>
+                <target>A página foi restaurada, mas o seu endereço de origem (%slug%) está agora ocupado: manteve o endereço técnico, que pode mudar manualmente se for preciso.</target>
+            </trans-unit>
+            <trans-unit id="IAF7ZBQ">
+                <source>flash.page_to_replace_not_found</source>
+                <target>Não foi possível encontrar a página a substituir (já eliminada ou com outro nome): nada foi publicado.</target>
+            </trans-unit>
+            <trans-unit id="S3TGC8U">
+                <source>help.menu_dropdown_hide_in_app</source>
+                <target>Retira todo o menu pendente, e os seus links, da aplicação instalada (PWA, Play Store) - continua a aparecer no site</target>
+            </trans-unit>
+            <trans-unit id="of9fBdv">
+                <source>help.menu_dropdown_label</source>
+                <target>O que a barra de navegação mostra; os links do menu abrem-se por baixo</target>
+            </trans-unit>
+            <trans-unit id="wGNl2Ev">
+                <source>help.menu_dropdown_visibility</source>
+                <target>Oculta todo o menu consoante o visitante tenha ou não sessão iniciada - ex. um menu «A minha conta» para os membros</target>
+            </trans-unit>
+            <trans-unit id=".ihNdn1">
+                <source>help.menu_link_hide_in_app</source>
+                <target>Retira a entrada da barra de navegação da aplicação instalada (PWA, Play Store), que fica assim só com o essencial - continua a aparecer no site. Sem efeito no rodapé e nos emails</target>
+            </trans-unit>
+            <trans-unit id="LABQ8NS">
+                <source>help.menu_link_label</source>
+                <target>Vazio = título da página/secção de destino (ou direitos de autor calculados para a página "Copyright").</target>
+            </trans-unit>
+            <trans-unit id="kN7MaAu">
+                <source>help.menu_link_primary</source>
+                <target>Botão de cor primária lisa em vez de um simples link - a reservar para um elemento marcante (ex. "Contacto")</target>
+            </trans-unit>
+            <trans-unit id="Almlvtp">
+                <source>help.menu_link_strong</source>
+                <target>Etiqueta a negrito, sem mais nenhuma alteração - um destaque mais discreto do que um botão, e que pode acumular-se com ele</target>
+            </trans-unit>
+            <trans-unit id="IH.Mxo0">
+                <source>help.menu_link_visibility</source>
+                <target>Oculta o link consoante o visitante tenha ou não sessão iniciada - ex. "Iniciar sessão" para os visitantes, "A minha conta" para os membros</target>
+            </trans-unit>
+            <trans-unit id="iR_id8.">
+                <source>label.about</source>
+                <target>Sobre</target>
+            </trans-unit>
+            <trans-unit id="i1lkhfp">
+                <source>label.accept_tos</source>
+                <target><![CDATA[Aceito as <a href="%tosUrl%" target="_blank">Condições gerais de venda</a>]]></target>
+            </trans-unit>
+            <trans-unit id="2hxn.kN">
+                <source>label.accept_tou</source>
+                <target><![CDATA[Aceito as <a href="%touUrl%" target="_blank">Condições gerais de utilização (CGU)</a>]]></target>
+            </trans-unit>
+            <trans-unit id="CEVgeJ7">
+                <source>label.address</source>
+                <target>Morada</target>
+            </trans-unit>
+            <trans-unit id="R9rpsVT">
+                <source>label.agree_terms</source>
+                <target>Aceito as condições</target>
+            </trans-unit>
+            <trans-unit id="vbyuEEV">
+                <source>label.all_rights_reserved</source>
+                <target>© Todos os direitos reservados</target>
+            </trans-unit>
+            <trans-unit id="G2DcWZ.">
+                <source>label.always</source>
+                <target>Sempre</target>
+            </trans-unit>
+            <trans-unit id="TUImAIH">
+                <source>label.article</source>
+                <target>Artigo</target>
+            </trans-unit>
+            <trans-unit id="g20NDI_">
+                <source>label.articles</source>
+                <target>Artigos</target>
+            </trans-unit>
+            <trans-unit id="1GXuSep">
+                <source>label.back_to_list</source>
+                <target>Voltar à lista</target>
+            </trans-unit>
+            <trans-unit id="tKFuD86">
+                <source>label.category_navigation</source>
+                <target>Navegação</target>
+            </trans-unit>
+            <trans-unit id="33y1SlL">
+                <source>label.category_twig</source>
+                <target>Twig</target>
+            </trans-unit>
+            <trans-unit id="m8zmXqC">
+                <source>label.change_frequency</source>
+                <target>Frequência de alteração</target>
+            </trans-unit>
+            <trans-unit id="IEQFd98">
+                <source>label.change_frequency_help</source>
+                <target>Frequência com que o conteúdo da página muda</target>
+            </trans-unit>
+            <trans-unit id="32pJid7">
+                <source>label.choose_page</source>
+                <target>Escolher uma página</target>
+            </trans-unit>
+            <trans-unit id=".YAYndO">
+                <source>label.choose_route</source>
+                <target>Escolher uma rota</target>
+            </trans-unit>
+            <trans-unit id="g4ks7W9">
+                <source>label.choose_target</source>
+                <target>Escolher uma página ou uma rota</target>
+            </trans-unit>
+            <trans-unit id="tCnzNoT">
+                <source>label.collection</source>
+                <target>Coleção</target>
+            </trans-unit>
+            <trans-unit id="nFdnL3O">
+                <source>label.collection_item</source>
+                <target>Elemento de coleção</target>
+            </trans-unit>
+            <trans-unit id="5HKrWnE">
+                <source>label.collection_item_slug_help</source>
+                <target>Identifica o elemento na sua coleção, para o seu URL de detalhe se o bloco "Coleção" definir um - único apenas por coleção.</target>
+            </trans-unit>
+            <trans-unit id=".QE11YL">
+                <source>label.collection_items</source>
+                <target>Elementos</target>
+            </trans-unit>
+            <trans-unit id="6KSDh6D">
+                <source>label.collection_items_empty</source>
+                <target>Esta coleção ainda não contém nenhum elemento.</target>
+            </trans-unit>
+            <trans-unit id="pCwq_a7">
+                <source>label.collection_items_truncated</source>
+                <target>%total% elementos, só os %shown% primeiros são mostrados aqui:</target>
+            </trans-unit>
+            <trans-unit id="4MUXFHW">
+                <source>label.collection_name</source>
+                <target>Nome</target>
+            </trans-unit>
+            <trans-unit id="ZV8rtBb">
+                <source>label.collection_name_help</source>
+                <target>Nome apresentado da coleção - o seu identificador técnico (abaixo) é gerado automaticamente a partir dele.</target>
+            </trans-unit>
+            <trans-unit id="2TuVIUM">
+                <source>label.collection_slug_help</source>
+                <target>Identificador técnico da coleção, gerado a partir do seu nome - é ele que aparece na lista das origens do bloco «Coleção» de uma página, para mostrar o seu conteúdo.</target>
+            </trans-unit>
+            <trans-unit id="67KQhUC">
+                <source>label.collections</source>
+                <target>Coleções</target>
+            </trans-unit>
+            <trans-unit id="LYjyQ.S">
+                <source>label.confirm_my_email</source>
+                <target>Confirmar o meu email</target>
+            </trans-unit>
+            <trans-unit id="f7w7ZE0">
+                <source>label.content</source>
+                <target>Conteúdo</target>
+            </trans-unit>
+            <trans-unit id="kxkBPjr">
+                <source>label.content_help</source>
+                <target>Cole aqui o conteúdo Twig do antigo ficheiro .html.twig - interpretado como Twig (config(), path(), etc.).</target>
+            </trans-unit>
+            <trans-unit id="PYFcrb1">
+                <source>label.content_zone_create</source>
+                <target>Redigir esta zona: criar a página «%slug%»</target>
+            </trans-unit>
+            <trans-unit id="oo0X1dA">
+                <source>label.cookies</source>
+                <target>Cookies</target>
+            </trans-unit>
+            <trans-unit id="eyjXZ2b">
+                <source>label.copy_suffix</source>
+                <target>cópia</target>
+            </trans-unit>
+            <trans-unit id="LBVSVcj">
+                <source>label.copyright</source>
+                <target>Direitos de autor</target>
+            </trans-unit>
+            <trans-unit id="V.XSzNW">
+                <source>label.create_menu</source>
+                <target>Criar um menu:</target>
+            </trans-unit>
+            <trans-unit id="AvnDzC2">
+                <source>label.create_page</source>
+                <target>Criar uma página</target>
+            </trans-unit>
+            <trans-unit id="emPIlPf">
+                <source>label.creation</source>
+                <target>Criação</target>
+            </trans-unit>
+            <trans-unit id="TlcjSFt">
+                <source>label.daily</source>
+                <target>Todos os dias</target>
+            </trans-unit>
+            <trans-unit id="id1d4o4">
+                <source>label.dashboard</source>
+                <target>Painel</target>
+            </trans-unit>
+            <trans-unit id="QkYrM9J">
+                <source>label.date</source>
+                <target>Data</target>
+            </trans-unit>
+            <trans-unit id="0.g7Tcu">
+                <source>label.detail</source>
+                <target>Pormenor</target>
+            </trans-unit>
+            <trans-unit id="lm9YUiz">
+                <source>label.draft</source>
+                <target>rascunho</target>
+            </trans-unit>
+            <trans-unit id="HeK1yap">
+                <source>label.duration</source>
+                <target>Duração</target>
+            </trans-unit>
+            <trans-unit id="3C3YrgK">
+                <source>label.email_footer</source>
+                <target>Rodapé do email</target>
+            </trans-unit>
+            <trans-unit id="yODeA59">
+                <source>label.email_header</source>
+                <target>Cabeçalho do email</target>
+            </trans-unit>
+            <trans-unit id="v4zFdy0">
+                <source>label.error</source>
+                <target>Erro</target>
+            </trans-unit>
+            <trans-unit id="RYdVt_3">
+                <source>label.error_code</source>
+                <target>Erro %code%</target>
+            </trans-unit>
+            <trans-unit id="8SGIe4o">
+                <source>label.essential_action_fonts</source>
+                <target>Tipos de letra</target>
+            </trans-unit>
+            <trans-unit id="ifpHL_i">
+                <source>label.essential_action_menus</source>
+                <target>Menus da barra de navegação e do rodapé</target>
+            </trans-unit>
+            <trans-unit id="LiL8IVW">
+                <source>label.essential_action_pages</source>
+                <target>Página inicial</target>
+            </trans-unit>
+            <trans-unit id="J2sBc_e">
+                <source>label.export</source>
+                <target>Exportar</target>
+            </trans-unit>
+            <trans-unit id="X9dC6JM">
+                <source>label.fieldset_all_languages</source>
+                <target>Comum a todas as línguas</target>
+            </trans-unit>
+            <trans-unit id="epzK18j">
+                <source>label.fieldset_all_languages_help</source>
+                <target>Estas definições valem para a página inteira: alterá-las muda todas as suas línguas ao mesmo tempo.</target>
+            </trans-unit>
+            <trans-unit id="LHpZe.c">
+                <source>label.fieldset_this_language</source>
+                <target>Nesta língua (%language%)</target>
+            </trans-unit>
+            <trans-unit id="p8XUdUk">
+                <source>label.fieldset_this_language_help</source>
+                <target>Estes textos são próprios desta língua. O botão «Traduzir» abre o mesmo ecrã noutra.</target>
+            </trans-unit>
+            <trans-unit id="y9I5gZL">
+                <source>label.footer</source>
+                <target>Rodapé</target>
+            </trans-unit>
+            <trans-unit id="ZPdQcNU">
+                <source>label.gallery_showcase_articles_slider</source>
+                <target>Carrossel de artigos</target>
+            </trans-unit>
+            <trans-unit id="_ghedtn">
+                <source>label.gallery_showcase_articles_slider_description</source>
+                <target>Carrossel clicável dos artigos de uma página escolhida.</target>
+            </trans-unit>
+            <trans-unit id="ZEFmmXq">
+                <source>label.gallery_showcase_menu_link</source>
+                <target>Link de menu</target>
+            </trans-unit>
+            <trans-unit id="QjQ95bW">
+                <source>label.gallery_showcase_menu_link_description</source>
+                <target>Link para uma página ou uma rota, utilizado nos menus do site.</target>
+            </trans-unit>
+            <trans-unit id="PqyTEKO">
+                <source>label.guided_project_block</source>
+                <target>Definir os blocos de uma página</target>
+            </trans-unit>
+            <trans-unit id="K3pbZfO">
+                <source>label.guided_project_collection</source>
+                <target>Criar uma coleção</target>
+            </trans-unit>
+            <trans-unit id="s7.vGLh">
+                <source>label.guided_project_collection_translation</source>
+                <target>Dizer uma coleção noutra língua</target>
+            </trans-unit>
+            <trans-unit id="36ObQ1j">
+                <source>label.guided_project_content_export</source>
+                <target>Exportar páginas para outro site</target>
+            </trans-unit>
+            <trans-unit id="HgIlOEk">
+                <source>label.guided_project_email_menus</source>
+                <target>Compor o cabeçalho e o rodapé dos emails</target>
+            </trans-unit>
+            <trans-unit id="XQDxvTJ">
+                <source>label.guided_project_footer</source>
+                <target>Compor o rodapé</target>
+            </trans-unit>
+            <trans-unit id="tXcN894">
+                <source>label.guided_project_menu_translation</source>
+                <target>Dizer um menu noutra língua</target>
+            </trans-unit>
+            <trans-unit id="PEScSjB">
+                <source>label.guided_project_page_creation</source>
+                <target>Criar uma página</target>
+            </trans-unit>
+            <trans-unit id="bkXLh6u">
+                <source>label.guided_project_page_health</source>
+                <target>Verificar uma página publicada</target>
+            </trans-unit>
+            <trans-unit id="Zbgfe3U">
+                <source>label.guided_project_page_menu</source>
+                <target>Pôr uma página num menu</target>
+            </trans-unit>
+            <trans-unit id="QQfWYAW">
+                <source>label.guided_project_page_revision</source>
+                <target>Rever uma página já online</target>
+            </trans-unit>
+            <trans-unit id="GEsMVIP">
+                <source>label.guided_project_page_seo</source>
+                <target>Tornar uma página fácil de encontrar e bem partilhada</target>
+            </trans-unit>
+            <trans-unit id="vsASUMQ">
+                <source>label.guided_project_page_translation</source>
+                <target>Dizer uma página noutra língua</target>
+            </trans-unit>
+            <trans-unit id=".dL2TAJ">
+                <source>label.guided_project_trash</source>
+                <target>Eliminar uma página e recuperá-la</target>
+            </trans-unit>
+            <trans-unit id="Yy6dO9z">
+                <source>label.guided_project_tutorials_page</source>
+                <target>Mostrar os filmes dos projetos guiados</target>
+            </trans-unit>
+            <trans-unit id="q567t7C">
+                <source>label.guided_step_block_add</source>
+                <target>Adicionar um bloco</target>
+            </trans-unit>
+            <trans-unit id="lm1sLE1">
+                <source>label.guided_step_block_edit</source>
+                <target>Editar uma página</target>
+            </trans-unit>
+            <trans-unit id="xjFy9b5">
+                <source>label.guided_step_block_kind</source>
+                <target>Escolher o seu tipo</target>
+            </trans-unit>
+            <trans-unit id="1BxwT6l">
+                <source>label.guided_step_block_open</source>
+                <target>Abrir as páginas</target>
+            </trans-unit>
+            <trans-unit id="iObgPTQ">
+                <source>label.guided_step_block_options</source>
+                <target>Definir as suas opções</target>
+            </trans-unit>
+            <trans-unit id="X1Cyh1L">
+                <source>label.guided_step_block_save</source>
+                <target>Guardar</target>
+            </trans-unit>
+            <trans-unit id="YHNw41x">
+                <source>label.guided_step_block_schedule</source>
+                <target>Programar a sua apresentação</target>
+            </trans-unit>
+            <trans-unit id="YshBIxS">
+                <source>label.guided_step_block_view</source>
+                <target>Ver o resultado</target>
+            </trans-unit>
+            <trans-unit id="0WfyPjZ">
+                <source>label.guided_step_collection_add_item</source>
+                <target>Adicionar um elemento</target>
+            </trans-unit>
+            <trans-unit id="GmMutwN">
+                <source>label.guided_step_collection_display</source>
+                <target>Mostrar a coleção numa página</target>
+            </trans-unit>
+            <trans-unit id="AYEAYeU">
+                <source>label.guided_step_collection_item_save</source>
+                <target>Guardar o elemento</target>
+            </trans-unit>
+            <trans-unit id="S6Oh_26">
+                <source>label.guided_step_collection_item_title</source>
+                <target>Dar um título</target>
+            </trans-unit>
+            <trans-unit id="A9QBctX">
+                <source>label.guided_step_collection_items</source>
+                <target>Abrir os seus elementos</target>
+            </trans-unit>
+            <trans-unit id="8aNSnE1">
+                <source>label.guided_step_collection_name</source>
+                <target>Dar nome à coleção</target>
+            </trans-unit>
+            <trans-unit id="e3FGDx.">
+                <source>label.guided_step_collection_new</source>
+                <target>Criar uma coleção</target>
+            </trans-unit>
+            <trans-unit id="sVeCvtb">
+                <source>label.guided_step_collection_open</source>
+                <target>Abrir as coleções</target>
+            </trans-unit>
+            <trans-unit id="GxZdscJ">
+                <source>label.guided_step_collection_order</source>
+                <target>Pôr os elementos por ordem</target>
+            </trans-unit>
+            <trans-unit id="V5C4S.y">
+                <source>label.guided_step_collection_save</source>
+                <target>Guardar a coleção</target>
+            </trans-unit>
+            <trans-unit id="vb8kunb">
+                <source>label.guided_step_collection_translation_action</source>
+                <target>Abrir a tradução</target>
+            </trans-unit>
+            <trans-unit id="BSSwaBx">
+                <source>label.guided_step_collection_translation_check</source>
+                <target>Verificar no site</target>
+            </trans-unit>
+            <trans-unit id="xg3O8hY">
+                <source>label.guided_step_collection_translation_items</source>
+                <target>Abrir os seus elementos</target>
+            </trans-unit>
+            <trans-unit id="jUWeSNT">
+                <source>label.guided_step_collection_translation_locale</source>
+                <target>Escolher a língua</target>
+            </trans-unit>
+            <trans-unit id="tgZ4JAZ">
+                <source>label.guided_step_collection_translation_open</source>
+                <target>Abrir as coleções</target>
+            </trans-unit>
+            <trans-unit id="HWx6O.o">
+                <source>label.guided_step_collection_translation_save</source>
+                <target>Guardar</target>
+            </trans-unit>
+            <trans-unit id="pPeXVf4">
+                <source>label.guided_step_collection_translation_write</source>
+                <target>Escrever o título e o texto</target>
+            </trans-unit>
+            <trans-unit id="yjf91vT">
+                <source>label.guided_step_content_export_formats</source>
+                <target>Exportar a lista noutro formato</target>
+            </trans-unit>
+            <trans-unit id="lttrx4w">
+                <source>label.guided_step_content_export_import</source>
+                <target>Carregá-lo no outro site</target>
+            </trans-unit>
+            <trans-unit id="lhU1x.J">
+                <source>label.guided_step_content_export_open</source>
+                <target>Abrir as páginas</target>
+            </trans-unit>
+            <trans-unit id="lnVPSLh">
+                <source>label.guided_step_content_export_run</source>
+                <target>Exportar a seleção</target>
+            </trans-unit>
+            <trans-unit id="6p0T_aK">
+                <source>label.guided_step_content_export_select</source>
+                <target>Assinalar as páginas a levar</target>
+            </trans-unit>
+            <trans-unit id="jov85ge">
+                <source>label.guided_step_email_menus_footer_create</source>
+                <target>Criar o rodapé dos emails, se faltar</target>
+            </trans-unit>
+            <trans-unit id="eTjbj89">
+                <source>label.guided_step_email_menus_footer_edit</source>
+                <target>Abrir o rodapé dos emails</target>
+            </trans-unit>
+            <trans-unit id="222.vlU">
+                <source>label.guided_step_email_menus_footer_items</source>
+                <target>Adicionar os links do rodapé</target>
+            </trans-unit>
+            <trans-unit id="N8FFGd8">
+                <source>label.guided_step_email_menus_footer_save</source>
+                <target>Guardar o rodapé dos emails</target>
+            </trans-unit>
+            <trans-unit id="s_Yxute">
+                <source>label.guided_step_email_menus_header_create</source>
+                <target>Criar o cabeçalho dos emails, se faltar</target>
+            </trans-unit>
+            <trans-unit id="4cbBkKy">
+                <source>label.guided_step_email_menus_header_edit</source>
+                <target>Abrir o cabeçalho dos emails</target>
+            </trans-unit>
+            <trans-unit id="MxzNaVS">
+                <source>label.guided_step_email_menus_header_items</source>
+                <target>Adicionar os elementos do cabeçalho</target>
+            </trans-unit>
+            <trans-unit id="3_8QHZB">
+                <source>label.guided_step_email_menus_header_save</source>
+                <target>Guardar o cabeçalho</target>
+            </trans-unit>
+            <trans-unit id="UG9c_cH">
+                <source>label.guided_step_email_menus_legal</source>
+                <target>O que se acrescenta sozinho</target>
+            </trans-unit>
+            <trans-unit id="bgV0aFk">
+                <source>label.guided_step_email_menus_open</source>
+                <target>Abrir os menus</target>
+            </trans-unit>
+            <trans-unit id="DXo980X">
+                <source>label.guided_step_footer_check</source>
+                <target>Verificar no site</target>
+            </trans-unit>
+            <trans-unit id="_7omRWh">
+                <source>label.guided_step_footer_create</source>
+                <target>Criar o rodapé, se faltar</target>
+            </trans-unit>
+            <trans-unit id="9ltYkot">
+                <source>label.guided_step_footer_edit</source>
+                <target>Abrir o rodapé</target>
+            </trans-unit>
+            <trans-unit id="SzEM9BT">
+                <source>label.guided_step_footer_group</source>
+                <target>Reparti-los por várias linhas</target>
+            </trans-unit>
+            <trans-unit id="byiyTzs">
+                <source>label.guided_step_footer_items</source>
+                <target>Adicionar os elementos do rodapé</target>
+            </trans-unit>
+            <trans-unit id="KUS4LAs">
+                <source>label.guided_step_footer_open</source>
+                <target>Abrir os menus</target>
+            </trans-unit>
+            <trans-unit id="BElmr7I">
+                <source>label.guided_step_footer_save</source>
+                <target>Guardar o rodapé</target>
+            </trans-unit>
+            <trans-unit id="hLIx6RD">
+                <source>label.guided_step_footer_shortcuts</source>
+                <target>Voltar a partir do site</target>
+            </trans-unit>
+            <trans-unit id="m0CcfXV">
+                <source>label.guided_step_footer_style</source>
+                <target>Escolher a disposição das linhas</target>
+            </trans-unit>
+            <trans-unit id="qg4jejB">
+                <source>label.guided_step_menu_translation_action</source>
+                <target>Abrir a tradução</target>
+            </trans-unit>
+            <trans-unit id="8zJZCC1">
+                <source>label.guided_step_menu_translation_locale</source>
+                <target>Escolher a língua</target>
+            </trans-unit>
+            <trans-unit id="Lsnb.sJ">
+                <source>label.guided_step_menu_translation_open</source>
+                <target>Abrir os menus</target>
+            </trans-unit>
+            <trans-unit id="viwQY8A">
+                <source>label.guided_step_menu_translation_save</source>
+                <target>Guardar</target>
+            </trans-unit>
+            <trans-unit id="YCl05E3">
+                <source>label.guided_step_menu_translation_write</source>
+                <target>Escrever as etiquetas</target>
+            </trans-unit>
+            <trans-unit id="coxrX3D">
+                <source>label.guided_step_page_creation_blocks</source>
+                <target>Adicionar um bloco</target>
+            </trans-unit>
+            <trans-unit id="9G8ZHjn">
+                <source>label.guided_step_page_creation_members</source>
+                <target>Reservar aos membros</target>
+            </trans-unit>
+            <trans-unit id="qKcJkhs">
+                <source>label.guided_step_page_creation_new</source>
+                <target>Criar uma página</target>
+            </trans-unit>
+            <trans-unit id="mLgw2mX">
+                <source>label.guided_step_page_creation_open</source>
+                <target>Abrir a lista das páginas</target>
+            </trans-unit>
+            <trans-unit id="CdaJzTk">
+                <source>label.guided_step_page_creation_publish</source>
+                <target>Publicar a página</target>
+            </trans-unit>
+            <trans-unit id="dUy7BIv">
+                <source>label.guided_step_page_creation_reopen</source>
+                <target>Reabrir a página</target>
+            </trans-unit>
+            <trans-unit id="c5FT9WR">
+                <source>label.guided_step_page_creation_report</source>
+                <target>Permitir as comunicações de problemas</target>
+            </trans-unit>
+            <trans-unit id="i7dHQN_">
+                <source>label.guided_step_page_creation_save</source>
+                <target>Guardar a página</target>
+            </trans-unit>
+            <trans-unit id="k78x8gw">
+                <source>label.guided_step_page_creation_save_again</source>
+                <target>Guardar novamente</target>
+            </trans-unit>
+            <trans-unit id="He2ILVu">
+                <source>label.guided_step_page_creation_title</source>
+                <target>Dar um título à página</target>
+            </trans-unit>
+            <trans-unit id="YzBd6GB">
+                <source>label.guided_step_page_creation_title_displayed</source>
+                <target>Mostrar ou não o título</target>
+            </trans-unit>
+            <trans-unit id="BO9Oiu9">
+                <source>label.guided_step_page_creation_view</source>
+                <target>Ver a página online</target>
+            </trans-unit>
+            <trans-unit id="hHmF60u">
+                <source>label.guided_step_page_health_edit</source>
+                <target>Abrir a página a verificar</target>
+            </trans-unit>
+            <trans-unit id="61oqppv">
+                <source>label.guided_step_page_health_open</source>
+                <target>Abrir as páginas</target>
+            </trans-unit>
+            <trans-unit id="p.o3xjn">
+                <source>label.guided_step_page_health_qrcode</source>
+                <target>Obter o seu código QR</target>
+            </trans-unit>
+            <trans-unit id="4.RIH.n">
+                <source>label.guided_step_page_health_run</source>
+                <target>Repetir o diagnóstico se estiver vazio</target>
+            </trans-unit>
+            <trans-unit id="MXY0lNy">
+                <source>label.guided_step_page_health_tab</source>
+                <target>Abrir o separador Diagnóstico</target>
+            </trans-unit>
+            <trans-unit id="0xMBgoY">
+                <source>label.guided_step_page_health_table</source>
+                <target>Ler a tabela</target>
+            </trans-unit>
+            <trans-unit id="of6P8Dq">
+                <source>label.guided_step_page_menu_add_link</source>
+                <target>Adicionar um link de menu</target>
+            </trans-unit>
+            <trans-unit id="v5h6c_t">
+                <source>label.guided_step_page_menu_brand</source>
+                <target>Adicionar o slogan sob o nome do site</target>
+            </trans-unit>
+            <trans-unit id="F6jkvLn">
+                <source>label.guided_step_page_menu_brand_edit</source>
+                <target>Abrir a linha «Sob o nome do site»</target>
+            </trans-unit>
+            <trans-unit id="eCNQa1t">
+                <source>label.guided_step_page_menu_brand_save</source>
+                <target>Guardar o slogan</target>
+            </trans-unit>
+            <trans-unit id="RFGEX.0">
+                <source>label.guided_step_page_menu_brand_write</source>
+                <target>Escrevê-lo como um bloco</target>
+            </trans-unit>
+            <trans-unit id="mMM6W5A">
+                <source>label.guided_step_page_menu_check</source>
+                <target>Verificar no site</target>
+            </trans-unit>
+            <trans-unit id="YbQc98q">
+                <source>label.guided_step_page_menu_create</source>
+                <target>Criar o menu, se faltar</target>
+            </trans-unit>
+            <trans-unit id="aH4bcDR">
+                <source>label.guided_step_page_menu_dropdown</source>
+                <target>Agrupar links sob um título</target>
+            </trans-unit>
+            <trans-unit id="SR9HxrC">
+                <source>label.guided_step_page_menu_edit</source>
+                <target>Abrir a barra de navegação</target>
+            </trans-unit>
+            <trans-unit id="g82q6ta">
+                <source>label.guided_step_page_menu_open</source>
+                <target>Abrir os menus</target>
+            </trans-unit>
+            <trans-unit id="uBH6im.">
+                <source>label.guided_step_page_menu_save</source>
+                <target>Guardar o menu</target>
+            </trans-unit>
+            <trans-unit id="16VguCs">
+                <source>label.guided_step_page_menu_target</source>
+                <target>Escolher a página de destino</target>
+            </trans-unit>
+            <trans-unit id="He1UgIP">
+                <source>label.guided_step_page_menu_visibility</source>
+                <target>Escolher quem vê o link</target>
+            </trans-unit>
+            <trans-unit id="qPXN0Se">
+                <source>label.guided_step_page_revision_done</source>
+                <target>Está online</target>
+            </trans-unit>
+            <trans-unit id="ISaD9Ql">
+                <source>label.guided_step_page_revision_duplicate</source>
+                <target>Duplicar a página</target>
+            </trans-unit>
+            <trans-unit id="znrv.g1">
+                <source>label.guided_step_page_revision_open</source>
+                <target>Abrir a lista das páginas</target>
+            </trans-unit>
+            <trans-unit id="CYq1ne1">
+                <source>label.guided_step_page_revision_preview</source>
+                <target>Pré-visualizar a cópia</target>
+            </trans-unit>
+            <trans-unit id="DjVVd.1">
+                <source>label.guided_step_page_revision_replace</source>
+                <target>Publicar no lugar da original</target>
+            </trans-unit>
+            <trans-unit id="is2PIcW">
+                <source>label.guided_step_page_revision_rework</source>
+                <target>Retrabalhar a cópia</target>
+            </trans-unit>
+            <trans-unit id="c.7lmfz">
+                <source>label.guided_step_page_revision_save</source>
+                <target>Guardar sem sair da página</target>
+            </trans-unit>
+            <trans-unit id="B0RNOF3">
+                <source>label.guided_step_page_seo_check</source>
+                <target>Verificar o resultado</target>
+            </trans-unit>
+            <trans-unit id="kCjjMKT">
+                <source>label.guided_step_page_seo_edit</source>
+                <target>Abrir a página a editar</target>
+            </trans-unit>
+            <trans-unit id="rUJ_7hT">
+                <source>label.guided_step_page_seo_frequency</source>
+                <target>Dizer com que ritmo ela muda</target>
+            </trans-unit>
+            <trans-unit id="qZ7UCGr">
+                <source>label.guided_step_page_seo_image</source>
+                <target>Escolher a sua imagem de partilha</target>
+            </trans-unit>
+            <trans-unit id="OkP1frN">
+                <source>label.guided_step_page_seo_indexable</source>
+                <target>Deixá-la no mapa do site</target>
+            </trans-unit>
+            <trans-unit id="9kozDtQ">
+                <source>label.guided_step_page_seo_open</source>
+                <target>Abrir as páginas</target>
+            </trans-unit>
+            <trans-unit id="22wJjCh">
+                <source>label.guided_step_page_seo_save</source>
+                <target>Guardar a página</target>
+            </trans-unit>
+            <trans-unit id="MXzizeA">
+                <source>label.guided_step_page_seo_slug</source>
+                <target>Verificar o seu endereço</target>
+            </trans-unit>
+            <trans-unit id="nFcZCYg">
+                <source>label.guided_step_page_seo_summary</source>
+                <target>Escrever o seu resumo</target>
+            </trans-unit>
+            <trans-unit id="0yl7omC">
+                <source>label.guided_step_page_translation_action</source>
+                <target>Abrir a tradução</target>
+            </trans-unit>
+            <trans-unit id=".gWgNor">
+                <source>label.guided_step_page_translation_blocks</source>
+                <target>Percorrer os blocos</target>
+            </trans-unit>
+            <trans-unit id=".3jOopF">
+                <source>label.guided_step_page_translation_check</source>
+                <target>Verificar no site</target>
+            </trans-unit>
+            <trans-unit id="RQqwbsm">
+                <source>label.guided_step_page_translation_common</source>
+                <target>Identificar o que vale para todas as línguas</target>
+            </trans-unit>
+            <trans-unit id="iQfmEA7">
+                <source>label.guided_step_page_translation_locale</source>
+                <target>Escolher a língua</target>
+            </trans-unit>
+            <trans-unit id="D4M3W54">
+                <source>label.guided_step_page_translation_media_file</source>
+                <target>Carregar a imagem ou o vídeo desta língua</target>
+            </trans-unit>
+            <trans-unit id="IRlJAsj">
+                <source>label.guided_step_page_translation_medias</source>
+                <target>Percorrer os textos das imagens</target>
+            </trans-unit>
+            <trans-unit id=".DNUlkZ">
+                <source>label.guided_step_page_translation_og_image</source>
+                <target>Adaptar a imagem de partilha</target>
+            </trans-unit>
+            <trans-unit id="1eGYN.t">
+                <source>label.guided_step_page_translation_open</source>
+                <target>Abrir as páginas</target>
+            </trans-unit>
+            <trans-unit id="t0Ib67I">
+                <source>label.guided_step_page_translation_save</source>
+                <target>Guardar</target>
+            </trans-unit>
+            <trans-unit id="WJw7EX5">
+                <source>label.guided_step_page_translation_summary</source>
+                <target>Escrever o resumo de partilha</target>
+            </trans-unit>
+            <trans-unit id="QgL.JcP">
+                <source>label.guided_step_page_translation_title</source>
+                <target>Escrever o título</target>
+            </trans-unit>
+            <trans-unit id="ngP0HHK">
+                <source>label.guided_step_trash_back</source>
+                <target>Voltar às páginas</target>
+            </trans-unit>
+            <trans-unit id="OC2Mqdb">
+                <source>label.guided_step_trash_delete</source>
+                <target>Movê-la para o lixo</target>
+            </trans-unit>
+            <trans-unit id="cm77sWG">
+                <source>label.guided_step_trash_delete_permanently</source>
+                <target>Ou eliminá-la definitivamente</target>
+            </trans-unit>
+            <trans-unit id="3UAH_zy">
+                <source>label.guided_step_trash_open</source>
+                <target>Abrir as páginas</target>
+            </trans-unit>
+            <trans-unit id="Voko3Ut">
+                <source>label.guided_step_trash_open_trash</source>
+                <target>Abrir o lixo</target>
+            </trans-unit>
+            <trans-unit id="A4bO5YW">
+                <source>label.guided_step_trash_restore</source>
+                <target>Repor a página no lugar</target>
+            </trans-unit>
+            <trans-unit id="UZZvetx">
+                <source>label.guided_step_tutorials_page_blocks</source>
+                <target>Adicionar um bloco</target>
+            </trans-unit>
+            <trans-unit id="vRutMu7">
+                <source>label.guided_step_tutorials_page_kind</source>
+                <target>Escolher «Coleção»</target>
+            </trans-unit>
+            <trans-unit id="ihcpMsi">
+                <source>label.guided_step_tutorials_page_new</source>
+                <target>Criar uma página</target>
+            </trans-unit>
+            <trans-unit id="bwubqN9">
+                <source>label.guided_step_tutorials_page_open</source>
+                <target>Abrir as páginas</target>
+            </trans-unit>
+            <trans-unit id="5cRMGAj">
+                <source>label.guided_step_tutorials_page_publish</source>
+                <target>Publicar a página</target>
+            </trans-unit>
+            <trans-unit id="fWm6O3b">
+                <source>label.guided_step_tutorials_page_reopen</source>
+                <target>Reabri-la</target>
+            </trans-unit>
+            <trans-unit id="Lbqmc_e">
+                <source>label.guided_step_tutorials_page_report</source>
+                <target>Permitir as comunicações de problemas</target>
+            </trans-unit>
+            <trans-unit id="1ROI1gv">
+                <source>label.guided_step_tutorials_page_save</source>
+                <target>Guardar</target>
+            </trans-unit>
+            <trans-unit id="anKjiMs">
+                <source>label.guided_step_tutorials_page_save_again</source>
+                <target>Guardar novamente</target>
+            </trans-unit>
+            <trans-unit id="6Cz9._7">
+                <source>label.guided_step_tutorials_page_source</source>
+                <target>Escolher a origem «Tutoriais»</target>
+            </trans-unit>
+            <trans-unit id="efyDOMz">
+                <source>label.guided_step_tutorials_page_title</source>
+                <target>Dar-lhe um título</target>
+            </trans-unit>
+            <trans-unit id="KWJrYqG">
+                <source>label.guided_step_tutorials_page_view</source>
+                <target>Ver o resultado</target>
+            </trans-unit>
+            <trans-unit id="ioq2qzc">
+                <source>label.health_check_advice_broken_external_links</source>
+                <target>Verificar os links externos sem resposta válida (%count%)</target>
+            </trans-unit>
+            <trans-unit id="BHCr5BP">
+                <source>label.health_check_advice_broken_links</source>
+                <target>Corrigir ou remover os links internos quebrados (%count%)</target>
+            </trans-unit>
+            <trans-unit id="eUyCpWs">
+                <source>label.health_check_advice_description_length</source>
+                <target>Ajustar «%field%»: %length% caracteres, %min% a %max% recomendados</target>
+            </trans-unit>
+            <trans-unit id="n3afLC_">
+                <source>label.health_check_advice_edit_block</source>
+                <target>Bloco «%block%»</target>
+            </trans-unit>
+            <trans-unit id="iSotDsO">
+                <source>label.health_check_advice_https_redirect</source>
+                <target>Configurar o redirecionamento de http para https no servidor (vhost/proxy)</target>
+            </trans-unit>
+            <trans-unit id="0AdFwDK">
+                <source>label.health_check_advice_https_redirect_insecure</source>
+                <target>Fazer apontar o redirecionamento http diretamente para o URL https</target>
+            </trans-unit>
+            <trans-unit id="MM9oA4.">
+                <source>label.health_check_advice_images_without_alt</source>
+                <target>Acrescentar um texto alternativo descritivo às imagens que não o têm (%count%)</target>
+            </trans-unit>
+            <trans-unit id="xK35Cvz">
+                <source>label.health_check_advice_mixed_content</source>
+                <target>Servir em https:// os recursos ainda em http:// (%count%)</target>
+            </trans-unit>
+            <trans-unit id="eaPaHXh">
+                <source>label.health_check_advice_no_description</source>
+                <target>Preencher «%field%» (cerca de 50 a 160 caracteres)</target>
+            </trans-unit>
+            <trans-unit id="u_vJVOo">
+                <source>label.health_check_advice_no_h1</source>
+                <target>Acrescentar um título principal único (&lt;h1&gt;)</target>
+            </trans-unit>
+            <trans-unit id="84WbPxk">
+                <source>label.health_check_advice_no_title</source>
+                <target>Acrescentar um título de página (etiqueta &lt;title&gt;)</target>
+            </trans-unit>
+            <trans-unit id="gijMDev">
+                <source>label.health_check_advice_not_found_default_page</source>
+                <target>Criar templates/bundles/TwigBundle/Exception/error404.html.twig com as cores do site</target>
+            </trans-unit>
+            <trans-unit id="66.X63v">
+                <source>label.health_check_advice_not_found_status</source>
+                <target>Devolver um verdadeiro código 404 num URL inexistente (atualmente HTTP %status%)</target>
+            </trans-unit>
+            <trans-unit id="AbhQf9h">
+                <source>label.health_check_advice_pagespeed</source>
+                <target>Melhorar %category% (pontuação: %score%) - execute o Lighthouse localmente para o detalhe completo</target>
+            </trans-unit>
+            <trans-unit id="tl8GXFT">
+                <source>label.health_check_advice_redirects</source>
+                <target>Este URL redireciona para %url%: declare diretamente o URL final, um URL do mapa do site tem de responder 200 sem saltos</target>
+            </trans-unit>
+            <trans-unit id="j1gAV_O">
+                <source>label.health_check_advice_security_headers</source>
+                <target>Configurar os cabeçalhos de segurança em falta: %headers%</target>
+            </trans-unit>
+            <trans-unit id="FAR3dT8">
+                <source>label.health_check_advice_security_headers_cors</source>
+                <target>Restringir o CORS em vez de autorizar qualquer origem (*)</target>
+            </trans-unit>
+            <trans-unit id="DC1f945">
+                <source>label.health_check_advice_several_h1</source>
+                <target>Manter um único título principal (&lt;h1&gt;) por página</target>
+            </trans-unit>
+            <trans-unit id="mAndfIm">
+                <source>label.health_check_advice_social_tags</source>
+                <target>Acrescentar as etiquetas de partilha em falta: %tags%</target>
+            </trans-unit>
+            <trans-unit id="LLcDIA3">
+                <source>label.health_check_advice_ssl_certificate</source>
+                <target>Renovar o certificado TLS antes de expirar</target>
+            </trans-unit>
+            <trans-unit id="9PkM4lV">
+                <source>label.health_check_advice_title_length</source>
+                <target>Ajustar o título: %length% caracteres, %min% a %max% recomendados</target>
+            </trans-unit>
+            <trans-unit id="XVKksRK">
+                <source>label.health_check_advice_w3c_css_errors</source>
+                <target>Corrigir os erros de validação CSS (%count%)</target>
+            </trans-unit>
+            <trans-unit id="3XoIz3R">
+                <source>label.health_check_advice_w3c_css_warnings</source>
+                <target>Verificar os avisos de validação CSS (%count%)</target>
+            </trans-unit>
+            <trans-unit id="Mu0Vk6Z">
+                <source>label.health_check_advice_w3c_html_errors</source>
+                <target>Corrigir os erros de validação HTML (%count%)</target>
+            </trans-unit>
+            <trans-unit id="TDWdHCO">
+                <source>label.health_check_advice_w3c_html_warnings</source>
+                <target>Verificar os avisos de validação HTML (%count%)</target>
+            </trans-unit>
+            <trans-unit id="lVL06z_">
+                <source>label.health_check_console_errors</source>
+                <target>Erros na consola: %count%</target>
+            </trans-unit>
+            <trans-unit id="4HIWk23">
+                <source>label.health_check_mixed_content_call_failed</source>
+                <target>Falha na verificação do conteúdo misto: %message%</target>
+            </trans-unit>
+            <trans-unit id=".505zhu">
+                <source>label.health_check_mixed_content_found</source>
+                <target>Recursos não seguros (http://) encontrados: %count%</target>
+            </trans-unit>
+            <trans-unit id="2_4UG6U">
+                <source>label.health_check_mixed_content_ok</source>
+                <target>Nenhum recurso não seguro encontrado</target>
+            </trans-unit>
+            <trans-unit id="mmRyN6V">
+                <source>label.health_check_page_not_found</source>
+                <target>Página não encontrada (não testada)</target>
+            </trans-unit>
+            <trans-unit id="so2JtYT">
+                <source>label.health_check_pagespeed_api_key_missing</source>
+                <target>Nenhuma chave de API do PageSpeed Insights configurada - a quota anónima do Google é partilhada a nível mundial e esgota-se facilmente (HTTP 429)</target>
+            </trans-unit>
+            <trans-unit id="ikg.ejR">
+                <source>label.health_check_pagespeed_call_failed</source>
+                <target>Falha na chamada ao PageSpeed Insights: %message%</target>
+            </trans-unit>
+            <trans-unit id="ISNTlJW">
+                <source>label.health_check_pagespeed_page_unavailable</source>
+                <target>A página respondia HTTP %status% durante a análise: medição ignorada</target>
+            </trans-unit>
+            <trans-unit id="vsnyc60">
+                <source>label.health_check_panel_empty</source>
+                <target>De momento, não há resultados de diagnóstico para esta página.</target>
+            </trans-unit>
+            <trans-unit id="hXo9hSM">
+                <source>label.health_check_summary_pagespeed</source>
+                <target>Desempenho %performance% · Acessibilidade %accessibility% · Boas práticas %bestPractices% · SEO %seo%</target>
+            </trans-unit>
+            <trans-unit id="IQOS79g">
+                <source>label.health_check_summary_w3c_css</source>
+                <target>Erros: %errors%, avisos: %warnings%</target>
+            </trans-unit>
+            <trans-unit id="mbz6Kqg">
+                <source>label.health_check_summary_w3c_html</source>
+                <target>Erros: %errors%, avisos: %warnings%</target>
+            </trans-unit>
+            <trans-unit id="PQlYy3n">
+                <source>label.health_check_w3c_benign_errors</source>
+                <target>dos quais %actionable% a corrigir (%benign% benignos: propriedades CSS demasiado recentes para o validador, ou valores com variáveis que ele não resolve)</target>
+            </trans-unit>
+            <trans-unit id="Ag5xH55">
+                <source>label.health_check_w3c_benign_warnings</source>
+                <target>dos quais %actionable% a tratar (%benign% benignos: variáveis CSS, prefixos de fornecedor, não verificáveis pelo validador)</target>
+            </trans-unit>
+            <trans-unit id="qYfmk2.">
+                <source>label.health_check_w3c_css_call_failed</source>
+                <target>Falha na validação CSS do W3C: %message%</target>
+            </trans-unit>
+            <trans-unit id="ryHcoYa">
+                <source>label.health_check_w3c_html_call_failed</source>
+                <target>Falha na validação HTML do W3C: %message%</target>
+            </trans-unit>
+            <trans-unit id="iOcmQFR">
+                <source>label.health_check_w3c_rate_limited</source>
+                <target>Validador do W3C saturado (HTTP 429) - página não testada, sê-lo-á na próxima passagem</target>
+            </trans-unit>
+            <trans-unit id=".S35vbK">
+                <source>label.home_page</source>
+                <target>Página inicial</target>
+            </trans-unit>
+            <trans-unit id="S3_JJk0">
+                <source>label.home_page_unpublished</source>
+                <target>A página inicial existe mas não está publicada, o site responde 404 em /</target>
+            </trans-unit>
+            <trans-unit id="rdukMJh">
+                <source>label.hosted_by</source>
+                <target>Alojado por</target>
+            </trans-unit>
+            <trans-unit id="LrcwcAH">
+                <source>label.hourly</source>
+                <target>De hora a hora</target>
+            </trans-unit>
+            <trans-unit id="O_0K8EM">
+                <source>label.image</source>
+                <target>Imagem</target>
+            </trans-unit>
+            <trans-unit id="TR5bI5b">
+                <source>label.info_collection_item_list</source>
+                <target>Elementos título/descrição/imagem/link desta coleção, apresentados pelo seu bloco «Coleção» numa página. Arraste para reordenar, ou crie/edite/elimine um elemento a partir desta lista.</target>
+            </trans-unit>
+            <trans-unit id="TatvdGm">
+                <source>label.info_collections</source>
+                <target>Crie uma coleção e depois clique em «Elementos» para lhe acrescentar conteúdo. Depois de criada, uma coleção fica disponível como origem no bloco «Coleção» de qualquer página.</target>
+            </trans-unit>
+            <trans-unit id="6ENBv5f">
+                <source>label.info_menu</source>
+                <target>Lista dos menus do site, um por localização (navegação, rodapé, emails…). Edite um menu para acrescentar, remover ou reordenar os seus links; cada localização só pode ser utilizada uma vez.</target>
+            </trans-unit>
+            <trans-unit id="0ov1m.g">
+                <source>label.info_page</source>
+                <target>Lista de todas as páginas do site. Pode criar, editar, duplicar, publicar, pré-visualizar, mover para o lixo ou eliminar definitivamente uma página; uma página eliminada só pode ser recuperada a partir do lixo enquanto não for apagada definitivamente.</target>
+            </trans-unit>
+            <trans-unit id="adUxXLL">
+                <source>label.info_tutorial_films</source>
+                <target>Os vídeos dos projetos guiados que pode seguir, cada um aberto também pelo botão «Ver o vídeo» do respetivo projeto.</target>
+            </trans-unit>
+            <trans-unit id="yaIYAj2">
+                <source>label.install</source>
+                <target>Instalar</target>
+            </trans-unit>
+            <trans-unit id="b9RDhCs">
+                <source>label.install_app</source>
+                <target>Instalar a aplicação</target>
+            </trans-unit>
+            <trans-unit id="p2lI9Fi">
+                <source>label.is_deleted</source>
+                <target>Eliminado</target>
+            </trans-unit>
+            <trans-unit id=".5H7HVy">
+                <source>label.is_indexable</source>
+                <target>Indexar a página</target>
+            </trans-unit>
+            <trans-unit id="uHgxjl3">
+                <source>label.is_indexable_help</source>
+                <target>Desmarque para retirar a página do mapa do site e pedir aos motores de pesquisa que não a indexem (ex. criação de conta, palavra-passe esquecida). Despublicar a página retira-a automaticamente da indexação: se a voltar a publicar, assinale de novo esta caixa para a indexar outra vez</target>
+            </trans-unit>
+            <trans-unit id="4O2Frbe">
+                <source>label.is_members_only</source>
+                <target>Reservada aos membros</target>
+            </trans-unit>
+            <trans-unit id="Y9G_eVH">
+                <source>label.is_members_only_help</source>
+                <target>Assinale para reservar a página aos visitantes com sessão iniciada: um visitante anónimo é reencaminhado para o início de sessão, e a página não é indexada enquanto estiver reservada (mapa do site, motores de pesquisa); se a desmarcar, volta a sê-lo automaticamente. A página inicial é sempre pública.</target>
+            </trans-unit>
+            <trans-unit id="f7EAy._">
+                <source>label.is_published</source>
+                <target>Está publicado</target>
+            </trans-unit>
+            <trans-unit id="2NSCORF">
+                <source>label.is_title_displayed</source>
+                <target>Mostrar o título da página</target>
+            </trans-unit>
+            <trans-unit id="gl0DNHA">
+                <source>label.is_title_displayed_help</source>
+                <target>Desmarque se um bloco já mostrar este título (ex. um «hero» definido como h1): a página conserva-o em todos os outros sítios (separador do navegador, partilha, menus), deixa simplesmente de aparecer duas vezes</target>
+            </trans-unit>
+            <trans-unit id="eALZin6">
+                <source>label.item_of</source>
+                <target>Elemento %current% de %total%</target>
+            </trans-unit>
+            <trans-unit id="RzBZ4z7">
+                <source>label.latest_update</source>
+                <target>Última atualização</target>
+            </trans-unit>
+            <trans-unit id="7BkQCei">
+                <source>label.legal_notice</source>
+                <target>Aviso legal</target>
+            </trans-unit>
+            <trans-unit id="wT4QwCK">
+                <source>label.legal_page_missing</source>
+                <target>Nenhuma página publicada contém este modelo legal</target>
+            </trans-unit>
+            <trans-unit id="hJQ49yK">
+                <source>label.legal_page_unpublished</source>
+                <target>A página que contém este modelo legal existe mas não está publicada</target>
+            </trans-unit>
+            <trans-unit id="QgJjQWe">
+                <source>label.location</source>
+                <target>Localização</target>
+            </trans-unit>
+            <trans-unit id="vLldAk9">
+                <source>label.login</source>
+                <target>Iniciar sessão</target>
+            </trans-unit>
+            <trans-unit id="3hZO6SI">
+                <source>label.logout</source>
+                <target>Terminar sessão</target>
+            </trans-unit>
+            <trans-unit id="wnOXjkT">
+                <source>label.made_by</source>
+                <target>Realizado por</target>
+            </trans-unit>
+            <trans-unit id="_0OT.Rv">
+                <source>label.management</source>
+                <target>Gestão</target>
+            </trans-unit>
+            <trans-unit id="MsDN5Sv">
+                <source>label.mandatory_field</source>
+                <target>* Campo obrigatório</target>
+            </trans-unit>
+            <trans-unit id="K8BhvNS">
+                <source>label.media_used_as_og_image</source>
+                <target>Imagem OG de «%page%»</target>
+            </trans-unit>
+            <trans-unit id="NTFHsDG">
+                <source>label.media_used_in_page_block</source>
+                <target>Bloco «%block%» da página «%page%»</target>
+            </trans-unit>
+            <trans-unit id="lvuwXKG">
+                <source>label.menu</source>
+                <target>Menu</target>
+            </trans-unit>
+            <trans-unit id="uyfOh9Y">
+                <source>label.menu_dropdown_label</source>
+                <target>Título</target>
+            </trans-unit>
+            <trans-unit id="C_qZ.4z">
+                <source>label.menu_item_target</source>
+                <target>Destino</target>
+            </trans-unit>
+            <trans-unit id="ZgxTmjD">
+                <source>label.menu_link_hide_in_app</source>
+                <target>Ocultar na aplicação instalada</target>
+            </trans-unit>
+            <trans-unit id="sa_931Z">
+                <source>label.menu_link_label</source>
+                <target>Etiqueta (opcional)</target>
+            </trans-unit>
+            <trans-unit id="OprTwDC">
+                <source>label.menu_link_primary</source>
+                <target>Destacar como um botão</target>
+            </trans-unit>
+            <trans-unit id="6DTbRQd">
+                <source>label.menu_link_strong</source>
+                <target>Pôr a etiqueta a negrito</target>
+            </trans-unit>
+            <trans-unit id="ARpRDJc">
+                <source>label.menu_link_visibility</source>
+                <target>Visível para</target>
+            </trans-unit>
+            <trans-unit id="uIhYy17">
+                <source>label.menu_link_visibility_all</source>
+                <target>Toda a gente</target>
+            </trans-unit>
+            <trans-unit id="feUMdgC">
+                <source>label.menu_link_visibility_guests</source>
+                <target>Visitantes sem sessão iniciada</target>
+            </trans-unit>
+            <trans-unit id="wf63Z8J">
+                <source>label.menu_link_visibility_members</source>
+                <target>Membros com sessão iniciada</target>
+            </trans-unit>
+            <trans-unit id="Bb8KPHq">
+                <source>label.menu_style</source>
+                <target>Estilo de apresentação</target>
+            </trans-unit>
+            <trans-unit id="vMqQILz">
+                <source>label.menu_style_block</source>
+                <target>Em bloco (uns por baixo dos outros)</target>
+            </trans-unit>
+            <trans-unit id="D83YuwC">
+                <source>label.menu_style_columns</source>
+                <target>Em colunas (uma coluna por grupo de links)</target>
+            </trans-unit>
+            <trans-unit id="yF.KBLV">
+                <source>label.menu_style_help</source>
+                <target>Disposição dos elementos do rodapé. Se ficar na escolha do tema, é o ficheiro de tema do site que decide</target>
+            </trans-unit>
+            <trans-unit id="yCP4n5f">
+                <source>label.menu_style_inline</source>
+                <target>Em linha (uns ao lado dos outros)</target>
+            </trans-unit>
+            <trans-unit id="Y_aqCAH">
+                <source>label.menu_style_theme</source>
+                <target>Escolha do tema do site</target>
+            </trans-unit>
+            <trans-unit id="zRjbN7z">
+                <source>label.menu_toggle</source>
+                <target>Abrir/Fechar o menu</target>
+            </trans-unit>
+            <trans-unit id="InkGFaU">
+                <source>label.menu_translation</source>
+                <target>Tradução do menu</target>
+            </trans-unit>
+            <trans-unit id="9W45ElS">
+                <source>label.menus</source>
+                <target>Menus</target>
+            </trans-unit>
+            <trans-unit id="lXynwwU">
+                <source>label.model</source>
+                <target>Modelo</target>
+            </trans-unit>
+            <trans-unit id="baXk6pr">
+                <source>label.modification</source>
+                <target>Modificação</target>
+            </trans-unit>
+            <trans-unit id="HVYyEc3">
+                <source>label.monthly</source>
+                <target>Todos os meses</target>
+            </trans-unit>
+            <trans-unit id="5Cf0a.8">
+                <source>label.my_space</source>
+                <target>A minha área</target>
+            </trans-unit>
+            <trans-unit id="p8HNnIW">
+                <source>label.navbar</source>
+                <target>Navegação</target>
+            </trans-unit>
+            <trans-unit id="sQtMj4o">
+                <source>label.navbar_brand</source>
+                <target>Sob o nome do site</target>
+            </trans-unit>
+            <trans-unit id="CEVLUY_">
+                <source>label.never</source>
+                <target>Nunca</target>
+            </trans-unit>
+            <trans-unit id="oyd10Po">
+                <source>label.new_password</source>
+                <target>Nova palavra-passe</target>
+            </trans-unit>
+            <trans-unit id="VZ9ErQ0">
+                <source>label.not_published</source>
+                <target>Não publicada</target>
+            </trans-unit>
+            <trans-unit id="GJNimRX">
+                <source>label.og_image</source>
+                <target>Imagem Open Graph</target>
+            </trans-unit>
+            <trans-unit id="XvS5v.o">
+                <source>label.og_image_help</source>
+                <target>Imagem apresentada na partilha da página. Vazio = og-image ou logótipo predefinido do site.</target>
+            </trans-unit>
+            <trans-unit id="IBymOD8">
+                <source>label.opening_hours</source>
+                <target>Horário de funcionamento</target>
+            </trans-unit>
+            <trans-unit id="OmyXHwr">
+                <source>label.page</source>
+                <target>Página</target>
+            </trans-unit>
+            <trans-unit id="GKczZ58">
+                <source>label.page_deleted</source>
+                <target>Página eliminada</target>
+            </trans-unit>
+            <trans-unit id="LOKETB.">
+                <source>label.page_edit</source>
+                <target>Editar «%title%»</target>
+            </trans-unit>
+            <trans-unit id="yE_V92Z">
+                <source>label.page_social</source>
+                <target>Redes sociais</target>
+            </trans-unit>
+            <trans-unit id="G6mKlRU">
+                <source>label.page_social_date_format</source>
+                <target>d/m</target>
+            </trans-unit>
+            <trans-unit id="LaaFGZf">
+                <source>label.page_social_published</source>
+                <target>Publicada em %date%</target>
+            </trans-unit>
+            <trans-unit id="Lawa5Fo">
+                <source>label.page_social_reserved</source>
+                <target>Reservada em %date%</target>
+            </trans-unit>
+            <trans-unit id="lpx4e3r">
+                <source>label.page_translation_complete</source>
+                <target>Traduzida em todas as línguas declaradas.</target>
+            </trans-unit>
+            <trans-unit id="qSqgPB2">
+                <source>label.page_translation_help</source>
+                <target>Os mesmos campos, na língua escolhida. O texto original entre parênteses retos assinala o que falta traduzir: se ficar como está, não é guardado. A composição da página faz-se na língua original. Os campos com fundo colorido pertencem à página e não à língua: escrevê-los aqui escreve-os para todas as línguas.</target>
+            </trans-unit>
+            <trans-unit id="Nh8Y4Zo">
+                <source>label.page_translation_missing</source>
+                <target>Textos por traduzir — %missing%</target>
+            </trans-unit>
+            <trans-unit id="UAU9exb">
+                <source>label.page_translation_nothing</source>
+                <target>Nada a traduzir aqui.</target>
+            </trans-unit>
+            <trans-unit id="BKKpXIw">
+                <source>label.page_translation_saved</source>
+                <target>Tradução guardada.</target>
+            </trans-unit>
+            <trans-unit id="dfCuHTM">
+                <source>label.pages</source>
+                <target>Páginas</target>
+            </trans-unit>
+            <trans-unit id="hz5aZk6">
+                <source>label.password_confirm</source>
+                <target>Repetir a palavra-passe</target>
+            </trans-unit>
+            <trans-unit id="3pkh79k">
+                <source>label.password_help</source>
+                <target>Mín. 8 caracteres, com minúscula, maiúscula, algarismo e caráter especial</target>
+            </trans-unit>
+            <trans-unit id="KXf3t5l">
+                <source>label.phone</source>
+                <target>Telefone</target>
+            </trans-unit>
+            <trans-unit id="0qUSPNu">
+                <source>label.point_error</source>
+                <target>Comunico o erro</target>
+            </trans-unit>
+            <trans-unit id="Rfi.GLm">
+                <source>label.position</source>
+                <target>Posição</target>
+            </trans-unit>
+            <trans-unit id="E.qyEl.">
+                <source>label.position_help</source>
+                <target>Ordem de apresentação (1 = primeiro); avance de 5 em 5 para deixar margem.</target>
+            </trans-unit>
+            <trans-unit id="awbUqym">
+                <source>label.powered_by</source>
+                <target>Com tecnologia de</target>
+            </trans-unit>
+            <trans-unit id="ljaH9fz">
+                <source>label.preview_mode</source>
+                <target>Pré-visualização não publicada - não visível para o público.</target>
+            </trans-unit>
+            <trans-unit id="wqV.yBO">
+                <source>label.price_range</source>
+                <target>Intervalo de preços</target>
+            </trans-unit>
+            <trans-unit id="W3dIh.v">
+                <source>label.priority</source>
+                <target>Prioridade</target>
+            </trans-unit>
+            <trans-unit id="2K4ZQpE">
+                <source>label.priority_help</source>
+                <target>Prioridade da página no mapa do site (0 = baixa, 10 = elevada)</target>
+            </trans-unit>
+            <trans-unit id="h3TeJLZ">
+                <source>label.privacy_policy</source>
+                <target>Política de privacidade</target>
+            </trans-unit>
+            <trans-unit id="WSsMBYX">
+                <source>label.publication_rights</source>
+                <target>Direitos de publicação</target>
+            </trans-unit>
+            <trans-unit id="uPsqmgW">
+                <source>label.qrcode</source>
+                <target>Código QR</target>
+            </trans-unit>
+            <trans-unit id="EtxgfyH">
+                <source>label.qrcode_help</source>
+                <target>Clique com o botão direito para guardar a imagem e utilizá-la onde quiser</target>
+            </trans-unit>
+            <trans-unit id="Cn7F.4b">
+                <source>label.register</source>
+                <target>Registar-se</target>
+            </trans-unit>
+            <trans-unit id="kV6H8H2">
+                <source>label.report_tutorial_step</source>
+                <target>Passo %number%: %label%</target>
+            </trans-unit>
+            <trans-unit id="7sshO_4">
+                <source>label.route</source>
+                <target>Rota</target>
+            </trans-unit>
+            <trans-unit id="znwE9XF">
+                <source>label.save</source>
+                <target>Guardar</target>
+            </trans-unit>
+            <trans-unit id="dbWhw.4">
+                <source>label.site_sample_collection_name</source>
+                <target>Os nossos trabalhos</target>
+            </trans-unit>
+            <trans-unit id="oPPgiZC">
+                <source>label.site_sample_history_cta_label</source>
+                <target>Ver os nossos serviços</target>
+            </trans-unit>
+            <trans-unit id="oIhaco8">
+                <source>label.site_sample_history_cta_text</source>
+                <target>Site à medida, CMS ou desenvolvimento Symfony: veja o que fazemos.</target>
+            </trans-unit>
+            <trans-unit id="eBkNCIr">
+                <source>label.site_sample_history_cta_title</source>
+                <target>Tem um projeto em mente?</target>
+            </trans-unit>
+            <trans-unit id="l5r8x4d">
+                <source>label.site_sample_history_date_agency_text</source>
+                <target>Criação da 975L e dos primeiros bundles Symfony.</target>
+            </trans-unit>
+            <trans-unit id="DLyHphl">
+                <source>label.site_sample_history_date_agency_title</source>
+                <target>2018</target>
+            </trans-unit>
+            <trans-unit id="RR6e7hc">
+                <source>label.site_sample_history_date_bundles_text</source>
+                <target>Os bundles são reunidos, com esta demonstração.</target>
+            </trans-unit>
+            <trans-unit id="BkSNqEx">
+                <source>label.site_sample_history_date_bundles_title</source>
+                <target>2026</target>
+            </trans-unit>
+            <trans-unit id="a0ifQW0">
+                <source>label.site_sample_history_date_itu_text</source>
+                <target>Laurent implementa o CMS do setor das radiocomunicações da UIT, em seis línguas.</target>
+            </trans-unit>
+            <trans-unit id="OxZt3S7">
+                <source>label.site_sample_history_date_itu_title</source>
+                <target>2005</target>
+            </trans-unit>
+            <trans-unit id="Th23iwZ">
+                <source>label.site_sample_history_date_today_text</source>
+                <target>Mais de vinte sites online, todos com os mesmos bundles.</target>
+            </trans-unit>
+            <trans-unit id="J0lirWT">
+                <source>label.site_sample_history_date_today_title</source>
+                <target>Hoje</target>
+            </trans-unit>
+            <trans-unit id="m1IE5ib">
+                <source>label.site_sample_history_figure_languages_text</source>
+                <target>todos os conteúdos se traduzem</target>
+            </trans-unit>
+            <trans-unit id="FYTsKsW">
+                <source>label.site_sample_history_figure_languages_title</source>
+                <target>Multilingue</target>
+            </trans-unit>
+            <trans-unit id="YVzFAlf">
+                <source>label.site_sample_history_figure_open_source_text</source>
+                <target>bundles publicados no GitHub</target>
+            </trans-unit>
+            <trans-unit id="Ja0iye7">
+                <source>label.site_sample_history_figure_open_source_title</source>
+                <target>Código aberto</target>
+            </trans-unit>
+            <trans-unit id="I5gWT1t">
+                <source>label.site_sample_history_figure_sites_text</source>
+                <target>online com os bundles</target>
+            </trans-unit>
+            <trans-unit id="IzoveWi">
+                <source>label.site_sample_history_figure_sites_title</source>
+                <target>Mais de 20 sites</target>
+            </trans-unit>
+            <trans-unit id="1ntGz3g">
+                <source>label.site_sample_history_figure_year_text</source>
+                <target>de experiência na web</target>
+            </trans-unit>
+            <trans-unit id="cY0SoL0">
+                <source>label.site_sample_history_figure_year_title</source>
+                <target>30 anos</target>
+            </trans-unit>
+            <trans-unit id="URxxejR">
+                <source>label.site_sample_history_timeline_eyebrow</source>
+                <target>Algumas datas</target>
+            </trans-unit>
+            <trans-unit id="TcRhUg5">
+                <source>label.site_sample_history_timeline_title</source>
+                <target>De um CMS multilingue aos bundles c975L</target>
+            </trans-unit>
+            <trans-unit id="UXG9rFi">
+                <source>label.site_sample_home_cta_label</source>
+                <target>Ver os nossos trabalhos</target>
+            </trans-unit>
+            <trans-unit id=".AVFd75">
+                <source>label.site_sample_home_cta_text</source>
+                <target>Abra o back-office e mude o título desta página: é a melhor maneira de ver como tudo se encaixa.</target>
+            </trans-unit>
+            <trans-unit id="mkFJPPI">
+                <source>label.site_sample_home_cta_title</source>
+                <target>É a sua vez</target>
+            </trans-unit>
+            <trans-unit id="joJvP6l">
+                <source>label.site_sample_home_faq_code_answer</source>
+                <target>Não: tudo se faz em formulários, a partir do back-office.</target>
+            </trans-unit>
+            <trans-unit id="wmRzRBg">
+                <source>label.site_sample_home_faq_code_question</source>
+                <target>É preciso saber programar?</target>
+            </trans-unit>
+            <trans-unit id="WghJ0zO">
+                <source>label.site_sample_home_faq_install_answer</source>
+                <target>Sim: instalam-se com o Composer numa aplicação Symfony.</target>
+            </trans-unit>
+            <trans-unit id="QNjLmx8">
+                <source>label.site_sample_home_faq_install_question</source>
+                <target>Posso instalar estes bundles no meu site?</target>
+            </trans-unit>
+            <trans-unit id="CZm_zGL">
+                <source>label.site_sample_home_faq_license_answer</source>
+                <target>A licença MIT: livres, gratuitos e modificáveis.</target>
+            </trans-unit>
+            <trans-unit id="WSUabsY">
+                <source>label.site_sample_home_faq_license_question</source>
+                <target>Sob que licença estão os bundles?</target>
+            </trans-unit>
+            <trans-unit id="i.z3k4R">
+                <source>label.site_sample_home_faq_title</source>
+                <target>Perguntas frequentes</target>
+            </trans-unit>
+            <trans-unit id="q1W8lTd">
+                <source>label.site_sample_home_faq_translate_answer</source>
+                <target>Sim: cada página, menu e bloco traduz-se a partir do back-office.</target>
+            </trans-unit>
+            <trans-unit id="UhdxsbZ">
+                <source>label.site_sample_home_faq_translate_question</source>
+                <target>Os conteúdos podem ser traduzidos?</target>
+            </trans-unit>
+            <trans-unit id="UhP1ytg">
+                <source>label.site_sample_home_feature_bin_text</source>
+                <target>uma página eliminada passa pelo lixo</target>
+            </trans-unit>
+            <trans-unit id="qbjCJfu">
+                <source>label.site_sample_home_feature_bin_title</source>
+                <target>Nada se perde</target>
+            </trans-unit>
+            <trans-unit id="TnKcayl">
+                <source>label.site_sample_home_feature_edit_text</source>
+                <target>textos, imagens, menus e páginas</target>
+            </trans-unit>
+            <trans-unit id="myIQBow">
+                <source>label.site_sample_home_feature_edit_title</source>
+                <target>Tudo se edita</target>
+            </trans-unit>
+            <trans-unit id="fImiYZA">
+                <source>label.site_sample_home_feature_languages_text</source>
+                <target>francês, inglês e espanhol</target>
+            </trans-unit>
+            <trans-unit id="c6AILAS">
+                <source>label.site_sample_home_feature_languages_title</source>
+                <target>Três línguas</target>
+            </trans-unit>
+            <trans-unit id="sU3qPcS">
+                <source>label.site_sample_home_feature_symfony_text</source>
+                <target>bundles livres, sob licença MIT</target>
+            </trans-unit>
+            <trans-unit id="C1KYYUy">
+                <source>label.site_sample_home_feature_symfony_title</source>
+                <target>100% Symfony</target>
+            </trans-unit>
+            <trans-unit id="00hPiW0">
+                <source>label.site_sample_home_features_compose_text</source>
+                <target>Hero, faixas, etapas, perguntas frequentes: escolha um bloco na lista e preencha-o.</target>
+            </trans-unit>
+            <trans-unit id="eaAM2js">
+                <source>label.site_sample_home_features_compose_title</source>
+                <target>Junte secções</target>
+            </trans-unit>
+            <trans-unit id="vNLjGSz">
+                <source>label.site_sample_home_features_edit_text</source>
+                <target>Com a sessão iniciada, aparece um botão ao passar o rato por cada bloco, que abre diretamente o seu formulário.</target>
+            </trans-unit>
+            <trans-unit id="WC6EtZL">
+                <source>label.site_sample_home_features_edit_title</source>
+                <target>Edite no próprio local</target>
+            </trans-unit>
+            <trans-unit id="dJScM6k">
+                <source>label.site_sample_home_features_eyebrow</source>
+                <target>O back-office</target>
+            </trans-unit>
+            <trans-unit id="RFuDOgi">
+                <source>label.site_sample_home_features_intro</source>
+                <target>Cada secção desta página é um bloco, que pode editar, mover ou ocultar.</target>
+            </trans-unit>
+            <trans-unit id="J_trxJ_">
+                <source>label.site_sample_home_features_preview_text</source>
+                <target>Uma página não publicada permanece invisível para os visitantes, e a pré-visualização mostra-lha tal como será.</target>
+            </trans-unit>
+            <trans-unit id="BERyTC5">
+                <source>label.site_sample_home_features_preview_title</source>
+                <target>Publique quando estiver pronta</target>
+            </trans-unit>
+            <trans-unit id="g7G3sf9">
+                <source>label.site_sample_home_features_title</source>
+                <target>Componha as suas páginas sem escrever código</target>
+            </trans-unit>
+            <trans-unit id="oapgES0">
+                <source>label.site_sample_home_hero_primary</source>
+                <target>Descobrir os nossos serviços</target>
+            </trans-unit>
+            <trans-unit id="XRpYViy">
+                <source>label.site_sample_home_hero_secondary</source>
+                <target>A nossa história</target>
+            </trans-unit>
+            <trans-unit id="bBFoprn">
+                <source>label.site_sample_home_hero_title</source>
+                <target>Um site completo, &lt;em&gt;bloco a bloco.&lt;/em&gt;</target>
+            </trans-unit>
+            <trans-unit id="J8jDqik">
+                <source>label.site_sample_home_step_edit_text</source>
+                <target>Mude um título, uma imagem ou a ordem das secções.</target>
+            </trans-unit>
+            <trans-unit id="xZRbQtY">
+                <source>label.site_sample_home_step_edit_title</source>
+                <target>Edite um bloco</target>
+            </trans-unit>
+            <trans-unit id="fA713Gi">
+                <source>label.site_sample_home_step_login_text</source>
+                <target>As contas de demonstração estão indicadas na página de início de sessão.</target>
+            </trans-unit>
+            <trans-unit id="aNvo6dO">
+                <source>label.site_sample_home_step_login_title</source>
+                <target>Inicie sessão</target>
+            </trans-unit>
+            <trans-unit id="8U3a.SP">
+                <source>label.site_sample_home_step_open_text</source>
+                <target>Clique no link do back-office, na faixa da demonstração.</target>
+            </trans-unit>
+            <trans-unit id="CCr6mhH">
+                <source>label.site_sample_home_step_open_title</source>
+                <target>Abra o back-office</target>
+            </trans-unit>
+            <trans-unit id="wDq01pV">
+                <source>label.site_sample_home_step_save_text</source>
+                <target>Volte ao site: a sua alteração está online.</target>
+            </trans-unit>
+            <trans-unit id="KvmGs3T">
+                <source>label.site_sample_home_step_save_title</source>
+                <target>Guardar</target>
+            </trans-unit>
+            <trans-unit id="4qT4e84">
+                <source>label.site_sample_home_steps_eyebrow</source>
+                <target>Experimente</target>
+            </trans-unit>
+            <trans-unit id="fxQppFn">
+                <source>label.site_sample_home_steps_title</source>
+                <target>Edite esta página em quatro etapas</target>
+            </trans-unit>
+            <trans-unit id="mCYfhg.">
+                <source>label.site_sample_menu_history</source>
+                <target>História</target>
+            </trans-unit>
+            <trans-unit id="cIJHT.W">
+                <source>label.site_sample_menu_home</source>
+                <target>Início</target>
+            </trans-unit>
+            <trans-unit id="PLE.Y.u">
+                <source>label.site_sample_menu_services</source>
+                <target>Serviços</target>
+            </trans-unit>
+            <trans-unit id="hleAzv5">
+                <source>label.site_sample_page_former_offer_body</source>
+                <target>Os preços que nela constavam já não são praticados. A página continua a poder ser consultada aqui, despublicada, e pode voltar a ficar online ou ser eliminada definitivamente.</target>
+            </trans-unit>
+            <trans-unit id="xqESBvL">
+                <source>label.site_sample_page_former_offer_lead</source>
+                <target>Esta página foi substituída pela nova tabela de serviços. É conservada no lixo o tempo necessário para verificar que já nada aponta para ela.</target>
+            </trans-unit>
+            <trans-unit id="I2FUmtZ">
+                <source>label.site_sample_page_former_offer_title</source>
+                <target>A nossa oferta de 2025</target>
+            </trans-unit>
+            <trans-unit id="sd_HyXd">
+                <source>label.site_sample_page_history_body</source>
+                <target>Todos os sites que entregamos assentam nos nossos próprios bundles, livres e publicados no GitHub: o que se melhora para um beneficia todos os outros.</target>
+            </trans-unit>
+            <trans-unit id="wE8uhw6">
+                <source>label.site_sample_page_history_lead</source>
+                <target>A 975L é uma agência web independente, criada em 2018 por Laurent Marquet, programador PHP e Symfony.</target>
+            </trans-unit>
+            <trans-unit id="OLHmE2r">
+                <source>label.site_sample_page_history_title</source>
+                <target>A nossa história</target>
+            </trans-unit>
+            <trans-unit id="aj1p_tV">
+                <source>label.site_sample_page_home_badge</source>
+                <target>Demonstração</target>
+            </trans-unit>
+            <trans-unit id="5_Rfe.A">
+                <source>label.site_sample_page_home_subtitle</source>
+                <target>Esta demonstração foi montada com os bundles c975L: tem nas mãos as chaves do seu back-office.</target>
+            </trans-unit>
+            <trans-unit id="kAKeEqY">
+                <source>label.site_sample_page_home_title</source>
+                <target>Um site completo, bloco a bloco</target>
+            </trans-unit>
+            <trans-unit id="FMlEreK">
+                <source>label.site_sample_page_services_lead</source>
+                <target>A 975L concebe e desenvolve sites à medida com Symfony, a partir dos seus próprios bundles: depois, é o cliente que gere o seu conteúdo.</target>
+            </trans-unit>
+            <trans-unit id="JRJ3j9d">
+                <source>label.site_sample_page_services_title</source>
+                <target>Os nossos serviços</target>
+            </trans-unit>
+            <trans-unit id="A79wx0r">
+                <source>label.site_sample_project_papa_calin_description</source>
+                <target>Histórias para crianças, para ler e para ver.</target>
+            </trans-unit>
+            <trans-unit id="qiHMSqE">
+                <source>label.site_sample_project_papa_calin_title</source>
+                <target>Papa Câlin</target>
+            </trans-unit>
+            <trans-unit id="f6MK6y4">
+                <source>label.site_sample_project_resistance_description</source>
+                <target>Os feitos da Resistência na Alta Saboia durante a Segunda Guerra Mundial.</target>
+            </trans-unit>
+            <trans-unit id="c.8ySFW">
+                <source>label.site_sample_project_resistance_title</source>
+                <target>Résistance Haute-Savoie</target>
+            </trans-unit>
+            <trans-unit id="zBnBRNU">
+                <source>label.site_sample_project_run_as_description</source>
+                <target>Um serviço de encurtamento de endereços web.</target>
+            </trans-unit>
+            <trans-unit id="59aP5o0">
+                <source>label.site_sample_project_run_as_title</source>
+                <target>run.as</target>
+            </trans-unit>
+            <trans-unit id="UUlEYCA">
+                <source>label.site_sample_services_cms_text</source>
+                <target>Gere no dia a dia as páginas, os menus e os ficheiros multimédia, sem depender de nós.</target>
+            </trans-unit>
+            <trans-unit id="mtdvFcP">
+                <source>label.site_sample_services_cms_title</source>
+                <target>O nosso próprio CMS</target>
+            </trans-unit>
+            <trans-unit id="_ER546z">
+                <source>label.site_sample_services_cta_label</source>
+                <target>Descobrir a nossa história</target>
+            </trans-unit>
+            <trans-unit id="3E.Xwuv">
+                <source>label.site_sample_services_cta_text</source>
+                <target>Uma agência web independente, e bundles livres que toda a gente pode utilizar.</target>
+            </trans-unit>
+            <trans-unit id="f1DVUEM">
+                <source>label.site_sample_services_cta_title</source>
+                <target>Quem somos?</target>
+            </trans-unit>
+            <trans-unit id="vYxR3Xc">
+                <source>label.site_sample_services_custom_text</source>
+                <target>Design, conteúdo e funcionalidades pensados para a sua atividade.</target>
+            </trans-unit>
+            <trans-unit id="Ha_TdU4">
+                <source>label.site_sample_services_custom_title</source>
+                <target>Sites à medida</target>
+            </trans-unit>
+            <trans-unit id="TkbSS7A">
+                <source>label.site_sample_services_offer_eyebrow</source>
+                <target>Os nossos serviços</target>
+            </trans-unit>
+            <trans-unit id="AKkmYWG">
+                <source>label.site_sample_services_offer_intro</source>
+                <target>Nada de modelos pré-feitos: cada site parte das suas necessidades reais.</target>
+            </trans-unit>
+            <trans-unit id="9CP2q_A">
+                <source>label.site_sample_services_offer_title</source>
+                <target>Sites talhados à volta do seu projeto</target>
+            </trans-unit>
+            <trans-unit id="fWlbDON">
+                <source>label.site_sample_services_step_build_text</source>
+                <target>O site é montado bloco a bloco, com os bundles c975L.</target>
+            </trans-unit>
+            <trans-unit id="44ydqeJ">
+                <source>label.site_sample_services_step_build_title</source>
+                <target>O desenvolvimento</target>
+            </trans-unit>
+            <trans-unit id="EziiXoo">
+                <source>label.site_sample_services_step_launch_text</source>
+                <target>Alojado na Infomaniak, e acompanhado depois da entrega.</target>
+            </trans-unit>
+            <trans-unit id="DO9iVTe">
+                <source>label.site_sample_services_step_launch_title</source>
+                <target>A colocação online</target>
+            </trans-unit>
+            <trans-unit id="Rzz4csS">
+                <source>label.site_sample_services_step_mockup_text</source>
+                <target>Uma primeira versão para validar em conjunto, página a página.</target>
+            </trans-unit>
+            <trans-unit id="rF1rjJz">
+                <source>label.site_sample_services_step_mockup_title</source>
+                <target>A maqueta</target>
+            </trans-unit>
+            <trans-unit id="S0flwk3">
+                <source>label.site_sample_services_step_talk_text</source>
+                <target>O que propõe, a quem, e o que o site deve fazer por si.</target>
+            </trans-unit>
+            <trans-unit id="sEuMtc3">
+                <source>label.site_sample_services_step_talk_title</source>
+                <target>A conversa</target>
+            </trans-unit>
+            <trans-unit id="Rx3mpT8">
+                <source>label.site_sample_services_steps_eyebrow</source>
+                <target>O nosso método</target>
+            </trans-unit>
+            <trans-unit id="Nvw2XOj">
+                <source>label.site_sample_services_steps_title</source>
+                <target>Da primeira ideia à colocação online</target>
+            </trans-unit>
+            <trans-unit id="aWbgiPL">
+                <source>label.site_sample_services_symfony_text</source>
+                <target>Uma base sólida e duradoura, com bundles livres que mantemos.</target>
+            </trans-unit>
+            <trans-unit id="8q3GsU9">
+                <source>label.site_sample_services_symfony_title</source>
+                <target>Desenvolvimento Symfony</target>
+            </trans-unit>
+            <trans-unit id="0kGqgMZ">
+                <source>label.slug</source>
+                <target>Slug</target>
+            </trans-unit>
+            <trans-unit id="dtyJZly">
+                <source>label.slug_help</source>
+                <target>Idealmente próximo do título (sem acentos, maiúsculas nem espaços). Editável através do cadeado; um redirecionamento preserva a indexação.</target>
+            </trans-unit>
+            <trans-unit id="71_aLjk">
+                <source>label.start_animation</source>
+                <target>Iniciar a animação</target>
+            </trans-unit>
+            <trans-unit id="sIJNQm6">
+                <source>label.summary_social_network</source>
+                <target>Resumo para as redes sociais</target>
+            </trans-unit>
+            <trans-unit id="qGVcC.N">
+                <source>label.summary_social_network_help</source>
+                <target>Utilizado pelas redes sociais na partilha da página</target>
+            </trans-unit>
+            <trans-unit id="A2S1irP">
+                <source>label.tab_data</source>
+                <target>Dados</target>
+            </trans-unit>
+            <trans-unit id="viFs8Ed">
+                <source>label.tab_health_check</source>
+                <target>Diagnóstico</target>
+            </trans-unit>
+            <trans-unit id="1l.Hgl6">
+                <source>label.template_path</source>
+                <target>Caminho do template</target>
+            </trans-unit>
+            <trans-unit id="8mjuX51">
+                <source>label.template_path_help</source>
+                <target>Um template deste site, em templates/ (por exemplo blocks/my-insert.html.twig). Os templates dos bundles instalados não são incluídos.</target>
+            </trans-unit>
+            <trans-unit id="iVJnxvs">
+                <source>label.template_path_refused</source>
+                <target>Este template não foi encontrado em templates/, ou pertence a um bundle: só podem ser incluídos os templates deste site.</target>
+            </trans-unit>
+            <trans-unit id="ua7HEiS">
+                <source>label.terms_of_sales</source>
+                <target>Condições gerais de venda</target>
+            </trans-unit>
+            <trans-unit id="yMPPhUy">
+                <source>label.terms_of_sales_filename</source>
+                <target>CondicoesGeraisVenda</target>
+            </trans-unit>
+            <trans-unit id="wIPeOCe">
+                <source>label.terms_of_use</source>
+                <target>Condições gerais de utilização</target>
+            </trans-unit>
+            <trans-unit id="ZIbme0L">
+                <source>label.title</source>
+                <target>Título</target>
+            </trans-unit>
+            <trans-unit id="H9u7cLf">
+                <source>label.tutorial_close</source>
+                <target>Fechar</target>
+            </trans-unit>
+            <trans-unit id="5wNcUgn">
+                <source>label.tutorial_films</source>
+                <target>Filmes dos projetos guiados</target>
+            </trans-unit>
+            <trans-unit id="gwZbf8E">
+                <source>label.tutorial_narrated</source>
+                <target>com narração</target>
+            </trans-unit>
+            <trans-unit id="GEDQpZS">
+                <source>label.tutorial_subtitled</source>
+                <target>legendado, sem voz</target>
+            </trans-unit>
+            <trans-unit id="KZhTbZ1">
+                <source>label.tutorial_try</source>
+                <target>Experimentar este percurso</target>
+            </trans-unit>
+            <trans-unit id="t7AWrov">
+                <source>label.tutorial_walkthrough</source>
+                <target>Percurso</target>
+            </trans-unit>
+            <trans-unit id="NfwodB4">
+                <source>label.tutorial_watch_film</source>
+                <target>Ver o vídeo: %label%</target>
+            </trans-unit>
+            <trans-unit id="ExAFOiH">
+                <source>label.user</source>
+                <target>Utilizador</target>
+            </trans-unit>
+            <trans-unit id="rJFIqnF">
+                <source>label.website</source>
+                <target>Site</target>
+            </trans-unit>
+            <trans-unit id="Ybi4oRo">
+                <source>label.weekly</source>
+                <target>Todas as semanas</target>
+            </trans-unit>
+            <trans-unit id="Je1Jsmh">
+                <source>label.yearly</source>
+                <target>Todos os anos</target>
+            </trans-unit>
+            <trans-unit id="Gt_Gk_e">
+                <source>menu.languages</source>
+                <target>Língua</target>
+            </trans-unit>
+            <trans-unit id="UVkRqWV">
+                <source>menu.languages_submit</source>
+                <target>Mudar de língua</target>
+            </trans-unit>
+            <trans-unit id="UFzGawd">
+                <source>menu.toggle</source>
+                <target>Abrir/Fechar o menu</target>
+            </trans-unit>
+            <trans-unit id="NKuTZhq">
+                <source>text.confirm_email_instructions</source>
+                <target>Confirme o seu endereço de email clicando no link seguinte:</target>
+            </trans-unit>
+            <trans-unit id="Q7GPK.2">
+                <source>text.email_layout_closing</source>
+                <target><![CDATA[Obrigado pela sua confiança. Ficamos à sua disposição para qualquer pedido.<br><br>Com os melhores cumprimentos,<br>A equipa <strong>{{ site }}</strong>]]></target>
+            </trans-unit>
+            <trans-unit id="EnBs72B">
+                <source>text.email_layout_hello</source>
+                <target>Olá,</target>
+            </trans-unit>
+            <trans-unit id="qUv_QU1">
+                <source>text.email_layout_no_spam</source>
+                <target>Aconselhamos que guarde o nosso endereço nos seus contactos, para que as nossas mensagens não sejam classificadas como spam.</target>
+            </trans-unit>
+            <trans-unit id="aZySD3m">
+                <source>text.email_layout_sent_by</source>
+                <target><![CDATA[Este email foi-lhe enviado por <strong>{{ site }}</strong>.]]></target>
+            </trans-unit>
+            <trans-unit id="39RTBwl">
+                <source>text.err</source>
+                <target>Detetámos um erro :-( Pedimos desculpa pelo sucedido.</target>
+            </trans-unit>
+            <trans-unit id="Wq4Nyxz">
+                <source>text.err401</source>
+                <target>Não posso aceder a este recurso porque o acesso é restrito e exige uma identificação.</target>
+            </trans-unit>
+            <trans-unit id="JSndLI8">
+                <source>text.err403</source>
+                <target>Não posso aceder a este recurso porque o acesso é restrito.</target>
+            </trans-unit>
+            <trans-unit id="y6aW1zN">
+                <source>text.err404</source>
+                <target>A página que peço não está disponível. Verifique o link na barra de endereço.</target>
+            </trans-unit>
+            <trans-unit id="Lkwmqk9">
+                <source>text.err410</source>
+                <target>A página que peço já não existe.</target>
+            </trans-unit>
+            <trans-unit id="o1.55T1">
+                <source>text.err500</source>
+                <target>Detetámos um erro interno :-( Pedimos desculpa pelo sucedido.</target>
+            </trans-unit>
+            <trans-unit id="npvFfuM">
+                <source>text.no_articles</source>
+                <target>Nenhum artigo disponível.</target>
+            </trans-unit>
+            <trans-unit id="QJG8nyh">
+                <source>text.no_email_received</source>
+                <target>Se não receber nenhum email, verifique a sua pasta de spam ou</target>
+            </trans-unit>
+            <trans-unit id="uZIQirh">
+                <source>text.only_french</source>
+                <target>Só o texto em francês faz fé, sendo as outras línguas traduções.</target>
+            </trans-unit>
+            <trans-unit id="DSiUjmf">
+                <source>text.page_modified_elsewhere</source>
+                <target>A página não foi guardada: já o foi noutro lado (outro separador, outra pessoa) desde que este ecrã foi aberto, e guardar teria apagado essas alterações. Copie o que mudou, recarregue a página e volte a introduzi-lo.</target>
+            </trans-unit>
+            <trans-unit id="MlF.VJl">
+                <source>text.page_submission_truncated</source>
+                <target>A página não foi guardada: o navegador enviou campos suficientes para atingir o limite de %limit% do PHP, a partir do qual o resto do corpo é cortado sem aviso. Guardar teria eliminado os blocos em falta. Aumente o valor de «max_input_vars» (php.ini), ou divida esta página em várias.</target>
+            </trans-unit>
+            <trans-unit id="LgVtsQ.">
+                <source>text.registration_disabled</source>
+                <target>De momento, a criação de conta não está aberta.</target>
+            </trans-unit>
+            <trans-unit id="GtfvB62">
+                <source>text.reset_password_instructions</source>
+                <target>Para repor a sua palavra-passe, siga o link seguinte</target>
+            </trans-unit>
+            <trans-unit id="we221_t">
+                <source>text.too_many_attempts</source>
+                <target>Demasiadas tentativas, tente novamente mais tarde.</target>
+            </trans-unit>
+            <trans-unit id="2M5ymSs">
+                <source>text.tutorial_films_none</source>
+                <target>Ainda não há nenhum filme publicado para os seus projetos guiados.</target>
+            </trans-unit>
+            <trans-unit id=".HCQg7q">
+                <source>text.tutorial_shot_on</source>
+                <target>Filmado em %date%</target>
+            </trans-unit>
+            <trans-unit id=".J7f3Q7">
+                <source>text.tutorial_shot_on_version</source>
+                <target>Filmado em %date% com %version%</target>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

@@ -194,7 +194,7 @@ class DefaultPagesImporterTest extends TestCase
     {
         $translator = new Translator('fr');
         $translator->addLoader('xlf', new XliffFileLoader());
-        foreach (['fr', 'en', 'es'] as $locale) {
+        foreach (['fr', 'en', 'es', 'it', 'no', 'pt', 'sv', 'nl', 'de', 'fi'] as $locale) {
             $translator->addResource('xlf', $dir . '/' . $domain . '.' . $locale . '.xlf', $locale, $domain);
         }
 
@@ -321,6 +321,13 @@ class DefaultPagesImporterTest extends TestCase
     #[TestWith(['fr'])]
     #[TestWith(['en'])]
     #[TestWith(['es'])]
+    #[TestWith(['it'])]
+    #[TestWith(['no'])]
+    #[TestWith(['pt'])]
+    #[TestWith(['sv'])]
+    #[TestWith(['nl'])]
+    #[TestWith(['de'])]
+    #[TestWith(['fi'])]
     public function testTheSeededDescriptionsRespectTheContentQualityThresholds(string $locale): void
     {
         $persisted = [];
@@ -675,7 +682,7 @@ class DefaultPagesImporterTest extends TestCase
     {
         $persisted = [];
         $repository = $this->createPageRepository();
-        $importer = $this->createImporter($repository, $this->createEntityManager($persisted), 'fr', ['fr', 'de']);
+        $importer = $this->createImporter($repository, $this->createEntityManager($persisted), 'fr', ['fr', 'ja']);
 
         $result = $importer->import();
 

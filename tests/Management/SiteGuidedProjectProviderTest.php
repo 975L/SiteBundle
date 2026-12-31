@@ -171,12 +171,12 @@ class SiteGuidedProjectProviderTest extends TestCase
         );
     }
 
-    // A label or description with no translation reads as its own key in the panel, and a narration with none is read aloud as its key - in each locale the bundle ships
+    // A text with no translation shows or is read aloud as its own key; the narrations are spoken in French, English and Spanish only
     public function testEveryLabelDescriptionAndNarrationIsTranslatedInEveryLocale(): void
     {
-        foreach (['fr', 'en', 'es'] as $locale) {
+        foreach (['fr', 'en', 'es', 'it', 'no', 'pt', 'sv', 'nl', 'de', 'fi'] as $locale) {
             $translated = $this->translatedKeys('site', $locale);
-            $narrated = $this->translatedKeys('site_narration', $locale);
+            $narrated = \in_array($locale, ['fr', 'en', 'es'], true) ? $this->translatedKeys('site_narration', $locale) : null;
 
             foreach ($this->createProvider()->getGuidedProjects() as $project) {
                 foreach ([$project, ...$project['steps']] as $item) {
@@ -184,7 +184,7 @@ class SiteGuidedProjectProviderTest extends TestCase
                     if (isset($item['description'])) {
                         $this->assertContains($item['description'], $translated, sprintf('"%s" is missing from site.%s.xlf', $item['description'], $locale));
                     }
-                    if (isset($item['narration'])) {
+                    if (null !== $narrated && isset($item['narration'])) {
                         $this->assertContains($item['narration'], $narrated, sprintf('"%s" is missing from site_narration.%s.xlf', $item['narration'], $locale));
                     }
                 }

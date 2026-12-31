@@ -1,0 +1,63 @@
+<?xml version="1.0"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+    <file source-language="en" target-language="fi" datatype="plaintext" original="site_config.fr.xlf">
+        <body>
+            <trans-unit id="o3sVBy1">
+                <source>description.email_debug</source>
+                <target>Kun tämä on käytössä, ROLE_SUPER_ADMIN näkee esikatselun eikä sähköpostia lähetetä oikeasti</target>
+            </trans-unit>
+            <trans-unit id="ysqN9bN">
+                <source>description.healthcheck_pagespeed_api_key</source>
+                <target>Valinnainen – nostaa Google PageSpeed Insightsin kiintiötä komennolle c975l:health-check:run. Hanki osoitteesta https://developers.google.com/speed/docs/insights/v5/get-started</target>
+            </trans-unit>
+            <trans-unit id="Mnh5Cya">
+                <source>description.site_navbar_position</source>
+                <target>Navigointipalkin CSS-sijainti: relative (oletus), sticky, fixed, static...</target>
+            </trans-unit>
+            <trans-unit id="sZpIxHm">
+                <source>description.site_navbar_show_name</source>
+                <target>Näytä nimi (ja iskulause) logon vieressä navigointipalkissa</target>
+            </trans-unit>
+            <trans-unit id="Y63vkP7">
+                <source>description.site_pages_members_only</source>
+                <target>Valitsee oletuksena asetuksen ”Vain jäsenille” ylläpidossa luotavalle uudelle sivulle. Ota käyttöön yksityisellä sivustolla, niin sivu on julkinen vasta, kun se avataan. Oletussivut (kirjautuminen, oikeudelliset tiedot…) ja etusivu pysyvät julkisina.</target>
+            </trans-unit>
+            <trans-unit id="ah0x8VP">
+                <source>description.site_preconnect</source>
+                <target>Alkuperät, joihin yhteys avataan ennalta (JSON-taulukko), esim. ["https://example.com"] – hyödyllinen, jos tekijätietojen logot/Matomo ovat ulkoisessa verkkotunnuksessa</target>
+            </trans-unit>
+            <trans-unit id="t_.BnHf">
+                <source>description.site_schema_type</source>
+                <target>Mitä sivusto ilmoittaa olevansa rakenteisessa datassaan: Organization yritykselle tai kustantamolle, Person henkilökohtaiselle sivustolle tai ansioluettelolle</target>
+            </trans-unit>
+            <trans-unit id=".HY9J1w">
+                <source>label.email_debug</source>
+                <target>Sähköpostien virheenkorjaustila</target>
+            </trans-unit>
+            <trans-unit id="wkcUWqy">
+                <source>label.healthcheck_pagespeed_api_key</source>
+                <target>PageSpeed Insightsin API-avain</target>
+            </trans-unit>
+            <trans-unit id="xYIFis1">
+                <source>label.site_navbar_position</source>
+                <target>Navigointipalkin sijainti</target>
+            </trans-unit>
+            <trans-unit id="GKSaIC2">
+                <source>label.site_navbar_show_name</source>
+                <target>Näytä sivuston nimi navigointipalkissa</target>
+            </trans-unit>
+            <trans-unit id="fe6CVsN">
+                <source>label.site_pages_members_only</source>
+                <target>Uudet sivut vain jäsenille</target>
+            </trans-unit>
+            <trans-unit id="MhX0IMV">
+                <source>label.site_preconnect</source>
+                <target>Esiyhteyksien URL-osoitteet</target>
+            </trans-unit>
+            <trans-unit id="o9mIRYE">
+                <source>label.site_schema_type</source>
+                <target>Sivuston julkaisijan tyyppi</target>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

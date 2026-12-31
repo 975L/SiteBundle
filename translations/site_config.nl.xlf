@@ -1,0 +1,63 @@
+<?xml version="1.0"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+    <file source-language="en" target-language="nl" datatype="plaintext" original="site_config.fr.xlf">
+        <body>
+            <trans-unit id="o3sVBy1">
+                <source>description.email_debug</source>
+                <target>Indien ingeschakeld ziet een ROLE_SUPER_ADMIN een voorbeeld in plaats van dat er echt wordt verzonden</target>
+            </trans-unit>
+            <trans-unit id="ysqN9bN">
+                <source>description.healthcheck_pagespeed_api_key</source>
+                <target>Optioneel - verhoogt het quotum van Google PageSpeed Insights voor de opdracht c975l:health-check:run. Te verkrijgen op https://developers.google.com/speed/docs/insights/v5/get-started</target>
+            </trans-unit>
+            <trans-unit id="Mnh5Cya">
+                <source>description.site_navbar_position</source>
+                <target>CSS-positie van de navbar: relative (standaard), sticky, fixed, static...</target>
+            </trans-unit>
+            <trans-unit id="sZpIxHm">
+                <source>description.site_navbar_show_name</source>
+                <target>De naam (en de slogan) naast het logo in de navbar tonen</target>
+            </trans-unit>
+            <trans-unit id="Y63vkP7">
+                <source>description.site_pages_members_only</source>
+                <target>Vinkt standaard “Alleen voor leden” aan op een nieuwe pagina die in de backoffice wordt aangemaakt: schakel dit in op een besloten site, zodat een pagina alleen openbaar wordt als u haar openstelt. De standaardpagina’s (inloggen, juridische informatie…) en de startpagina blijven openbaar.</target>
+            </trans-unit>
+            <trans-unit id="ah0x8VP">
+                <source>description.site_preconnect</source>
+                <target>Domeinen om vooraf verbinding mee te maken (JSON-array), bijv. ["https://example.com"] - nuttig als de logo’s van de credits of Matomo op een extern domein staan</target>
+            </trans-unit>
+            <trans-unit id="t_.BnHf">
+                <source>description.site_schema_type</source>
+                <target>Wat de site in zijn gestructureerde gegevens zegt te zijn: Organization voor een bedrijf of een uitgeverij, Person voor een persoonlijke site of een cv</target>
+            </trans-unit>
+            <trans-unit id=".HY9J1w">
+                <source>label.email_debug</source>
+                <target>Debugmodus voor e-mails</target>
+            </trans-unit>
+            <trans-unit id="wkcUWqy">
+                <source>label.healthcheck_pagespeed_api_key</source>
+                <target>PageSpeed Insights-API-sleutel</target>
+            </trans-unit>
+            <trans-unit id="xYIFis1">
+                <source>label.site_navbar_position</source>
+                <target>Positie van de navigatiebalk</target>
+            </trans-unit>
+            <trans-unit id="GKSaIC2">
+                <source>label.site_navbar_show_name</source>
+                <target>Naam van de site in de navigatiebalk tonen</target>
+            </trans-unit>
+            <trans-unit id="fe6CVsN">
+                <source>label.site_pages_members_only</source>
+                <target>Nieuwe pagina’s alleen voor leden</target>
+            </trans-unit>
+            <trans-unit id="MhX0IMV">
+                <source>label.site_preconnect</source>
+                <target>Preconnect-URL’s</target>
+            </trans-unit>
+            <trans-unit id="o9mIRYE">
+                <source>label.site_schema_type</source>
+                <target>Type entiteit dat de site publiceert</target>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

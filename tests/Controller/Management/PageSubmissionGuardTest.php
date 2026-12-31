@@ -46,7 +46,7 @@ class PageSubmissionGuardTest extends TestCase
     // Every locale carries the message, an untranslated key being what the editor would otherwise read
     public function testTheMessageIsTranslatedInEveryLocale(): void
     {
-        foreach (['en', 'es', 'fr'] as $locale) {
+        foreach (['en', 'es', 'fr', 'it', 'no', 'pt', 'sv', 'nl', 'de', 'fi'] as $locale) {
             $path = \dirname(__DIR__, 3) . '/translations/site.' . $locale . '.xlf';
             $this->assertFileExists($path);
 

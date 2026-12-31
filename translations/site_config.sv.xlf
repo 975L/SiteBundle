@@ -1,0 +1,63 @@
+<?xml version="1.0"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+    <file source-language="en" target-language="sv" datatype="plaintext" original="site_config.fr.xlf">
+        <body>
+            <trans-unit id="o3sVBy1">
+                <source>description.email_debug</source>
+                <target>Om inställningen är på ser en ROLE_SUPER_ADMIN en förhandsvisning i stället för att meddelandet skickas på riktigt</target>
+            </trans-unit>
+            <trans-unit id="ysqN9bN">
+                <source>description.healthcheck_pagespeed_api_key</source>
+                <target>Valfritt – höjer kvoten hos Google PageSpeed Insights för kommandot c975l:health-check:run. Hämtas på https://developers.google.com/speed/docs/insights/v5/get-started</target>
+            </trans-unit>
+            <trans-unit id="Mnh5Cya">
+                <source>description.site_navbar_position</source>
+                <target>Navigeringsfältets CSS-position: relative (standard), sticky, fixed, static …</target>
+            </trans-unit>
+            <trans-unit id="sZpIxHm">
+                <source>description.site_navbar_show_name</source>
+                <target>Visa namnet (och sloganen) bredvid logotypen i navigeringsfältet</target>
+            </trans-unit>
+            <trans-unit id="Y63vkP7">
+                <source>description.site_pages_members_only</source>
+                <target>Bockar som standard för ”Bara för medlemmar” på en ny sida som skapas i administrationen: slå på det på en privat webbplats, så att en sida blir offentlig bara om du öppnar den. Standardsidorna (inloggning, juridisk information …) och startsidan förblir offentliga.</target>
+            </trans-unit>
+            <trans-unit id="ah0x8VP">
+                <source>description.site_preconnect</source>
+                <target>Ursprung att föransluta till (JSON-matris), t.ex. ["https://example.com"] – användbart om logotyperna i upphovsuppgifterna eller Matomo ligger på en tredje parts domän</target>
+            </trans-unit>
+            <trans-unit id="t_.BnHf">
+                <source>description.site_schema_type</source>
+                <target>Vad webbplatsen anger att den är i sina strukturerade data: Organization för ett företag eller ett förlag, Person för en personlig webbplats eller ett CV</target>
+            </trans-unit>
+            <trans-unit id=".HY9J1w">
+                <source>label.email_debug</source>
+                <target>Felsökningsläge för e-post</target>
+            </trans-unit>
+            <trans-unit id="wkcUWqy">
+                <source>label.healthcheck_pagespeed_api_key</source>
+                <target>API-nyckel för PageSpeed Insights</target>
+            </trans-unit>
+            <trans-unit id="xYIFis1">
+                <source>label.site_navbar_position</source>
+                <target>Navigeringsfältets position</target>
+            </trans-unit>
+            <trans-unit id="GKSaIC2">
+                <source>label.site_navbar_show_name</source>
+                <target>Visa webbplatsens namn i navigeringsfältet</target>
+            </trans-unit>
+            <trans-unit id="fe6CVsN">
+                <source>label.site_pages_members_only</source>
+                <target>Nya sidor bara för medlemmar</target>
+            </trans-unit>
+            <trans-unit id="MhX0IMV">
+                <source>label.site_preconnect</source>
+                <target>Url:er för föranslutning</target>
+            </trans-unit>
+            <trans-unit id="o9mIRYE">
+                <source>label.site_schema_type</source>
+                <target>Typ av entitet som publicerar webbplatsen</target>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

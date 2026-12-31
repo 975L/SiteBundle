@@ -1,0 +1,63 @@
+<?xml version="1.0"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+    <file source-language="en" target-language="it" datatype="plaintext" original="site_config.fr.xlf">
+        <body>
+            <trans-unit id="o3sVBy1">
+                <source>description.email_debug</source>
+                <target>Se attivato, un ROLE_SUPER_ADMIN vede un'anteprima al posto dell'invio reale</target>
+            </trans-unit>
+            <trans-unit id="ysqN9bN">
+                <source>description.healthcheck_pagespeed_api_key</source>
+                <target>Facoltativo - aumenta la quota di Google PageSpeed Insights per il comando c975l:health-check:run. Si ottiene su https://developers.google.com/speed/docs/insights/v5/get-started</target>
+            </trans-unit>
+            <trans-unit id="Mnh5Cya">
+                <source>description.site_navbar_position</source>
+                <target>Posizione CSS della barra di navigazione: relative (predefinita), sticky, fixed, static...</target>
+            </trans-unit>
+            <trans-unit id="sZpIxHm">
+                <source>description.site_navbar_show_name</source>
+                <target>Mostrare il nome (e lo slogan) accanto al logo nella barra di navigazione</target>
+            </trans-unit>
+            <trans-unit id="Y63vkP7">
+                <source>description.site_pages_members_only</source>
+                <target>Seleziona per impostazione predefinita «Riservata ai membri» in ogni nuova pagina creata nel back office: da attivare su un sito privato, perché una pagina diventi pubblica solo se la si riapre. Le pagine predefinite (accesso, note legali…) e la pagina iniziale restano pubbliche.</target>
+            </trans-unit>
+            <trans-unit id="ah0x8VP">
+                <source>description.site_preconnect</source>
+                <target>Origini da preconnettere (array JSON), es. ["https://example.com"] - utile se i loghi dei crediti o Matomo sono su un dominio di terzi</target>
+            </trans-unit>
+            <trans-unit id="t_.BnHf">
+                <source>description.site_schema_type</source>
+                <target>Ciò che il sito dichiara di essere nei suoi dati strutturati: Organization per un'azienda o una casa editrice, Person per un sito personale o un curriculum</target>
+            </trans-unit>
+            <trans-unit id=".HY9J1w">
+                <source>label.email_debug</source>
+                <target>Modalità debug delle email</target>
+            </trans-unit>
+            <trans-unit id="wkcUWqy">
+                <source>label.healthcheck_pagespeed_api_key</source>
+                <target>Chiave API PageSpeed Insights</target>
+            </trans-unit>
+            <trans-unit id="xYIFis1">
+                <source>label.site_navbar_position</source>
+                <target>Posizione della barra di navigazione</target>
+            </trans-unit>
+            <trans-unit id="GKSaIC2">
+                <source>label.site_navbar_show_name</source>
+                <target>Mostra il nome del sito nella barra di navigazione</target>
+            </trans-unit>
+            <trans-unit id="fe6CVsN">
+                <source>label.site_pages_members_only</source>
+                <target>Nuove pagine riservate ai membri</target>
+            </trans-unit>
+            <trans-unit id="MhX0IMV">
+                <source>label.site_preconnect</source>
+                <target>URL di preconnessione</target>
+            </trans-unit>
+            <trans-unit id="o9mIRYE">
+                <source>label.site_schema_type</source>
+                <target>Tipo dell'entità che pubblica il sito</target>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>
