@@ -123,7 +123,8 @@ and nothing else: a page whose blocks were translated while its title stayed in 
 not published under `/{lang}/pages/{slug}` (which answers 404), is named by no `hreflang` group, and is
 linked to by no menu — a French `<title>` being the first thing a result page shows. The answer is cached
 per page under `PageTranslator::LOCALES_CACHE_TAG`, emptied by `PageLocalesCacheListener` whenever a page or
-one of its translations is written.
+one of its translations is written, and per list of the site's languages, so adding one to the site needs no cache
+emptied.
 
 A **menu** keeps a screen of its own (`management_menu_translate`, `TranslationController::menu()`) —
 it is a list of labels with no page to show them in. See `c975l-site-seo` for the urls and the

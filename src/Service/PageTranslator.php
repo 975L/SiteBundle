@@ -187,8 +187,8 @@ class PageTranslator
             return $locales;
         }
 
-        // Cached across requests, being asked of every page rendered, every menu link and every hreflang group, at one query per language otherwise
-        return $this->cache->get('page_locales_' . $id, function (ItemInterface $item) use ($id, $locales, $translatable): array {
+        // Cached for every page, menu link and hreflang group, the site's languages in the key since the pool outlives a deployment adding one
+        return $this->cache->get('page_locales_' . $id . '_' . implode('_', $translatable), function (ItemInterface $item) use ($id, $locales, $translatable): array {
             $item->tag([self::LOCALES_CACHE_TAG]);
 
             foreach ($translatable as $locale) {

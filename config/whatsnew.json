@@ -6,6 +6,11 @@
                 "en": "The pages supplied with a new site, legal pages and contact form included, are now also written in twelve more languages: Greek, Romanian, Czech, Slovak, Hungarian, Bulgarian, Croatian, Slovenian, Estonian, Latvian, Lithuanian and Icelandic",
                 "fr": "Les pages fournies avec un nouveau site, pages légales et formulaire de contact compris, sont désormais rédigées en douze langues de plus : grec, roumain, tchèque, slovaque, hongrois, bulgare, croate, slovène, estonien, letton, lituanien et islandais",
                 "es": "Las páginas incluidas con un sitio nuevo, páginas legales y formulario de contacto incluidos, están ahora escritas en doce idiomas más: griego, rumano, checo, eslovaco, húngaro, búlgaro, croata, esloveno, estonio, letón, lituano e islandés"
+            },
+            {
+                "en": "When a language is added to the site, the pages already translated into it now appear at once in the links and the sitemap",
+                "fr": "Quand une langue est ajoutée au site, les pages déjà traduites dans cette langue apparaissent désormais aussitôt dans les liens et le plan du site",
+                "es": "Cuando se añade un idioma al sitio, las páginas ya traducidas a ese idioma aparecen ahora de inmediato en los enlaces y en el mapa del sitio"
             }
         ]
     },

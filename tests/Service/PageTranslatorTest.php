@@ -188,4 +188,15 @@ class PageTranslatorTest extends TestCase
         $cache->invalidateTags([PageTranslator::LOCALES_CACHE_TAG]);
         $this->assertSame(['fr', 'en'], $translator->translatedLocales($page));
     }
+
+    // The pool outlives a deployment: a language added to the site shows on the pages already translated into it, no tag invalidated
+    public function testALanguageAddedToTheSiteIsNotHiddenByTheCache(): void
+    {
+        $written = ['en' => ['title' => 'Our workshops'], 'es' => ['title' => 'Nuestros talleres']];
+        $cache = new TagAwareAdapter(new ArrayAdapter());
+        $page = $this->createPage();
+
+        $this->assertSame(['fr', 'en'], $this->createTranslator($written, ['en'], $cache)->translatedLocales($page));
+        $this->assertSame(['fr', 'en', 'es'], $this->createTranslator($written, ['en', 'es'], $cache)->translatedLocales($page));
+    }
 }

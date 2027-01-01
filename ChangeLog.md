@@ -1,5 +1,11 @@
 # Changelog
 
+## v8.54.1
+
+Languages added to a site shown at once on its pages
+
+- Pages already translated into a language added to the site: linked and declared in the sitemap without emptying the cache (01/01/2027)
+
 ## v8.54.0
 
 Twelve more languages, default pages included
