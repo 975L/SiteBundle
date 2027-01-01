@@ -1,0 +1,63 @@
+<?xml version="1.0"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+    <file source-language="en" target-language="et" datatype="plaintext" original="site_config.fr.xlf">
+        <body>
+            <trans-unit id="o3sVBy1">
+                <source>description.email_debug</source>
+                <target>Kui see on sisse lülitatud, näeb ROLE_SUPER_ADMIN tegeliku saatmise asemel eelvaadet</target>
+            </trans-unit>
+            <trans-unit id="ysqN9bN">
+                <source>description.healthcheck_pagespeed_api_key</source>
+                <target>Valikuline – suurendab Google PageSpeed Insightsi kvooti käsu c975l:health-check:run jaoks. Võtme saate aadressilt https://developers.google.com/speed/docs/insights/v5/get-started</target>
+            </trans-unit>
+            <trans-unit id="Mnh5Cya">
+                <source>description.site_navbar_position</source>
+                <target>Navigeerimisriba CSS-i positsioon: relative (vaikimisi), sticky, fixed, static...</target>
+            </trans-unit>
+            <trans-unit id="sZpIxHm">
+                <source>description.site_navbar_show_name</source>
+                <target>Kuva navigeerimisribal logo kõrval nimi (ja tunnuslause)</target>
+            </trans-unit>
+            <trans-unit id="Y63vkP7">
+                <source>description.site_pages_members_only</source>
+                <target>Märgib halduskeskkonnas loodud uuel lehel vaikimisi valiku „Ainult liikmetele“: lülitage see sisse privaatsel saidil, et leht muutuks avalikuks ainult siis, kui selle avate. Vaikimisi lehed (sisselogimine, õigusteave…) ja avaleht jäävad avalikuks.</target>
+            </trans-unit>
+            <trans-unit id="ah0x8VP">
+                <source>description.site_preconnect</source>
+                <target>Päritolud, millega ühendus ette luua (JSON-massiiv), nt ["https://example.com"] – kasulik, kui tegijate logod või Matomo asuvad võõras domeenis</target>
+            </trans-unit>
+            <trans-unit id="t_.BnHf">
+                <source>description.site_schema_type</source>
+                <target>Kellena sait end struktureeritud andmetes esitleb: Organization ettevõtte või kirjastuse, Person isikliku saidi või CV puhul</target>
+            </trans-unit>
+            <trans-unit id=".HY9J1w">
+                <source>label.email_debug</source>
+                <target>E-kirjade silumisrežiim</target>
+            </trans-unit>
+            <trans-unit id="wkcUWqy">
+                <source>label.healthcheck_pagespeed_api_key</source>
+                <target>PageSpeed Insightsi API-võti</target>
+            </trans-unit>
+            <trans-unit id="xYIFis1">
+                <source>label.site_navbar_position</source>
+                <target>Navigeerimisriba positsioon</target>
+            </trans-unit>
+            <trans-unit id="GKSaIC2">
+                <source>label.site_navbar_show_name</source>
+                <target>Kuva saidi nimi navigeerimisribal</target>
+            </trans-unit>
+            <trans-unit id="fe6CVsN">
+                <source>label.site_pages_members_only</source>
+                <target>Uued lehed ainult liikmetele</target>
+            </trans-unit>
+            <trans-unit id="MhX0IMV">
+                <source>label.site_preconnect</source>
+                <target>Eelühenduse URL-id</target>
+            </trans-unit>
+            <trans-unit id="o9mIRYE">
+                <source>label.site_schema_type</source>
+                <target>Saiti avaldava üksuse tüüp</target>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

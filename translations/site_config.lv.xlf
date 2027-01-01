@@ -1,0 +1,63 @@
+<?xml version="1.0"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+    <file source-language="en" target-language="lv" datatype="plaintext" original="site_config.fr.xlf">
+        <body>
+            <trans-unit id="o3sVBy1">
+                <source>description.email_debug</source>
+                <target>Ja ieslēgts, ROLE_SUPER_ADMIN redz priekšskatījumu, un e-pasts netiek nosūtīts</target>
+            </trans-unit>
+            <trans-unit id="ysqN9bN">
+                <source>description.healthcheck_pagespeed_api_key</source>
+                <target>Neobligāti – palielina Google PageSpeed Insights kvotu komandai c975l:health-check:run. Atslēgu var iegūt vietnē https://developers.google.com/speed/docs/insights/v5/get-started</target>
+            </trans-unit>
+            <trans-unit id="Mnh5Cya">
+                <source>description.site_navbar_position</source>
+                <target>Navigācijas joslas CSS pozīcija: relative (noklusējums), sticky, fixed, static...</target>
+            </trans-unit>
+            <trans-unit id="sZpIxHm">
+                <source>description.site_navbar_show_name</source>
+                <target>Rādīt navigācijas joslā vietnes nosaukumu (un saukli) blakus logotipam</target>
+            </trans-unit>
+            <trans-unit id="Y63vkP7">
+                <source>description.site_pages_members_only</source>
+                <target>Jaunai lapai, kas izveidota administrēšanas vidē, pēc noklusējuma atzīmē “Tikai dalībniekiem”: ieslēdziet to privātā vietnē, lai lapa kļūtu publiska tikai tad, ja to apzināti atverat. Noklusējuma lapas (pierakstīšanās, juridiskā informācija…) un sākumlapa paliek publiskas.</target>
+            </trans-unit>
+            <trans-unit id="ah0x8VP">
+                <source>description.site_preconnect</source>
+                <target>Avoti, ar kuriem savienojums jāizveido iepriekš (JSON masīvs), piem., ["https://example.com"] – noder, ja autoru vai Matomo logotipi atrodas trešās puses domēnā</target>
+            </trans-unit>
+            <trans-unit id="t_.BnHf">
+                <source>description.site_schema_type</source>
+                <target>Kā vietne sevi deklarē strukturētajos datos: Organization uzņēmumam vai izdevniecībai, Person personiskai vietnei vai CV</target>
+            </trans-unit>
+            <trans-unit id=".HY9J1w">
+                <source>label.email_debug</source>
+                <target>E-pasta atkļūdošanas režīms</target>
+            </trans-unit>
+            <trans-unit id="wkcUWqy">
+                <source>label.healthcheck_pagespeed_api_key</source>
+                <target>PageSpeed Insights API atslēga</target>
+            </trans-unit>
+            <trans-unit id="xYIFis1">
+                <source>label.site_navbar_position</source>
+                <target>Navigācijas joslas pozīcija</target>
+            </trans-unit>
+            <trans-unit id="GKSaIC2">
+                <source>label.site_navbar_show_name</source>
+                <target>Rādīt vietnes nosaukumu navigācijas joslā</target>
+            </trans-unit>
+            <trans-unit id="fe6CVsN">
+                <source>label.site_pages_members_only</source>
+                <target>Jaunas lapas tikai dalībniekiem</target>
+            </trans-unit>
+            <trans-unit id="MhX0IMV">
+                <source>label.site_preconnect</source>
+                <target>Iepriekšējas savienošanas URL</target>
+            </trans-unit>
+            <trans-unit id="o9mIRYE">
+                <source>label.site_schema_type</source>
+                <target>Vietnes publicētāja veids</target>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

@@ -1,0 +1,63 @@
+<?xml version="1.0"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+    <file source-language="en" target-language="cs" datatype="plaintext" original="site_config.fr.xlf">
+        <body>
+            <trans-unit id="o3sVBy1">
+                <source>description.email_debug</source>
+                <target>Po zapnutí uvidí ROLE_SUPER_ADMIN náhled místo skutečného odeslání</target>
+            </trans-unit>
+            <trans-unit id="ysqN9bN">
+                <source>description.healthcheck_pagespeed_api_key</source>
+                <target>Nepovinné – zvyšuje kvótu služby Google PageSpeed Insights pro příkaz c975l:health-check:run. Získáte ho na https://developers.google.com/speed/docs/insights/v5/get-started</target>
+            </trans-unit>
+            <trans-unit id="Mnh5Cya">
+                <source>description.site_navbar_position</source>
+                <target>Pozice navigační lišty v CSS: relative (výchozí), sticky, fixed, static...</target>
+            </trans-unit>
+            <trans-unit id="sZpIxHm">
+                <source>description.site_navbar_show_name</source>
+                <target>Zobrazit v navigační liště vedle loga název (a slogan) webu</target>
+            </trans-unit>
+            <trans-unit id="Y63vkP7">
+                <source>description.site_pages_members_only</source>
+                <target>Na nové stránce vytvořené v administraci bude ve výchozím stavu zaškrtnuto „Jen pro členy“: zapněte na soukromém webu, aby se stránka stala veřejnou, jen když ji sami otevřete. Výchozí stránky (přihlášení, právní informace…) a domovská stránka zůstávají veřejné.</target>
+            </trans-unit>
+            <trans-unit id="ah0x8VP">
+                <source>description.site_preconnect</source>
+                <target>Původy, ke kterým se má prohlížeč předem připojit (pole JSON), např. ["https://example.com"] – hodí se, když jsou loga autorů nebo Matomo na cizí doméně</target>
+            </trans-unit>
+            <trans-unit id="t_.BnHf">
+                <source>description.site_schema_type</source>
+                <target>Čím se web prohlašuje ve strukturovaných datech: Organization pro firmu nebo nakladatelství, Person pro osobní web nebo životopis</target>
+            </trans-unit>
+            <trans-unit id=".HY9J1w">
+                <source>label.email_debug</source>
+                <target>Režim ladění e-mailů</target>
+            </trans-unit>
+            <trans-unit id="wkcUWqy">
+                <source>label.healthcheck_pagespeed_api_key</source>
+                <target>Klíč API PageSpeed Insights</target>
+            </trans-unit>
+            <trans-unit id="xYIFis1">
+                <source>label.site_navbar_position</source>
+                <target>Pozice navigační lišty</target>
+            </trans-unit>
+            <trans-unit id="GKSaIC2">
+                <source>label.site_navbar_show_name</source>
+                <target>Zobrazit název webu v navigační liště</target>
+            </trans-unit>
+            <trans-unit id="fe6CVsN">
+                <source>label.site_pages_members_only</source>
+                <target>Nové stránky jen pro členy</target>
+            </trans-unit>
+            <trans-unit id="MhX0IMV">
+                <source>label.site_preconnect</source>
+                <target>URL pro předběžné připojení</target>
+            </trans-unit>
+            <trans-unit id="o9mIRYE">
+                <source>label.site_schema_type</source>
+                <target>Typ subjektu, který web vydává</target>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

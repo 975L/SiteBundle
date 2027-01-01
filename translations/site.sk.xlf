@@ -1,0 +1,2727 @@
+<?xml version="1.0"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+    <file source-language="en" target-language="sk" datatype="plaintext" original="site.en.xlf">
+        <body>
+            <trans-unit id="ml8DK6j">
+                <source>action.add_collection_item</source>
+                <target>Pridať položku</target>
+            </trans-unit>
+            <trans-unit id="IzBoXOt">
+                <source>action.duplicate</source>
+                <target>Duplikovať</target>
+            </trans-unit>
+            <trans-unit id="DYrEVzQ">
+                <source>action.export_selection</source>
+                <target>Exportovať výber</target>
+            </trans-unit>
+            <trans-unit id="OVrqPFV">
+                <source>action.preview</source>
+                <target>Zobraziť ukážku</target>
+            </trans-unit>
+            <trans-unit id="jNBmJGy">
+                <source>action.publish_as_replacement</source>
+                <target>Publikovať namiesto...</target>
+            </trans-unit>
+            <trans-unit id="KrzhzB_">
+                <source>action.restore</source>
+                <target>Obnoviť</target>
+            </trans-unit>
+            <trans-unit id="80bO76v">
+                <source>action.save</source>
+                <target>Uložte</target>
+            </trans-unit>
+            <trans-unit id="VOwL1H0">
+                <source>action.translate</source>
+                <target>Preložiť</target>
+            </trans-unit>
+            <trans-unit id="8w7xgsI">
+                <source>action.trash</source>
+                <target>Kôš</target>
+            </trans-unit>
+            <trans-unit id="CTyRVpC">
+                <source>action.view_on_site</source>
+                <target>Zobraziť na webe</target>
+            </trans-unit>
+            <trans-unit id="h_n2JrK">
+                <source>block.articles_slider</source>
+                <target>Prezentácia článkov</target>
+            </trans-unit>
+            <trans-unit id="oQH.wPQ">
+                <source>block.articles_slider_description</source>
+                <target>Prezentácia, ktorá upozorňuje na výber článkov</target>
+            </trans-unit>
+            <trans-unit id="L6JMx5c">
+                <source>block.menu_dropdown</source>
+                <target>Rozbaľovacia ponuka</target>
+            </trans-unit>
+            <trans-unit id="RPW_Whk">
+                <source>block.menu_dropdown_description</source>
+                <target>Nadpis v navigačnom paneli, pod ktorým sa rozbalia odkazy (napr. „Môj účet“: moje položky, môj účet, odhlásiť sa) – na mobile vždy otvorený</target>
+            </trans-unit>
+            <trans-unit id="32ypfjD">
+                <source>block.menu_group</source>
+                <target>Skupina v ponuke</target>
+            </trans-unit>
+            <trans-unit id="AUyz4nM">
+                <source>block.menu_group_description</source>
+                <target>Zoskupí viacero položiek ponuky do samostatného riadka (napr. odkazy na sociálne siete nad odkazmi v päte)</target>
+            </trans-unit>
+            <trans-unit id="PizX88K">
+                <source>block.menu_link</source>
+                <target>Odkaz v ponuke</target>
+            </trans-unit>
+            <trans-unit id="0unMBlV">
+                <source>block.menu_link_description</source>
+                <target>Odkaz na stránku alebo trasu, ktorý sa dá radiť s ostatnými blokmi (navigačný panel, päta, e-mail)</target>
+            </trans-unit>
+            <trans-unit id="bkUdInz">
+                <source>block.register</source>
+                <target>Registračný formulár</target>
+            </trans-unit>
+            <trans-unit id="Vu6G154">
+                <source>block.register_description</source>
+                <target>Vloží formulár na vytvorenie účtu</target>
+            </trans-unit>
+            <trans-unit id="9qSD.K2">
+                <source>block.reset_password_request</source>
+                <target>Formulár pre zabudnuté heslo</target>
+            </trans-unit>
+            <trans-unit id="U0aVf7M">
+                <source>block.reset_password_request_description</source>
+                <target>Vloží formulár „zabudnuté heslo“</target>
+            </trans-unit>
+            <trans-unit id="mwZQzCN">
+                <source>block.twig_content</source>
+                <target>Obsah Twig</target>
+            </trans-unit>
+            <trans-unit id="y3dxozy">
+                <source>block.twig_content_description</source>
+                <target>Vloží existujúcu šablónu Twig podľa jej cesty</target>
+            </trans-unit>
+            <trans-unit id="X4j.TeG">
+                <source>confirm.delete_permanently</source>
+                <target>Táto akcia je nevratná a natrvalo odstráni stránku „%title%“ aj jej obsah. Pokračovať?</target>
+            </trans-unit>
+            <trans-unit id="gtzKxeG">
+                <source>confirm.duplicate</source>
+                <target>Vytvorí sa nepublikovaná kópia stránky „%title%“ s celým obsahom (bloky, médiá). Pokračovať?</target>
+            </trans-unit>
+            <trans-unit id="dm8sVDz">
+                <source>confirm.move_to_trash</source>
+                <target>Stránka „%title%“ sa presunie do koša: prestane byť publikovaná, ale jej obsah sa zachová a budete ju môcť obnoviť. Pokračovať?</target>
+            </trans-unit>
+            <trans-unit id="AJcGJ1z">
+                <source>confirm.publish_as_replacement</source>
+                <target>Táto stránka sa publikuje namiesto stránky „%title%“: prevezme jej adresu a pôvodná sa presunie do koša (dá sa obnoviť). Pokračovať?</target>
+            </trans-unit>
+            <trans-unit id="RYfKbzg">
+                <source>confirm.title_change</source>
+                <target>Zmena názvu zmení aj URL stránky (slug), automaticky sa vytvorí presmerovanie. Pokračovať?</target>
+            </trans-unit>
+            <trans-unit id="g1ySJ94">
+                <source>description.essential_action_fonts</source>
+                <target>Aspoň jedno písmo pre texty webu</target>
+            </trans-unit>
+            <trans-unit id="gHAPNMC">
+                <source>description.essential_action_menus</source>
+                <target>Navigačné odkazy zobrazené hore a dole na každej stránke</target>
+            </trans-unit>
+            <trans-unit id="X4UVRD3">
+                <source>description.essential_action_pages</source>
+                <target>Stránka, na ktorú každý návštevník príde ako prvú</target>
+            </trans-unit>
+            <trans-unit id="5evvDmw">
+                <source>description.guided_project_block</source>
+                <target>Vyberte, čím blok je, a potom nastavte, čo ponúka: mapa, ktorá vypíše miesta v ponuke, autor jednej fotografie…</target>
+            </trans-unit>
+            <trans-unit id="CU5AyIK">
+                <source>description.guided_project_collection</source>
+                <target>Zoskupte opakujúci sa obsah (tím, referencie, podujatia) a zobrazte ho na stránke</target>
+            </trans-unit>
+            <trans-unit id="2DBltYc">
+                <source>description.guided_project_collection_translation</source>
+                <target>Každá položka kolekcie sa potom preloží do jazykov webu, na vlastnej obrazovke úprav otvorenej v jednom z nich.</target>
+            </trans-unit>
+            <trans-unit id="CRY4jVY">
+                <source>description.guided_project_content_export</source>
+                <target>Uložte stránky do súboru zip s blokmi, obrázkami a prekladmi, aby sa dali nahrať na iný web alebo uchovať mimo servera</target>
+            </trans-unit>
+            <trans-unit id="p7fr9hn">
+                <source>description.guided_project_email_menus</source>
+                <target>Usporiadajte, čo každý e-mail odoslaný z webu zobrazuje hore a dole, nezávisle od ponúk webu</target>
+            </trans-unit>
+            <trans-unit id="f6.RLP4">
+                <source>description.guided_project_footer</source>
+                <target>Usporiadajte pätu všetkých stránok: jej odkazy a odkazy na sociálne siete rozdelené do ľubovoľných riadkov. V nainštalovanej aplikácii sa tieto odkazy zobrazia aj v ponuke „O webe“ v navigačnom paneli</target>
+            </trans-unit>
+            <trans-unit id="AfNoLl.">
+                <source>description.guided_project_menu_translation</source>
+                <target>Ponuka má vlastné označenia v každom jazyku a prekladajú sa na samostatnej obrazovke; položka, ktorá preberá označenie z cieľovej stránky, sa preloží spolu s touto stránkou.</target>
+            </trans-unit>
+            <trans-unit id="zYKbnmM">
+                <source>description.guided_project_page_creation</source>
+                <target>Vytvorte stránku, vložte do nej obsah, publikujte ju a pozrite si ju na webe</target>
+            </trans-unit>
+            <trans-unit id="txsRbuU">
+                <source>description.guided_project_page_health</source>
+                <target>Čo obrazovka stránky ponúka na jej kontrolu, nie na písanie: QR kód, ktorým ju otvoríte v telefóne presne tak, ako je, a kontrolu stavu, ktorá povie, čo jej chýba.</target>
+            </trans-unit>
+            <trans-unit id="lRbEz1o">
+                <source>description.guided_project_page_menu</source>
+                <target>Pridajte do navigačného panela odkaz na stránku, aby ju návštevníci našli</target>
+            </trans-unit>
+            <trans-unit id="wu5WCSH">
+                <source>description.guided_project_page_revision</source>
+                <target>Prepracujte publikovanú stránku na kópii a potom ju naraz zverejnite bez toho, aby niekto videl nedokončenú verziu</target>
+            </trans-unit>
+            <trans-unit id="2te_0ZO">
+                <source>description.guided_project_page_seo</source>
+                <target>Čo zo stránky ukáže vyhľadávač a sociálna sieť: jej adresu, zhrnutie a obrázok.</target>
+            </trans-unit>
+            <trans-unit id="xUoJWyS">
+                <source>description.guided_project_page_translation</source>
+                <target>Napísaná stránka s vyplnenými údajmi pre vyhľadávače sa potom preloží do každého jazyka webu, na vlastnej obrazovke úprav otvorenej v jednom z nich.</target>
+            </trans-unit>
+            <trans-unit id="HQvuvco">
+                <source>description.guided_project_trash</source>
+                <target>Stiahnite stránku z webu bez toho, aby sa stratila, a potom ju vráťte na miesto alebo natrvalo vymažte</target>
+            </trans-unit>
+            <trans-unit id="usxuvdL">
+                <source>description.guided_project_tutorials_page</source>
+                <target>Stránka webu, ktorá predstavuje videá k vašim projektom krok za krokom, každé s jeho krokmi; nahlásenia idú cez kontaktnú stránku.</target>
+            </trans-unit>
+            <trans-unit id="hx79f8B">
+                <source>description.guided_step_block_add</source>
+                <target>Pridajte blok alebo otvorte niektorý, ktorý už na stránke je. Ďalšie kroky ukazujú prvý blok stránky: vo vašom sú nastavenia na rovnakom mieste.</target>
+            </trans-unit>
+            <trans-unit id="CIjMxdx">
+                <source>description.guided_step_block_edit</source>
+                <target>Poslúži ktorákoľvek už uložená stránka. Zvýraznené tlačidlo patrí prvému riadku: kliknite na to, ktoré patrí vašej stránke.</target>
+            </trans-unit>
+            <trans-unit id="3PHL1c5">
+                <source>description.guided_step_block_kind</source>
+                <target>Pri každom type je napísané, čo robí. Typ, ktorý sa na tomto mieste už neponúka, je označený upozornením.</target>
+            </trans-unit>
+            <trans-unit id="rm_q3Do">
+                <source>description.guided_step_block_open</source>
+                <target>Bloky stránky sa nastavujú na jej vlastnej obrazovke úprav.</target>
+            </trans-unit>
+            <trans-unit id="JydBHlL">
+                <source>description.guided_step_block_options</source>
+                <target>Každý typ má vlastné nastavenia hneď pod sebou: mapa môže vypísať miesta v ponuke, posuvná galéria zobrazí autora jednej fotografie.</target>
+            </trans-unit>
+            <trans-unit id="oFduWS3">
+                <source>description.guided_step_block_schedule</source>
+                <target>Podľa dátumov „Zobraziť od“ a „Zobraziť do“ v čase webu sa blok sám objaví a potom zmizne: video zverejnené o 8.00, sezónny oznam.</target>
+            </trans-unit>
+            <trans-unit id="o0zeSR4">
+                <source>description.guided_step_block_view</source>
+                <target>Skontrolujte na webe, ako blok s nastavenými možnosťami vyzerá. Zvýraznené tlačidlo patrí prvému riadku: kliknite na to, ktoré patrí vašej stránke.</target>
+            </trans-unit>
+            <trans-unit id="QO2ehIE">
+                <source>description.guided_step_collection_add_item</source>
+                <target>Nadpis, text, obrázok, odkaz: vyplňte, čo potrebujete, ostatné nechajte prázdne. Na webe vo viacerých jazykoch otvorí tlačidlo Preložiť v zozname tú istú položku v inom jazyku.</target>
+            </trans-unit>
+            <trans-unit id="zRhb8OX">
+                <source>description.guided_step_collection_display</source>
+                <target>Vráťte sa na stránku, pridajte do nej blok kolekcie a vyberte kolekciu, ktorú ste práve vytvorili.</target>
+            </trans-unit>
+            <trans-unit id="3dSmc_k">
+                <source>description.guided_step_collection_item_save</source>
+                <target>Vrátite sa na zoznam položiek kolekcie.</target>
+            </trans-unit>
+            <trans-unit id="DCpQpEZ">
+                <source>description.guided_step_collection_item_title</source>
+                <target>Toto pomenovanie karta zobrazuje ako prvé. Text, obrázok a odkaz sa vypĺňajú hneď pod ním.</target>
+            </trans-unit>
+            <trans-unit id="XYbqA8D">
+                <source>description.guided_step_collection_items</source>
+                <target>Kolekcia je len obal: obsah nesú jej položky.</target>
+            </trans-unit>
+            <trans-unit id="4d.y7pE">
+                <source>description.guided_step_collection_name</source>
+                <target>Pod týmto názvom ju potom nájdete v blokoch: „Tím“, „Referencie“…</target>
+            </trans-unit>
+            <trans-unit id="n7v3zVC">
+                <source>description.guided_step_collection_open</source>
+                <target>Kolekcia obsahuje zoznam podobných položiek namiesto množstva ručne zostavených stránok.</target>
+            </trans-unit>
+            <trans-unit id="sESmPiI">
+                <source>description.guided_step_collection_order</source>
+                <target>Riadok presuniete potiahnutím za jeho úchytku: v tomto poradí ich stránka zobrazí.</target>
+            </trans-unit>
+            <trans-unit id="FjMe48o">
+                <source>description.guided_step_collection_translation_action</source>
+                <target>V riadku položky. Tlačidlo sa zobrazí, len ak má web viac než jeden jazyk: inak nie je čo otvoriť. Zvýraznené tlačidlo patrí prvému riadku: kliknite na to, ktoré patrí vašej položke.</target>
+            </trans-unit>
+            <trans-unit id="WPgj3Nv">
+                <source>description.guided_step_collection_translation_check</source>
+                <target>Stránka, ktorá kolekciu zobrazuje, odteraz v tomto jazyku ukazuje preloženú položku.</target>
+            </trans-unit>
+            <trans-unit id="Evudhcf">
+                <source>description.guided_step_collection_translation_items</source>
+                <target>V riadku vašej kolekcie: zvýraznené tlačidlo patrí prvému riadku.</target>
+            </trans-unit>
+            <trans-unit id="p8CoCA9">
+                <source>description.guided_step_collection_translation_locale</source>
+                <target>Panel v hornej časti obrazovky: každý jazyk webu tu má svoju záložku a obrazovka úprav sa otvorí v ňom.</target>
+            </trans-unit>
+            <trans-unit id="2krCaUs">
+                <source>description.guided_step_collection_translation_open</source>
+                <target>Zoznam kolekcií, z ktorého sa začína preklad ich položiek.</target>
+            </trans-unit>
+            <trans-unit id="Jb_EpLx">
+                <source>description.guided_step_collection_translation_write</source>
+                <target>Pôvodný text je zobrazený v hranatých zátvorkách: pole, v ktorom zostane bez zmeny, sa považuje za nevyplnené.</target>
+            </trans-unit>
+            <trans-unit id="aUJzndC">
+                <source>description.guided_step_content_export_formats</source>
+                <target>SQL, CSV alebo JSON, tentoraz pre všetky stránky naraz: na čítanie v tabuľkovom programe alebo ako kópia, nie na nahratie na iný web.</target>
+            </trans-unit>
+            <trans-unit id="2iD1cWu">
+                <source>description.guided_step_content_export_import</source>
+                <target>Na druhom webe prijme tento zip obrazovka „Import obsahu“ v nastaveniach. Identifikátory sa nikdy nemusia zhodovať: stránky sa znova zostavia z obsahu archívu.</target>
+            </trans-unit>
+            <trans-unit id="EY6vDYf">
+                <source>description.guided_step_content_export_open</source>
+                <target>Export sa začína z tohto zoznamu, nech chcete uchovať ktorékoľvek stránky.</target>
+            </trans-unit>
+            <trans-unit id="NNz0Te1">
+                <source>description.guided_step_content_export_run</source>
+                <target>Stiahne sa zip s každou stránkou a jej blokmi, obrázkami, ktoré používajú, a prekladmi.</target>
+            </trans-unit>
+            <trans-unit id="W6.DZUN">
+                <source>description.guided_step_content_export_select</source>
+                <target>Toto políčko ich začiarkne všetky; môžete ich začiarknuť aj po jednom. Tlačidlo na export sa zobrazí až po začiarknutí aspoň jedného políčka.</target>
+            </trans-unit>
+            <trans-unit id="Cldg3pr">
+                <source>description.guided_step_email_menus_footer_create</source>
+                <target>Späť v ponukách, rovnaké tlačidlo pre pätu e-mailov. Ak už v zozname je, prejdite na ďalší krok.</target>
+            </trans-unit>
+            <trans-unit id="k6IdFfY">
+                <source>description.guided_step_email_menus_footer_edit</source>
+                <target>Ak ste ju práve vytvorili, už ste na správnom mieste. Inak je to riadok s umiestnením „Päta e-mailu“.</target>
+            </trans-unit>
+            <trans-unit id="2.D2KqT">
+                <source>description.guided_step_email_menus_footer_items</source>
+                <target>Nenápadný rad odkazov, na stred a malým písmom: vaše užitočné stránky, kontaktný odkaz.</target>
+            </trans-unit>
+            <trans-unit id="Md91kp1">
+                <source>description.guided_step_email_menus_header_create</source>
+                <target>Jedno tlačidlo pre každé umiestnenie, ktoré ešte nie je vytvorené. Ak hlavička e-mailov už v zozname je, prejdite na ďalší krok.</target>
+            </trans-unit>
+            <trans-unit id="fVW.RC_">
+                <source>description.guided_step_email_menus_header_edit</source>
+                <target>Ak ste ju práve vytvorili, už ste na správnom mieste. Inak je to riadok s umiestnením „Hlavička e-mailu“.</target>
+            </trans-unit>
+            <trans-unit id="IMus9xb">
+                <source>description.guided_step_email_menus_header_items</source>
+                <target>Bloky ako na stránke: logo, odkaz na web. Odkaz určený len prihláseným návštevníkom alebo len neprihláseným sa tu nezobrazí: e-mail nemá návštevníka.</target>
+            </trans-unit>
+            <trans-unit id="WYMLQdC">
+                <source>description.guided_step_email_menus_legal</source>
+                <target>Pod vašou pätou každý e-mail uvádza vydavateľa webu a odkazuje na zásady ochrany osobných údajov, oboje podľa nastavení: nemusíte to písať. Vaše odkazy vedú na web, ak je v nastaveniach vyplnená jeho adresa.</target>
+            </trans-unit>
+            <trans-unit id="Yds3BBY">
+                <source>description.guided_step_email_menus_open</source>
+                <target>Hlavička a päta e-mailov sú dve samostatné ponuky: čo do nich vložíte, neovplyvní web, a naopak.</target>
+            </trans-unit>
+            <trans-unit id="Crku_2z">
+                <source>description.guided_step_footer_check</source>
+                <target>Otvorte web na inej karte: päta obsahuje vaše riadky v poradí, ktoré ste im dali.</target>
+            </trans-unit>
+            <trans-unit id="se8H3oF">
+                <source>description.guided_step_footer_create</source>
+                <target>Jedno tlačidlo pre každé umiestnenie, ktoré ešte nie je vytvorené. Ak päta už v zozname je, prejdite na ďalší krok.</target>
+            </trans-unit>
+            <trans-unit id="tnho7ce">
+                <source>description.guided_step_footer_edit</source>
+                <target>Ak ste ju práve vytvorili, už ste na správnom mieste. Inak je to riadok s umiestnením „Päta“.</target>
+            </trans-unit>
+            <trans-unit id="4q9NQZY">
+                <source>description.guided_step_footer_group</source>
+                <target>Pre každý riadok pridajte blok „Skupina v ponuke“ a presuňte doň bloky, ktoré už existujú: odkazy na sociálne siete do jedného riadka, ostatné odkazy do druhého, nič netreba vytvárať nanovo.</target>
+            </trans-unit>
+            <trans-unit id=".D_f8F3">
+                <source>description.guided_step_footer_items</source>
+                <target>Päta sa skladá z blokov ako stránka: z odkazov, ale aj z textu alebo obrázka, ak ho tam chcete mať.</target>
+            </trans-unit>
+            <trans-unit id="TmVqMFG">
+                <source>description.guided_step_footer_open</source>
+                <target>Jedna ponuka pre každé umiestnenie na webe, od navigačného panela po pätu e-mailov: každá sa vytvára len raz.</target>
+            </trans-unit>
+            <trans-unit id="DA2Cl33">
+                <source>description.guided_step_footer_shortcuts</source>
+                <target>Na webe vás tri rýchle kliknutia na pätu mimo jej odkazov, napríklad na znak „©“ pri autorských právach, privedú na prihlásenie a potom späť na stránku, kde sa zobrazia tlačidlá na úpravu.</target>
+            </trans-unit>
+            <trans-unit id="ikDcfg4">
+                <source>description.guided_step_footer_style</source>
+                <target>Vedľa seba, pod sebou alebo v stĺpcoch. Ak pole necháte prázdne, rozhodne súbor motívu webu.</target>
+            </trans-unit>
+            <trans-unit id="bX5tvhC">
+                <source>description.guided_step_menu_translation_action</source>
+                <target>Tlačidlo sa zobrazí, len ak má web viac než jeden jazyk. Zvýraznené tlačidlo patrí prvému riadku: kliknite na to, ktoré patrí vašej ponuke.</target>
+            </trans-unit>
+            <trans-unit id="0CVNo.U">
+                <source>description.guided_step_menu_translation_locale</source>
+                <target>Jedna záložka pre každý jazyk webu.</target>
+            </trans-unit>
+            <trans-unit id="hL7Z7x1">
+                <source>description.guided_step_menu_translation_open</source>
+                <target>Zoznam ponúk webu.</target>
+            </trans-unit>
+            <trans-unit id="1opWYNb">
+                <source>description.guided_step_menu_translation_write</source>
+                <target>Pôvodný text je zobrazený pod každým poľom, nikdy nie v ňom: predvyplnené pole by sa uložilo tak, ako je, a ponuka by vyzerala preložená, aj keby nebola.</target>
+            </trans-unit>
+            <trans-unit id="0u_15J4">
+                <source>description.guided_step_page_creation_blocks</source>
+                <target>Obsah stránky sa skladá z blokov: text, obrázok, galéria, formulár… Pridajte blok a vyplňte ho.</target>
+            </trans-unit>
+            <trans-unit id="RqVhLXQ">
+                <source>description.guided_step_page_creation_members</source>
+                <target>Keď je políčko začiarknuté, stránku si môže prečítať len prihlásená osoba, a kým je takto vyhradená, nie je v mape webu. Pri verejnej stránke ho nechajte nezačiarknuté.</target>
+            </trans-unit>
+            <trans-unit id="ot0jQxm">
+                <source>description.guided_step_page_creation_new</source>
+                <target>Tlačidlo nad zoznamom otvorí formulár na vytvorenie stránky.</target>
+            </trans-unit>
+            <trans-unit id="B.A2wZj">
+                <source>description.guided_step_page_creation_open</source>
+                <target>Sú tu všetky stránky webu, publikované aj nepublikované.</target>
+            </trans-unit>
+            <trans-unit id="RGI0ZHq">
+                <source>description.guided_step_page_creation_publish</source>
+                <target>Kým je tento prepínač vypnutý, stránku vidíte len vy, ako ukážku.</target>
+            </trans-unit>
+            <trans-unit id="ZLl62rT">
+                <source>description.guided_step_page_creation_reopen</source>
+                <target>Bloky sa dajú presúvať myšou až na uloženej stránke: znova ju otvorte a naplňte obsahom. Zvýraznené tlačidlo patrí prvému riadku: kliknite na to, ktoré patrí vašej stránke.</target>
+            </trans-unit>
+            <trans-unit id="aWU8xC0">
+                <source>description.guided_step_page_creation_report</source>
+                <target>Keď sú nahlásenia zapnuté v nastaveniach webu, návštevníci môžu pod stránkou nahlásiť problém. Nechajte „Podľa všeobecného nastavenia“, ak má platiť to isté ako pre všetky stránky, alebo nahlásenia povoľte či zakážte len tu.</target>
+            </trans-unit>
+            <trans-unit id="Fu7HfYi">
+                <source>description.guided_step_page_creation_save</source>
+                <target>Vrátite sa na zoznam: stránka existuje, zatiaľ prázdna a nepublikovaná.</target>
+            </trans-unit>
+            <trans-unit id="FVLV7Pr">
+                <source>description.guided_step_page_creation_title</source>
+                <target>Adresa stránky sa vyplní sama podľa názvu a dá sa zmeniť.</target>
+            </trans-unit>
+            <trans-unit id="YNn0aYh">
+                <source>description.guided_step_page_creation_title_displayed</source>
+                <target>Zrušte začiarknutie, ak názov už obsahuje blok úvodnej sekcie („hero“): nezobrazí sa tak dvakrát. Všade inde stránke názov zostane (karta prehliadača, zdieľanie, ponuky).</target>
+            </trans-unit>
+            <trans-unit id="ZGnJv64">
+                <source>description.guided_step_page_creation_view</source>
+                <target>Stránka je teraz verejná: toto tlačidlo ju otvorí tak, ako ju vidia návštevníci. Zvýraznené tlačidlo patrí prvému riadku: kliknite na to, ktoré patrí vašej stránke.</target>
+            </trans-unit>
+            <trans-unit id="MRmz1hF">
+                <source>description.guided_step_page_health_edit</source>
+                <target>Pri vytváraní stránky sa nezobrazí ani jedno: oboje potrebuje uloženú stránku. Zvýraznené tlačidlo patrí prvému riadku: kliknite na to, ktoré patrí vašej stránke.</target>
+            </trans-unit>
+            <trans-unit id="HfXsIEx">
+                <source>description.guided_step_page_health_open</source>
+                <target>Vyberte stránku, ktorá už je publikovaná: oboje vychádza z toho, čo je uložené.</target>
+            </trans-unit>
+            <trans-unit id="fWFnc2N">
+                <source>description.guided_step_page_health_qrcode</source>
+                <target>Obsahuje verejnú adresu stránky. Naskenujte ho a pozrite si stránku v telefóne, alebo kliknite pravým tlačidlom, uložte obrázok a použite ho na plagáte či letáku.</target>
+            </trans-unit>
+            <trans-unit id="irINoKJ">
+                <source>description.guided_step_page_health_run</source>
+                <target>Prázdna tabuľka znamená, že kontrola na tejto stránke ešte neprebehla. Spúšťa sa na obrazovke „Kontrola stavu“ v nastaveniach a prejde celý web naraz.</target>
+            </trans-unit>
+            <trans-unit id="afZEoUx">
+                <source>description.guided_step_page_health_tab</source>
+                <target>Kliknite na ňu: záložka obsahuje kontroly práve tejto stránky a zobrazuje sa len pri uloženej stránke. Každá jazyková obrazovka má vlastnú, ktorá kontroluje adresu v danom jazyku.</target>
+            </trans-unit>
+            <trans-unit id="Fk.cUv.">
+                <source>description.guided_step_page_health_table</source>
+                <target>Jeden riadok na každú kontrolu – chýbajúce zhrnutie, obrázok bez alternatívneho textu, neplatné html – a pri každom rada, ktorá pomenuje pole na vyplnenie. Stránka, ktorá ešte nebola skontrolovaná, tabuľku nemá: najprv kliknite na „Spustiť kontrolu stavu“ na stránke Kontrola stavu v riadiacom paneli.</target>
+            </trans-unit>
+            <trans-unit id="vqEaHFx">
+                <source>description.guided_step_page_menu_add_link</source>
+                <target>Ponuka sa skladá z blokov ako stránka: pridajte blok typu „Odkaz v ponuke“.</target>
+            </trans-unit>
+            <trans-unit id="i0tTiPz">
+                <source>description.guided_step_page_menu_brand</source>
+                <target>Späť v ponukách: umiestnenie „Pod názvom webu“ obsahuje to, čo web hovorí pod vlastným názvom. Ak už existuje, nič nie je zvýraznené.</target>
+            </trans-unit>
+            <trans-unit id="_44YT0Z">
+                <source>description.guided_step_page_menu_brand_edit</source>
+                <target>Ak ste ho práve vytvorili, už ste na správnom mieste. Inak je to riadok s umiestnením „Pod názvom webu“.</target>
+            </trans-unit>
+            <trans-unit id="7bcgCUX">
+                <source>description.guided_step_page_menu_brand_write</source>
+                <target>Blok ako každý iný, teda napísaný a preložený ako zvyšok webu – kým slogan bol predtým nastavením, ktoré všetkým hovorilo jediným jazykom.</target>
+            </trans-unit>
+            <trans-unit id="vYT2I9L">
+                <source>description.guided_step_page_menu_check</source>
+                <target>Otvorte web na inej karte: odkaz je v navigačnom paneli na mieste, ktoré ste mu dali.</target>
+            </trans-unit>
+            <trans-unit id="GRaA0Fy">
+                <source>description.guided_step_page_menu_create</source>
+                <target>Jedno tlačidlo pre každé umiestnenie, ktoré ešte nie je vytvorené. Ak navigačný panel už v zozname je, prejdite na ďalší krok.</target>
+            </trans-unit>
+            <trans-unit id="xxeTGY_">
+                <source>description.guided_step_page_menu_dropdown</source>
+                <target>Blok „Rozbaľovacia ponuka“ zobrazí v paneli nadpis, napríklad „Naše služby“, a pod ním sa rozbalia jeho odkazy. Odkazy doň pridajte rovnako ako do ponuky.</target>
+            </trans-unit>
+            <trans-unit id=".hlSfo_">
+                <source>description.guided_step_page_menu_edit</source>
+                <target>Ak ste ho práve vytvorili, už ste na správnom mieste. Inak je to riadok s umiestnením „Navigačný panel“.</target>
+            </trans-unit>
+            <trans-unit id="_YVF1At">
+                <source>description.guided_step_page_menu_open</source>
+                <target>Jedna ponuka pre každé umiestnenie na webe, od navigačného panela po pätu e-mailov: každá sa vytvára len raz.</target>
+            </trans-unit>
+            <trans-unit id="TkXHcvz">
+                <source>description.guided_step_page_menu_target</source>
+                <target>Odkaz môže viesť na stránku webu, na jej kotvu alebo na externú adresu.</target>
+            </trans-unit>
+            <trans-unit id="LgdEHnw">
+                <source>description.guided_step_page_menu_visibility</source>
+                <target>Predvolene ho vidia všetci. Nastavenie „Viditeľné pre“ ho vyhradí neprihláseným návštevníkom, napríklad pre odkaz „Prihlásenie“, alebo prihláseným členom. Panel už členom ponúka ponuku „Môj priestor“: rozbaľovacia ponuka vyhradená členom ju nahradí a dostane odkaz „Správa“. Políčko „Skryť v nainštalovanej aplikácii“ odkaz z aplikácie odoberie, ale na webe ho ponechá.</target>
+            </trans-unit>
+            <trans-unit id="dr5AYYx">
+                <source>description.guided_step_page_revision_done</source>
+                <target>Pôvodná stránka sa dá obnoviť z koša, kým ju natrvalo neodstránite.</target>
+            </trans-unit>
+            <trans-unit id="xQXwn1q">
+                <source>description.guided_step_page_revision_duplicate</source>
+                <target>Kópia prevezme celý obsah pôvodnej stránky, ale nie je publikovaná: otvorí sa hneď. Zvýraznené tlačidlo patrí prvému riadku: kliknite na to, ktoré patrí vašej stránke.</target>
+            </trans-unit>
+            <trans-unit id="3eae6FD">
+                <source>description.guided_step_page_revision_open</source>
+                <target>Nájdite publikovanú stránku, ktorú chcete prepracovať.</target>
+            </trans-unit>
+            <trans-unit id="ltTRPzw">
+                <source>description.guided_step_page_revision_preview</source>
+                <target>Nepublikovanú stránku vidíte na tejto adrese ukážky len vy.</target>
+            </trans-unit>
+            <trans-unit id="ZHZyEGA">
+                <source>description.guided_step_page_revision_replace</source>
+                <target>Kópia prevezme adresu pôvodnej stránky a zverejní sa; pôvodná sa presunie do koša.</target>
+            </trans-unit>
+            <trans-unit id="aYYJ_YC">
+                <source>description.guided_step_page_revision_rework</source>
+                <target>Nemusíte sa ponáhľať: návštevníci zatiaľ stále vidia pôvodnú stránku.</target>
+            </trans-unit>
+            <trans-unit id="Z8kSvf2">
+                <source>description.guided_step_page_seo_check</source>
+                <target>Stránka je teraz v súbore sitemap.xml a kdekoľvek vložíte jej adresu, ukáže sa názov, zhrnutie a obrázok, ktoré ste práve nastavili. Pozor však: sociálna sieť si pamätá prvú ukážku tejto adresy, ktorú videla – poznámka pod formulárom obsahuje odkaz, ktorým ju požiadate o nové načítanie stránky.</target>
+            </trans-unit>
+            <trans-unit id="bfIpkLz">
+                <source>description.guided_step_page_seo_edit</source>
+                <target>Všetky tieto polia sú v záložke „Údaje“. Zvýraznené tlačidlo patrí prvému riadku: kliknite na to, ktoré patrí vašej stránke.</target>
+            </trans-unit>
+            <trans-unit id="Ve53OEd">
+                <source>description.guided_step_page_seo_frequency</source>
+                <target>Toto pole a priorita hneď pod ním sú dva údaje, ktoré mapa webu obsahuje, nič viac: pri úvodnej stránke sa uvádzajú častejšie zmeny než pri právnych informáciách.</target>
+            </trans-unit>
+            <trans-unit id="bvwooY0">
+                <source>description.guided_step_page_seo_image</source>
+                <target>Obrázok zobrazený vedľa odkazu, keď niekto stránku zdieľa. Ak ho nevyplníte, použije sa obrázok webu.</target>
+            </trans-unit>
+            <trans-unit id="QlsKKaU">
+                <source>description.guided_step_page_seo_indexable</source>
+                <target>Keď začiarknutie zrušíte, stránka zmizne zo sitemap.xml a dve nastavenia pod ním sa uzamknú. Nechajte ho začiarknuté, okrem prípadu, keď stránka nemá čo hľadať vo výsledkoch (vytvorenie účtu, zabudnuté heslo). Stránka vyhradená členom sa neindexuje, kým je vyhradená: políčko sa uzamkne a stránka sa vráti do mapy webu, len čo bude opäť verejná.</target>
+            </trans-unit>
+            <trans-unit id="4R0skS1">
+                <source>description.guided_step_page_seo_open</source>
+                <target>Vyberte stránku, ktorá už je publikovaná: žiadne z týchto nastavení nemení jej obsah, iba to, čo sa z nej ukazuje inde.</target>
+            </trans-unit>
+            <trans-unit id="QSCJqVU">
+                <source>description.guided_step_page_seo_slug</source>
+                <target>Slug je časť za názvom domény a sám sa riadi názvom stránky. Ak ho zmeníte na publikovanej stránke, zo starej adresy sa automaticky vytvorí presmerovanie: existujúce odkazy fungujú ďalej.</target>
+            </trans-unit>
+            <trans-unit id="dS6xslk">
+                <source>description.guided_step_page_seo_summary</source>
+                <target>Dve alebo tri vety: vyhľadávač ich zobrazí pod názvom, sociálna sieť pod ukážkou odkazu. Vyžaduje ich aj kontrola stavu.</target>
+            </trans-unit>
+            <trans-unit id="2i_xxw5">
+                <source>description.guided_step_page_translation_action</source>
+                <target>Tlačidlo sa zobrazí, len ak má web viac než jeden jazyk: inak nie je čo otvoriť. Zvýraznené tlačidlo patrí prvému riadku: kliknite na to, ktoré patrí vašej stránke.</target>
+            </trans-unit>
+            <trans-unit id="HNEB.MS">
+                <source>description.guided_step_page_translation_blocks</source>
+                <target>Tie isté bloky ako na pôvodnej stránke, len v novom jazyku: zloženie sa nemení, menia sa iba slová. Píšu sa tu aj texty, ktoré sa v bloku opakujú (otázka a odpoveď, karta, krok, položka panela, názov bodu na mape), jeden po druhom.</target>
+            </trans-unit>
+            <trans-unit id="wvdruZT">
+                <source>description.guided_step_page_translation_check</source>
+                <target>Preložená stránka sa otvorí na adrese s predponou jazyka a navigačný panel odteraz ponúka tento jazyk návštevníkom.</target>
+            </trans-unit>
+            <trans-unit id="lDGUvtG">
+                <source>description.guided_step_page_translation_common</source>
+                <target>Časť na farebnom pozadí patrí stránke, nie jazyku: adresa, publikovanie, indexovanie, obrázok na zdieľanie. Zmena na tomto mieste platí pre všetky jazyky naraz.</target>
+            </trans-unit>
+            <trans-unit id="d7wYwPo">
+                <source>description.guided_step_page_translation_locale</source>
+                <target>Panel v hornej časti obrazovky: každý jazyk webu tu má svoju záložku a obrazovka úprav sa otvorí v ňom.</target>
+            </trans-unit>
+            <trans-unit id="eG66BlX">
+                <source>description.guided_step_page_translation_media_file</source>
+                <target>Obrázok s textom, napríklad snímka obrazovky alebo banner, či video s hovoreným slovom môže mať vlastnú verziu: pôvodnú nahradí len v tomto jazyku. Video si zachováva formát pôvodného.</target>
+            </trans-unit>
+            <trans-unit id="y4W.h8Y">
+                <source>description.guided_step_page_translation_medias</source>
+                <target>Popis, nadpis a text karty, alternatívny text, ktorý prečíta čítačka obrazovky: aj slová patriace k obrázku sa prekladajú do nového jazyka.</target>
+            </trans-unit>
+            <trans-unit id="qnzxIvb">
+                <source>description.guided_step_page_translation_og_image</source>
+                <target>Obrázok, ktorý siete ukážu pri zdieľaní tejto adresy: jeho alternatívny text v tomto jazyku a vlastný obrázok, ak pôvodný obsahuje text. Kým stránka nemá obrázok na zdieľanie, nič sa nezobrazí.</target>
+            </trans-unit>
+            <trans-unit id="WWYrbp2">
+                <source>description.guided_step_page_translation_open</source>
+                <target>Zoznam stránok, z ktorého sa začína každý preklad. Začať môžete aj zo stránky otvorenej na webe: tlačidlo „upraviť tento blok“ otvorí priamo obrazovku jazyka, v ktorom čítate.</target>
+            </trans-unit>
+            <trans-unit id="rB3x4bd">
+                <source>description.guided_step_page_translation_summary</source>
+                <target>Text, ktorý Facebook a LinkedIn zobrazia pri zdieľaní práve tejto adresy: bez neho sa anglická stránka zdieľa s francúzskym zhrnutím.</target>
+            </trans-unit>
+            <trans-unit id="ouWxTAi">
+                <source>description.guided_step_page_translation_title</source>
+                <target>Pôvodný text je zobrazený v hranatých zátvorkách: pole, v ktorom zostane bez zmeny, sa považuje za nevyplnené. Adresu s predponou jazyka sprístupní názov: bez neho stránka v tomto jazyku neexistuje.</target>
+            </trans-unit>
+            <trans-unit id="TNnaa8j">
+                <source>description.guided_step_trash_back</source>
+                <target>Stránka v koši nikdy nie je na webe, v ponuke ani v mape webu – kôš môžete nechať tak.</target>
+            </trans-unit>
+            <trans-unit id="gbOCxHj">
+                <source>description.guided_step_trash_delete</source>
+                <target>Nič sa nevymaže: stránka zmizne z webu a z jeho ponúk a čaká v koši. Zvýraznené tlačidlo patrí prvému riadku: kliknite na to, ktoré patrí vašej stránke. Začiarknite viac stránok a použite „Presunúť do koša“ pre všetky naraz.</target>
+            </trans-unit>
+            <trans-unit id="ARUi17r">
+                <source>description.guided_step_trash_delete_permanently</source>
+                <target>Táto akcia sa nedá vrátiť a odstráni aj bloky stránky – najprv ju musíte potvrdiť. Zvýraznené tlačidlo patrí prvému riadku: kliknite na to, ktoré patrí vašej stránke. Začiarknite viac stránok a vyprázdnite kôš naraz.</target>
+            </trans-unit>
+            <trans-unit id="mkzu0PB">
+                <source>description.guided_step_trash_open</source>
+                <target>Vyberte stránku, ktorú môžete na chvíľu bez následkov stiahnuť z webu.</target>
+            </trans-unit>
+            <trans-unit id="kytWD5h">
+                <source>description.guided_step_trash_open_trash</source>
+                <target>Rovnaké tlačidlo vás potom vráti k stránkam.</target>
+            </trans-unit>
+            <trans-unit id="YPAShtT">
+                <source>description.guided_step_trash_restore</source>
+                <target>Vráti sa nepublikovaná: o tom, kedy sa na webe znova objaví, rozhodujete vy. Zvýraznené tlačidlo patrí prvému riadku: kliknite na to, ktoré patrí vašej stránke.</target>
+            </trans-unit>
+            <trans-unit id="a5JigYy">
+                <source>description.guided_step_tutorials_page_blocks</source>
+                <target>Všetky videá sú v jedinom bloku; ak má stránka povedať viac, pridajte okolo neho ďalšie.</target>
+            </trans-unit>
+            <trans-unit id="OWGWo7I">
+                <source>description.guided_step_tutorials_page_kind</source>
+                <target>Blok kolekcie zobrazuje zoznam položiek v podobe kariet.</target>
+            </trans-unit>
+            <trans-unit id="wMIjCIT">
+                <source>description.guided_step_tutorials_page_new</source>
+                <target>Nová stránka, na ktorej budú videá.</target>
+            </trans-unit>
+            <trans-unit id="5kSZ6Bl">
+                <source>description.guided_step_tutorials_page_open</source>
+                <target>Videá sa zobrazujú na obyčajnej stránke: jej adresa, názov a všetko okolo nich zostávajú vo vašich rukách.</target>
+            </trans-unit>
+            <trans-unit id="uyQWKyV">
+                <source>description.guided_step_tutorials_page_publish</source>
+                <target>Kým je tento prepínač vypnutý, stránku vidíte len vy, ako ukážku.</target>
+            </trans-unit>
+            <trans-unit id="8RsU7.A">
+                <source>description.guided_step_tutorials_page_reopen</source>
+                <target>Bloky sa pridávajú až po uložení stránky. Zvýraznené tlačidlo patrí prvému riadku: kliknite na to, ktoré patrí vašej stránke.</target>
+            </trans-unit>
+            <trans-unit id="4dHA5eZ">
+                <source>description.guided_step_tutorials_page_report</source>
+                <target>Každý krok a každé video potom ponúknu odkaz „Nahlásiť problém“, hneď ako sú nahlásenia zapnuté v nastaveniach webu: prijaté nahlásenia prídu e-mailom a zobrazia sa na obrazovke Nahlásenia.</target>
+            </trans-unit>
+            <trans-unit id="otPWBas">
+                <source>description.guided_step_tutorials_page_source</source>
+                <target>Z každého videa sa stane karta, ktorá ho otvorí spolu s krokmi; kliknutím na krok sa video presunie na dané miesto. Videá sú tie, ktoré sú uložené v public/medias/films/&lt;jazyk&gt;/: bez nich zostane stránka prázdna.</target>
+            </trans-unit>
+            <trans-unit id="wfdzbRF">
+                <source>description.guided_step_tutorials_page_title</source>
+                <target>Napríklad „Návody“: z názvu sa odvodí adresa stránky.</target>
+            </trans-unit>
+            <trans-unit id="GNe8Ekz">
+                <source>description.guided_step_tutorials_page_view</source>
+                <target>Skontrolujte na webe, že sa videá zobrazujú, každé so svojou kartou. Zvýraznené tlačidlo patrí prvému riadku: kliknite na to, ktoré patrí vašej stránke.</target>
+            </trans-unit>
+            <trans-unit id="Cmewuhh">
+                <source>description.menu_translation</source>
+                <target>Štruktúra ponuky existuje len raz: jej položky a ich poradie sa upravujú v jazyku, v ktorom bola napísaná. Tu sa prekladajú iba ručne zadané označenia – položka, ktorá preberá názov cieľovej stránky, sa preloží spolu s touto stránkou.</target>
+            </trans-unit>
+            <trans-unit id="oTYtHKl">
+                <source>description.tutorial_guided_tour</source>
+                <target>Prehliadka administrácie, obrazovka po obrazovke, skôr než otvoríte návody jednotlivých bundlov.</target>
+            </trans-unit>
+            <trans-unit id="vT9nfCC">
+                <source>flash.page_cannot_replace</source>
+                <target>Úvodná stránka, už publikovaná stránka ani stránka v koši nemôže nahradiť inú: nič nebolo publikované.</target>
+            </trans-unit>
+            <trans-unit id="gVKF2E6">
+                <source>flash.page_deleted_permanently</source>
+                <target>Stránka bola natrvalo odstránená.</target>
+            </trans-unit>
+            <trans-unit id="zRezukK">
+                <source>flash.page_duplicated</source>
+                <target>Stránka bola duplikovaná.</target>
+            </trans-unit>
+            <trans-unit id="SUsKJ.K">
+                <source>flash.page_replaced</source>
+                <target>Stránka bola publikovaná namiesto pôvodnej, ktorá je teraz v koši.</target>
+            </trans-unit>
+            <trans-unit id="LsypGAl">
+                <source>flash.page_restored</source>
+                <target>Stránka bola obnovená.</target>
+            </trans-unit>
+            <trans-unit id="pmCocef">
+                <source>flash.page_restored_slug_taken</source>
+                <target>Stránka bola obnovená, ale jej pôvodná adresa (%slug%) je už obsadená: zostala jej technická adresa, ktorú môžete podľa potreby ručne premenovať.</target>
+            </trans-unit>
+            <trans-unit id="IAF7ZBQ">
+                <source>flash.page_to_replace_not_found</source>
+                <target>Stránku, ktorá sa má nahradiť, sa nepodarilo nájsť (už bola odstránená alebo premenovaná): nič nebolo publikované.</target>
+            </trans-unit>
+            <trans-unit id="S3TGC8U">
+                <source>help.menu_dropdown_hide_in_app</source>
+                <target>Odoberie celú rozbaľovaciu ponuku aj s odkazmi z nainštalovanej aplikácie (PWA, Play Store) – na webe zostane zobrazená</target>
+            </trans-unit>
+            <trans-unit id="of9fBdv">
+                <source>help.menu_dropdown_label</source>
+                <target>Čo sa zobrazí v navigačnom paneli; odkazy ponuky sa rozbalia pod tým</target>
+            </trans-unit>
+            <trans-unit id="wGNl2Ev">
+                <source>help.menu_dropdown_visibility</source>
+                <target>Skryje celú ponuku podľa toho, či je návštevník prihlásený – napr. ponuka „Môj účet“ pre členov</target>
+            </trans-unit>
+            <trans-unit id=".ihNdn1">
+                <source>help.menu_link_hide_in_app</source>
+                <target>Odoberie položku z navigačného panela nainštalovanej aplikácie (PWA, Play Store), v ktorom tak zostane len to podstatné – na webe zostane zobrazená. V päte a v e-mailoch nemá vplyv</target>
+            </trans-unit>
+            <trans-unit id="LABQ8NS">
+                <source>help.menu_link_label</source>
+                <target>Prázdne = názov cieľovej stránky alebo sekcie (alebo vypočítaný text o autorských právach pri stránke „Copyright“).</target>
+            </trans-unit>
+            <trans-unit id="kN7MaAu">
+                <source>help.menu_link_primary</source>
+                <target>Tlačidlo vyplnené primárnou farbou namiesto obyčajného odkazu – používajte len pre dôležitú položku (napr. „Kontakt“)</target>
+            </trans-unit>
+            <trans-unit id="Almlvtp">
+                <source>help.menu_link_strong</source>
+                <target>Označenie tučným písmom, nič iné sa nemení – jemnejšie zvýraznenie než tlačidlo a dá sa s ním skombinovať</target>
+            </trans-unit>
+            <trans-unit id="IH.Mxo0">
+                <source>help.menu_link_visibility</source>
+                <target>Skryje odkaz podľa toho, či je návštevník prihlásený – napr. „Prihlásenie“ pre návštevníkov, „Môj účet“ pre členov</target>
+            </trans-unit>
+            <trans-unit id="iR_id8.">
+                <source>label.about</source>
+                <target>O webe</target>
+            </trans-unit>
+            <trans-unit id="i1lkhfp">
+                <source>label.accept_tos</source>
+                <target><![CDATA[Súhlasím so <a href="%tosUrl%" target="_blank">Všeobecnými obchodnými podmienkami (VOP)</a>]]></target>
+            </trans-unit>
+            <trans-unit id="2hxn.kN">
+                <source>label.accept_tou</source>
+                <target><![CDATA[Súhlasím s <a href="%touUrl%" target="_blank">Podmienkami používania</a>]]></target>
+            </trans-unit>
+            <trans-unit id="CEVgeJ7">
+                <source>label.address</source>
+                <target>Adresa</target>
+            </trans-unit>
+            <trans-unit id="R9rpsVT">
+                <source>label.agree_terms</source>
+                <target>Súhlasím s podmienkami</target>
+            </trans-unit>
+            <trans-unit id="vbyuEEV">
+                <source>label.all_rights_reserved</source>
+                <target>© Všetky práva vyhradené</target>
+            </trans-unit>
+            <trans-unit id="G2DcWZ.">
+                <source>label.always</source>
+                <target>Vždy</target>
+            </trans-unit>
+            <trans-unit id="TUImAIH">
+                <source>label.article</source>
+                <target>Článok</target>
+            </trans-unit>
+            <trans-unit id="g20NDI_">
+                <source>label.articles</source>
+                <target>Články</target>
+            </trans-unit>
+            <trans-unit id="1GXuSep">
+                <source>label.back_to_list</source>
+                <target>Späť na zoznam</target>
+            </trans-unit>
+            <trans-unit id="tKFuD86">
+                <source>label.category_navigation</source>
+                <target>Navigácia</target>
+            </trans-unit>
+            <trans-unit id="33y1SlL">
+                <source>label.category_twig</source>
+                <target>Twig</target>
+            </trans-unit>
+            <trans-unit id="m8zmXqC">
+                <source>label.change_frequency</source>
+                <target>Frekvencia zmien</target>
+            </trans-unit>
+            <trans-unit id="IEQFd98">
+                <source>label.change_frequency_help</source>
+                <target>Ako často sa obsah stránky mení</target>
+            </trans-unit>
+            <trans-unit id="32pJid7">
+                <source>label.choose_page</source>
+                <target>Vybrať stránku</target>
+            </trans-unit>
+            <trans-unit id=".YAYndO">
+                <source>label.choose_route</source>
+                <target>Vybrať trasu</target>
+            </trans-unit>
+            <trans-unit id="g4ks7W9">
+                <source>label.choose_target</source>
+                <target>Vybrať stránku alebo trasu</target>
+            </trans-unit>
+            <trans-unit id="tCnzNoT">
+                <source>label.collection</source>
+                <target>Kolekcia</target>
+            </trans-unit>
+            <trans-unit id="nFdnL3O">
+                <source>label.collection_item</source>
+                <target>Položka kolekcie</target>
+            </trans-unit>
+            <trans-unit id="5HKrWnE">
+                <source>label.collection_item_slug_help</source>
+                <target>Identifikuje položku v jej kolekcii pre URL podrobností, ak ju blok „Kolekcia“ definuje – jedinečná musí byť len v rámci kolekcie.</target>
+            </trans-unit>
+            <trans-unit id=".QE11YL">
+                <source>label.collection_items</source>
+                <target>Položky</target>
+            </trans-unit>
+            <trans-unit id="6KSDh6D">
+                <source>label.collection_items_empty</source>
+                <target>Táto kolekcia zatiaľ neobsahuje žiadnu položku.</target>
+            </trans-unit>
+            <trans-unit id="pCwq_a7">
+                <source>label.collection_items_truncated</source>
+                <target>Celkový počet položiek: %total%, tu je zobrazených len prvých niekoľko (%shown%):</target>
+            </trans-unit>
+            <trans-unit id="4MUXFHW">
+                <source>label.collection_name</source>
+                <target>Názov</target>
+            </trans-unit>
+            <trans-unit id="ZV8rtBb">
+                <source>label.collection_name_help</source>
+                <target>Zobrazovaný názov kolekcie – automaticky sa z neho vytvorí jej technický identifikátor (nižšie).</target>
+            </trans-unit>
+            <trans-unit id="2TuVIUM">
+                <source>label.collection_slug_help</source>
+                <target>Technický identifikátor kolekcie vytvorený z jej názvu – práve ten sa objaví v zozname zdrojov bloku „Kolekcia“ na stránke, aby sa zobrazil jej obsah.</target>
+            </trans-unit>
+            <trans-unit id="67KQhUC">
+                <source>label.collections</source>
+                <target>Kolekcie</target>
+            </trans-unit>
+            <trans-unit id="LYjyQ.S">
+                <source>label.confirm_my_email</source>
+                <target>Potvrdiť môj e-mail</target>
+            </trans-unit>
+            <trans-unit id="f7w7ZE0">
+                <source>label.content</source>
+                <target>Obsah</target>
+            </trans-unit>
+            <trans-unit id="kxkBPjr">
+                <source>label.content_help</source>
+                <target>Vložte sem obsah Twig zo starého súboru .html.twig – interpretuje sa ako Twig (config(), path() atď.).</target>
+            </trans-unit>
+            <trans-unit id="PYFcrb1">
+                <source>label.content_zone_create</source>
+                <target>Napísať túto zónu: vytvoriť stránku „%slug%“</target>
+            </trans-unit>
+            <trans-unit id="oo0X1dA">
+                <source>label.cookies</source>
+                <target>Cookies</target>
+            </trans-unit>
+            <trans-unit id="eyjXZ2b">
+                <source>label.copy_suffix</source>
+                <target>kópia</target>
+            </trans-unit>
+            <trans-unit id="LBVSVcj">
+                <source>label.copyright</source>
+                <target>Copyright</target>
+            </trans-unit>
+            <trans-unit id="V.XSzNW">
+                <source>label.create_menu</source>
+                <target>Vytvoriť ponuku:</target>
+            </trans-unit>
+            <trans-unit id="AvnDzC2">
+                <source>label.create_page</source>
+                <target>Vytvoriť stránku</target>
+            </trans-unit>
+            <trans-unit id="emPIlPf">
+                <source>label.creation</source>
+                <target>Vytvorenie</target>
+            </trans-unit>
+            <trans-unit id="TlcjSFt">
+                <source>label.daily</source>
+                <target>Každý deň</target>
+            </trans-unit>
+            <trans-unit id="id1d4o4">
+                <source>label.dashboard</source>
+                <target>Riadiaci panel</target>
+            </trans-unit>
+            <trans-unit id="QkYrM9J">
+                <source>label.date</source>
+                <target>Dátum</target>
+            </trans-unit>
+            <trans-unit id="0.g7Tcu">
+                <source>label.detail</source>
+                <target>Podrobnosti</target>
+            </trans-unit>
+            <trans-unit id="lm9YUiz">
+                <source>label.draft</source>
+                <target>koncept</target>
+            </trans-unit>
+            <trans-unit id="HeK1yap">
+                <source>label.duration</source>
+                <target>Trvanie</target>
+            </trans-unit>
+            <trans-unit id="3C3YrgK">
+                <source>label.email_footer</source>
+                <target>Päta e-mailu</target>
+            </trans-unit>
+            <trans-unit id="yODeA59">
+                <source>label.email_header</source>
+                <target>Hlavička e-mailu</target>
+            </trans-unit>
+            <trans-unit id="v4zFdy0">
+                <source>label.error</source>
+                <target>Chyba</target>
+            </trans-unit>
+            <trans-unit id="RYdVt_3">
+                <source>label.error_code</source>
+                <target>Chyba %code%</target>
+            </trans-unit>
+            <trans-unit id="8SGIe4o">
+                <source>label.essential_action_fonts</source>
+                <target>Písma</target>
+            </trans-unit>
+            <trans-unit id="ifpHL_i">
+                <source>label.essential_action_menus</source>
+                <target>Ponuky v navigačnom paneli a v päte</target>
+            </trans-unit>
+            <trans-unit id="LiL8IVW">
+                <source>label.essential_action_pages</source>
+                <target>Úvodná stránka</target>
+            </trans-unit>
+            <trans-unit id="J2sBc_e">
+                <source>label.export</source>
+                <target>Exportovať</target>
+            </trans-unit>
+            <trans-unit id="X9dC6JM">
+                <source>label.fieldset_all_languages</source>
+                <target>Spoločné pre všetky jazyky</target>
+            </trans-unit>
+            <trans-unit id="epzK18j">
+                <source>label.fieldset_all_languages_help</source>
+                <target>Tieto nastavenia platia pre celú stránku: ich úprava zmení všetky jazyky naraz.</target>
+            </trans-unit>
+            <trans-unit id="LHpZe.c">
+                <source>label.fieldset_this_language</source>
+                <target>V tomto jazyku (%language%)</target>
+            </trans-unit>
+            <trans-unit id="p8XUdUk">
+                <source>label.fieldset_this_language_help</source>
+                <target>Tieto texty patria len tomuto jazyku. Tlačidlo „Preložiť“ otvorí tú istú obrazovku v inom.</target>
+            </trans-unit>
+            <trans-unit id="y9I5gZL">
+                <source>label.footer</source>
+                <target>Päta</target>
+            </trans-unit>
+            <trans-unit id="ZPdQcNU">
+                <source>label.gallery_showcase_articles_slider</source>
+                <target>Prezentácia článkov</target>
+            </trans-unit>
+            <trans-unit id="_ghedtn">
+                <source>label.gallery_showcase_articles_slider_description</source>
+                <target>Klikateľná prezentácia článkov z vybranej stránky.</target>
+            </trans-unit>
+            <trans-unit id="ZEFmmXq">
+                <source>label.gallery_showcase_menu_link</source>
+                <target>Odkaz v ponuke</target>
+            </trans-unit>
+            <trans-unit id="QjQ95bW">
+                <source>label.gallery_showcase_menu_link_description</source>
+                <target>Odkaz na stránku alebo trasu, používa sa v ponukách webu.</target>
+            </trans-unit>
+            <trans-unit id="PqyTEKO">
+                <source>label.guided_project_block</source>
+                <target>Nastaviť bloky stránky</target>
+            </trans-unit>
+            <trans-unit id="K3pbZfO">
+                <source>label.guided_project_collection</source>
+                <target>Vytvoriť kolekciu</target>
+            </trans-unit>
+            <trans-unit id="s7.vGLh">
+                <source>label.guided_project_collection_translation</source>
+                <target>Preložiť kolekciu do iného jazyka</target>
+            </trans-unit>
+            <trans-unit id="36ObQ1j">
+                <source>label.guided_project_content_export</source>
+                <target>Exportovať stránky na iný web</target>
+            </trans-unit>
+            <trans-unit id="HgIlOEk">
+                <source>label.guided_project_email_menus</source>
+                <target>Zostaviť hlavičku a pätu e-mailov</target>
+            </trans-unit>
+            <trans-unit id="XQDxvTJ">
+                <source>label.guided_project_footer</source>
+                <target>Zostaviť pätu</target>
+            </trans-unit>
+            <trans-unit id="tXcN894">
+                <source>label.guided_project_menu_translation</source>
+                <target>Preložiť ponuku do iného jazyka</target>
+            </trans-unit>
+            <trans-unit id="PEScSjB">
+                <source>label.guided_project_page_creation</source>
+                <target>Vytvoriť stránku</target>
+            </trans-unit>
+            <trans-unit id="bkXLh6u">
+                <source>label.guided_project_page_health</source>
+                <target>Skontrolovať publikovanú stránku</target>
+            </trans-unit>
+            <trans-unit id="Zbgfe3U">
+                <source>label.guided_project_page_menu</source>
+                <target>Zaradiť stránku do ponuky</target>
+            </trans-unit>
+            <trans-unit id="QQfWYAW">
+                <source>label.guided_project_page_revision</source>
+                <target>Prepracovať už publikovanú stránku</target>
+            </trans-unit>
+            <trans-unit id="GEsMVIP">
+                <source>label.guided_project_page_seo</source>
+                <target>Pripraviť stránku na vyhľadávanie a zdieľanie</target>
+            </trans-unit>
+            <trans-unit id="vsASUMQ">
+                <source>label.guided_project_page_translation</source>
+                <target>Preložiť stránku do iného jazyka</target>
+            </trans-unit>
+            <trans-unit id=".dL2TAJ">
+                <source>label.guided_project_trash</source>
+                <target>Odstrániť stránku a získať ju späť</target>
+            </trans-unit>
+            <trans-unit id="Yy6dO9z">
+                <source>label.guided_project_tutorials_page</source>
+                <target>Zobraziť videá k projektom krok za krokom</target>
+            </trans-unit>
+            <trans-unit id="q567t7C">
+                <source>label.guided_step_block_add</source>
+                <target>Pridajte blok</target>
+            </trans-unit>
+            <trans-unit id="lm1sLE1">
+                <source>label.guided_step_block_edit</source>
+                <target>Upravte stránku</target>
+            </trans-unit>
+            <trans-unit id="xjFy9b5">
+                <source>label.guided_step_block_kind</source>
+                <target>Vyberte jeho typ</target>
+            </trans-unit>
+            <trans-unit id="1BxwT6l">
+                <source>label.guided_step_block_open</source>
+                <target>Otvorte stránky</target>
+            </trans-unit>
+            <trans-unit id="iObgPTQ">
+                <source>label.guided_step_block_options</source>
+                <target>Nastavte jeho možnosti</target>
+            </trans-unit>
+            <trans-unit id="X1Cyh1L">
+                <source>label.guided_step_block_save</source>
+                <target>Uložte</target>
+            </trans-unit>
+            <trans-unit id="YHNw41x">
+                <source>label.guided_step_block_schedule</source>
+                <target>Naplánujte jeho zobrazenie</target>
+            </trans-unit>
+            <trans-unit id="YshBIxS">
+                <source>label.guided_step_block_view</source>
+                <target>Pozrite si výsledok</target>
+            </trans-unit>
+            <trans-unit id="0WfyPjZ">
+                <source>label.guided_step_collection_add_item</source>
+                <target>Pridať položku</target>
+            </trans-unit>
+            <trans-unit id="GmMutwN">
+                <source>label.guided_step_collection_display</source>
+                <target>Zobrazte kolekciu na stránke</target>
+            </trans-unit>
+            <trans-unit id="AYEAYeU">
+                <source>label.guided_step_collection_item_save</source>
+                <target>Uložte položku</target>
+            </trans-unit>
+            <trans-unit id="S6Oh_26">
+                <source>label.guided_step_collection_item_title</source>
+                <target>Zadajte nadpis</target>
+            </trans-unit>
+            <trans-unit id="A9QBctX">
+                <source>label.guided_step_collection_items</source>
+                <target>Otvorte jej položky</target>
+            </trans-unit>
+            <trans-unit id="8aNSnE1">
+                <source>label.guided_step_collection_name</source>
+                <target>Pomenujte kolekciu</target>
+            </trans-unit>
+            <trans-unit id="e3FGDx.">
+                <source>label.guided_step_collection_new</source>
+                <target>Vytvoriť kolekciu</target>
+            </trans-unit>
+            <trans-unit id="sVeCvtb">
+                <source>label.guided_step_collection_open</source>
+                <target>Otvorte kolekcie</target>
+            </trans-unit>
+            <trans-unit id="GxZdscJ">
+                <source>label.guided_step_collection_order</source>
+                <target>Zoraďte položky</target>
+            </trans-unit>
+            <trans-unit id="V5C4S.y">
+                <source>label.guided_step_collection_save</source>
+                <target>Uložte kolekciu</target>
+            </trans-unit>
+            <trans-unit id="vb8kunb">
+                <source>label.guided_step_collection_translation_action</source>
+                <target>Otvorte preklad</target>
+            </trans-unit>
+            <trans-unit id="BSSwaBx">
+                <source>label.guided_step_collection_translation_check</source>
+                <target>Skontrolujte na webe</target>
+            </trans-unit>
+            <trans-unit id="xg3O8hY">
+                <source>label.guided_step_collection_translation_items</source>
+                <target>Otvorte jej položky</target>
+            </trans-unit>
+            <trans-unit id="jUWeSNT">
+                <source>label.guided_step_collection_translation_locale</source>
+                <target>Vyberte jazyk</target>
+            </trans-unit>
+            <trans-unit id="tgZ4JAZ">
+                <source>label.guided_step_collection_translation_open</source>
+                <target>Otvorte kolekcie</target>
+            </trans-unit>
+            <trans-unit id="HWx6O.o">
+                <source>label.guided_step_collection_translation_save</source>
+                <target>Uložte</target>
+            </trans-unit>
+            <trans-unit id="pPeXVf4">
+                <source>label.guided_step_collection_translation_write</source>
+                <target>Napíšte nadpis a text</target>
+            </trans-unit>
+            <trans-unit id="yjf91vT">
+                <source>label.guided_step_content_export_formats</source>
+                <target>Exportujte zoznam v inom formáte</target>
+            </trans-unit>
+            <trans-unit id="lttrx4w">
+                <source>label.guided_step_content_export_import</source>
+                <target>Nahrajte ich na druhý web</target>
+            </trans-unit>
+            <trans-unit id="lhU1x.J">
+                <source>label.guided_step_content_export_open</source>
+                <target>Otvorte stránky</target>
+            </trans-unit>
+            <trans-unit id="lnVPSLh">
+                <source>label.guided_step_content_export_run</source>
+                <target>Exportujte výber</target>
+            </trans-unit>
+            <trans-unit id="6p0T_aK">
+                <source>label.guided_step_content_export_select</source>
+                <target>Začiarknite stránky, ktoré chcete preniesť</target>
+            </trans-unit>
+            <trans-unit id="jov85ge">
+                <source>label.guided_step_email_menus_footer_create</source>
+                <target>Vytvorte pätu e-mailov, ak chýba</target>
+            </trans-unit>
+            <trans-unit id="eTjbj89">
+                <source>label.guided_step_email_menus_footer_edit</source>
+                <target>Otvorte pätu e-mailov</target>
+            </trans-unit>
+            <trans-unit id="222.vlU">
+                <source>label.guided_step_email_menus_footer_items</source>
+                <target>Pridajte odkazy do päty</target>
+            </trans-unit>
+            <trans-unit id="N8FFGd8">
+                <source>label.guided_step_email_menus_footer_save</source>
+                <target>Uložte pätu e-mailov</target>
+            </trans-unit>
+            <trans-unit id="s_Yxute">
+                <source>label.guided_step_email_menus_header_create</source>
+                <target>Vytvorte hlavičku e-mailov, ak chýba</target>
+            </trans-unit>
+            <trans-unit id="4cbBkKy">
+                <source>label.guided_step_email_menus_header_edit</source>
+                <target>Otvorte hlavičku e-mailov</target>
+            </trans-unit>
+            <trans-unit id="MxzNaVS">
+                <source>label.guided_step_email_menus_header_items</source>
+                <target>Pridajte položky do hlavičky</target>
+            </trans-unit>
+            <trans-unit id="3_8QHZB">
+                <source>label.guided_step_email_menus_header_save</source>
+                <target>Uložte hlavičku</target>
+            </trans-unit>
+            <trans-unit id="UG9c_cH">
+                <source>label.guided_step_email_menus_legal</source>
+                <target>Čo sa pridá samo</target>
+            </trans-unit>
+            <trans-unit id="bgV0aFk">
+                <source>label.guided_step_email_menus_open</source>
+                <target>Otvorte ponuky</target>
+            </trans-unit>
+            <trans-unit id="DXo980X">
+                <source>label.guided_step_footer_check</source>
+                <target>Skontrolujte na webe</target>
+            </trans-unit>
+            <trans-unit id="_7omRWh">
+                <source>label.guided_step_footer_create</source>
+                <target>Vytvorte pätu, ak chýba</target>
+            </trans-unit>
+            <trans-unit id="9ltYkot">
+                <source>label.guided_step_footer_edit</source>
+                <target>Otvorte pätu</target>
+            </trans-unit>
+            <trans-unit id="SzEM9BT">
+                <source>label.guided_step_footer_group</source>
+                <target>Rozdeľte ich do viacerých riadkov</target>
+            </trans-unit>
+            <trans-unit id="byiyTzs">
+                <source>label.guided_step_footer_items</source>
+                <target>Pridajte položky do päty</target>
+            </trans-unit>
+            <trans-unit id="KUS4LAs">
+                <source>label.guided_step_footer_open</source>
+                <target>Otvorte ponuky</target>
+            </trans-unit>
+            <trans-unit id="BElmr7I">
+                <source>label.guided_step_footer_save</source>
+                <target>Uložte pätu</target>
+            </trans-unit>
+            <trans-unit id="hLIx6RD">
+                <source>label.guided_step_footer_shortcuts</source>
+                <target>Vráťte sa z webu</target>
+            </trans-unit>
+            <trans-unit id="m0CcfXV">
+                <source>label.guided_step_footer_style</source>
+                <target>Vyberte rozloženie riadkov</target>
+            </trans-unit>
+            <trans-unit id="qg4jejB">
+                <source>label.guided_step_menu_translation_action</source>
+                <target>Otvorte preklad</target>
+            </trans-unit>
+            <trans-unit id="8zJZCC1">
+                <source>label.guided_step_menu_translation_locale</source>
+                <target>Vyberte jazyk</target>
+            </trans-unit>
+            <trans-unit id="Lsnb.sJ">
+                <source>label.guided_step_menu_translation_open</source>
+                <target>Otvorte ponuky</target>
+            </trans-unit>
+            <trans-unit id="viwQY8A">
+                <source>label.guided_step_menu_translation_save</source>
+                <target>Uložte</target>
+            </trans-unit>
+            <trans-unit id="YCl05E3">
+                <source>label.guided_step_menu_translation_write</source>
+                <target>Napíšte označenia</target>
+            </trans-unit>
+            <trans-unit id="coxrX3D">
+                <source>label.guided_step_page_creation_blocks</source>
+                <target>Pridajte blok</target>
+            </trans-unit>
+            <trans-unit id="9G8ZHjn">
+                <source>label.guided_step_page_creation_members</source>
+                <target>Vyhraďte stránku členom</target>
+            </trans-unit>
+            <trans-unit id="qKcJkhs">
+                <source>label.guided_step_page_creation_new</source>
+                <target>Vytvoriť stránku</target>
+            </trans-unit>
+            <trans-unit id="mLgw2mX">
+                <source>label.guided_step_page_creation_open</source>
+                <target>Otvorte zoznam stránok</target>
+            </trans-unit>
+            <trans-unit id="CdaJzTk">
+                <source>label.guided_step_page_creation_publish</source>
+                <target>Publikujte stránku</target>
+            </trans-unit>
+            <trans-unit id="dUy7BIv">
+                <source>label.guided_step_page_creation_reopen</source>
+                <target>Znova otvorte stránku</target>
+            </trans-unit>
+            <trans-unit id="c5FT9WR">
+                <source>label.guided_step_page_creation_report</source>
+                <target>Povoľte nahlásenia</target>
+            </trans-unit>
+            <trans-unit id="i7dHQN_">
+                <source>label.guided_step_page_creation_save</source>
+                <target>Uložte stránku</target>
+            </trans-unit>
+            <trans-unit id="k78x8gw">
+                <source>label.guided_step_page_creation_save_again</source>
+                <target>Znova uložte</target>
+            </trans-unit>
+            <trans-unit id="He2ILVu">
+                <source>label.guided_step_page_creation_title</source>
+                <target>Zadajte názov stránky</target>
+            </trans-unit>
+            <trans-unit id="YzBd6GB">
+                <source>label.guided_step_page_creation_title_displayed</source>
+                <target>Zobrazte alebo skryte názov</target>
+            </trans-unit>
+            <trans-unit id="BO9Oiu9">
+                <source>label.guided_step_page_creation_view</source>
+                <target>Pozrite si stránku na webe</target>
+            </trans-unit>
+            <trans-unit id="hHmF60u">
+                <source>label.guided_step_page_health_edit</source>
+                <target>Otvorte stránku, ktorú chcete skontrolovať</target>
+            </trans-unit>
+            <trans-unit id="61oqppv">
+                <source>label.guided_step_page_health_open</source>
+                <target>Otvorte stránky</target>
+            </trans-unit>
+            <trans-unit id="p.o3xjn">
+                <source>label.guided_step_page_health_qrcode</source>
+                <target>Získajte jej QR kód</target>
+            </trans-unit>
+            <trans-unit id="4.RIH.n">
+                <source>label.guided_step_page_health_run</source>
+                <target>Ak je tabuľka prázdna, spustite kontrolu</target>
+            </trans-unit>
+            <trans-unit id="MXY0lNy">
+                <source>label.guided_step_page_health_tab</source>
+                <target>Otvorte záložku Kontrola stavu</target>
+            </trans-unit>
+            <trans-unit id="0xMBgoY">
+                <source>label.guided_step_page_health_table</source>
+                <target>Prečítajte si tabuľku</target>
+            </trans-unit>
+            <trans-unit id="of6P8Dq">
+                <source>label.guided_step_page_menu_add_link</source>
+                <target>Pridajte odkaz v ponuke</target>
+            </trans-unit>
+            <trans-unit id="v5h6c_t">
+                <source>label.guided_step_page_menu_brand</source>
+                <target>Pridajte slogan pod názov webu</target>
+            </trans-unit>
+            <trans-unit id="F6jkvLn">
+                <source>label.guided_step_page_menu_brand_edit</source>
+                <target>Otvorte riadok „Pod názvom webu“</target>
+            </trans-unit>
+            <trans-unit id="eCNQa1t">
+                <source>label.guided_step_page_menu_brand_save</source>
+                <target>Uložte slogan</target>
+            </trans-unit>
+            <trans-unit id="RFGEX.0">
+                <source>label.guided_step_page_menu_brand_write</source>
+                <target>Napíšte ho ako blok</target>
+            </trans-unit>
+            <trans-unit id="mMM6W5A">
+                <source>label.guided_step_page_menu_check</source>
+                <target>Skontrolujte na webe</target>
+            </trans-unit>
+            <trans-unit id="YbQc98q">
+                <source>label.guided_step_page_menu_create</source>
+                <target>Vytvorte ponuku, ak chýba</target>
+            </trans-unit>
+            <trans-unit id="aH4bcDR">
+                <source>label.guided_step_page_menu_dropdown</source>
+                <target>Zoskupte odkazy pod nadpis</target>
+            </trans-unit>
+            <trans-unit id="SR9HxrC">
+                <source>label.guided_step_page_menu_edit</source>
+                <target>Otvorte navigačný panel</target>
+            </trans-unit>
+            <trans-unit id="g82q6ta">
+                <source>label.guided_step_page_menu_open</source>
+                <target>Otvorte ponuky</target>
+            </trans-unit>
+            <trans-unit id="uBH6im.">
+                <source>label.guided_step_page_menu_save</source>
+                <target>Uložte ponuku</target>
+            </trans-unit>
+            <trans-unit id="16VguCs">
+                <source>label.guided_step_page_menu_target</source>
+                <target>Vyberte cieľovú stránku</target>
+            </trans-unit>
+            <trans-unit id="He1UgIP">
+                <source>label.guided_step_page_menu_visibility</source>
+                <target>Vyberte, kto odkaz uvidí</target>
+            </trans-unit>
+            <trans-unit id="qPXN0Se">
+                <source>label.guided_step_page_revision_done</source>
+                <target>Hotovo, je na webe</target>
+            </trans-unit>
+            <trans-unit id="ISaD9Ql">
+                <source>label.guided_step_page_revision_duplicate</source>
+                <target>Duplikujte stránku</target>
+            </trans-unit>
+            <trans-unit id="znrv.g1">
+                <source>label.guided_step_page_revision_open</source>
+                <target>Otvorte zoznam stránok</target>
+            </trans-unit>
+            <trans-unit id="CYq1ne1">
+                <source>label.guided_step_page_revision_preview</source>
+                <target>Pozrite si ukážku kópie</target>
+            </trans-unit>
+            <trans-unit id="DjVVd.1">
+                <source>label.guided_step_page_revision_replace</source>
+                <target>Publikujte ju namiesto pôvodnej</target>
+            </trans-unit>
+            <trans-unit id="is2PIcW">
+                <source>label.guided_step_page_revision_rework</source>
+                <target>Prepracujte kópiu</target>
+            </trans-unit>
+            <trans-unit id="c.7lmfz">
+                <source>label.guided_step_page_revision_save</source>
+                <target>Uložte bez opustenia stránky</target>
+            </trans-unit>
+            <trans-unit id="B0RNOF3">
+                <source>label.guided_step_page_seo_check</source>
+                <target>Skontrolujte výsledok</target>
+            </trans-unit>
+            <trans-unit id="kCjjMKT">
+                <source>label.guided_step_page_seo_edit</source>
+                <target>Otvorte stránku, ktorú chcete upraviť</target>
+            </trans-unit>
+            <trans-unit id="rUJ_7hT">
+                <source>label.guided_step_page_seo_frequency</source>
+                <target>Uveďte, ako často sa mení</target>
+            </trans-unit>
+            <trans-unit id="qZ7UCGr">
+                <source>label.guided_step_page_seo_image</source>
+                <target>Vyberte obrázok na zdieľanie</target>
+            </trans-unit>
+            <trans-unit id="OkP1frN">
+                <source>label.guided_step_page_seo_indexable</source>
+                <target>Ponechajte ju v mape webu</target>
+            </trans-unit>
+            <trans-unit id="9kozDtQ">
+                <source>label.guided_step_page_seo_open</source>
+                <target>Otvorte stránky</target>
+            </trans-unit>
+            <trans-unit id="22wJjCh">
+                <source>label.guided_step_page_seo_save</source>
+                <target>Uložte stránku</target>
+            </trans-unit>
+            <trans-unit id="MXzizeA">
+                <source>label.guided_step_page_seo_slug</source>
+                <target>Skontrolujte jej adresu</target>
+            </trans-unit>
+            <trans-unit id="nFcZCYg">
+                <source>label.guided_step_page_seo_summary</source>
+                <target>Napíšte jej zhrnutie</target>
+            </trans-unit>
+            <trans-unit id="0yl7omC">
+                <source>label.guided_step_page_translation_action</source>
+                <target>Otvorte preklad</target>
+            </trans-unit>
+            <trans-unit id=".gWgNor">
+                <source>label.guided_step_page_translation_blocks</source>
+                <target>Prejdite bloky</target>
+            </trans-unit>
+            <trans-unit id=".3jOopF">
+                <source>label.guided_step_page_translation_check</source>
+                <target>Skontrolujte to na webe</target>
+            </trans-unit>
+            <trans-unit id="RQqwbsm">
+                <source>label.guided_step_page_translation_common</source>
+                <target>Všimnite si, čo platí pre všetky jazyky</target>
+            </trans-unit>
+            <trans-unit id="iQfmEA7">
+                <source>label.guided_step_page_translation_locale</source>
+                <target>Vyberte jazyk</target>
+            </trans-unit>
+            <trans-unit id="D4M3W54">
+                <source>label.guided_step_page_translation_media_file</source>
+                <target>Nahrajte obrázok alebo video v tomto jazyku</target>
+            </trans-unit>
+            <trans-unit id="IRlJAsj">
+                <source>label.guided_step_page_translation_medias</source>
+                <target>Preložte texty obrázkov</target>
+            </trans-unit>
+            <trans-unit id=".DNUlkZ">
+                <source>label.guided_step_page_translation_og_image</source>
+                <target>Prispôsobte obrázok na zdieľanie</target>
+            </trans-unit>
+            <trans-unit id="1eGYN.t">
+                <source>label.guided_step_page_translation_open</source>
+                <target>Otvorte stránky</target>
+            </trans-unit>
+            <trans-unit id="t0Ib67I">
+                <source>label.guided_step_page_translation_save</source>
+                <target>Uložte</target>
+            </trans-unit>
+            <trans-unit id="WJw7EX5">
+                <source>label.guided_step_page_translation_summary</source>
+                <target>Napíšte zhrnutie na zdieľanie</target>
+            </trans-unit>
+            <trans-unit id="QgL.JcP">
+                <source>label.guided_step_page_translation_title</source>
+                <target>Napíšte názov</target>
+            </trans-unit>
+            <trans-unit id="ngP0HHK">
+                <source>label.guided_step_trash_back</source>
+                <target>Vráťte sa na stránky</target>
+            </trans-unit>
+            <trans-unit id="OC2Mqdb">
+                <source>label.guided_step_trash_delete</source>
+                <target>Presuňte ju do koša</target>
+            </trans-unit>
+            <trans-unit id="cm77sWG">
+                <source>label.guided_step_trash_delete_permanently</source>
+                <target>Alebo ju natrvalo odstráňte</target>
+            </trans-unit>
+            <trans-unit id="3UAH_zy">
+                <source>label.guided_step_trash_open</source>
+                <target>Otvorte stránky</target>
+            </trans-unit>
+            <trans-unit id="Voko3Ut">
+                <source>label.guided_step_trash_open_trash</source>
+                <target>Otvorte kôš</target>
+            </trans-unit>
+            <trans-unit id="A4bO5YW">
+                <source>label.guided_step_trash_restore</source>
+                <target>Vráťte stránku na miesto</target>
+            </trans-unit>
+            <trans-unit id="UZZvetx">
+                <source>label.guided_step_tutorials_page_blocks</source>
+                <target>Pridajte blok</target>
+            </trans-unit>
+            <trans-unit id="vRutMu7">
+                <source>label.guided_step_tutorials_page_kind</source>
+                <target>Vyberte „kolekcia“</target>
+            </trans-unit>
+            <trans-unit id="ihcpMsi">
+                <source>label.guided_step_tutorials_page_new</source>
+                <target>Vytvoriť stránku</target>
+            </trans-unit>
+            <trans-unit id="bwubqN9">
+                <source>label.guided_step_tutorials_page_open</source>
+                <target>Otvorte stránky</target>
+            </trans-unit>
+            <trans-unit id="5cRMGAj">
+                <source>label.guided_step_tutorials_page_publish</source>
+                <target>Publikujte stránku</target>
+            </trans-unit>
+            <trans-unit id="fWm6O3b">
+                <source>label.guided_step_tutorials_page_reopen</source>
+                <target>Znova ju otvorte</target>
+            </trans-unit>
+            <trans-unit id="Lbqmc_e">
+                <source>label.guided_step_tutorials_page_report</source>
+                <target>Povoľte nahlásenia</target>
+            </trans-unit>
+            <trans-unit id="1ROI1gv">
+                <source>label.guided_step_tutorials_page_save</source>
+                <target>Uložte</target>
+            </trans-unit>
+            <trans-unit id="anKjiMs">
+                <source>label.guided_step_tutorials_page_save_again</source>
+                <target>Znova uložte</target>
+            </trans-unit>
+            <trans-unit id="6Cz9._7">
+                <source>label.guided_step_tutorials_page_source</source>
+                <target>Vyberte zdroj „Návody“</target>
+            </trans-unit>
+            <trans-unit id="efyDOMz">
+                <source>label.guided_step_tutorials_page_title</source>
+                <target>Zadajte jej názov</target>
+            </trans-unit>
+            <trans-unit id="KWJrYqG">
+                <source>label.guided_step_tutorials_page_view</source>
+                <target>Pozrite si výsledok</target>
+            </trans-unit>
+            <trans-unit id="ioq2qzc">
+                <source>label.health_check_advice_broken_external_links</source>
+                <target>Skontrolovať externé odkazy bez platnej odpovede (počet: %count%)</target>
+            </trans-unit>
+            <trans-unit id="BHCr5BP">
+                <source>label.health_check_advice_broken_links</source>
+                <target>Opraviť alebo odobrať nefunkčné interné odkazy (počet: %count%)</target>
+            </trans-unit>
+            <trans-unit id="eUyCpWs">
+                <source>label.health_check_advice_description_length</source>
+                <target>Upraviť pole „%field%“: počet znakov je %length%, odporúča sa %min% až %max%</target>
+            </trans-unit>
+            <trans-unit id="n3afLC_">
+                <source>label.health_check_advice_edit_block</source>
+                <target>Blok „%block%“</target>
+            </trans-unit>
+            <trans-unit id="iSotDsO">
+                <source>label.health_check_advice_https_redirect</source>
+                <target>Nastaviť na serveri presmerovanie z http na https (vhost/proxy)</target>
+            </trans-unit>
+            <trans-unit id="0AdFwDK">
+                <source>label.health_check_advice_https_redirect_insecure</source>
+                <target>Nasmerovať presmerovanie z http priamo na adresu https</target>
+            </trans-unit>
+            <trans-unit id="MM9oA4.">
+                <source>label.health_check_advice_images_without_alt</source>
+                <target>Pridať obrázkom výstižný alternatívny text (počet: %count%)</target>
+            </trans-unit>
+            <trans-unit id="xK35Cvz">
+                <source>label.health_check_advice_mixed_content</source>
+                <target>Poskytovať zdroje cez https:// namiesto http:// (počet: %count%)</target>
+            </trans-unit>
+            <trans-unit id="eaPaHXh">
+                <source>label.health_check_advice_no_description</source>
+                <target>Vyplniť pole „%field%“ (približne 50 až 160 znakov)</target>
+            </trans-unit>
+            <trans-unit id="u_vJVOo">
+                <source>label.health_check_advice_no_h1</source>
+                <target>Pridať jediný hlavný nadpis (&lt;h1&gt;)</target>
+            </trans-unit>
+            <trans-unit id="84WbPxk">
+                <source>label.health_check_advice_no_title</source>
+                <target>Pridať názov stránky (značka &lt;title&gt;)</target>
+            </trans-unit>
+            <trans-unit id="gijMDev">
+                <source>label.health_check_advice_not_found_default_page</source>
+                <target>Vytvoriť templates/bundles/TwigBundle/Exception/error404.html.twig vo vzhľade webu</target>
+            </trans-unit>
+            <trans-unit id="66.X63v">
+                <source>label.health_check_advice_not_found_status</source>
+                <target>Vracať pri neexistujúcej adrese skutočný kód 404 (teraz HTTP %status%)</target>
+            </trans-unit>
+            <trans-unit id="AbhQf9h">
+                <source>label.health_check_advice_pagespeed</source>
+                <target>Zlepšiť kategóriu %category% (skóre: %score%) – úplné podrobnosti získate lokálnym spustením Lighthouse</target>
+            </trans-unit>
+            <trans-unit id="tl8GXFT">
+                <source>label.health_check_advice_redirects</source>
+                <target>Táto adresa presmerúva na %url%: uveďte priamo cieľovú adresu, adresa v mape webu má odpovedať kódom 200 bez presmerovania</target>
+            </trans-unit>
+            <trans-unit id="j1gAV_O">
+                <source>label.health_check_advice_security_headers</source>
+                <target>Nastaviť chýbajúce bezpečnostné hlavičky: %headers%</target>
+            </trans-unit>
+            <trans-unit id="FAR3dT8">
+                <source>label.health_check_advice_security_headers_cors</source>
+                <target>Obmedziť CORS namiesto povolenia akéhokoľvek pôvodu (*)</target>
+            </trans-unit>
+            <trans-unit id="DC1f945">
+                <source>label.health_check_advice_several_h1</source>
+                <target>Ponechať na stránke len jeden hlavný nadpis (&lt;h1&gt;)</target>
+            </trans-unit>
+            <trans-unit id="mAndfIm">
+                <source>label.health_check_advice_social_tags</source>
+                <target>Pridať chýbajúce značky na zdieľanie: %tags%</target>
+            </trans-unit>
+            <trans-unit id="LLcDIA3">
+                <source>label.health_check_advice_ssl_certificate</source>
+                <target>Obnoviť certifikát TLS pred uplynutím jeho platnosti</target>
+            </trans-unit>
+            <trans-unit id="9PkM4lV">
+                <source>label.health_check_advice_title_length</source>
+                <target>Upraviť názov: počet znakov je %length%, odporúča sa %min% až %max%</target>
+            </trans-unit>
+            <trans-unit id="XVKksRK">
+                <source>label.health_check_advice_w3c_css_errors</source>
+                <target>Opraviť chyby overenia CSS (počet: %count%)</target>
+            </trans-unit>
+            <trans-unit id="3XoIz3R">
+                <source>label.health_check_advice_w3c_css_warnings</source>
+                <target>Skontrolovať upozornenia overenia CSS (počet: %count%)</target>
+            </trans-unit>
+            <trans-unit id="Mu0Vk6Z">
+                <source>label.health_check_advice_w3c_html_errors</source>
+                <target>Opraviť chyby overenia HTML (počet: %count%)</target>
+            </trans-unit>
+            <trans-unit id="TDWdHCO">
+                <source>label.health_check_advice_w3c_html_warnings</source>
+                <target>Skontrolovať upozornenia overenia HTML (počet: %count%)</target>
+            </trans-unit>
+            <trans-unit id="lVL06z_">
+                <source>label.health_check_console_errors</source>
+                <target>Počet chýb v konzole: %count%</target>
+            </trans-unit>
+            <trans-unit id="4HIWk23">
+                <source>label.health_check_mixed_content_call_failed</source>
+                <target>Kontrola zmiešaného obsahu zlyhala: %message%</target>
+            </trans-unit>
+            <trans-unit id=".505zhu">
+                <source>label.health_check_mixed_content_found</source>
+                <target>Počet nájdených nezabezpečených zdrojov (http://): %count%</target>
+            </trans-unit>
+            <trans-unit id="2_4UG6U">
+                <source>label.health_check_mixed_content_ok</source>
+                <target>Nenašiel sa žiadny nezabezpečený zdroj</target>
+            </trans-unit>
+            <trans-unit id="mmRyN6V">
+                <source>label.health_check_page_not_found</source>
+                <target>Stránka sa nenašla (netestovaná)</target>
+            </trans-unit>
+            <trans-unit id="so2JtYT">
+                <source>label.health_check_pagespeed_api_key_missing</source>
+                <target>Nie je nastavený žiadny kľúč API pre PageSpeed Insights – anonymná kvóta Googlu je spoločná pre celý svet a ľahko sa vyčerpá (HTTP 429)</target>
+            </trans-unit>
+            <trans-unit id="ikg.ejR">
+                <source>label.health_check_pagespeed_call_failed</source>
+                <target>Volanie PageSpeed Insights zlyhalo: %message%</target>
+            </trans-unit>
+            <trans-unit id="ISNTlJW">
+                <source>label.health_check_pagespeed_page_unavailable</source>
+                <target>Stránka počas analýzy odpovedala HTTP %status%: meranie sa nezapočítalo</target>
+            </trans-unit>
+            <trans-unit id="vsnyc60">
+                <source>label.health_check_panel_empty</source>
+                <target>Pre túto stránku zatiaľ nie sú žiadne výsledky kontroly stavu.</target>
+            </trans-unit>
+            <trans-unit id="hXo9hSM">
+                <source>label.health_check_summary_pagespeed</source>
+                <target>Výkon %performance% · Prístupnosť %accessibility% · Osvedčené postupy %bestPractices% · SEO %seo%</target>
+            </trans-unit>
+            <trans-unit id="IQOS79g">
+                <source>label.health_check_summary_w3c_css</source>
+                <target>Chyby: %errors%, upozornenia: %warnings%</target>
+            </trans-unit>
+            <trans-unit id="mbz6Kqg">
+                <source>label.health_check_summary_w3c_html</source>
+                <target>Chyby: %errors%, upozornenia: %warnings%</target>
+            </trans-unit>
+            <trans-unit id="PQlYy3n">
+                <source>label.health_check_w3c_benign_errors</source>
+                <target>z toho chyby na opravu: %actionable% (neškodné: %benign% – vlastnosti CSS príliš nové pre validátor alebo hodnoty s premennými, ktoré nevie vyhodnotiť)</target>
+            </trans-unit>
+            <trans-unit id="Ag5xH55">
+                <source>label.health_check_w3c_benign_warnings</source>
+                <target>z toho upozornenia na riešenie: %actionable% (neškodné: %benign% – premenné CSS a prefixy výrobcov, ktoré validátor nevie overiť)</target>
+            </trans-unit>
+            <trans-unit id="qYfmk2.">
+                <source>label.health_check_w3c_css_call_failed</source>
+                <target>Overenie CSS službou W3C zlyhalo: %message%</target>
+            </trans-unit>
+            <trans-unit id="ryHcoYa">
+                <source>label.health_check_w3c_html_call_failed</source>
+                <target>Overenie HTML službou W3C zlyhalo: %message%</target>
+            </trans-unit>
+            <trans-unit id="iOcmQFR">
+                <source>label.health_check_w3c_rate_limited</source>
+                <target>Validátor W3C je preťažený (HTTP 429) – stránka nebola otestovaná, otestuje sa pri ďalšej kontrole</target>
+            </trans-unit>
+            <trans-unit id=".S35vbK">
+                <source>label.home_page</source>
+                <target>Úvodná stránka</target>
+            </trans-unit>
+            <trans-unit id="S3_JJk0">
+                <source>label.home_page_unpublished</source>
+                <target>Úvodná stránka existuje, ale nie je publikovaná, web na / odpovedá kódom 404</target>
+            </trans-unit>
+            <trans-unit id="rdukMJh">
+                <source>label.hosted_by</source>
+                <target>Hosting zabezpečuje</target>
+            </trans-unit>
+            <trans-unit id="LrcwcAH">
+                <source>label.hourly</source>
+                <target>Každú hodinu</target>
+            </trans-unit>
+            <trans-unit id="O_0K8EM">
+                <source>label.image</source>
+                <target>Obrázok</target>
+            </trans-unit>
+            <trans-unit id="TR5bI5b">
+                <source>label.info_collection_item_list</source>
+                <target>Položky tejto kolekcie (nadpis, opis, obrázok, odkaz), ktoré na stránke zobrazuje jej blok „Kolekcia“. Poradie zmeníte presunutím myšou; položky môžete z tohto zoznamu aj vytvoriť, upraviť alebo odstrániť.</target>
+            </trans-unit>
+            <trans-unit id="TatvdGm">
+                <source>label.info_collections</source>
+                <target>Vytvorte kolekciu a potom kliknite na „Položky“ a pridajte do nej obsah. Vytvorená kolekcia je dostupná ako zdroj v bloku „Kolekcia“ na ktorejkoľvek stránke.</target>
+            </trans-unit>
+            <trans-unit id="6ENBv5f">
+                <source>label.info_menu</source>
+                <target>Zoznam ponúk webu, jedna pre každé umiestnenie (navigácia, päta, e-maily…). Upravte ponuku a pridajte, odoberte alebo preusporiadajte jej odkazy; každé umiestnenie sa dá použiť len raz.</target>
+            </trans-unit>
+            <trans-unit id="0ov1m.g">
+                <source>label.info_page</source>
+                <target>Zoznam všetkých stránok webu. Stránku môžete vytvoriť, upraviť, duplikovať, publikovať, zobraziť v ukážke, presunúť do koša alebo natrvalo odstrániť; odstránená stránka sa dá obnoviť len z koša, kým nie je odstránená natrvalo.</target>
+            </trans-unit>
+            <trans-unit id="adUxXLL">
+                <source>label.info_tutorial_films</source>
+                <target>Videá k projektom krok za krokom, ktoré môžete absolvovať; každé sa otvorí aj tlačidlom „Pozrieť video“ pri svojom projekte.</target>
+            </trans-unit>
+            <trans-unit id="yaIYAj2">
+                <source>label.install</source>
+                <target>Inštalovať</target>
+            </trans-unit>
+            <trans-unit id="b9RDhCs">
+                <source>label.install_app</source>
+                <target>Nainštalovať aplikáciu</target>
+            </trans-unit>
+            <trans-unit id="p2lI9Fi">
+                <source>label.is_deleted</source>
+                <target>Odstránené</target>
+            </trans-unit>
+            <trans-unit id=".5H7HVy">
+                <source>label.is_indexable</source>
+                <target>Sprístupniť stránku vyhľadávačom</target>
+            </trans-unit>
+            <trans-unit id="uHgxjl3">
+                <source>label.is_indexable_help</source>
+                <target>Zrušte začiarknutie, ak chcete stránku odobrať z mapy webu a požiadať vyhľadávače, aby ju neindexovali (napr. vytvorenie účtu, zabudnuté heslo). Zrušením publikovania sa stránka automaticky odoberie z vyhľadávačov: ak ju znova publikujete, začiarknite toto políčko, aby sa opäť indexovala</target>
+            </trans-unit>
+            <trans-unit id="4O2Frbe">
+                <source>label.is_members_only</source>
+                <target>Len pre členov</target>
+            </trans-unit>
+            <trans-unit id="Y9G_eVH">
+                <source>label.is_members_only_help</source>
+                <target>Začiarknite, ak má byť stránka len pre prihlásených návštevníkov: anonymný návštevník je presmerovaný na prihlásenie a stránka sa dovtedy neindexuje (mapa webu, vyhľadávače); po zrušení začiarknutia sa tam sama vráti. Úvodná stránka zostáva vždy verejná.</target>
+            </trans-unit>
+            <trans-unit id="f7EAy._">
+                <source>label.is_published</source>
+                <target>Publikované</target>
+            </trans-unit>
+            <trans-unit id="2NSCORF">
+                <source>label.is_title_displayed</source>
+                <target>Zobraziť názov stránky</target>
+            </trans-unit>
+            <trans-unit id="gl0DNHA">
+                <source>label.is_title_displayed_help</source>
+                <target>Zrušte začiarknutie, ak tento názov už zobrazuje niektorý blok (napr. úvodná sekcia „hero“ nastavená na h1): stránka si ho ponechá všade inde (karta prehliadača, zdieľanie, ponuky), len sa prestane zobrazovať dvakrát</target>
+            </trans-unit>
+            <trans-unit id="eALZin6">
+                <source>label.item_of</source>
+                <target>Položka %current% z %total%</target>
+            </trans-unit>
+            <trans-unit id="RzBZ4z7">
+                <source>label.latest_update</source>
+                <target>Posledná aktualizácia</target>
+            </trans-unit>
+            <trans-unit id="7BkQCei">
+                <source>label.legal_notice</source>
+                <target>Právne informácie</target>
+            </trans-unit>
+            <trans-unit id="wT4QwCK">
+                <source>label.legal_page_missing</source>
+                <target>Túto právnu šablónu nepoužíva žiadna publikovaná stránka</target>
+            </trans-unit>
+            <trans-unit id="hJQ49yK">
+                <source>label.legal_page_unpublished</source>
+                <target>Stránka s touto právnou šablónou existuje, ale nie je publikovaná</target>
+            </trans-unit>
+            <trans-unit id="QgJjQWe">
+                <source>label.location</source>
+                <target>Umiestnenie</target>
+            </trans-unit>
+            <trans-unit id="vLldAk9">
+                <source>label.login</source>
+                <target>Prihlásenie</target>
+            </trans-unit>
+            <trans-unit id="3hZO6SI">
+                <source>label.logout</source>
+                <target>Odhlásenie</target>
+            </trans-unit>
+            <trans-unit id="wnOXjkT">
+                <source>label.made_by</source>
+                <target>Realizácia</target>
+            </trans-unit>
+            <trans-unit id="_0OT.Rv">
+                <source>label.management</source>
+                <target>Správa</target>
+            </trans-unit>
+            <trans-unit id="MsDN5Sv">
+                <source>label.mandatory_field</source>
+                <target>* Povinné pole</target>
+            </trans-unit>
+            <trans-unit id="K8BhvNS">
+                <source>label.media_used_as_og_image</source>
+                <target>Obrázok OG stránky „%page%“</target>
+            </trans-unit>
+            <trans-unit id="NTFHsDG">
+                <source>label.media_used_in_page_block</source>
+                <target>Blok „%block%“ stránky „%page%“</target>
+            </trans-unit>
+            <trans-unit id="lvuwXKG">
+                <source>label.menu</source>
+                <target>Ponuka</target>
+            </trans-unit>
+            <trans-unit id="uyfOh9Y">
+                <source>label.menu_dropdown_label</source>
+                <target>Názov</target>
+            </trans-unit>
+            <trans-unit id="C_qZ.4z">
+                <source>label.menu_item_target</source>
+                <target>Cieľ</target>
+            </trans-unit>
+            <trans-unit id="ZgxTmjD">
+                <source>label.menu_link_hide_in_app</source>
+                <target>Skryť v nainštalovanej aplikácii</target>
+            </trans-unit>
+            <trans-unit id="sa_931Z">
+                <source>label.menu_link_label</source>
+                <target>Označenie (nepovinné)</target>
+            </trans-unit>
+            <trans-unit id="OprTwDC">
+                <source>label.menu_link_primary</source>
+                <target>Zvýrazniť ako tlačidlo</target>
+            </trans-unit>
+            <trans-unit id="6DTbRQd">
+                <source>label.menu_link_strong</source>
+                <target>Zobraziť označenie tučným písmom</target>
+            </trans-unit>
+            <trans-unit id="ARpRDJc">
+                <source>label.menu_link_visibility</source>
+                <target>Viditeľné pre</target>
+            </trans-unit>
+            <trans-unit id="uIhYy17">
+                <source>label.menu_link_visibility_all</source>
+                <target>Všetci</target>
+            </trans-unit>
+            <trans-unit id="feUMdgC">
+                <source>label.menu_link_visibility_guests</source>
+                <target>Neprihlásení návštevníci</target>
+            </trans-unit>
+            <trans-unit id="wf63Z8J">
+                <source>label.menu_link_visibility_members</source>
+                <target>Prihlásení členovia</target>
+            </trans-unit>
+            <trans-unit id="Bb8KPHq">
+                <source>label.menu_style</source>
+                <target>Štýl zobrazenia</target>
+            </trans-unit>
+            <trans-unit id="vMqQILz">
+                <source>label.menu_style_block</source>
+                <target>V bloku (pod sebou)</target>
+            </trans-unit>
+            <trans-unit id="D83YuwC">
+                <source>label.menu_style_columns</source>
+                <target>V stĺpcoch (jeden stĺpec na skupinu odkazov)</target>
+            </trans-unit>
+            <trans-unit id="yF.KBLV">
+                <source>label.menu_style_help</source>
+                <target>Rozloženie položiek päty. Ak ponecháte voľbu motívu, rozhoduje súbor motívu webu</target>
+            </trans-unit>
+            <trans-unit id="yCP4n5f">
+                <source>label.menu_style_inline</source>
+                <target>V riadku (vedľa seba)</target>
+            </trans-unit>
+            <trans-unit id="Y_aqCAH">
+                <source>label.menu_style_theme</source>
+                <target>Podľa motívu webu</target>
+            </trans-unit>
+            <trans-unit id="zRjbN7z">
+                <source>label.menu_toggle</source>
+                <target>Otvoriť/zavrieť ponuku</target>
+            </trans-unit>
+            <trans-unit id="InkGFaU">
+                <source>label.menu_translation</source>
+                <target>Preklad ponuky</target>
+            </trans-unit>
+            <trans-unit id="9W45ElS">
+                <source>label.menus</source>
+                <target>Ponuky</target>
+            </trans-unit>
+            <trans-unit id="lXynwwU">
+                <source>label.model</source>
+                <target>Šablóna</target>
+            </trans-unit>
+            <trans-unit id="baXk6pr">
+                <source>label.modification</source>
+                <target>Úprava</target>
+            </trans-unit>
+            <trans-unit id="HVYyEc3">
+                <source>label.monthly</source>
+                <target>Každý mesiac</target>
+            </trans-unit>
+            <trans-unit id="5Cf0a.8">
+                <source>label.my_space</source>
+                <target>Môj priestor</target>
+            </trans-unit>
+            <trans-unit id="p8HNnIW">
+                <source>label.navbar</source>
+                <target>Navigácia</target>
+            </trans-unit>
+            <trans-unit id="sQtMj4o">
+                <source>label.navbar_brand</source>
+                <target>Pod názvom webu</target>
+            </trans-unit>
+            <trans-unit id="CEVLUY_">
+                <source>label.never</source>
+                <target>Nikdy</target>
+            </trans-unit>
+            <trans-unit id="oyd10Po">
+                <source>label.new_password</source>
+                <target>Nové heslo</target>
+            </trans-unit>
+            <trans-unit id="VZ9ErQ0">
+                <source>label.not_published</source>
+                <target>Nepublikovaná</target>
+            </trans-unit>
+            <trans-unit id="GJNimRX">
+                <source>label.og_image</source>
+                <target>Obrázok Open Graph</target>
+            </trans-unit>
+            <trans-unit id="XvS5v.o">
+                <source>label.og_image_help</source>
+                <target>Obrázok zobrazený pri zdieľaní stránky. Prázdne = predvolený obrázok og-image alebo logo webu.</target>
+            </trans-unit>
+            <trans-unit id="IBymOD8">
+                <source>label.opening_hours</source>
+                <target>Otváracie hodiny</target>
+            </trans-unit>
+            <trans-unit id="OmyXHwr">
+                <source>label.page</source>
+                <target>Stránka</target>
+            </trans-unit>
+            <trans-unit id="GKczZ58">
+                <source>label.page_deleted</source>
+                <target>Stránka odstránená</target>
+            </trans-unit>
+            <trans-unit id="LOKETB.">
+                <source>label.page_edit</source>
+                <target>Upraviť „%title%“</target>
+            </trans-unit>
+            <trans-unit id="yE_V92Z">
+                <source>label.page_social</source>
+                <target>Sociálne siete</target>
+            </trans-unit>
+            <trans-unit id="G6mKlRU">
+                <source>label.page_social_date_format</source>
+                <target>j. n.</target>
+            </trans-unit>
+            <trans-unit id="LaaFGZf">
+                <source>label.page_social_published</source>
+                <target>Publikované %date%</target>
+            </trans-unit>
+            <trans-unit id="Lawa5Fo">
+                <source>label.page_social_reserved</source>
+                <target>Rezervované %date%</target>
+            </trans-unit>
+            <trans-unit id="lpx4e3r">
+                <source>label.page_translation_complete</source>
+                <target>Preložená do všetkých deklarovaných jazykov.</target>
+            </trans-unit>
+            <trans-unit id="qSqgPB2">
+                <source>label.page_translation_help</source>
+                <target>Rovnaké polia vo vybranom jazyku. Pôvodný text v hranatých zátvorkách označuje, čo ešte treba preložiť: ak ho necháte tak, neuloží sa. Stránka sa skladá v pôvodnom jazyku. Polia na farebnom podklade patria stránke, nie jazyku: čo do nich napíšete tu, platí pre všetky jazyky.</target>
+            </trans-unit>
+            <trans-unit id="Nh8Y4Zo">
+                <source>label.page_translation_missing</source>
+                <target>Nepreložené texty – %missing%</target>
+            </trans-unit>
+            <trans-unit id="UAU9exb">
+                <source>label.page_translation_nothing</source>
+                <target>Tu nie je čo prekladať.</target>
+            </trans-unit>
+            <trans-unit id="BKKpXIw">
+                <source>label.page_translation_saved</source>
+                <target>Preklad bol uložený.</target>
+            </trans-unit>
+            <trans-unit id="dfCuHTM">
+                <source>label.pages</source>
+                <target>Stránky</target>
+            </trans-unit>
+            <trans-unit id="hz5aZk6">
+                <source>label.password_confirm</source>
+                <target>Zopakovať heslo</target>
+            </trans-unit>
+            <trans-unit id="3pkh79k">
+                <source>label.password_help</source>
+                <target>Min. 8 znakov vrátane malého písmena, veľkého písmena, číslice a špeciálneho znaku</target>
+            </trans-unit>
+            <trans-unit id="KXf3t5l">
+                <source>label.phone</source>
+                <target>Telefón</target>
+            </trans-unit>
+            <trans-unit id="0qUSPNu">
+                <source>label.point_error</source>
+                <target>Nahlásiť chybu</target>
+            </trans-unit>
+            <trans-unit id="Rfi.GLm">
+                <source>label.position</source>
+                <target>Pozícia</target>
+            </trans-unit>
+            <trans-unit id="E.qyEl.">
+                <source>label.position_help</source>
+                <target>Poradie zobrazenia (1 = prvé); zvyšujte po 5, aby zostala rezerva.</target>
+            </trans-unit>
+            <trans-unit id="awbUqym">
+                <source>label.powered_by</source>
+                <target>Beží na</target>
+            </trans-unit>
+            <trans-unit id="ljaH9fz">
+                <source>label.preview_mode</source>
+                <target>Nepublikovaná ukážka – verejnosť ju nevidí.</target>
+            </trans-unit>
+            <trans-unit id="wqV.yBO">
+                <source>label.price_range</source>
+                <target>Cenové rozpätie</target>
+            </trans-unit>
+            <trans-unit id="W3dIh.v">
+                <source>label.priority</source>
+                <target>Priorita</target>
+            </trans-unit>
+            <trans-unit id="2K4ZQpE">
+                <source>label.priority_help</source>
+                <target>Priorita stránky v mape webu (0 = nízka, 10 = vysoká)</target>
+            </trans-unit>
+            <trans-unit id="h3TeJLZ">
+                <source>label.privacy_policy</source>
+                <target>Zásady ochrany osobných údajov</target>
+            </trans-unit>
+            <trans-unit id="WSsMBYX">
+                <source>label.publication_rights</source>
+                <target>Práva na publikovanie</target>
+            </trans-unit>
+            <trans-unit id="uPsqmgW">
+                <source>label.qrcode</source>
+                <target>QR kód</target>
+            </trans-unit>
+            <trans-unit id="EtxgfyH">
+                <source>label.qrcode_help</source>
+                <target>Obrázok uložíte kliknutím pravým tlačidlom; použite ho, kdekoľvek chcete</target>
+            </trans-unit>
+            <trans-unit id="Cn7F.4b">
+                <source>label.register</source>
+                <target>Zaregistrovať sa</target>
+            </trans-unit>
+            <trans-unit id="kV6H8H2">
+                <source>label.report_tutorial_step</source>
+                <target>Krok %number%: %label%</target>
+            </trans-unit>
+            <trans-unit id="7sshO_4">
+                <source>label.route</source>
+                <target>Trasa</target>
+            </trans-unit>
+            <trans-unit id="znwE9XF">
+                <source>label.save</source>
+                <target>Uložte</target>
+            </trans-unit>
+            <trans-unit id="dbWhw.4">
+                <source>label.site_sample_collection_name</source>
+                <target>Naše realizácie</target>
+            </trans-unit>
+            <trans-unit id="oPPgiZC">
+                <source>label.site_sample_history_cta_label</source>
+                <target>Pozrieť naše služby</target>
+            </trans-unit>
+            <trans-unit id="oIhaco8">
+                <source>label.site_sample_history_cta_text</source>
+                <target>Web na mieru, CMS alebo vývoj v Symfony: pozrite si, čo robíme.</target>
+            </trans-unit>
+            <trans-unit id="eBkNCIr">
+                <source>label.site_sample_history_cta_title</source>
+                <target>Máte v hlave projekt?</target>
+            </trans-unit>
+            <trans-unit id="l5r8x4d">
+                <source>label.site_sample_history_date_agency_text</source>
+                <target>Vznik 975L a prvých bundlov pre Symfony.</target>
+            </trans-unit>
+            <trans-unit id="DLyHphl">
+                <source>label.site_sample_history_date_agency_title</source>
+                <target>2018</target>
+            </trans-unit>
+            <trans-unit id="RR6e7hc">
+                <source>label.site_sample_history_date_bundles_text</source>
+                <target>Bundly sú spojené do jedného celku spolu s touto ukážkou.</target>
+            </trans-unit>
+            <trans-unit id="BkSNqEx">
+                <source>label.site_sample_history_date_bundles_title</source>
+                <target>2026</target>
+            </trans-unit>
+            <trans-unit id="a0ifQW0">
+                <source>label.site_sample_history_date_itu_text</source>
+                <target>Laurent zavádza CMS sektora rádiokomunikácií ITU v šiestich jazykoch.</target>
+            </trans-unit>
+            <trans-unit id="OxZt3S7">
+                <source>label.site_sample_history_date_itu_title</source>
+                <target>2005</target>
+            </trans-unit>
+            <trans-unit id="Th23iwZ">
+                <source>label.site_sample_history_date_today_text</source>
+                <target>Viac ako dvadsať publikovaných webov, všetky na rovnakých bundloch.</target>
+            </trans-unit>
+            <trans-unit id="J0lirWT">
+                <source>label.site_sample_history_date_today_title</source>
+                <target>Dnes</target>
+            </trans-unit>
+            <trans-unit id="m1IE5ib">
+                <source>label.site_sample_history_figure_languages_text</source>
+                <target>každý obsah sa dá preložiť</target>
+            </trans-unit>
+            <trans-unit id="FYTsKsW">
+                <source>label.site_sample_history_figure_languages_title</source>
+                <target>Viacjazyčnosť</target>
+            </trans-unit>
+            <trans-unit id="YVzFAlf">
+                <source>label.site_sample_history_figure_open_source_text</source>
+                <target>bundly zverejnené na GitHube</target>
+            </trans-unit>
+            <trans-unit id="Ja0iye7">
+                <source>label.site_sample_history_figure_open_source_title</source>
+                <target>Open source</target>
+            </trans-unit>
+            <trans-unit id="I5gWT1t">
+                <source>label.site_sample_history_figure_sites_text</source>
+                <target>publikovaných na bundloch</target>
+            </trans-unit>
+            <trans-unit id="IzoveWi">
+                <source>label.site_sample_history_figure_sites_title</source>
+                <target>20+ webov</target>
+            </trans-unit>
+            <trans-unit id="1ntGz3g">
+                <source>label.site_sample_history_figure_year_text</source>
+                <target>skúseností s webom</target>
+            </trans-unit>
+            <trans-unit id="cY0SoL0">
+                <source>label.site_sample_history_figure_year_title</source>
+                <target>30 rokov</target>
+            </trans-unit>
+            <trans-unit id="URxxejR">
+                <source>label.site_sample_history_timeline_eyebrow</source>
+                <target>Niekoľko dátumov</target>
+            </trans-unit>
+            <trans-unit id="TcRhUg5">
+                <source>label.site_sample_history_timeline_title</source>
+                <target>Od viacjazyčného CMS k bundlom c975L</target>
+            </trans-unit>
+            <trans-unit id="UXG9rFi">
+                <source>label.site_sample_home_cta_label</source>
+                <target>Pozrieť naše realizácie</target>
+            </trans-unit>
+            <trans-unit id=".AVFd75">
+                <source>label.site_sample_home_cta_text</source>
+                <target>Otvorte administráciu a zmeňte názov tejto stránky: najlepšie tak uvidíte, ako do seba všetko zapadá.</target>
+            </trans-unit>
+            <trans-unit id="mkFJPPI">
+                <source>label.site_sample_home_cta_title</source>
+                <target>Teraz je rad na vás</target>
+            </trans-unit>
+            <trans-unit id="joJvP6l">
+                <source>label.site_sample_home_faq_code_answer</source>
+                <target>Nie: všetko sa robí vo formulároch v administrácii.</target>
+            </trans-unit>
+            <trans-unit id="wmRzRBg">
+                <source>label.site_sample_home_faq_code_question</source>
+                <target>Treba vedieť programovať?</target>
+            </trans-unit>
+            <trans-unit id="WghJ0zO">
+                <source>label.site_sample_home_faq_install_answer</source>
+                <target>Áno: inštalujú sa pomocou Composera do aplikácie Symfony.</target>
+            </trans-unit>
+            <trans-unit id="QNjLmx8">
+                <source>label.site_sample_home_faq_install_question</source>
+                <target>Môžem si tieto bundly nainštalovať na svoj web?</target>
+            </trans-unit>
+            <trans-unit id="CZm_zGL">
+                <source>label.site_sample_home_faq_license_answer</source>
+                <target>Licencia MIT: slobodné, bezplatné a upraviteľné.</target>
+            </trans-unit>
+            <trans-unit id="WSUabsY">
+                <source>label.site_sample_home_faq_license_question</source>
+                <target>Pod akou licenciou sú bundly?</target>
+            </trans-unit>
+            <trans-unit id="i.z3k4R">
+                <source>label.site_sample_home_faq_title</source>
+                <target>Časté otázky</target>
+            </trans-unit>
+            <trans-unit id="q1W8lTd">
+                <source>label.site_sample_home_faq_translate_answer</source>
+                <target>Áno: každá stránka, ponuka aj blok sa prekladá v administrácii.</target>
+            </trans-unit>
+            <trans-unit id="UhdxsbZ">
+                <source>label.site_sample_home_faq_translate_question</source>
+                <target>Dá sa obsah preložiť?</target>
+            </trans-unit>
+            <trans-unit id="UhP1ytg">
+                <source>label.site_sample_home_feature_bin_text</source>
+                <target>odstránená stránka ide najprv do koša</target>
+            </trans-unit>
+            <trans-unit id="qbjCJfu">
+                <source>label.site_sample_home_feature_bin_title</source>
+                <target>Nič sa nestratí</target>
+            </trans-unit>
+            <trans-unit id="TnKcayl">
+                <source>label.site_sample_home_feature_edit_text</source>
+                <target>texty, obrázky, ponuky a stránky</target>
+            </trans-unit>
+            <trans-unit id="myIQBow">
+                <source>label.site_sample_home_feature_edit_title</source>
+                <target>Všetko sa dá upraviť</target>
+            </trans-unit>
+            <trans-unit id="fImiYZA">
+                <source>label.site_sample_home_feature_languages_text</source>
+                <target>francúzština, angličtina a španielčina</target>
+            </trans-unit>
+            <trans-unit id="c6AILAS">
+                <source>label.site_sample_home_feature_languages_title</source>
+                <target>Tri jazyky</target>
+            </trans-unit>
+            <trans-unit id="sU3qPcS">
+                <source>label.site_sample_home_feature_symfony_text</source>
+                <target>slobodné bundly pod licenciou MIT</target>
+            </trans-unit>
+            <trans-unit id="C1KYYUy">
+                <source>label.site_sample_home_feature_symfony_title</source>
+                <target>100 % Symfony</target>
+            </trans-unit>
+            <trans-unit id="00hPiW0">
+                <source>label.site_sample_home_features_compose_text</source>
+                <target>Úvodná sekcia, bannery, kroky, časté otázky: vyberte blok zo zoznamu a vyplňte ho.</target>
+            </trans-unit>
+            <trans-unit id="eaAM2js">
+                <source>label.site_sample_home_features_compose_title</source>
+                <target>Poskladajte sekcie</target>
+            </trans-unit>
+            <trans-unit id="vNLjGSz">
+                <source>label.site_sample_home_features_edit_text</source>
+                <target>Po prihlásení sa pri prejdení myšou ponad blok zobrazí tlačidlo, ktoré priamo otvorí jeho formulár.</target>
+            </trans-unit>
+            <trans-unit id="WC6EtZL">
+                <source>label.site_sample_home_features_edit_title</source>
+                <target>Upravujte priamo na mieste</target>
+            </trans-unit>
+            <trans-unit id="dJScM6k">
+                <source>label.site_sample_home_features_eyebrow</source>
+                <target>Administrácia</target>
+            </trans-unit>
+            <trans-unit id="RFuDOgi">
+                <source>label.site_sample_home_features_intro</source>
+                <target>Každá sekcia tejto stránky je blok, ktorý môžete upraviť, presunúť alebo skryť.</target>
+            </trans-unit>
+            <trans-unit id="J_trxJ_">
+                <source>label.site_sample_home_features_preview_text</source>
+                <target>Nepublikovaná stránka zostáva návštevníkom skrytá a ukážka vám ju zobrazí presne tak, ako bude vyzerať.</target>
+            </trans-unit>
+            <trans-unit id="BERyTC5">
+                <source>label.site_sample_home_features_preview_title</source>
+                <target>Publikujte, keď je hotovo</target>
+            </trans-unit>
+            <trans-unit id="g7G3sf9">
+                <source>label.site_sample_home_features_title</source>
+                <target>Skladajte stránky bez písania kódu</target>
+            </trans-unit>
+            <trans-unit id="oapgES0">
+                <source>label.site_sample_home_hero_primary</source>
+                <target>Spoznať naše služby</target>
+            </trans-unit>
+            <trans-unit id="XRpYViy">
+                <source>label.site_sample_home_hero_secondary</source>
+                <target>Náš príbeh</target>
+            </trans-unit>
+            <trans-unit id="bBFoprn">
+                <source>label.site_sample_home_hero_title</source>
+                <target>Kompletný web, &lt;em&gt;blok po bloku.&lt;/em&gt;</target>
+            </trans-unit>
+            <trans-unit id="J8jDqik">
+                <source>label.site_sample_home_step_edit_text</source>
+                <target>Zmeňte nadpis, obrázok alebo poradie sekcií.</target>
+            </trans-unit>
+            <trans-unit id="xZRbQtY">
+                <source>label.site_sample_home_step_edit_title</source>
+                <target>Upravte blok</target>
+            </trans-unit>
+            <trans-unit id="fA713Gi">
+                <source>label.site_sample_home_step_login_text</source>
+                <target>Ukážkové účty sú uvedené na prihlasovacej stránke.</target>
+            </trans-unit>
+            <trans-unit id="aNvo6dO">
+                <source>label.site_sample_home_step_login_title</source>
+                <target>Prihláste sa</target>
+            </trans-unit>
+            <trans-unit id="8U3a.SP">
+                <source>label.site_sample_home_step_open_text</source>
+                <target>Kliknite na odkaz na administráciu v banneri ukážky.</target>
+            </trans-unit>
+            <trans-unit id="CCr6mhH">
+                <source>label.site_sample_home_step_open_title</source>
+                <target>Otvorte administráciu</target>
+            </trans-unit>
+            <trans-unit id="wDq01pV">
+                <source>label.site_sample_home_step_save_text</source>
+                <target>Vráťte sa na web: vaša zmena je publikovaná.</target>
+            </trans-unit>
+            <trans-unit id="KvmGs3T">
+                <source>label.site_sample_home_step_save_title</source>
+                <target>Uložte</target>
+            </trans-unit>
+            <trans-unit id="4qT4e84">
+                <source>label.site_sample_home_steps_eyebrow</source>
+                <target>Vyskúšajte</target>
+            </trans-unit>
+            <trans-unit id="fxQppFn">
+                <source>label.site_sample_home_steps_title</source>
+                <target>Upravte túto stránku v štyroch krokoch</target>
+            </trans-unit>
+            <trans-unit id="mCYfhg.">
+                <source>label.site_sample_menu_history</source>
+                <target>História</target>
+            </trans-unit>
+            <trans-unit id="cIJHT.W">
+                <source>label.site_sample_menu_home</source>
+                <target>Úvod</target>
+            </trans-unit>
+            <trans-unit id="PLE.Y.u">
+                <source>label.site_sample_menu_services</source>
+                <target>Služby</target>
+            </trans-unit>
+            <trans-unit id="hleAzv5">
+                <source>label.site_sample_page_former_offer_body</source>
+                <target>Ceny, ktoré tu boli uvedené, už neplatia. Stránku si tu možno naďalej prečítať, nie je publikovaná a dá sa znova publikovať alebo natrvalo odstrániť.</target>
+            </trans-unit>
+            <trans-unit id="xqESBvL">
+                <source>label.site_sample_page_former_offer_lead</source>
+                <target>Túto stránku nahradil nový prehľad služieb. Zostáva v koši, kým sa neoverí, že na ňu už nič neodkazuje.</target>
+            </trans-unit>
+            <trans-unit id="I2FUmtZ">
+                <source>label.site_sample_page_former_offer_title</source>
+                <target>Naša ponuka na rok 2025</target>
+            </trans-unit>
+            <trans-unit id="sd_HyXd">
+                <source>label.site_sample_page_history_body</source>
+                <target>Všetky weby, ktoré dodávame, stoja na našich vlastných bundloch, slobodných a zverejnených na GitHube: čo sa zlepší pre jeden, prospeje všetkým ostatným.</target>
+            </trans-unit>
+            <trans-unit id="wE8uhw6">
+                <source>label.site_sample_page_history_lead</source>
+                <target>975L je nezávislá webová agentúra, ktorú v roku 2018 založil Laurent Marquet, vývojár PHP a Symfony.</target>
+            </trans-unit>
+            <trans-unit id="OLHmE2r">
+                <source>label.site_sample_page_history_title</source>
+                <target>Náš príbeh</target>
+            </trans-unit>
+            <trans-unit id="aj1p_tV">
+                <source>label.site_sample_page_home_badge</source>
+                <target>Ukážka</target>
+            </trans-unit>
+            <trans-unit id="5_Rfe.A">
+                <source>label.site_sample_page_home_subtitle</source>
+                <target>Táto ukážka je postavená na bundloch c975L: kľúče od jej administrácie máte vy.</target>
+            </trans-unit>
+            <trans-unit id="kAKeEqY">
+                <source>label.site_sample_page_home_title</source>
+                <target>Kompletný web, blok po bloku</target>
+            </trans-unit>
+            <trans-unit id="FMlEreK">
+                <source>label.site_sample_page_services_lead</source>
+                <target>975L navrhuje a vyvíja weby na mieru v Symfony na vlastných bundloch: svoj obsah potom spravujete sami.</target>
+            </trans-unit>
+            <trans-unit id="JRJ3j9d">
+                <source>label.site_sample_page_services_title</source>
+                <target>Naše služby</target>
+            </trans-unit>
+            <trans-unit id="A79wx0r">
+                <source>label.site_sample_project_papa_calin_description</source>
+                <target>Príbehy pre deti na čítanie aj pozeranie.</target>
+            </trans-unit>
+            <trans-unit id="qiHMSqE">
+                <source>label.site_sample_project_papa_calin_title</source>
+                <target>Papa Câlin</target>
+            </trans-unit>
+            <trans-unit id="f6MK6y4">
+                <source>label.site_sample_project_resistance_description</source>
+                <target>Činy odboja v Hornom Savojsku počas druhej svetovej vojny.</target>
+            </trans-unit>
+            <trans-unit id="c.8ySFW">
+                <source>label.site_sample_project_resistance_title</source>
+                <target>Résistance Haute-Savoie</target>
+            </trans-unit>
+            <trans-unit id="zBnBRNU">
+                <source>label.site_sample_project_run_as_description</source>
+                <target>Služba na skracovanie webových adries.</target>
+            </trans-unit>
+            <trans-unit id="59aP5o0">
+                <source>label.site_sample_project_run_as_title</source>
+                <target>run.as</target>
+            </trans-unit>
+            <trans-unit id="UUlEYCA">
+                <source>label.site_sample_services_cms_text</source>
+                <target>Stránky, ponuky a médiá denne spravujete sami, bez závislosti od nás.</target>
+            </trans-unit>
+            <trans-unit id="mtdvFcP">
+                <source>label.site_sample_services_cms_title</source>
+                <target>Naše vlastné CMS</target>
+            </trans-unit>
+            <trans-unit id="_ER546z">
+                <source>label.site_sample_services_cta_label</source>
+                <target>Spoznať náš príbeh</target>
+            </trans-unit>
+            <trans-unit id="3E.Xwuv">
+                <source>label.site_sample_services_cta_text</source>
+                <target>Nezávislá webová agentúra a slobodné bundly, ktoré môže používať každý.</target>
+            </trans-unit>
+            <trans-unit id="f1DVUEM">
+                <source>label.site_sample_services_cta_title</source>
+                <target>Kto sme?</target>
+            </trans-unit>
+            <trans-unit id="vYxR3Xc">
+                <source>label.site_sample_services_custom_text</source>
+                <target>Dizajn, obsah a funkcie premyslené pre vašu činnosť.</target>
+            </trans-unit>
+            <trans-unit id="Ha_TdU4">
+                <source>label.site_sample_services_custom_title</source>
+                <target>Weby na mieru</target>
+            </trans-unit>
+            <trans-unit id="TkbSS7A">
+                <source>label.site_sample_services_offer_eyebrow</source>
+                <target>Naše služby</target>
+            </trans-unit>
+            <trans-unit id="AKkmYWG">
+                <source>label.site_sample_services_offer_intro</source>
+                <target>Žiadna hotová šablóna: každý web vychádza z vašich skutočných potrieb.</target>
+            </trans-unit>
+            <trans-unit id="9CP2q_A">
+                <source>label.site_sample_services_offer_title</source>
+                <target>Weby ušité na mieru vášmu projektu</target>
+            </trans-unit>
+            <trans-unit id="fWlbDON">
+                <source>label.site_sample_services_step_build_text</source>
+                <target>Web sa skladá blok po bloku na bundloch c975L.</target>
+            </trans-unit>
+            <trans-unit id="44ydqeJ">
+                <source>label.site_sample_services_step_build_title</source>
+                <target>Vývoj</target>
+            </trans-unit>
+            <trans-unit id="EziiXoo">
+                <source>label.site_sample_services_step_launch_text</source>
+                <target>Hosting u spoločnosti Infomaniak a starostlivosť aj po odovzdaní.</target>
+            </trans-unit>
+            <trans-unit id="DO9iVTe">
+                <source>label.site_sample_services_step_launch_title</source>
+                <target>Spustenie webu</target>
+            </trans-unit>
+            <trans-unit id="Rzz4csS">
+                <source>label.site_sample_services_step_mockup_text</source>
+                <target>Prvá verzia, ktorú spoločne schválime stránku po stránke.</target>
+            </trans-unit>
+            <trans-unit id="rF1rjJz">
+                <source>label.site_sample_services_step_mockup_title</source>
+                <target>Návrh</target>
+            </trans-unit>
+            <trans-unit id="S0flwk3">
+                <source>label.site_sample_services_step_talk_text</source>
+                <target>Čo ponúkate, komu a čo má web robiť pre vás.</target>
+            </trans-unit>
+            <trans-unit id="sEuMtc3">
+                <source>label.site_sample_services_step_talk_title</source>
+                <target>Rozhovor</target>
+            </trans-unit>
+            <trans-unit id="Rx3mpT8">
+                <source>label.site_sample_services_steps_eyebrow</source>
+                <target>Ako pracujeme</target>
+            </trans-unit>
+            <trans-unit id="Nvw2XOj">
+                <source>label.site_sample_services_steps_title</source>
+                <target>Od prvého nápadu po spustenie webu</target>
+            </trans-unit>
+            <trans-unit id="aWbgiPL">
+                <source>label.site_sample_services_symfony_text</source>
+                <target>Pevný a trvácny základ na slobodných bundloch, ktoré udržiavame.</target>
+            </trans-unit>
+            <trans-unit id="8q3GsU9">
+                <source>label.site_sample_services_symfony_title</source>
+                <target>Vývoj v Symfony</target>
+            </trans-unit>
+            <trans-unit id="0kGqgMZ">
+                <source>label.slug</source>
+                <target>Slug</target>
+            </trans-unit>
+            <trans-unit id="dtyJZly">
+                <source>label.slug_help</source>
+                <target>Ideálne podobný názvu (bez diakritiky, veľkých písmen a medzier). Dá sa upraviť cez ikonu zámku; presmerovanie zachová pozície vo vyhľadávačoch.</target>
+            </trans-unit>
+            <trans-unit id="71_aLjk">
+                <source>label.start_animation</source>
+                <target>Spustiť animáciu</target>
+            </trans-unit>
+            <trans-unit id="sIJNQm6">
+                <source>label.summary_social_network</source>
+                <target>Zhrnutie pre sociálne siete</target>
+            </trans-unit>
+            <trans-unit id="qGVcC.N">
+                <source>label.summary_social_network_help</source>
+                <target>Používajú ho sociálne siete pri zdieľaní stránky</target>
+            </trans-unit>
+            <trans-unit id="A2S1irP">
+                <source>label.tab_data</source>
+                <target>Údaje</target>
+            </trans-unit>
+            <trans-unit id="viFs8Ed">
+                <source>label.tab_health_check</source>
+                <target>Kontrola stavu</target>
+            </trans-unit>
+            <trans-unit id="1l.Hgl6">
+                <source>label.template_path</source>
+                <target>Cesta k šablóne</target>
+            </trans-unit>
+            <trans-unit id="8mjuX51">
+                <source>label.template_path_help</source>
+                <target>Šablóna tohto webu v priečinku templates/ (napríklad blocks/my-insert.html.twig). Šablóny nainštalovaných bundlov nie sú zahrnuté.</target>
+            </trans-unit>
+            <trans-unit id="iVJnxvs">
+                <source>label.template_path_refused</source>
+                <target>Táto šablóna sa v priečinku templates/ nenašla alebo patrí bundlu: vložiť možno len šablóny tohto webu.</target>
+            </trans-unit>
+            <trans-unit id="ua7HEiS">
+                <source>label.terms_of_sales</source>
+                <target>Všeobecné obchodné podmienky</target>
+            </trans-unit>
+            <trans-unit id="yMPPhUy">
+                <source>label.terms_of_sales_filename</source>
+                <target>VseobecneObchodnePodmienky</target>
+            </trans-unit>
+            <trans-unit id="wIPeOCe">
+                <source>label.terms_of_use</source>
+                <target>Podmienky používania</target>
+            </trans-unit>
+            <trans-unit id="ZIbme0L">
+                <source>label.title</source>
+                <target>Názov</target>
+            </trans-unit>
+            <trans-unit id="H9u7cLf">
+                <source>label.tutorial_close</source>
+                <target>Zavrieť</target>
+            </trans-unit>
+            <trans-unit id="5wNcUgn">
+                <source>label.tutorial_films</source>
+                <target>Videá k projektom krok za krokom</target>
+            </trans-unit>
+            <trans-unit id="gwZbf8E">
+                <source>label.tutorial_narrated</source>
+                <target>s hovoreným komentárom</target>
+            </trans-unit>
+            <trans-unit id="GEDQpZS">
+                <source>label.tutorial_subtitled</source>
+                <target>s titulkami, bez hlasu</target>
+            </trans-unit>
+            <trans-unit id="KZhTbZ1">
+                <source>label.tutorial_try</source>
+                <target>Vyskúšať túto trasu</target>
+            </trans-unit>
+            <trans-unit id="t7AWrov">
+                <source>label.tutorial_walkthrough</source>
+                <target>Trasa</target>
+            </trans-unit>
+            <trans-unit id="NfwodB4">
+                <source>label.tutorial_watch_film</source>
+                <target>Pozrieť video: %label%</target>
+            </trans-unit>
+            <trans-unit id="ExAFOiH">
+                <source>label.user</source>
+                <target>Používateľ</target>
+            </trans-unit>
+            <trans-unit id="rJFIqnF">
+                <source>label.website</source>
+                <target>Web</target>
+            </trans-unit>
+            <trans-unit id="Ybi4oRo">
+                <source>label.weekly</source>
+                <target>Každý týždeň</target>
+            </trans-unit>
+            <trans-unit id="Je1Jsmh">
+                <source>label.yearly</source>
+                <target>Každý rok</target>
+            </trans-unit>
+            <trans-unit id="Gt_Gk_e">
+                <source>menu.languages</source>
+                <target>Jazyk</target>
+            </trans-unit>
+            <trans-unit id="UVkRqWV">
+                <source>menu.languages_submit</source>
+                <target>Zmeniť jazyk</target>
+            </trans-unit>
+            <trans-unit id="UFzGawd">
+                <source>menu.toggle</source>
+                <target>Otvoriť/zavrieť ponuku</target>
+            </trans-unit>
+            <trans-unit id="NKuTZhq">
+                <source>text.confirm_email_instructions</source>
+                <target>Potvrďte svoju e-mailovú adresu kliknutím na tento odkaz:</target>
+            </trans-unit>
+            <trans-unit id="Q7GPK.2">
+                <source>text.email_layout_closing</source>
+                <target><![CDATA[Ďakujeme za vašu dôveru. Sme vám k dispozícii s akoukoľvek požiadavkou.<br><br>S pozdravom<br>tím <strong>{{ site }}</strong>]]></target>
+            </trans-unit>
+            <trans-unit id="EnBs72B">
+                <source>text.email_layout_hello</source>
+                <target>Dobrý deň,</target>
+            </trans-unit>
+            <trans-unit id="qUv_QU1">
+                <source>text.email_layout_no_spam</source>
+                <target>Odporúčame uložiť si našu adresu medzi kontakty, aby naše správy nekončili v nevyžiadanej pošte.</target>
+            </trans-unit>
+            <trans-unit id="aZySD3m">
+                <source>text.email_layout_sent_by</source>
+                <target><![CDATA[Tento e-mail vám posiela <strong>{{ site }}</strong>.]]></target>
+            </trans-unit>
+            <trans-unit id="39RTBwl">
+                <source>text.err</source>
+                <target>Vyskytla sa chyba :-( Ospravedlňujeme sa vám za ňu.</target>
+            </trans-unit>
+            <trans-unit id="Wq4Nyxz">
+                <source>text.err401</source>
+                <target>Nemám prístup k tomuto zdroju, pretože prístup je obmedzený a vyžaduje prihlásenie.</target>
+            </trans-unit>
+            <trans-unit id="JSndLI8">
+                <source>text.err403</source>
+                <target>Nemám prístup k tomuto zdroju, pretože prístup je obmedzený.</target>
+            </trans-unit>
+            <trans-unit id="y6aW1zN">
+                <source>text.err404</source>
+                <target>Požadovaná stránka nie je dostupná. Skontrolujte odkaz v paneli s adresou.</target>
+            </trans-unit>
+            <trans-unit id="Lkwmqk9">
+                <source>text.err410</source>
+                <target>Požadovaná stránka už neexistuje.</target>
+            </trans-unit>
+            <trans-unit id="o1.55T1">
+                <source>text.err500</source>
+                <target>Vyskytla sa interná chyba :-( Ospravedlňujeme sa vám za ňu.</target>
+            </trans-unit>
+            <trans-unit id="npvFfuM">
+                <source>text.no_articles</source>
+                <target>Nie je k dispozícii žiadny článok.</target>
+            </trans-unit>
+            <trans-unit id="QJG8nyh">
+                <source>text.no_email_received</source>
+                <target>Ak vám e-mail neprišiel, skontrolujte priečinok s nevyžiadanou poštou alebo</target>
+            </trans-unit>
+            <trans-unit id="uZIQirh">
+                <source>text.only_french</source>
+                <target>Záväzné je len francúzske znenie, ostatné jazykové verzie sú preklady.</target>
+            </trans-unit>
+            <trans-unit id="DSiUjmf">
+                <source>text.page_modified_elsewhere</source>
+                <target>Stránka nebola uložená: od otvorenia tejto obrazovky bola uložená inde (v inej karte, iným človekom) a uložením by sa tieto zmeny prepísali. Skopírujte si, čo ste zmenili, obnovte stránku a zmeny zadajte znova.</target>
+            </trans-unit>
+            <trans-unit id="MlF.VJl">
+                <source>text.page_submission_truncated</source>
+                <target>Stránka nebola uložená: prehliadač odoslal toľko polí, že dosiahol limit PHP (%limit%), za ktorým sa zvyšok obsahu bez upozornenia odreže. Uložením by sa chýbajúce bloky odstránili. Zvýšte hodnotu „max_input_vars“ (php.ini) alebo túto stránku rozdeľte na viacero.</target>
+            </trans-unit>
+            <trans-unit id="LgVtsQ.">
+                <source>text.registration_disabled</source>
+                <target>Vytváranie účtov momentálne nie je otvorené.</target>
+            </trans-unit>
+            <trans-unit id="GtfvB62">
+                <source>text.reset_password_instructions</source>
+                <target>Ak si chcete obnoviť heslo, otvorte tento odkaz</target>
+            </trans-unit>
+            <trans-unit id="we221_t">
+                <source>text.too_many_attempts</source>
+                <target>Príliš veľa pokusov, skúste to znova neskôr.</target>
+            </trans-unit>
+            <trans-unit id="2M5ymSs">
+                <source>text.tutorial_films_none</source>
+                <target>K vašim projektom krok za krokom zatiaľ nie je zverejnené žiadne video.</target>
+            </trans-unit>
+            <trans-unit id=".HCQg7q">
+                <source>text.tutorial_shot_on</source>
+                <target>Nakrútené %date%</target>
+            </trans-unit>
+            <trans-unit id=".J7f3Q7">
+                <source>text.tutorial_shot_on_version</source>
+                <target>Nakrútené %date%, verzia: %version%</target>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

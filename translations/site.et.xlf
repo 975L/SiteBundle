@@ -1,0 +1,2727 @@
+<?xml version="1.0"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+    <file source-language="en" target-language="et" datatype="plaintext" original="site.en.xlf">
+        <body>
+            <trans-unit id="ml8DK6j">
+                <source>action.add_collection_item</source>
+                <target>Lisa element</target>
+            </trans-unit>
+            <trans-unit id="IzBoXOt">
+                <source>action.duplicate</source>
+                <target>Tee koopia</target>
+            </trans-unit>
+            <trans-unit id="DYrEVzQ">
+                <source>action.export_selection</source>
+                <target>Ekspordi valitud</target>
+            </trans-unit>
+            <trans-unit id="OVrqPFV">
+                <source>action.preview</source>
+                <target>Eelvaade</target>
+            </trans-unit>
+            <trans-unit id="jNBmJGy">
+                <source>action.publish_as_replacement</source>
+                <target>Avalda teise lehe asemel...</target>
+            </trans-unit>
+            <trans-unit id="KrzhzB_">
+                <source>action.restore</source>
+                <target>Taasta</target>
+            </trans-unit>
+            <trans-unit id="80bO76v">
+                <source>action.save</source>
+                <target>Salvesta</target>
+            </trans-unit>
+            <trans-unit id="VOwL1H0">
+                <source>action.translate</source>
+                <target>Tõlgi</target>
+            </trans-unit>
+            <trans-unit id="8w7xgsI">
+                <source>action.trash</source>
+                <target>Prügikast</target>
+            </trans-unit>
+            <trans-unit id="CTyRVpC">
+                <source>action.view_on_site</source>
+                <target>Vaata saidil</target>
+            </trans-unit>
+            <trans-unit id="h_n2JrK">
+                <source>block.articles_slider</source>
+                <target>Artiklite slaidiseanss</target>
+            </trans-unit>
+            <trans-unit id="oQH.wPQ">
+                <source>block.articles_slider_description</source>
+                <target>Slaidiseanss, mis tõstab esile valitud artiklid</target>
+            </trans-unit>
+            <trans-unit id="L6JMx5c">
+                <source>block.menu_dropdown</source>
+                <target>Rippmenüü</target>
+            </trans-unit>
+            <trans-unit id="RPW_Whk">
+                <source>block.menu_dropdown_description</source>
+                <target>Navigeerimisriba pealkiri, mille all avanevad lingid (nt „Minu konto“: minu asjad, minu konto, logi välja) – mobiilis alati avatud</target>
+            </trans-unit>
+            <trans-unit id="32ypfjD">
+                <source>block.menu_group</source>
+                <target>Menüürühm</target>
+            </trans-unit>
+            <trans-unit id="AUyz4nM">
+                <source>block.menu_group_description</source>
+                <target>Koondab mitu menüü elementi omaette reale (nt sotsiaalmeedia lingid jaluse linkide kohal)</target>
+            </trans-unit>
+            <trans-unit id="PizX88K">
+                <source>block.menu_link</source>
+                <target>Menüülink</target>
+            </trans-unit>
+            <trans-unit id="0unMBlV">
+                <source>block.menu_link_description</source>
+                <target>Link lehele või marsruudile, järjestatav koos teiste plokkidega (navigeerimisriba, jalus, e-kiri)</target>
+            </trans-unit>
+            <trans-unit id="bkUdInz">
+                <source>block.register</source>
+                <target>Registreerumisvorm</target>
+            </trans-unit>
+            <trans-unit id="Vu6G154">
+                <source>block.register_description</source>
+                <target>Lisab konto loomise vormi</target>
+            </trans-unit>
+            <trans-unit id="9qSD.K2">
+                <source>block.reset_password_request</source>
+                <target>Unustatud parooli vorm</target>
+            </trans-unit>
+            <trans-unit id="U0aVf7M">
+                <source>block.reset_password_request_description</source>
+                <target>Lisab unustatud parooli vormi</target>
+            </trans-unit>
+            <trans-unit id="mwZQzCN">
+                <source>block.twig_content</source>
+                <target>Twigi sisu</target>
+            </trans-unit>
+            <trans-unit id="y3dxozy">
+                <source>block.twig_content_description</source>
+                <target>Kaasab olemasoleva Twigi malli selle tee järgi</target>
+            </trans-unit>
+            <trans-unit id="X4j.TeG">
+                <source>confirm.delete_permanently</source>
+                <target>Seda toimingut ei saa tagasi võtta: leht „%title%“ ja selle sisu kustutatakse jäädavalt. Kas jätkata?</target>
+            </trans-unit>
+            <trans-unit id="gtzKxeG">
+                <source>confirm.duplicate</source>
+                <target>Lehest „%title%“ ja kogu selle sisust (plokid, meediafailid) luuakse avaldamata koopia. Kas jätkata?</target>
+            </trans-unit>
+            <trans-unit id="dm8sVDz">
+                <source>confirm.move_to_trash</source>
+                <target>Leht „%title%“ teisaldatakse prügikasti: see ei ole enam avaldatud, kuid sisu säilib ja saate selle taastada. Kas jätkata?</target>
+            </trans-unit>
+            <trans-unit id="AJcGJ1z">
+                <source>confirm.publish_as_replacement</source>
+                <target>See leht avaldatakse lehe „%title%“ asemel: see võtab üle selle aadressi ja algne leht teisaldatakse prügikasti (taastatav). Kas jätkata?</target>
+            </trans-unit>
+            <trans-unit id="RYfKbzg">
+                <source>confirm.title_change</source>
+                <target>Pealkirja muutmine muudab lehe URL-i (slug), ümbersuunamine lisatakse automaatselt. Kas jätkata?</target>
+            </trans-unit>
+            <trans-unit id="g1ySJ94">
+                <source>description.essential_action_fonts</source>
+                <target>Vähemalt üks font saidi tekstide jaoks</target>
+            </trans-unit>
+            <trans-unit id="gHAPNMC">
+                <source>description.essential_action_menus</source>
+                <target>Navigeerimislingid, mida kuvatakse iga lehe ülaosas ja allosas</target>
+            </trans-unit>
+            <trans-unit id="X4UVRD3">
+                <source>description.essential_action_pages</source>
+                <target>Leht, kuhu iga külastaja kõigepealt jõuab</target>
+            </trans-unit>
+            <trans-unit id="5evvDmw">
+                <source>description.guided_project_block</source>
+                <target>Valige ploki tüüp ja seejärel seadistage, mida see pakub: kaart, mis loetleb oma kohad menüüna, üksiku foto autor…</target>
+            </trans-unit>
+            <trans-unit id="CU5AyIK">
+                <source>description.guided_project_collection</source>
+                <target>Koondage korduv sisu (meeskond, tehtud tööd, sündmused) ja kuvage see lehel</target>
+            </trans-unit>
+            <trans-unit id="2DBltYc">
+                <source>description.guided_project_collection_translation</source>
+                <target>Kogu iga element tõlgitakse seejärel saidi keeltesse selle enda muutmisvaates, mis on avatud ühes neist keeltest.</target>
+            </trans-unit>
+            <trans-unit id="CRY4jVY">
+                <source>description.guided_project_content_export</source>
+                <target>Võtke lehed koos plokkide, piltide ja tõlgetega zip-failina kaasa, et laadida need teise saiti või hoida neid väljaspool serverit</target>
+            </trans-unit>
+            <trans-unit id="p7fr9hn">
+                <source>description.guided_project_email_menus</source>
+                <target>Kujundage, mida iga saidi saadetud e-kiri üleval ja all näitab, saidi menüüdest eraldi</target>
+            </trans-unit>
+            <trans-unit id="f6.RLP4">
+                <source>description.guided_project_footer</source>
+                <target>Kujundage kõigi lehtede jalus: selle lingid ja sotsiaalmeedia lingid, jaotatud nii mitmele reale, kui soovite. Paigaldatud rakenduses ilmuvad need lingid ka navigeerimisriba menüüs „Teave“</target>
+            </trans-unit>
+            <trans-unit id="AfNoLl.">
+                <source>description.guided_project_menu_translation</source>
+                <target>Menüü enda sildid tõlgitakse igasse keelde menüü omaette vaates; element, mis võtab sildi sihtlehelt, tõlgitakse koos selle lehega.</target>
+            </trans-unit>
+            <trans-unit id="zYKbnmM">
+                <source>description.guided_project_page_creation</source>
+                <target>Looge leht, lisage sellele sisu, avaldage see ja vaadake seda saidil</target>
+            </trans-unit>
+            <trans-unit id="txsRbuU">
+                <source>description.guided_project_page_health</source>
+                <target>Mida lehe vaade pakub lehe kontrollimiseks, mitte kirjutamiseks: QR-kood, millega avada leht samal kujul telefonis, ja seisundikontroll, mis ütleb, mis on puudu.</target>
+            </trans-unit>
+            <trans-unit id="lRbEz1o">
+                <source>description.guided_project_page_menu</source>
+                <target>Lisage navigeerimisribale link lehele, et külastajad selle leiaksid</target>
+            </trans-unit>
+            <trans-unit id="wu5WCSH">
+                <source>description.guided_project_page_revision</source>
+                <target>Töötage avaldatud leht koopia peal ümber ja avaldage see siis korraga, ilma et pooleliolevat versiooni kunagi näha oleks</target>
+            </trans-unit>
+            <trans-unit id="2te_0ZO">
+                <source>description.guided_project_page_seo</source>
+                <target>Mida otsingumootor ja sotsiaalvõrgustik lehest näitavad: selle aadress, kokkuvõte ja pilt.</target>
+            </trans-unit>
+            <trans-unit id="xUoJWyS">
+                <source>description.guided_project_page_translation</source>
+                <target>Valmis ja otsingumootorite jaoks seadistatud leht tõlgitakse seejärel igasse saidi keelde selle enda muutmisvaates, mis on avatud ühes neist keeltest.</target>
+            </trans-unit>
+            <trans-unit id="HQvuvco">
+                <source>description.guided_project_trash</source>
+                <target>Eemaldage leht saidilt ilma seda kaotamata ja seejärel taastage või kustutage see lõplikult</target>
+            </trans-unit>
+            <trans-unit id="usxuvdL">
+                <source>description.guided_project_tutorials_page</source>
+                <target>Saidi leht, mis esitleb teie juhendatud projektide filme, igaüks koos oma sammudega; probleemiteated liiguvad kontaktilehe kaudu.</target>
+            </trans-unit>
+            <trans-unit id="hx79f8B">
+                <source>description.guided_step_block_add</source>
+                <target>Lisage plokk või avage mõni, mis on lehel juba olemas. Järgmised sammud näitavad lehe esimest plokki: teie plokis on seaded samas kohas.</target>
+            </trans-unit>
+            <trans-unit id="CIjMxdx">
+                <source>description.guided_step_block_edit</source>
+                <target>Sobib iga juba salvestatud leht. Esile tõstetud nupp kuulub esimesele reale: klõpsake oma lehe rea nuppu.</target>
+            </trans-unit>
+            <trans-unit id="3PHL1c5">
+                <source>description.guided_step_block_kind</source>
+                <target>Iga tüüp ütleb, mida see teeb. Hoiatus annab märku tüübist, mida selles kohas enam ei pakuta.</target>
+            </trans-unit>
+            <trans-unit id="rm_q3Do">
+                <source>description.guided_step_block_open</source>
+                <target>Lehe plokke seadistatakse lehe enda muutmisvaates.</target>
+            </trans-unit>
+            <trans-unit id="JydBHlL">
+                <source>description.guided_step_block_options</source>
+                <target>Igal tüübil on oma seaded kohe selle all: kaart võib loetleda oma kohad menüüna, slaidiseanss näitab üksiku foto autorit.</target>
+            </trans-unit>
+            <trans-unit id="oFduWS3">
+                <source>description.guided_step_block_schedule</source>
+                <target>Kuupäevad „Kuva alates“ ja „Kuva kuni“ on saidi ajas ning panevad ploki ise ilmuma ja kaduma: kell 8 avaldatud video, hooajaline teade.</target>
+            </trans-unit>
+            <trans-unit id="o0zeSR4">
+                <source>description.guided_step_block_view</source>
+                <target>Kontrollige saidil, kuidas plokk valitud seadetega välja näeb. Esile tõstetud nupp kuulub esimesele reale: klõpsake oma lehe rea nuppu.</target>
+            </trans-unit>
+            <trans-unit id="QO2ehIE">
+                <source>description.guided_step_collection_add_item</source>
+                <target>Pealkiri, tekst, pilt, link: täitke, mida vajate, ja jätke ülejäänu tühjaks. Mitmekeelsel saidil avab loendi nupp „Tõlgi“ sama elemendi teises keeles.</target>
+            </trans-unit>
+            <trans-unit id="zRhb8OX">
+                <source>description.guided_step_collection_display</source>
+                <target>Minge tagasi mõnele lehele, lisage sinna kogu plokk ja valige kogu, mille äsja lõite.</target>
+            </trans-unit>
+            <trans-unit id="3dSmc_k">
+                <source>description.guided_step_collection_item_save</source>
+                <target>Jõuate tagasi kogu elementide loendisse.</target>
+            </trans-unit>
+            <trans-unit id="DCpQpEZ">
+                <source>description.guided_step_collection_item_title</source>
+                <target>See on nimi, mida kaart esimesena näitab. Tekst, pilt ja link täidetakse kohe selle all.</target>
+            </trans-unit>
+            <trans-unit id="XYbqA8D">
+                <source>description.guided_step_collection_items</source>
+                <target>Kogu on vaid hoidla: sisu on selle elementides.</target>
+            </trans-unit>
+            <trans-unit id="4d.y7pE">
+                <source>description.guided_step_collection_name</source>
+                <target>See on nimi, mille leiate plokkidest: „Meeskond“, „Tehtud tööd“…</target>
+            </trans-unit>
+            <trans-unit id="n7v3zVC">
+                <source>description.guided_step_collection_open</source>
+                <target>Kogu hoiab sarnaste elementide loendit, selle asemel et teha sama palju lehti käsitsi.</target>
+            </trans-unit>
+            <trans-unit id="sESmPiI">
+                <source>description.guided_step_collection_order</source>
+                <target>Lohistage rida selle pidemest, et seda liigutada: leht kuvab elemendid just selles järjekorras.</target>
+            </trans-unit>
+            <trans-unit id="FjMe48o">
+                <source>description.guided_step_collection_translation_action</source>
+                <target>Elemendi real. Nupp ilmub ainult siis, kui saidil on rohkem kui üks keel: muidu pole midagi avada. Esile tõstetud nupp kuulub esimesele reale: klõpsake oma elemendi rea nuppu.</target>
+            </trans-unit>
+            <trans-unit id="WPgj3Nv">
+                <source>description.guided_step_collection_translation_check</source>
+                <target>Kogu kuvav leht näitab selles keeles nüüd tõlgitud elementi.</target>
+            </trans-unit>
+            <trans-unit id="Evudhcf">
+                <source>description.guided_step_collection_translation_items</source>
+                <target>Teie kogu real: esile tõstetud nupp kuulub esimesele reale.</target>
+            </trans-unit>
+            <trans-unit id="p8CoCA9">
+                <source>description.guided_step_collection_translation_locale</source>
+                <target>Riba ekraani ülaosas: igal saidi keelel on seal oma vahekaart ja muutmisvaade avaneb selles keeles.</target>
+            </trans-unit>
+            <trans-unit id="2krCaUs">
+                <source>description.guided_step_collection_translation_open</source>
+                <target>Kogude loend, kust algab nende elementide tõlkimine.</target>
+            </trans-unit>
+            <trans-unit id="Jb_EpLx">
+                <source>description.guided_step_collection_translation_write</source>
+                <target>Algtekst on nurksulgudes: välja, mis selle muutmata jätab, loetakse tühjaks.</target>
+            </trans-unit>
+            <trans-unit id="aUJzndC">
+                <source>description.guided_step_content_export_formats</source>
+                <target>SQL, CSV või JSON, seekord kõigi lehtede jaoks korraga: nende lugemiseks tabelarvutuses või koopia säilitamiseks, mitte teise saiti viimiseks.</target>
+            </trans-unit>
+            <trans-unit id="2iD1cWu">
+                <source>description.guided_step_content_export_import</source>
+                <target>Teises saidis võtab selle zip-faili vastu seadete vaade „Sisu importimine“. Identifikaatorid ei pea kunagi kattuma: lehed ehitatakse uuesti üles arhiivi sisu põhjal.</target>
+            </trans-unit>
+            <trans-unit id="EY6vDYf">
+                <source>description.guided_step_content_export_open</source>
+                <target>Eksport algab sellest loendist, olenemata sellest, milliseid lehti tasub alles hoida.</target>
+            </trans-unit>
+            <trans-unit id="NNz0Te1">
+                <source>description.guided_step_content_export_run</source>
+                <target>Laaditakse alla zip-fail, milles on iga leht koos plokkide, neis kasutatud piltide ja tõlgetega.</target>
+            </trans-unit>
+            <trans-unit id="W6.DZUN">
+                <source>description.guided_step_content_export_select</source>
+                <target>See märkeruut märgib need kõik; võite need märkida ka ükshaaval. Ekspordinupp ilmub alles siis, kui mõni märkeruut on märgitud.</target>
+            </trans-unit>
+            <trans-unit id="Cldg3pr">
+                <source>description.guided_step_email_menus_footer_create</source>
+                <target>Tagasi menüüde juures: sama nupp e-kirjade jaluse jaoks. Kui see on juba loendis, liikuge järgmise sammu juurde.</target>
+            </trans-unit>
+            <trans-unit id="k6IdFfY">
+                <source>description.guided_step_email_menus_footer_edit</source>
+                <target>Kui lõite selle äsja, olete juba õiges kohas. Muidu on see rida, mille asukoht on „E-kirja jalus“.</target>
+            </trans-unit>
+            <trans-unit id="2.D2KqT">
+                <source>description.guided_step_email_menus_footer_items</source>
+                <target>Tagasihoidlik linkide rida, keskel ja väikeses kirjas: teie kasulikud lehed, kontaktilink.</target>
+            </trans-unit>
+            <trans-unit id="Md91kp1">
+                <source>description.guided_step_email_menus_header_create</source>
+                <target>Üks nupp iga veel loomata asukoha kohta. Kui e-kirjade päis on juba loendis, liikuge järgmise sammu juurde.</target>
+            </trans-unit>
+            <trans-unit id="fVW.RC_">
+                <source>description.guided_step_email_menus_header_edit</source>
+                <target>Kui lõite selle äsja, olete juba õiges kohas. Muidu on see rida, mille asukoht on „E-kirja päis“.</target>
+            </trans-unit>
+            <trans-unit id="IMus9xb">
+                <source>description.guided_step_email_menus_header_items</source>
+                <target>Plokid nagu lehelgi: logo, link saidile. Linki, mis on mõeldud ainult sisselogitud või ainult sisselogimata külastajatele, seal ei kuvata: e-kirjal ei ole külastajat.</target>
+            </trans-unit>
+            <trans-unit id="WYMLQdC">
+                <source>description.guided_step_email_menus_legal</source>
+                <target>Teie jaluse all nimetab iga e-kiri saidi väljaandja ja viitab selle privaatsuspoliitikale; need võetakse seadetest, nii et te ei pea neid kirjutama. Teie lingid viivad saidile, kui saidi aadress on seadetes täidetud.</target>
+            </trans-unit>
+            <trans-unit id="Yds3BBY">
+                <source>description.guided_step_email_menus_open</source>
+                <target>E-kirjade päis ja jalus on kaks eraldi menüüd: see, mida sinna panete, ei mõjuta saiti, ja vastupidi.</target>
+            </trans-unit>
+            <trans-unit id="Crku_2z">
+                <source>description.guided_step_footer_check</source>
+                <target>Avage sait teisel vahekaardil: jaluses on teie read teie antud järjekorras.</target>
+            </trans-unit>
+            <trans-unit id="se8H3oF">
+                <source>description.guided_step_footer_create</source>
+                <target>Üks nupp iga veel loomata asukoha kohta. Kui jalus on juba loendis, liikuge järgmise sammu juurde.</target>
+            </trans-unit>
+            <trans-unit id="tnho7ce">
+                <source>description.guided_step_footer_edit</source>
+                <target>Kui lõite selle äsja, olete juba õiges kohas. Muidu on see rida, mille asukoht on „Jalus“.</target>
+            </trans-unit>
+            <trans-unit id="4q9NQZY">
+                <source>description.guided_step_footer_group</source>
+                <target>Lisage iga rea jaoks üks „Menüürühm“ ja lohistage juba olemasolevad plokid sinna: sotsiaalmeedia lingid ühele reale, muud lingid teisele, midagi pole vaja uuesti luua.</target>
+            </trans-unit>
+            <trans-unit id=".D_f8F3">
+                <source>description.guided_step_footer_items</source>
+                <target>Jalus koosneb plokkidest nagu lehtki: selle lingid, aga soovi korral ka tekst või pilt.</target>
+            </trans-unit>
+            <trans-unit id="TmVqMFG">
+                <source>description.guided_step_footer_open</source>
+                <target>Üks menüü iga saidi asukoha kohta, navigeerimisribast kuni e-kirjade jaluseni: igaüks luuakse ainult üks kord.</target>
+            </trans-unit>
+            <trans-unit id="DA2Cl33">
+                <source>description.guided_step_footer_shortcuts</source>
+                <target>Saidil viib kolm kiiret klõpsu jalusel väljaspool linke – näiteks autoriõiguse märgil „©“ – sisselogimislehele ja seejärel tagasi samale lehele, kus kuvatakse muutmisnupud.</target>
+            </trans-unit>
+            <trans-unit id="ikDcfg4">
+                <source>description.guided_step_footer_style</source>
+                <target>Kõrvuti, üksteise all või veergudes. Kui jätate tühjaks, otsustab saidi kujundusfail.</target>
+            </trans-unit>
+            <trans-unit id="bX5tvhC">
+                <source>description.guided_step_menu_translation_action</source>
+                <target>Nupp ilmub ainult siis, kui saidil on rohkem kui üks keel. Esile tõstetud nupp kuulub esimesele reale: klõpsake oma menüü rea nuppu.</target>
+            </trans-unit>
+            <trans-unit id="0CVNo.U">
+                <source>description.guided_step_menu_translation_locale</source>
+                <target>Üks vahekaart iga saidi keele kohta.</target>
+            </trans-unit>
+            <trans-unit id="hL7Z7x1">
+                <source>description.guided_step_menu_translation_open</source>
+                <target>Saidi menüüde loend.</target>
+            </trans-unit>
+            <trans-unit id="1opWYNb">
+                <source>description.guided_step_menu_translation_write</source>
+                <target>Algtekst kuvatakse iga välja all, mitte kunagi selle sees: eeltäidetud väli salvestataks muutmata kujul ja menüü näiks tõlgitud, kuigi see seda ei ole.</target>
+            </trans-unit>
+            <trans-unit id="0u_15J4">
+                <source>description.guided_step_page_creation_blocks</source>
+                <target>Lehe sisu koosneb plokkidest: tekst, pilt, galerii, vorm… Lisage plokk ja täitke see.</target>
+            </trans-unit>
+            <trans-unit id="RqVhLXQ">
+                <source>description.guided_step_page_creation_members</source>
+                <target>Kui see on märgitud, saab lehte lugeda ainult sisselogitud isik ja leht on saidikaardilt väljas seni, kuni see on piiratud. Avaliku lehe puhul jätke märkimata.</target>
+            </trans-unit>
+            <trans-unit id="ot0jQxm">
+                <source>description.guided_step_page_creation_new</source>
+                <target>Loendi kohal olev nupp avab loomise vormi.</target>
+            </trans-unit>
+            <trans-unit id="B.A2wZj">
+                <source>description.guided_step_page_creation_open</source>
+                <target>Siin on kõik saidi lehed, nii avaldatud kui ka avaldamata.</target>
+            </trans-unit>
+            <trans-unit id="RGI0ZHq">
+                <source>description.guided_step_page_creation_publish</source>
+                <target>Kuni see lüliti on väljas, näete lehte ainult teie, eelvaatena.</target>
+            </trans-unit>
+            <trans-unit id="ZLl62rT">
+                <source>description.guided_step_page_creation_reopen</source>
+                <target>Plokke saab lohistada ainult juba salvestatud lehel: avage see täitmiseks uuesti. Esile tõstetud nupp kuulub esimesele reale: klõpsake oma lehe rea nuppu.</target>
+            </trans-unit>
+            <trans-unit id="aWU8xC0">
+                <source>description.guided_step_page_creation_report</source>
+                <target>Kui probleemiteated on saidi seadetes sisse lülitatud, saavad külastajad lehe all probleemist teatada. Jätke „Üldise seadistuse järgi“, et järgida kõigi lehtede seadistust, või lubage või keelake need ainult sellel lehel.</target>
+            </trans-unit>
+            <trans-unit id="Fu7HfYi">
+                <source>description.guided_step_page_creation_save</source>
+                <target>Jõuate tagasi loendisse: leht on olemas, veel tühi ja avaldamata.</target>
+            </trans-unit>
+            <trans-unit id="FVLV7Pr">
+                <source>description.guided_step_page_creation_title</source>
+                <target>Lehe aadress täidetakse pealkirja põhjal ise ja seda saab hiljem muuta.</target>
+            </trans-unit>
+            <trans-unit id="YNn0aYh">
+                <source>description.guided_step_page_creation_title_displayed</source>
+                <target>Eemaldage märge, kui päiseplokk („hero“) juba sisaldab pealkirja: siis ei kuvata seda kaks korda. Mujal (brauseri vahekaart, jagamised, menüüd) jääb lehe pealkiri alles.</target>
+            </trans-unit>
+            <trans-unit id="ZGnJv64">
+                <source>description.guided_step_page_creation_view</source>
+                <target>Leht on nüüd avalik: see nupp avab lehe nii, nagu teie külastajad seda näevad. Esile tõstetud nupp kuulub esimesele reale: klõpsake oma lehe rea nuppu.</target>
+            </trans-unit>
+            <trans-unit id="MRmz1hF">
+                <source>description.guided_step_page_health_edit</source>
+                <target>Alles loodaval lehel ei kuvata kumbagi: mõlemad vajavad salvestatud lehte. Esile tõstetud nupp kuulub esimesele reale: klõpsake oma lehe rea nuppu.</target>
+            </trans-unit>
+            <trans-unit id="HfXsIEx">
+                <source>description.guided_step_page_health_open</source>
+                <target>Valige juba avaldatud leht: mõlemad lähtuvad salvestatud sisust.</target>
+            </trans-unit>
+            <trans-unit id="fWFnc2N">
+                <source>description.guided_step_page_health_qrcode</source>
+                <target>See sisaldab lehe avalikku aadressi. Skannige see, et näha lehte telefonis, või paremklõpsake, et salvestada pilt plakati või lendlehe jaoks.</target>
+            </trans-unit>
+            <trans-unit id="irINoKJ">
+                <source>description.guided_step_page_health_run</source>
+                <target>Tühi tabel tähendab, et seisundikontrolli pole sellel lehel kunagi tehtud. See käivitatakse seadete vaates „Seisundikontroll“, mis käib kogu saidi korraga läbi.</target>
+            </trans-unit>
+            <trans-unit id="afZEoUx">
+                <source>description.guided_step_page_health_tab</source>
+                <target>Klõpsake sellel: vahekaardil on just selle lehe kontrollid ja see ilmub ainult salvestatud lehel. Igal keelevaatel on oma vahekaart, mis kontrollib selle keele aadressi.</target>
+            </trans-unit>
+            <trans-unit id="Fk.cUv.">
+                <source>description.guided_step_page_health_table</source>
+                <target>Üks rida iga kontrolli kohta – puuduv kokkuvõte, alternatiivtekstita pilt, vigane html –, igaühel soovitus, mis nimetab täidetava välja. Kontrollimata lehel tabelit veel pole: klõpsake esmalt töölaua seisundikontrolli lehel nuppu „Käivita seisundikontroll“.</target>
+            </trans-unit>
+            <trans-unit id="vqEaHFx">
+                <source>description.guided_step_page_menu_add_link</source>
+                <target>Menüü koosneb plokkidest nagu lehtki: lisage plokk tüübiga „Menüülink“.</target>
+            </trans-unit>
+            <trans-unit id="i0tTiPz">
+                <source>description.guided_step_page_menu_brand</source>
+                <target>Tagasi menüüde juures: asukoht „Saidi nime all“ sisaldab seda, mida sait oma nime all ütleb. Kui see on juba olemas, ei tõsteta midagi esile.</target>
+            </trans-unit>
+            <trans-unit id="_44YT0Z">
+                <source>description.guided_step_page_menu_brand_edit</source>
+                <target>Kui lõite selle äsja, olete juba õiges kohas. Muidu on see rida, mille asukoht on „Saidi nime all“.</target>
+            </trans-unit>
+            <trans-unit id="7bcgCUX">
+                <source>description.guided_step_page_menu_brand_write</source>
+                <target>Plokk nagu iga teine, seega kirjutatakse ja tõlgitakse seda nagu ülejäänud saiti – varem oli tunnuslause seadistus, mis kõneles kõigiga ühes keeles.</target>
+            </trans-unit>
+            <trans-unit id="vYT2I9L">
+                <source>description.guided_step_page_menu_check</source>
+                <target>Avage sait teisel vahekaardil: link on navigeerimisribal teie määratud kohas.</target>
+            </trans-unit>
+            <trans-unit id="GRaA0Fy">
+                <source>description.guided_step_page_menu_create</source>
+                <target>Üks nupp iga veel loomata asukoha kohta. Kui navigeerimisriba on juba loendis, liikuge järgmise sammu juurde.</target>
+            </trans-unit>
+            <trans-unit id="xxeTGY_">
+                <source>description.guided_step_page_menu_dropdown</source>
+                <target>Plokk „Rippmenüü“ kuvab ribal pealkirja, nt „Meie teenused“, mille all avanevad selle lingid. Lisage lingid sinna samamoodi nagu menüüsse.</target>
+            </trans-unit>
+            <trans-unit id=".hlSfo_">
+                <source>description.guided_step_page_menu_edit</source>
+                <target>Kui lõite selle äsja, olete juba õiges kohas. Muidu on see rida, mille asukoht on „Navigeerimisriba“.</target>
+            </trans-unit>
+            <trans-unit id="_YVF1At">
+                <source>description.guided_step_page_menu_open</source>
+                <target>Üks menüü iga saidi asukoha kohta, navigeerimisribast kuni e-kirjade jaluseni: igaüks luuakse ainult üks kord.</target>
+            </trans-unit>
+            <trans-unit id="TkXHcvz">
+                <source>description.guided_step_page_menu_target</source>
+                <target>Link võib viia saidi lehele, selle ankrule või välisele aadressile.</target>
+            </trans-unit>
+            <trans-unit id="LgdEHnw">
+                <source>description.guided_step_page_menu_visibility</source>
+                <target>Vaikimisi näevad seda kõik. Väli „Kellele nähtav“ jätab lingi ainult sisselogimata külastajatele, nt link „Sisselogimine“, või sisselogitud liikmetele. Riba pakub liikmetele juba menüüd „Minu ala“: ainult liikmetele mõeldud rippmenüü asendab selle ja saab lingi „Haldus“. Märkeruut „Peida paigaldatud rakenduses“ jätab lingi rakendusest välja, kuid säilitab selle saidil.</target>
+            </trans-unit>
+            <trans-unit id="dr5AYYx">
+                <source>description.guided_step_page_revision_done</source>
+                <target>Algse lehe saab prügikastist taastada seni, kuni te seda jäädavalt ei kustuta.</target>
+            </trans-unit>
+            <trans-unit id="xQXwn1q">
+                <source>description.guided_step_page_revision_duplicate</source>
+                <target>Koopia võtab üle kogu algse lehe sisu, kuid ei ole avaldatud: see avaneb kohe. Esile tõstetud nupp kuulub esimesele reale: klõpsake oma lehe rea nuppu.</target>
+            </trans-unit>
+            <trans-unit id="3eae6FD">
+                <source>description.guided_step_page_revision_open</source>
+                <target>Leidke avaldatud leht, mida soovite ümber töötada.</target>
+            </trans-unit>
+            <trans-unit id="ltTRPzw">
+                <source>description.guided_step_page_revision_preview</source>
+                <target>Avaldamata lehte näete sellel eelvaate aadressil ainult teie.</target>
+            </trans-unit>
+            <trans-unit id="ZHZyEGA">
+                <source>description.guided_step_page_revision_replace</source>
+                <target>Koopia võtab üle algse lehe aadressi ja avaldatakse; algne leht läheb prügikasti.</target>
+            </trans-unit>
+            <trans-unit id="aYYJ_YC">
+                <source>description.guided_step_page_revision_rework</source>
+                <target>Võtke nii palju aega, kui vaja: teie külastajad näevad seni algset lehte.</target>
+            </trans-unit>
+            <trans-unit id="Z8kSvf2">
+                <source>description.guided_step_page_seo_check</source>
+                <target>Leht on nüüd failis sitemap.xml ja kui kleepida selle aadress kuhugi, kuvatakse äsja määratud pealkiri, kokkuvõte ja pilt. Arvestage siiski, et sotsiaalvõrgustik jätab meelde esimese eelvaate, mida ta sellest aadressist nägi – vormi all olevas märkuses on link, mille kaudu paluda tal leht uuesti lugeda.</target>
+            </trans-unit>
+            <trans-unit id="bfIpkLz">
+                <source>description.guided_step_page_seo_edit</source>
+                <target>Kõik need väljad on vahekaardil „Andmed“. Esile tõstetud nupp kuulub esimesele reale: klõpsake oma lehe rea nuppu.</target>
+            </trans-unit>
+            <trans-unit id="Ve53OEd">
+                <source>description.guided_step_page_seo_frequency</source>
+                <target>See ja kohe selle all olev prioriteet on kaks vihjet, mida saidikaart sisaldab, ei midagi enamat: avaleht märgitakse sagedamini muudetavaks kui õigusteave.</target>
+            </trans-unit>
+            <trans-unit id="bvwooY0">
+                <source>description.guided_step_page_seo_image</source>
+                <target>Pilt, mida kuvatakse lingi kõrval, kui lehte jagatakse. Kui jätate tühjaks, kasutatakse saidi jagamispilti.</target>
+            </trans-unit>
+            <trans-unit id="QlsKKaU">
+                <source>description.guided_step_page_seo_indexable</source>
+                <target>Kui märge puudub, eemaldatakse leht failist sitemap.xml ja kaks allpool olevat seadistust lukustuvad. Jätke see märgituks, välja arvatud juhul, kui lehel pole otsingutulemustes midagi teha (konto loomine, unustatud parool). Ainult liikmetele mõeldud lehte otsingumootorites ei esitata: märkeruut lukustub ja leht naaseb saidikaardile niipea, kui see on taas avalik.</target>
+            </trans-unit>
+            <trans-unit id="4R0skS1">
+                <source>description.guided_step_page_seo_open</source>
+                <target>Valige juba avaldatud leht: ükski neist seadistustest ei muuda selle sisu, vaid ainult seda, mida sellest mujal näidatakse.</target>
+            </trans-unit>
+            <trans-unit id="QSCJqVU">
+                <source>description.guided_step_page_seo_slug</source>
+                <target>Slug on see osa, mis järgneb domeeninimele, ja see järgib ise pealkirja. Kui muudate seda juba avaldatud lehel, luuakse vanalt aadressilt automaatselt ümbersuunamine: olemasolevad lingid töötavad edasi.</target>
+            </trans-unit>
+            <trans-unit id="dS6xslk">
+                <source>description.guided_step_page_seo_summary</source>
+                <target>Kaks või kolm lauset: otsingumootor kuvab need pealkirja all, sotsiaalvõrgustik lingi eelvaate all. Neid nõuab ka seisundikontroll.</target>
+            </trans-unit>
+            <trans-unit id="2i_xxw5">
+                <source>description.guided_step_page_translation_action</source>
+                <target>Nupp ilmub ainult siis, kui saidil on rohkem kui üks keel: muidu pole midagi avada. Esile tõstetud nupp kuulub esimesele reale: klõpsake oma lehe rea nuppu.</target>
+            </trans-unit>
+            <trans-unit id="HNEB.MS">
+                <source>description.guided_step_page_translation_blocks</source>
+                <target>Samad plokid mis algsel lehel, mis tuleb uude keelde panna: ülesehitus ei muutu, muutuvad ainult sõnad. Ka plokis korduvad tekstid (küsimus ja selle vastus, kaart, samm, riba element, kaardipunkti nimi) kirjutatakse siin, kirje haaval.</target>
+            </trans-unit>
+            <trans-unit id="wvdruZT">
+                <source>description.guided_step_page_translation_check</source>
+                <target>Tõlgitud leht avaneb keele eesliitega aadressil ja navigeerimisriba pakub seda keelt nüüd ka külastajatele.</target>
+            </trans-unit>
+            <trans-unit id="lDGUvtG">
+                <source>description.guided_step_page_translation_common</source>
+                <target>Värvilisel taustal rühm kuulub lehele, mitte keelele: aadress, avaldamine, indekseerimine, jagamispilt. Kui muudate neid siin, muutuvad need korraga kõigis keeltes.</target>
+            </trans-unit>
+            <trans-unit id="d7wYwPo">
+                <source>description.guided_step_page_translation_locale</source>
+                <target>Riba ekraani ülaosas: igal saidi keelel on seal oma vahekaart ja muutmisvaade avaneb selles keeles.</target>
+            </trans-unit>
+            <trans-unit id="eG66BlX">
+                <source>description.guided_step_page_translation_media_file</source>
+                <target>Tekstiga pilt, nt ekraanipilt või bänner, või kõnega video võib saada oma versiooni: see asendab algset ainult selles keeles. Video jääb algsega samasse vormingusse.</target>
+            </trans-unit>
+            <trans-unit id="y4W.h8Y">
+                <source>description.guided_step_page_translation_medias</source>
+                <target>Pildiallkiri, kaardi pealkiri ja tekst, ekraanilugeja ette loetav alternatiivtekst: ka pildiga kaasas olevad sõnad pannakse uude keelde.</target>
+            </trans-unit>
+            <trans-unit id="qnzxIvb">
+                <source>description.guided_step_page_translation_og_image</source>
+                <target>Pilt, mida sotsiaalvõrgustikud näitavad, kui just seda aadressi jagatakse: selle alternatiivtekst selles keeles ja oma pilt, kui algsel on teksti. Kuni lehel pole jagamispilti, ei kuvata midagi.</target>
+            </trans-unit>
+            <trans-unit id="WWYrbp2">
+                <source>description.guided_step_page_translation_open</source>
+                <target>Lehtede loend, kust algab iga tõlge. Võite alustada ka saidil avatud lehelt: nupp „muuda seda plokki“ avab otse selle keele vaate, milles te lehte loete.</target>
+            </trans-unit>
+            <trans-unit id="rB3x4bd">
+                <source>description.guided_step_page_translation_summary</source>
+                <target>Tekst, mida Facebook ja LinkedIn näitavad, kui just seda aadressi jagatakse: ilma selleta jagatakse ingliskeelset lehte prantsuskeelse kokkuvõttega.</target>
+            </trans-unit>
+            <trans-unit id="ouWxTAi">
+                <source>description.guided_step_page_translation_title</source>
+                <target>Algtekst on nurksulgudes: välja, mis selle muutmata jätab, loetakse tühjaks. Just pealkiri avab keele eesliitega aadressi: ilma selleta pole lehte selles keeles olemas.</target>
+            </trans-unit>
+            <trans-unit id="TNnaa8j">
+                <source>description.guided_step_trash_back</source>
+                <target>Prügikastis olev leht pole kunagi saidil, menüüs ega saidikaardil – prügikasti võib jätta nii, nagu see on.</target>
+            </trans-unit>
+            <trans-unit id="gbOCxHj">
+                <source>description.guided_step_trash_delete</source>
+                <target>Midagi ei kustutata: leht kaob saidilt ja menüüdest ning ootab prügikastis. Esile tõstetud nupp kuulub esimesele reale: klõpsake oma lehe rea nuppu. Märkige mitu lehte, et kasutada nende kõigi jaoks korraga nuppu „Teisalda prügikasti“.</target>
+            </trans-unit>
+            <trans-unit id="ARUi17r">
+                <source>description.guided_step_trash_delete_permanently</source>
+                <target>Seda ei saa tagasi võtta ja see kustutab ka lehe plokid – teilt küsitakse kinnitust. Esile tõstetud nupp kuulub esimesele reale: klõpsake oma lehe rea nuppu. Märkige mitu lehte, et tühjendada prügikast korraga.</target>
+            </trans-unit>
+            <trans-unit id="mkzu0PB">
+                <source>description.guided_step_trash_open</source>
+                <target>Valige leht, mille saate hetkeks muretult saidilt eemaldada.</target>
+            </trans-unit>
+            <trans-unit id="kytWD5h">
+                <source>description.guided_step_trash_open_trash</source>
+                <target>Sama nupp viib hiljem tagasi lehtede juurde.</target>
+            </trans-unit>
+            <trans-unit id="YPAShtT">
+                <source>description.guided_step_trash_restore</source>
+                <target>See naaseb avaldamata: teie otsustate, millal see saidile uuesti ilmub. Esile tõstetud nupp kuulub esimesele reale: klõpsake oma lehe rea nuppu.</target>
+            </trans-unit>
+            <trans-unit id="a5JigYy">
+                <source>description.guided_step_tutorials_page_blocks</source>
+                <target>Kõik filmid mahuvad ühte plokki; lisage selle ümber teisi, kui leht peab veel midagi ütlema.</target>
+            </trans-unit>
+            <trans-unit id="OWGWo7I">
+                <source>description.guided_step_tutorials_page_kind</source>
+                <target>Kogu plokk kuvab elementide loendi kaartidena.</target>
+            </trans-unit>
+            <trans-unit id="wMIjCIT">
+                <source>description.guided_step_tutorials_page_new</source>
+                <target>Uus leht, kuhu tulevad filmid.</target>
+            </trans-unit>
+            <trans-unit id="5kSZ6Bl">
+                <source>description.guided_step_tutorials_page_open</source>
+                <target>Filme kuvatakse tavalisel lehel: selle aadress, pealkiri ja kõik filmide ümber jääb teie määrata.</target>
+            </trans-unit>
+            <trans-unit id="uyQWKyV">
+                <source>description.guided_step_tutorials_page_publish</source>
+                <target>Kuni see lüliti on väljas, näete lehte ainult teie, eelvaatena.</target>
+            </trans-unit>
+            <trans-unit id="8RsU7.A">
+                <source>description.guided_step_tutorials_page_reopen</source>
+                <target>Plokke saab lisada pärast lehe salvestamist. Esile tõstetud nupp kuulub esimesele reale: klõpsake oma lehe rea nuppu.</target>
+            </trans-unit>
+            <trans-unit id="4dHA5eZ">
+                <source>description.guided_step_tutorials_page_report</source>
+                <target>Seejärel pakub iga samm ja iga film linki „Teata probleemist“ niipea, kui probleemiteated on saidi seadetes sisse lülitatud: saadud teated jõuavad kohale e-postiga ja probleemiteadete vaates.</target>
+            </trans-unit>
+            <trans-unit id="otPWBas">
+                <source>description.guided_step_tutorials_page_source</source>
+                <target>Igast filmist saab kaart, mis avab selle koos sammudega; sammul klõpsamine viib filmi selle kohani. Filmid on need, mis on pandud kausta public/medias/films/&lt;keel&gt;/: ilma filmideta jääb leht tühjaks.</target>
+            </trans-unit>
+            <trans-unit id="wfdzbRF">
+                <source>description.guided_step_tutorials_page_title</source>
+                <target>Nt „Õpetused“: sellest tuleneb lehe aadress.</target>
+            </trans-unit>
+            <trans-unit id="GNe8Ekz">
+                <source>description.guided_step_tutorials_page_view</source>
+                <target>Kontrollige saidil, et filme kuvatakse, igaüks oma kaardiga. Esile tõstetud nupp kuulub esimesele reale: klõpsake oma lehe rea nuppu.</target>
+            </trans-unit>
+            <trans-unit id="Cmewuhh">
+                <source>description.menu_translation</source>
+                <target>Menüül on üks ülesehitus: selle elemente ja nende järjekorda muudetakse algkeeles. Siin tõlgitakse ainult käsitsi sisestatud silte – element, mis võtab pealkirja sihtlehelt, tõlgitakse koos selle lehega.</target>
+            </trans-unit>
+            <trans-unit id="oTYtHKl">
+                <source>description.tutorial_guided_tour</source>
+                <target>Ringkäik halduskeskkonnas, vaade vaate haaval, enne iga mooduli õpetuste avamist.</target>
+            </trans-unit>
+            <trans-unit id="vT9nfCC">
+                <source>flash.page_cannot_replace</source>
+                <target>Avaleht, juba avaldatud leht ega prügikastis olev leht ei saa teist lehte asendada: midagi ei avaldatud.</target>
+            </trans-unit>
+            <trans-unit id="gVKF2E6">
+                <source>flash.page_deleted_permanently</source>
+                <target>Leht on jäädavalt kustutatud.</target>
+            </trans-unit>
+            <trans-unit id="zRezukK">
+                <source>flash.page_duplicated</source>
+                <target>Lehest on tehtud koopia.</target>
+            </trans-unit>
+            <trans-unit id="SUsKJ.K">
+                <source>flash.page_replaced</source>
+                <target>Leht on avaldatud algse lehe asemel, mis on nüüd prügikastis.</target>
+            </trans-unit>
+            <trans-unit id="LsypGAl">
+                <source>flash.page_restored</source>
+                <target>Leht on taastatud.</target>
+            </trans-unit>
+            <trans-unit id="pmCocef">
+                <source>flash.page_restored_slug_taken</source>
+                <target>Leht on taastatud, kuid selle algne aadress (%slug%) on nüüd hõivatud: leht säilitas oma tehnilise aadressi, vajaduse korral nimetage see käsitsi ümber.</target>
+            </trans-unit>
+            <trans-unit id="IAF7ZBQ">
+                <source>flash.page_to_replace_not_found</source>
+                <target>Asendatavat lehte ei leitud (see on juba kustutatud või ümber nimetatud): midagi ei avaldatud.</target>
+            </trans-unit>
+            <trans-unit id="S3TGC8U">
+                <source>help.menu_dropdown_hide_in_app</source>
+                <target>Eemaldab kogu rippmenüü koos linkidega paigaldatud rakendusest (PWA, Play Store) – saidil kuvatakse seda edasi</target>
+            </trans-unit>
+            <trans-unit id="of9fBdv">
+                <source>help.menu_dropdown_label</source>
+                <target>Mida navigeerimisriba näitab; menüü lingid avanevad selle all</target>
+            </trans-unit>
+            <trans-unit id="wGNl2Ev">
+                <source>help.menu_dropdown_visibility</source>
+                <target>Peidab kogu menüü olenevalt sellest, kas külastaja on sisse logitud – nt menüü „Minu konto“ liikmetele</target>
+            </trans-unit>
+            <trans-unit id=".ihNdn1">
+                <source>help.menu_link_hide_in_app</source>
+                <target>Eemaldab kirje paigaldatud rakenduse (PWA, Play Store) navigeerimisribalt, kuhu jääb ainult kõige olulisem – saidil kuvatakse seda edasi. Jalust ja e-kirju see ei mõjuta</target>
+            </trans-unit>
+            <trans-unit id="LABQ8NS">
+                <source>help.menu_link_label</source>
+                <target>Tühi = sihtlehe või -jaotise pealkiri (või lehe „Autoriõigus“ puhul arvutatud autoriõiguse märge).</target>
+            </trans-unit>
+            <trans-unit id="kN7MaAu">
+                <source>help.menu_link_primary</source>
+                <target>Põhivärviga täidetud nupp tavalise lingi asemel – kasutage ainult millegi olulise jaoks (nt „Kontakt“)</target>
+            </trans-unit>
+            <trans-unit id="Almlvtp">
+                <source>help.menu_link_strong</source>
+                <target>Silt paksus kirjas, muud muutust pole – nupust tagasihoidlikum esiletõst, mida saab nupuga ka koos kasutada</target>
+            </trans-unit>
+            <trans-unit id="IH.Mxo0">
+                <source>help.menu_link_visibility</source>
+                <target>Peidab lingi olenevalt sellest, kas külastaja on sisse logitud – nt „Sisselogimine“ külastajatele, „Minu konto“ liikmetele</target>
+            </trans-unit>
+            <trans-unit id="iR_id8.">
+                <source>label.about</source>
+                <target>Teave</target>
+            </trans-unit>
+            <trans-unit id="i1lkhfp">
+                <source>label.accept_tos</source>
+                <target><![CDATA[Nõustun <a href="%tosUrl%" target="_blank">müügitingimustega</a>]]></target>
+            </trans-unit>
+            <trans-unit id="2hxn.kN">
+                <source>label.accept_tou</source>
+                <target><![CDATA[Nõustun <a href="%touUrl%" target="_blank">kasutustingimustega</a>]]></target>
+            </trans-unit>
+            <trans-unit id="CEVgeJ7">
+                <source>label.address</source>
+                <target>Aadress</target>
+            </trans-unit>
+            <trans-unit id="R9rpsVT">
+                <source>label.agree_terms</source>
+                <target>Nõustun tingimustega</target>
+            </trans-unit>
+            <trans-unit id="vbyuEEV">
+                <source>label.all_rights_reserved</source>
+                <target>© Kõik õigused kaitstud</target>
+            </trans-unit>
+            <trans-unit id="G2DcWZ.">
+                <source>label.always</source>
+                <target>Pidevalt</target>
+            </trans-unit>
+            <trans-unit id="TUImAIH">
+                <source>label.article</source>
+                <target>Artikkel</target>
+            </trans-unit>
+            <trans-unit id="g20NDI_">
+                <source>label.articles</source>
+                <target>Artiklid</target>
+            </trans-unit>
+            <trans-unit id="1GXuSep">
+                <source>label.back_to_list</source>
+                <target>Tagasi loendisse</target>
+            </trans-unit>
+            <trans-unit id="tKFuD86">
+                <source>label.category_navigation</source>
+                <target>Navigeerimine</target>
+            </trans-unit>
+            <trans-unit id="33y1SlL">
+                <source>label.category_twig</source>
+                <target>Twig</target>
+            </trans-unit>
+            <trans-unit id="m8zmXqC">
+                <source>label.change_frequency</source>
+                <target>Muutmise sagedus</target>
+            </trans-unit>
+            <trans-unit id="IEQFd98">
+                <source>label.change_frequency_help</source>
+                <target>Kui sageli lehe sisu muutub</target>
+            </trans-unit>
+            <trans-unit id="32pJid7">
+                <source>label.choose_page</source>
+                <target>Vali leht</target>
+            </trans-unit>
+            <trans-unit id=".YAYndO">
+                <source>label.choose_route</source>
+                <target>Vali marsruut</target>
+            </trans-unit>
+            <trans-unit id="g4ks7W9">
+                <source>label.choose_target</source>
+                <target>Vali leht või marsruut</target>
+            </trans-unit>
+            <trans-unit id="tCnzNoT">
+                <source>label.collection</source>
+                <target>Kogu</target>
+            </trans-unit>
+            <trans-unit id="nFdnL3O">
+                <source>label.collection_item</source>
+                <target>Kogu element</target>
+            </trans-unit>
+            <trans-unit id="5HKrWnE">
+                <source>label.collection_item_slug_help</source>
+                <target>Identifitseerib elemendi selle kogus ja määrab selle üksikvaate URL-i, kui plokk „Kogu“ seda kasutab – peab olema kordumatu ainult kogu piires.</target>
+            </trans-unit>
+            <trans-unit id=".QE11YL">
+                <source>label.collection_items</source>
+                <target>Elemendid</target>
+            </trans-unit>
+            <trans-unit id="6KSDh6D">
+                <source>label.collection_items_empty</source>
+                <target>Selles kogus pole veel ühtegi elementi.</target>
+            </trans-unit>
+            <trans-unit id="pCwq_a7">
+                <source>label.collection_items_truncated</source>
+                <target>Elemente kokku: %total%; siin kuvatakse ainult esimesed, arvult %shown%:</target>
+            </trans-unit>
+            <trans-unit id="4MUXFHW">
+                <source>label.collection_name</source>
+                <target>Nimi</target>
+            </trans-unit>
+            <trans-unit id="ZV8rtBb">
+                <source>label.collection_name_help</source>
+                <target>Kogu kuvatav nimi – selle põhjal luuakse automaatselt tehniline identifikaator (allpool).</target>
+            </trans-unit>
+            <trans-unit id="2TuVIUM">
+                <source>label.collection_slug_help</source>
+                <target>Kogu tehniline identifikaator, mis luuakse selle nimest – just see ilmub lehe ploki „Kogu“ allikate loendisse, et kogu sisu kuvada.</target>
+            </trans-unit>
+            <trans-unit id="67KQhUC">
+                <source>label.collections</source>
+                <target>Kogud</target>
+            </trans-unit>
+            <trans-unit id="LYjyQ.S">
+                <source>label.confirm_my_email</source>
+                <target>Kinnita minu e-posti aadress</target>
+            </trans-unit>
+            <trans-unit id="f7w7ZE0">
+                <source>label.content</source>
+                <target>Sisu</target>
+            </trans-unit>
+            <trans-unit id="kxkBPjr">
+                <source>label.content_help</source>
+                <target>Kleepige siia vana .html.twig-faili Twigi sisu – seda tõlgendatakse Twigina (config(), path() jne).</target>
+            </trans-unit>
+            <trans-unit id="PYFcrb1">
+                <source>label.content_zone_create</source>
+                <target>Kirjuta see ala: loo leht „%slug%“</target>
+            </trans-unit>
+            <trans-unit id="oo0X1dA">
+                <source>label.cookies</source>
+                <target>Küpsised</target>
+            </trans-unit>
+            <trans-unit id="eyjXZ2b">
+                <source>label.copy_suffix</source>
+                <target>koopia</target>
+            </trans-unit>
+            <trans-unit id="LBVSVcj">
+                <source>label.copyright</source>
+                <target>Autoriõigus</target>
+            </trans-unit>
+            <trans-unit id="V.XSzNW">
+                <source>label.create_menu</source>
+                <target>Loo menüü:</target>
+            </trans-unit>
+            <trans-unit id="AvnDzC2">
+                <source>label.create_page</source>
+                <target>Loo leht</target>
+            </trans-unit>
+            <trans-unit id="emPIlPf">
+                <source>label.creation</source>
+                <target>Loomine</target>
+            </trans-unit>
+            <trans-unit id="TlcjSFt">
+                <source>label.daily</source>
+                <target>Iga päev</target>
+            </trans-unit>
+            <trans-unit id="id1d4o4">
+                <source>label.dashboard</source>
+                <target>Töölaud</target>
+            </trans-unit>
+            <trans-unit id="QkYrM9J">
+                <source>label.date</source>
+                <target>Kuupäev</target>
+            </trans-unit>
+            <trans-unit id="0.g7Tcu">
+                <source>label.detail</source>
+                <target>Üksikasjad</target>
+            </trans-unit>
+            <trans-unit id="lm9YUiz">
+                <source>label.draft</source>
+                <target>mustand</target>
+            </trans-unit>
+            <trans-unit id="HeK1yap">
+                <source>label.duration</source>
+                <target>Kestus</target>
+            </trans-unit>
+            <trans-unit id="3C3YrgK">
+                <source>label.email_footer</source>
+                <target>E-kirja jalus</target>
+            </trans-unit>
+            <trans-unit id="yODeA59">
+                <source>label.email_header</source>
+                <target>E-kirja päis</target>
+            </trans-unit>
+            <trans-unit id="v4zFdy0">
+                <source>label.error</source>
+                <target>Viga</target>
+            </trans-unit>
+            <trans-unit id="RYdVt_3">
+                <source>label.error_code</source>
+                <target>Viga %code%</target>
+            </trans-unit>
+            <trans-unit id="8SGIe4o">
+                <source>label.essential_action_fonts</source>
+                <target>Fondid</target>
+            </trans-unit>
+            <trans-unit id="ifpHL_i">
+                <source>label.essential_action_menus</source>
+                <target>Navigeerimisriba ja jaluse menüüd</target>
+            </trans-unit>
+            <trans-unit id="LiL8IVW">
+                <source>label.essential_action_pages</source>
+                <target>Avaleht</target>
+            </trans-unit>
+            <trans-unit id="J2sBc_e">
+                <source>label.export</source>
+                <target>Ekspordi</target>
+            </trans-unit>
+            <trans-unit id="X9dC6JM">
+                <source>label.fieldset_all_languages</source>
+                <target>Ühine kõigile keeltele</target>
+            </trans-unit>
+            <trans-unit id="epzK18j">
+                <source>label.fieldset_all_languages_help</source>
+                <target>Need seadistused kehtivad kogu lehele: nende muutmine muudab kõiki keeli korraga.</target>
+            </trans-unit>
+            <trans-unit id="LHpZe.c">
+                <source>label.fieldset_this_language</source>
+                <target>Selles keeles (%language%)</target>
+            </trans-unit>
+            <trans-unit id="p8XUdUk">
+                <source>label.fieldset_this_language_help</source>
+                <target>Need tekstid kuuluvad ainult sellele keelele. Nupp „Tõlgi“ avab sama vaate teises keeles.</target>
+            </trans-unit>
+            <trans-unit id="y9I5gZL">
+                <source>label.footer</source>
+                <target>Jalus</target>
+            </trans-unit>
+            <trans-unit id="ZPdQcNU">
+                <source>label.gallery_showcase_articles_slider</source>
+                <target>Artiklite slaidiseanss</target>
+            </trans-unit>
+            <trans-unit id="_ghedtn">
+                <source>label.gallery_showcase_articles_slider_description</source>
+                <target>Valitud lehe artiklite klõpsatav slaidiseanss.</target>
+            </trans-unit>
+            <trans-unit id="ZEFmmXq">
+                <source>label.gallery_showcase_menu_link</source>
+                <target>Menüülink</target>
+            </trans-unit>
+            <trans-unit id="QjQ95bW">
+                <source>label.gallery_showcase_menu_link_description</source>
+                <target>Link lehele või marsruudile, mida kasutatakse saidi menüüdes.</target>
+            </trans-unit>
+            <trans-unit id="PqyTEKO">
+                <source>label.guided_project_block</source>
+                <target>Seadista lehe plokid</target>
+            </trans-unit>
+            <trans-unit id="K3pbZfO">
+                <source>label.guided_project_collection</source>
+                <target>Loo kogu</target>
+            </trans-unit>
+            <trans-unit id="s7.vGLh">
+                <source>label.guided_project_collection_translation</source>
+                <target>Tõlgi kogu teise keelde</target>
+            </trans-unit>
+            <trans-unit id="36ObQ1j">
+                <source>label.guided_project_content_export</source>
+                <target>Ekspordi lehti teise saiti</target>
+            </trans-unit>
+            <trans-unit id="HgIlOEk">
+                <source>label.guided_project_email_menus</source>
+                <target>Koosta e-kirjade päis ja jalus</target>
+            </trans-unit>
+            <trans-unit id="XQDxvTJ">
+                <source>label.guided_project_footer</source>
+                <target>Koosta jalus</target>
+            </trans-unit>
+            <trans-unit id="tXcN894">
+                <source>label.guided_project_menu_translation</source>
+                <target>Tõlgi menüü teise keelde</target>
+            </trans-unit>
+            <trans-unit id="PEScSjB">
+                <source>label.guided_project_page_creation</source>
+                <target>Loo leht</target>
+            </trans-unit>
+            <trans-unit id="bkXLh6u">
+                <source>label.guided_project_page_health</source>
+                <target>Kontrolli avaldatud lehte</target>
+            </trans-unit>
+            <trans-unit id="Zbgfe3U">
+                <source>label.guided_project_page_menu</source>
+                <target>Lisa leht menüüsse</target>
+            </trans-unit>
+            <trans-unit id="QQfWYAW">
+                <source>label.guided_project_page_revision</source>
+                <target>Tööta avaldatud leht ümber</target>
+            </trans-unit>
+            <trans-unit id="GEsMVIP">
+                <source>label.guided_project_page_seo</source>
+                <target>Tee leht leitavaks ja hästi jagatavaks</target>
+            </trans-unit>
+            <trans-unit id="vsASUMQ">
+                <source>label.guided_project_page_translation</source>
+                <target>Tõlgi leht teise keelde</target>
+            </trans-unit>
+            <trans-unit id=".dL2TAJ">
+                <source>label.guided_project_trash</source>
+                <target>Kustuta leht ja taasta see</target>
+            </trans-unit>
+            <trans-unit id="Yy6dO9z">
+                <source>label.guided_project_tutorials_page</source>
+                <target>Näita juhendatud projektide filme</target>
+            </trans-unit>
+            <trans-unit id="q567t7C">
+                <source>label.guided_step_block_add</source>
+                <target>Lisa plokk</target>
+            </trans-unit>
+            <trans-unit id="lm1sLE1">
+                <source>label.guided_step_block_edit</source>
+                <target>Muuda lehte</target>
+            </trans-unit>
+            <trans-unit id="xjFy9b5">
+                <source>label.guided_step_block_kind</source>
+                <target>Vali selle tüüp</target>
+            </trans-unit>
+            <trans-unit id="1BxwT6l">
+                <source>label.guided_step_block_open</source>
+                <target>Ava lehed</target>
+            </trans-unit>
+            <trans-unit id="iObgPTQ">
+                <source>label.guided_step_block_options</source>
+                <target>Määra selle valikud</target>
+            </trans-unit>
+            <trans-unit id="X1Cyh1L">
+                <source>label.guided_step_block_save</source>
+                <target>Salvesta</target>
+            </trans-unit>
+            <trans-unit id="YHNw41x">
+                <source>label.guided_step_block_schedule</source>
+                <target>Ajasta selle kuvamine</target>
+            </trans-unit>
+            <trans-unit id="YshBIxS">
+                <source>label.guided_step_block_view</source>
+                <target>Vaata tulemust</target>
+            </trans-unit>
+            <trans-unit id="0WfyPjZ">
+                <source>label.guided_step_collection_add_item</source>
+                <target>Lisa element</target>
+            </trans-unit>
+            <trans-unit id="GmMutwN">
+                <source>label.guided_step_collection_display</source>
+                <target>Kuva kogu lehel</target>
+            </trans-unit>
+            <trans-unit id="AYEAYeU">
+                <source>label.guided_step_collection_item_save</source>
+                <target>Salvesta element</target>
+            </trans-unit>
+            <trans-unit id="S6Oh_26">
+                <source>label.guided_step_collection_item_title</source>
+                <target>Anna pealkiri</target>
+            </trans-unit>
+            <trans-unit id="A9QBctX">
+                <source>label.guided_step_collection_items</source>
+                <target>Ava selle elemendid</target>
+            </trans-unit>
+            <trans-unit id="8aNSnE1">
+                <source>label.guided_step_collection_name</source>
+                <target>Anna kogule nimi</target>
+            </trans-unit>
+            <trans-unit id="e3FGDx.">
+                <source>label.guided_step_collection_new</source>
+                <target>Loo kogu</target>
+            </trans-unit>
+            <trans-unit id="sVeCvtb">
+                <source>label.guided_step_collection_open</source>
+                <target>Ava kogud</target>
+            </trans-unit>
+            <trans-unit id="GxZdscJ">
+                <source>label.guided_step_collection_order</source>
+                <target>Sea elemendid järjekorda</target>
+            </trans-unit>
+            <trans-unit id="V5C4S.y">
+                <source>label.guided_step_collection_save</source>
+                <target>Salvesta kogu</target>
+            </trans-unit>
+            <trans-unit id="vb8kunb">
+                <source>label.guided_step_collection_translation_action</source>
+                <target>Ava tõlge</target>
+            </trans-unit>
+            <trans-unit id="BSSwaBx">
+                <source>label.guided_step_collection_translation_check</source>
+                <target>Kontrolli saidil</target>
+            </trans-unit>
+            <trans-unit id="xg3O8hY">
+                <source>label.guided_step_collection_translation_items</source>
+                <target>Ava selle elemendid</target>
+            </trans-unit>
+            <trans-unit id="jUWeSNT">
+                <source>label.guided_step_collection_translation_locale</source>
+                <target>Vali keel</target>
+            </trans-unit>
+            <trans-unit id="tgZ4JAZ">
+                <source>label.guided_step_collection_translation_open</source>
+                <target>Ava kogud</target>
+            </trans-unit>
+            <trans-unit id="HWx6O.o">
+                <source>label.guided_step_collection_translation_save</source>
+                <target>Salvesta</target>
+            </trans-unit>
+            <trans-unit id="pPeXVf4">
+                <source>label.guided_step_collection_translation_write</source>
+                <target>Kirjuta pealkiri ja tekst</target>
+            </trans-unit>
+            <trans-unit id="yjf91vT">
+                <source>label.guided_step_content_export_formats</source>
+                <target>Ekspordi loend muus vormingus</target>
+            </trans-unit>
+            <trans-unit id="lttrx4w">
+                <source>label.guided_step_content_export_import</source>
+                <target>Laadi see teise saiti</target>
+            </trans-unit>
+            <trans-unit id="lhU1x.J">
+                <source>label.guided_step_content_export_open</source>
+                <target>Ava lehed</target>
+            </trans-unit>
+            <trans-unit id="lnVPSLh">
+                <source>label.guided_step_content_export_run</source>
+                <target>Ekspordi valitud</target>
+            </trans-unit>
+            <trans-unit id="6p0T_aK">
+                <source>label.guided_step_content_export_select</source>
+                <target>Märgi kaasavõetavad lehed</target>
+            </trans-unit>
+            <trans-unit id="jov85ge">
+                <source>label.guided_step_email_menus_footer_create</source>
+                <target>Loo e-kirjade jalus, kui see puudub</target>
+            </trans-unit>
+            <trans-unit id="eTjbj89">
+                <source>label.guided_step_email_menus_footer_edit</source>
+                <target>Ava e-kirjade jalus</target>
+            </trans-unit>
+            <trans-unit id="222.vlU">
+                <source>label.guided_step_email_menus_footer_items</source>
+                <target>Lisa jaluse lingid</target>
+            </trans-unit>
+            <trans-unit id="N8FFGd8">
+                <source>label.guided_step_email_menus_footer_save</source>
+                <target>Salvesta e-kirjade jalus</target>
+            </trans-unit>
+            <trans-unit id="s_Yxute">
+                <source>label.guided_step_email_menus_header_create</source>
+                <target>Loo e-kirjade päis, kui see puudub</target>
+            </trans-unit>
+            <trans-unit id="4cbBkKy">
+                <source>label.guided_step_email_menus_header_edit</source>
+                <target>Ava e-kirjade päis</target>
+            </trans-unit>
+            <trans-unit id="MxzNaVS">
+                <source>label.guided_step_email_menus_header_items</source>
+                <target>Lisa päise elemendid</target>
+            </trans-unit>
+            <trans-unit id="3_8QHZB">
+                <source>label.guided_step_email_menus_header_save</source>
+                <target>Salvesta päis</target>
+            </trans-unit>
+            <trans-unit id="UG9c_cH">
+                <source>label.guided_step_email_menus_legal</source>
+                <target>Mis lisatakse automaatselt</target>
+            </trans-unit>
+            <trans-unit id="bgV0aFk">
+                <source>label.guided_step_email_menus_open</source>
+                <target>Ava menüüd</target>
+            </trans-unit>
+            <trans-unit id="DXo980X">
+                <source>label.guided_step_footer_check</source>
+                <target>Kontrolli saidil</target>
+            </trans-unit>
+            <trans-unit id="_7omRWh">
+                <source>label.guided_step_footer_create</source>
+                <target>Loo jalus, kui see puudub</target>
+            </trans-unit>
+            <trans-unit id="9ltYkot">
+                <source>label.guided_step_footer_edit</source>
+                <target>Ava jalus</target>
+            </trans-unit>
+            <trans-unit id="SzEM9BT">
+                <source>label.guided_step_footer_group</source>
+                <target>Jaota need mitmele reale</target>
+            </trans-unit>
+            <trans-unit id="byiyTzs">
+                <source>label.guided_step_footer_items</source>
+                <target>Lisa jaluse elemendid</target>
+            </trans-unit>
+            <trans-unit id="KUS4LAs">
+                <source>label.guided_step_footer_open</source>
+                <target>Ava menüüd</target>
+            </trans-unit>
+            <trans-unit id="BElmr7I">
+                <source>label.guided_step_footer_save</source>
+                <target>Salvesta jalus</target>
+            </trans-unit>
+            <trans-unit id="hLIx6RD">
+                <source>label.guided_step_footer_shortcuts</source>
+                <target>Tule saidilt tagasi</target>
+            </trans-unit>
+            <trans-unit id="m0CcfXV">
+                <source>label.guided_step_footer_style</source>
+                <target>Vali ridade paigutus</target>
+            </trans-unit>
+            <trans-unit id="qg4jejB">
+                <source>label.guided_step_menu_translation_action</source>
+                <target>Ava tõlge</target>
+            </trans-unit>
+            <trans-unit id="8zJZCC1">
+                <source>label.guided_step_menu_translation_locale</source>
+                <target>Vali keel</target>
+            </trans-unit>
+            <trans-unit id="Lsnb.sJ">
+                <source>label.guided_step_menu_translation_open</source>
+                <target>Ava menüüd</target>
+            </trans-unit>
+            <trans-unit id="viwQY8A">
+                <source>label.guided_step_menu_translation_save</source>
+                <target>Salvesta</target>
+            </trans-unit>
+            <trans-unit id="YCl05E3">
+                <source>label.guided_step_menu_translation_write</source>
+                <target>Kirjuta sildid</target>
+            </trans-unit>
+            <trans-unit id="coxrX3D">
+                <source>label.guided_step_page_creation_blocks</source>
+                <target>Lisa plokk</target>
+            </trans-unit>
+            <trans-unit id="9G8ZHjn">
+                <source>label.guided_step_page_creation_members</source>
+                <target>Jäta ainult liikmetele</target>
+            </trans-unit>
+            <trans-unit id="qKcJkhs">
+                <source>label.guided_step_page_creation_new</source>
+                <target>Loo leht</target>
+            </trans-unit>
+            <trans-unit id="mLgw2mX">
+                <source>label.guided_step_page_creation_open</source>
+                <target>Ava lehtede loend</target>
+            </trans-unit>
+            <trans-unit id="CdaJzTk">
+                <source>label.guided_step_page_creation_publish</source>
+                <target>Avalda leht</target>
+            </trans-unit>
+            <trans-unit id="dUy7BIv">
+                <source>label.guided_step_page_creation_reopen</source>
+                <target>Ava leht uuesti</target>
+            </trans-unit>
+            <trans-unit id="c5FT9WR">
+                <source>label.guided_step_page_creation_report</source>
+                <target>Luba probleemiteated</target>
+            </trans-unit>
+            <trans-unit id="i7dHQN_">
+                <source>label.guided_step_page_creation_save</source>
+                <target>Salvesta leht</target>
+            </trans-unit>
+            <trans-unit id="k78x8gw">
+                <source>label.guided_step_page_creation_save_again</source>
+                <target>Salvesta uuesti</target>
+            </trans-unit>
+            <trans-unit id="He2ILVu">
+                <source>label.guided_step_page_creation_title</source>
+                <target>Anna lehele pealkiri</target>
+            </trans-unit>
+            <trans-unit id="YzBd6GB">
+                <source>label.guided_step_page_creation_title_displayed</source>
+                <target>Otsusta, kas pealkirja kuvada</target>
+            </trans-unit>
+            <trans-unit id="BO9Oiu9">
+                <source>label.guided_step_page_creation_view</source>
+                <target>Vaata avaldatud lehte</target>
+            </trans-unit>
+            <trans-unit id="hHmF60u">
+                <source>label.guided_step_page_health_edit</source>
+                <target>Ava kontrollitav leht</target>
+            </trans-unit>
+            <trans-unit id="61oqppv">
+                <source>label.guided_step_page_health_open</source>
+                <target>Ava lehed</target>
+            </trans-unit>
+            <trans-unit id="p.o3xjn">
+                <source>label.guided_step_page_health_qrcode</source>
+                <target>Võta selle QR-kood</target>
+            </trans-unit>
+            <trans-unit id="4.RIH.n">
+                <source>label.guided_step_page_health_run</source>
+                <target>Käivita kontroll, kui tabel on tühi</target>
+            </trans-unit>
+            <trans-unit id="MXY0lNy">
+                <source>label.guided_step_page_health_tab</source>
+                <target>Ava vahekaart „Seisundikontroll“</target>
+            </trans-unit>
+            <trans-unit id="0xMBgoY">
+                <source>label.guided_step_page_health_table</source>
+                <target>Loe tabelit</target>
+            </trans-unit>
+            <trans-unit id="of6P8Dq">
+                <source>label.guided_step_page_menu_add_link</source>
+                <target>Lisa menüülink</target>
+            </trans-unit>
+            <trans-unit id="v5h6c_t">
+                <source>label.guided_step_page_menu_brand</source>
+                <target>Lisa saidi nime alla tunnuslause</target>
+            </trans-unit>
+            <trans-unit id="F6jkvLn">
+                <source>label.guided_step_page_menu_brand_edit</source>
+                <target>Ava rida „Saidi nime all“</target>
+            </trans-unit>
+            <trans-unit id="eCNQa1t">
+                <source>label.guided_step_page_menu_brand_save</source>
+                <target>Salvesta tunnuslause</target>
+            </trans-unit>
+            <trans-unit id="RFGEX.0">
+                <source>label.guided_step_page_menu_brand_write</source>
+                <target>Kirjuta see nagu plokk</target>
+            </trans-unit>
+            <trans-unit id="mMM6W5A">
+                <source>label.guided_step_page_menu_check</source>
+                <target>Kontrolli saidil</target>
+            </trans-unit>
+            <trans-unit id="YbQc98q">
+                <source>label.guided_step_page_menu_create</source>
+                <target>Loo menüü, kui see puudub</target>
+            </trans-unit>
+            <trans-unit id="aH4bcDR">
+                <source>label.guided_step_page_menu_dropdown</source>
+                <target>Koonda lingid ühe pealkirja alla</target>
+            </trans-unit>
+            <trans-unit id="SR9HxrC">
+                <source>label.guided_step_page_menu_edit</source>
+                <target>Ava navigeerimisriba</target>
+            </trans-unit>
+            <trans-unit id="g82q6ta">
+                <source>label.guided_step_page_menu_open</source>
+                <target>Ava menüüd</target>
+            </trans-unit>
+            <trans-unit id="uBH6im.">
+                <source>label.guided_step_page_menu_save</source>
+                <target>Salvesta menüü</target>
+            </trans-unit>
+            <trans-unit id="16VguCs">
+                <source>label.guided_step_page_menu_target</source>
+                <target>Vali sihtleht</target>
+            </trans-unit>
+            <trans-unit id="He1UgIP">
+                <source>label.guided_step_page_menu_visibility</source>
+                <target>Vali, kes linki näeb</target>
+            </trans-unit>
+            <trans-unit id="qPXN0Se">
+                <source>label.guided_step_page_revision_done</source>
+                <target>See on avaldatud</target>
+            </trans-unit>
+            <trans-unit id="ISaD9Ql">
+                <source>label.guided_step_page_revision_duplicate</source>
+                <target>Tee lehest koopia</target>
+            </trans-unit>
+            <trans-unit id="znrv.g1">
+                <source>label.guided_step_page_revision_open</source>
+                <target>Ava lehtede loend</target>
+            </trans-unit>
+            <trans-unit id="CYq1ne1">
+                <source>label.guided_step_page_revision_preview</source>
+                <target>Vaata koopia eelvaadet</target>
+            </trans-unit>
+            <trans-unit id="DjVVd.1">
+                <source>label.guided_step_page_revision_replace</source>
+                <target>Avalda algse lehe asemel</target>
+            </trans-unit>
+            <trans-unit id="is2PIcW">
+                <source>label.guided_step_page_revision_rework</source>
+                <target>Tööta koopia ümber</target>
+            </trans-unit>
+            <trans-unit id="c.7lmfz">
+                <source>label.guided_step_page_revision_save</source>
+                <target>Salvesta lehelt lahkumata</target>
+            </trans-unit>
+            <trans-unit id="B0RNOF3">
+                <source>label.guided_step_page_seo_check</source>
+                <target>Kontrolli tulemust</target>
+            </trans-unit>
+            <trans-unit id="kCjjMKT">
+                <source>label.guided_step_page_seo_edit</source>
+                <target>Ava muudetav leht</target>
+            </trans-unit>
+            <trans-unit id="rUJ_7hT">
+                <source>label.guided_step_page_seo_frequency</source>
+                <target>Määra, kui sageli see muutub</target>
+            </trans-unit>
+            <trans-unit id="qZ7UCGr">
+                <source>label.guided_step_page_seo_image</source>
+                <target>Vali selle jagamispilt</target>
+            </trans-unit>
+            <trans-unit id="OkP1frN">
+                <source>label.guided_step_page_seo_indexable</source>
+                <target>Jäta see saidikaardile</target>
+            </trans-unit>
+            <trans-unit id="9kozDtQ">
+                <source>label.guided_step_page_seo_open</source>
+                <target>Ava lehed</target>
+            </trans-unit>
+            <trans-unit id="22wJjCh">
+                <source>label.guided_step_page_seo_save</source>
+                <target>Salvesta leht</target>
+            </trans-unit>
+            <trans-unit id="MXzizeA">
+                <source>label.guided_step_page_seo_slug</source>
+                <target>Kontrolli selle aadressi</target>
+            </trans-unit>
+            <trans-unit id="nFcZCYg">
+                <source>label.guided_step_page_seo_summary</source>
+                <target>Kirjuta selle kokkuvõte</target>
+            </trans-unit>
+            <trans-unit id="0yl7omC">
+                <source>label.guided_step_page_translation_action</source>
+                <target>Ava tõlge</target>
+            </trans-unit>
+            <trans-unit id=".gWgNor">
+                <source>label.guided_step_page_translation_blocks</source>
+                <target>Tõlgi plokid</target>
+            </trans-unit>
+            <trans-unit id=".3jOopF">
+                <source>label.guided_step_page_translation_check</source>
+                <target>Kontrolli saidil</target>
+            </trans-unit>
+            <trans-unit id="RQqwbsm">
+                <source>label.guided_step_page_translation_common</source>
+                <target>Leia, mis kehtib kõigile keeltele</target>
+            </trans-unit>
+            <trans-unit id="iQfmEA7">
+                <source>label.guided_step_page_translation_locale</source>
+                <target>Vali keel</target>
+            </trans-unit>
+            <trans-unit id="D4M3W54">
+                <source>label.guided_step_page_translation_media_file</source>
+                <target>Lisa selle keele pilt või video</target>
+            </trans-unit>
+            <trans-unit id="IRlJAsj">
+                <source>label.guided_step_page_translation_medias</source>
+                <target>Tõlgi piltide tekstid</target>
+            </trans-unit>
+            <trans-unit id=".DNUlkZ">
+                <source>label.guided_step_page_translation_og_image</source>
+                <target>Kohanda jagamispilti</target>
+            </trans-unit>
+            <trans-unit id="1eGYN.t">
+                <source>label.guided_step_page_translation_open</source>
+                <target>Ava lehed</target>
+            </trans-unit>
+            <trans-unit id="t0Ib67I">
+                <source>label.guided_step_page_translation_save</source>
+                <target>Salvesta</target>
+            </trans-unit>
+            <trans-unit id="WJw7EX5">
+                <source>label.guided_step_page_translation_summary</source>
+                <target>Kirjuta jagamise kokkuvõte</target>
+            </trans-unit>
+            <trans-unit id="QgL.JcP">
+                <source>label.guided_step_page_translation_title</source>
+                <target>Kirjuta pealkiri</target>
+            </trans-unit>
+            <trans-unit id="ngP0HHK">
+                <source>label.guided_step_trash_back</source>
+                <target>Mine tagasi lehtede juurde</target>
+            </trans-unit>
+            <trans-unit id="OC2Mqdb">
+                <source>label.guided_step_trash_delete</source>
+                <target>Teisalda see prügikasti</target>
+            </trans-unit>
+            <trans-unit id="cm77sWG">
+                <source>label.guided_step_trash_delete_permanently</source>
+                <target>Või kustuta see jäädavalt</target>
+            </trans-unit>
+            <trans-unit id="3UAH_zy">
+                <source>label.guided_step_trash_open</source>
+                <target>Ava lehed</target>
+            </trans-unit>
+            <trans-unit id="Voko3Ut">
+                <source>label.guided_step_trash_open_trash</source>
+                <target>Ava prügikast</target>
+            </trans-unit>
+            <trans-unit id="A4bO5YW">
+                <source>label.guided_step_trash_restore</source>
+                <target>Pane leht tagasi</target>
+            </trans-unit>
+            <trans-unit id="UZZvetx">
+                <source>label.guided_step_tutorials_page_blocks</source>
+                <target>Lisa plokk</target>
+            </trans-unit>
+            <trans-unit id="vRutMu7">
+                <source>label.guided_step_tutorials_page_kind</source>
+                <target>Vali „kogu“</target>
+            </trans-unit>
+            <trans-unit id="ihcpMsi">
+                <source>label.guided_step_tutorials_page_new</source>
+                <target>Loo leht</target>
+            </trans-unit>
+            <trans-unit id="bwubqN9">
+                <source>label.guided_step_tutorials_page_open</source>
+                <target>Ava lehed</target>
+            </trans-unit>
+            <trans-unit id="5cRMGAj">
+                <source>label.guided_step_tutorials_page_publish</source>
+                <target>Avalda leht</target>
+            </trans-unit>
+            <trans-unit id="fWm6O3b">
+                <source>label.guided_step_tutorials_page_reopen</source>
+                <target>Ava see uuesti</target>
+            </trans-unit>
+            <trans-unit id="Lbqmc_e">
+                <source>label.guided_step_tutorials_page_report</source>
+                <target>Luba probleemiteated</target>
+            </trans-unit>
+            <trans-unit id="1ROI1gv">
+                <source>label.guided_step_tutorials_page_save</source>
+                <target>Salvesta</target>
+            </trans-unit>
+            <trans-unit id="anKjiMs">
+                <source>label.guided_step_tutorials_page_save_again</source>
+                <target>Salvesta uuesti</target>
+            </trans-unit>
+            <trans-unit id="6Cz9._7">
+                <source>label.guided_step_tutorials_page_source</source>
+                <target>Vali allikas „Õpetused“</target>
+            </trans-unit>
+            <trans-unit id="efyDOMz">
+                <source>label.guided_step_tutorials_page_title</source>
+                <target>Anna sellele pealkiri</target>
+            </trans-unit>
+            <trans-unit id="KWJrYqG">
+                <source>label.guided_step_tutorials_page_view</source>
+                <target>Vaata tulemust</target>
+            </trans-unit>
+            <trans-unit id="ioq2qzc">
+                <source>label.health_check_advice_broken_external_links</source>
+                <target>Kontrollige väliseid linke, mis ei anna kehtivat vastust: %count%</target>
+            </trans-unit>
+            <trans-unit id="BHCr5BP">
+                <source>label.health_check_advice_broken_links</source>
+                <target>Parandage või eemaldage katkised siselingid: %count%</target>
+            </trans-unit>
+            <trans-unit id="eUyCpWs">
+                <source>label.health_check_advice_description_length</source>
+                <target>Kohandage välja „%field%“: märke %length%, soovitatav vahemik %min% kuni %max%</target>
+            </trans-unit>
+            <trans-unit id="n3afLC_">
+                <source>label.health_check_advice_edit_block</source>
+                <target>Plokk „%block%“</target>
+            </trans-unit>
+            <trans-unit id="iSotDsO">
+                <source>label.health_check_advice_https_redirect</source>
+                <target>Seadistage serveris ümbersuunamine http-lt https-ile (vhost/proxy)</target>
+            </trans-unit>
+            <trans-unit id="0AdFwDK">
+                <source>label.health_check_advice_https_redirect_insecure</source>
+                <target>Suunake http ümbersuunamine otse https-aadressile</target>
+            </trans-unit>
+            <trans-unit id="MM9oA4.">
+                <source>label.health_check_advice_images_without_alt</source>
+                <target>Lisage piltidele kirjeldav alternatiivtekst. Pilte: %count%</target>
+            </trans-unit>
+            <trans-unit id="xK35Cvz">
+                <source>label.health_check_advice_mixed_content</source>
+                <target>Edastage ressursid https:// kaudu, mitte http:// kaudu. Ressursse: %count%</target>
+            </trans-unit>
+            <trans-unit id="eaPaHXh">
+                <source>label.health_check_advice_no_description</source>
+                <target>Täitke väli „%field%“ (umbes 50–160 märki)</target>
+            </trans-unit>
+            <trans-unit id="u_vJVOo">
+                <source>label.health_check_advice_no_h1</source>
+                <target>Lisage üks põhipealkiri (&lt;h1&gt;)</target>
+            </trans-unit>
+            <trans-unit id="84WbPxk">
+                <source>label.health_check_advice_no_title</source>
+                <target>Lisage lehe pealkiri (märgend &lt;title&gt;)</target>
+            </trans-unit>
+            <trans-unit id="gijMDev">
+                <source>label.health_check_advice_not_found_default_page</source>
+                <target>Looge saidi kujundusega templates/bundles/TwigBundle/Exception/error404.html.twig</target>
+            </trans-unit>
+            <trans-unit id="66.X63v">
+                <source>label.health_check_advice_not_found_status</source>
+                <target>Tagastage olematu URL-i korral päris 404-kood (praegu HTTP %status%)</target>
+            </trans-unit>
+            <trans-unit id="AbhQf9h">
+                <source>label.health_check_advice_pagespeed</source>
+                <target>Parandage näitajat: %category% (skoor: %score%) – täieliku ülevaate saamiseks käivitage Lighthouse oma arvutis</target>
+            </trans-unit>
+            <trans-unit id="tl8GXFT">
+                <source>label.health_check_advice_redirects</source>
+                <target>See URL suunab edasi aadressile %url%: märkige kohe lõplik URL, sest saidikaardi URL peab vastama koodiga 200 ilma vahepeatuseta</target>
+            </trans-unit>
+            <trans-unit id="j1gAV_O">
+                <source>label.health_check_advice_security_headers</source>
+                <target>Seadistage puuduvad turvapäised: %headers%</target>
+            </trans-unit>
+            <trans-unit id="FAR3dT8">
+                <source>label.health_check_advice_security_headers_cors</source>
+                <target>Piirake CORS-i, selle asemel et lubada mis tahes päritolu (*)</target>
+            </trans-unit>
+            <trans-unit id="DC1f945">
+                <source>label.health_check_advice_several_h1</source>
+                <target>Jätke igale lehele ainult üks põhipealkiri (&lt;h1&gt;)</target>
+            </trans-unit>
+            <trans-unit id="mAndfIm">
+                <source>label.health_check_advice_social_tags</source>
+                <target>Lisage puuduvad jagamismärgendid: %tags%</target>
+            </trans-unit>
+            <trans-unit id="LLcDIA3">
+                <source>label.health_check_advice_ssl_certificate</source>
+                <target>Uuendage TLS-sertifikaati enne selle aegumist</target>
+            </trans-unit>
+            <trans-unit id="9PkM4lV">
+                <source>label.health_check_advice_title_length</source>
+                <target>Kohandage pealkirja: märke %length%, soovitatav vahemik %min% kuni %max%</target>
+            </trans-unit>
+            <trans-unit id="XVKksRK">
+                <source>label.health_check_advice_w3c_css_errors</source>
+                <target>Parandage CSS-i valideerimisvead: %count%</target>
+            </trans-unit>
+            <trans-unit id="3XoIz3R">
+                <source>label.health_check_advice_w3c_css_warnings</source>
+                <target>Vaadake üle CSS-i valideerimise hoiatused: %count%</target>
+            </trans-unit>
+            <trans-unit id="Mu0Vk6Z">
+                <source>label.health_check_advice_w3c_html_errors</source>
+                <target>Parandage HTML-i valideerimisvead: %count%</target>
+            </trans-unit>
+            <trans-unit id="TDWdHCO">
+                <source>label.health_check_advice_w3c_html_warnings</source>
+                <target>Vaadake üle HTML-i valideerimise hoiatused: %count%</target>
+            </trans-unit>
+            <trans-unit id="lVL06z_">
+                <source>label.health_check_console_errors</source>
+                <target>Konsoolivigu: %count%</target>
+            </trans-unit>
+            <trans-unit id="4HIWk23">
+                <source>label.health_check_mixed_content_call_failed</source>
+                <target>Segasisu kontroll ebaõnnestus: %message%</target>
+            </trans-unit>
+            <trans-unit id=".505zhu">
+                <source>label.health_check_mixed_content_found</source>
+                <target>Leitud ebaturvalisi ressursse (http://): %count%</target>
+            </trans-unit>
+            <trans-unit id="2_4UG6U">
+                <source>label.health_check_mixed_content_ok</source>
+                <target>Ebaturvalisi ressursse ei leitud</target>
+            </trans-unit>
+            <trans-unit id="mmRyN6V">
+                <source>label.health_check_page_not_found</source>
+                <target>Lehte ei leitud (kontrollimata)</target>
+            </trans-unit>
+            <trans-unit id="so2JtYT">
+                <source>label.health_check_pagespeed_api_key_missing</source>
+                <target>PageSpeed Insightsi API-võtit pole seadistatud – Google’i anonüümne kvoot on kogu maailma peale ühine ja saab kergesti täis (HTTP 429)</target>
+            </trans-unit>
+            <trans-unit id="ikg.ejR">
+                <source>label.health_check_pagespeed_call_failed</source>
+                <target>PageSpeed Insightsi päring ebaõnnestus: %message%</target>
+            </trans-unit>
+            <trans-unit id="ISNTlJW">
+                <source>label.health_check_pagespeed_page_unavailable</source>
+                <target>Leht vastas analüüsi ajal koodiga HTTP %status%: mõõtmine jäeti vahele</target>
+            </trans-unit>
+            <trans-unit id="vsnyc60">
+                <source>label.health_check_panel_empty</source>
+                <target>Selle lehe kohta pole veel ühtegi seisundikontrolli tulemust.</target>
+            </trans-unit>
+            <trans-unit id="hXo9hSM">
+                <source>label.health_check_summary_pagespeed</source>
+                <target>Jõudlus %performance% · Juurdepääsetavus %accessibility% · Head tavad %bestPractices% · SEO %seo%</target>
+            </trans-unit>
+            <trans-unit id="IQOS79g">
+                <source>label.health_check_summary_w3c_css</source>
+                <target>Vigu: %errors%, hoiatusi: %warnings%</target>
+            </trans-unit>
+            <trans-unit id="mbz6Kqg">
+                <source>label.health_check_summary_w3c_html</source>
+                <target>Vigu: %errors%, hoiatusi: %warnings%</target>
+            </trans-unit>
+            <trans-unit id="PQlYy3n">
+                <source>label.health_check_w3c_benign_errors</source>
+                <target>neist parandamist vajavaid vigu: %actionable% (ohutuid: %benign% – CSS-i omadused, mis on validaatori jaoks liiga uued, või muutujaid sisaldavad väärtused, mida see ei lahenda)</target>
+            </trans-unit>
+            <trans-unit id="Ag5xH55">
+                <source>label.health_check_w3c_benign_warnings</source>
+                <target>neist tegutsemist vajavaid hoiatusi: %actionable% (ohutuid: %benign% – CSS-i muutujad ja tootjate eesliited, mida validaator ei saa kontrollida)</target>
+            </trans-unit>
+            <trans-unit id="qYfmk2.">
+                <source>label.health_check_w3c_css_call_failed</source>
+                <target>W3C CSS-i valideerimine ebaõnnestus: %message%</target>
+            </trans-unit>
+            <trans-unit id="ryHcoYa">
+                <source>label.health_check_w3c_html_call_failed</source>
+                <target>W3C HTML-i valideerimine ebaõnnestus: %message%</target>
+            </trans-unit>
+            <trans-unit id="iOcmQFR">
+                <source>label.health_check_w3c_rate_limited</source>
+                <target>W3C validaator on üle koormatud (HTTP 429) – leht jäi kontrollimata, seda kontrollitakse järgmisel korral</target>
+            </trans-unit>
+            <trans-unit id=".S35vbK">
+                <source>label.home_page</source>
+                <target>Avaleht</target>
+            </trans-unit>
+            <trans-unit id="S3_JJk0">
+                <source>label.home_page_unpublished</source>
+                <target>Avaleht on olemas, kuid avaldamata; sait vastab aadressil / koodiga 404</target>
+            </trans-unit>
+            <trans-unit id="rdukMJh">
+                <source>label.hosted_by</source>
+                <target>Majutab</target>
+            </trans-unit>
+            <trans-unit id="LrcwcAH">
+                <source>label.hourly</source>
+                <target>Iga tund</target>
+            </trans-unit>
+            <trans-unit id="O_0K8EM">
+                <source>label.image</source>
+                <target>Pilt</target>
+            </trans-unit>
+            <trans-unit id="TR5bI5b">
+                <source>label.info_collection_item_list</source>
+                <target>Selle kogu elemendid (pealkiri/kirjeldus/pilt/link), mida kuvab lehel selle plokk „Kogu“. Lohistage järjekorra muutmiseks või looge/muutke/kustutage elemente sellest loendist.</target>
+            </trans-unit>
+            <trans-unit id="TatvdGm">
+                <source>label.info_collections</source>
+                <target>Looge kogu ja klõpsake seejärel „Elemendid“, et sellele sisu lisada. Pärast loomist on kogu saadaval allikana iga lehe plokis „Kogu“.</target>
+            </trans-unit>
+            <trans-unit id="6ENBv5f">
+                <source>label.info_menu</source>
+                <target>Saidi menüüde loend, üks iga asukoha kohta (navigeerimisriba, jalus, e-kirjad…). Muutke menüüd, et selle linke lisada, eemaldada või ümber järjestada; iga asukohta saab kasutada ainult üks kord.</target>
+            </trans-unit>
+            <trans-unit id="0ov1m.g">
+                <source>label.info_page</source>
+                <target>Kõigi saidi lehtede loend. Lehte saab luua, muuta, kopeerida, avaldada, eelvaates vaadata, prügikasti teisaldada või jäädavalt kustutada; kustutatud lehe saab taastada ainult prügikastist, kuni see pole jäädavalt kustutatud.</target>
+            </trans-unit>
+            <trans-unit id="adUxXLL">
+                <source>label.info_tutorial_films</source>
+                <target>Teile mõeldud juhendatud projektide filmid; igaühe neist avab ka selle projekti nupp „Vaata filmi“.</target>
+            </trans-unit>
+            <trans-unit id="yaIYAj2">
+                <source>label.install</source>
+                <target>Paigalda</target>
+            </trans-unit>
+            <trans-unit id="b9RDhCs">
+                <source>label.install_app</source>
+                <target>Paigalda rakendus</target>
+            </trans-unit>
+            <trans-unit id="p2lI9Fi">
+                <source>label.is_deleted</source>
+                <target>Kustutatud</target>
+            </trans-unit>
+            <trans-unit id=".5H7HVy">
+                <source>label.is_indexable</source>
+                <target>Luba lehe indekseerimine</target>
+            </trans-unit>
+            <trans-unit id="uHgxjl3">
+                <source>label.is_indexable_help</source>
+                <target>Eemaldage märge, et jätta leht saidikaardilt välja ja paluda otsingumootoritel seda mitte indekseerida (nt konto loomine, unustatud parool). Lehe avaldamise tühistamisel eemaldub see märge automaatselt: kui avaldate lehe uuesti, märkige see ruut taas, et leht oleks jälle indekseeritav</target>
+            </trans-unit>
+            <trans-unit id="4O2Frbe">
+                <source>label.is_members_only</source>
+                <target>Ainult liikmetele</target>
+            </trans-unit>
+            <trans-unit id="Y9G_eVH">
+                <source>label.is_members_only_help</source>
+                <target>Märkige, et leht oleks mõeldud ainult sisselogitud külastajatele: anonüümne külastaja suunatakse sisselogimisele ning leht ei ole sel ajal indekseeritav (saidikaart, otsingumootorid); märke eemaldamisel naaseb see sinna iseenesest. Avaleht jääb alati avalikuks.</target>
+            </trans-unit>
+            <trans-unit id="f7EAy._">
+                <source>label.is_published</source>
+                <target>On avaldatud</target>
+            </trans-unit>
+            <trans-unit id="2NSCORF">
+                <source>label.is_title_displayed</source>
+                <target>Kuva lehe pealkiri</target>
+            </trans-unit>
+            <trans-unit id="gl0DNHA">
+                <source>label.is_title_displayed_help</source>
+                <target>Eemaldage märge, kui mõni plokk seda pealkirja juba kuvab (nt „hero“, mille tase on h1): leht säilitab selle kõikjal mujal (brauseri vahekaart, jagamine, menüüd), lihtsalt enam ei kuvata seda kaks korda</target>
+            </trans-unit>
+            <trans-unit id="eALZin6">
+                <source>label.item_of</source>
+                <target>Element %current% / %total%</target>
+            </trans-unit>
+            <trans-unit id="RzBZ4z7">
+                <source>label.latest_update</source>
+                <target>Viimati uuendatud</target>
+            </trans-unit>
+            <trans-unit id="7BkQCei">
+                <source>label.legal_notice</source>
+                <target>Õigusteave</target>
+            </trans-unit>
+            <trans-unit id="wT4QwCK">
+                <source>label.legal_page_missing</source>
+                <target>Ükski avaldatud leht ei kasuta seda õigusteksti malli</target>
+            </trans-unit>
+            <trans-unit id="hJQ49yK">
+                <source>label.legal_page_unpublished</source>
+                <target>Seda õigusteksti malli kasutav leht on olemas, kuid pole avaldatud</target>
+            </trans-unit>
+            <trans-unit id="QgJjQWe">
+                <source>label.location</source>
+                <target>Asukoht</target>
+            </trans-unit>
+            <trans-unit id="vLldAk9">
+                <source>label.login</source>
+                <target>Sisselogimine</target>
+            </trans-unit>
+            <trans-unit id="3hZO6SI">
+                <source>label.logout</source>
+                <target>Logi välja</target>
+            </trans-unit>
+            <trans-unit id="wnOXjkT">
+                <source>label.made_by</source>
+                <target>Teostus:</target>
+            </trans-unit>
+            <trans-unit id="_0OT.Rv">
+                <source>label.management</source>
+                <target>Haldus</target>
+            </trans-unit>
+            <trans-unit id="MsDN5Sv">
+                <source>label.mandatory_field</source>
+                <target>* Kohustuslik väli</target>
+            </trans-unit>
+            <trans-unit id="K8BhvNS">
+                <source>label.media_used_as_og_image</source>
+                <target>Lehe „%page%“ OG-pilt</target>
+            </trans-unit>
+            <trans-unit id="NTFHsDG">
+                <source>label.media_used_in_page_block</source>
+                <target>Plokk „%block%“ lehel „%page%“</target>
+            </trans-unit>
+            <trans-unit id="lvuwXKG">
+                <source>label.menu</source>
+                <target>Menüü</target>
+            </trans-unit>
+            <trans-unit id="uyfOh9Y">
+                <source>label.menu_dropdown_label</source>
+                <target>Pealkiri</target>
+            </trans-unit>
+            <trans-unit id="C_qZ.4z">
+                <source>label.menu_item_target</source>
+                <target>Siht</target>
+            </trans-unit>
+            <trans-unit id="ZgxTmjD">
+                <source>label.menu_link_hide_in_app</source>
+                <target>Peida paigaldatud rakenduses</target>
+            </trans-unit>
+            <trans-unit id="sa_931Z">
+                <source>label.menu_link_label</source>
+                <target>Silt (valikuline)</target>
+            </trans-unit>
+            <trans-unit id="OprTwDC">
+                <source>label.menu_link_primary</source>
+                <target>Tõsta nupuna esile</target>
+            </trans-unit>
+            <trans-unit id="6DTbRQd">
+                <source>label.menu_link_strong</source>
+                <target>Kuva silt paksus kirjas</target>
+            </trans-unit>
+            <trans-unit id="ARpRDJc">
+                <source>label.menu_link_visibility</source>
+                <target>Kellele nähtav</target>
+            </trans-unit>
+            <trans-unit id="uIhYy17">
+                <source>label.menu_link_visibility_all</source>
+                <target>Kõigile</target>
+            </trans-unit>
+            <trans-unit id="feUMdgC">
+                <source>label.menu_link_visibility_guests</source>
+                <target>Sisselogimata külastajatele</target>
+            </trans-unit>
+            <trans-unit id="wf63Z8J">
+                <source>label.menu_link_visibility_members</source>
+                <target>Sisselogitud liikmetele</target>
+            </trans-unit>
+            <trans-unit id="Bb8KPHq">
+                <source>label.menu_style</source>
+                <target>Kuvamisstiil</target>
+            </trans-unit>
+            <trans-unit id="vMqQILz">
+                <source>label.menu_style_block</source>
+                <target>Plokina (üksteise all)</target>
+            </trans-unit>
+            <trans-unit id="D83YuwC">
+                <source>label.menu_style_columns</source>
+                <target>Veergudes (üks veerg iga lingirühma kohta)</target>
+            </trans-unit>
+            <trans-unit id="yF.KBLV">
+                <source>label.menu_style_help</source>
+                <target>Jaluse elementide paigutus. Kui jätate kujunduse valiku, otsustab selle üle saidi kujunduse fail</target>
+            </trans-unit>
+            <trans-unit id="yCP4n5f">
+                <source>label.menu_style_inline</source>
+                <target>Reas (üksteise kõrval)</target>
+            </trans-unit>
+            <trans-unit id="Y_aqCAH">
+                <source>label.menu_style_theme</source>
+                <target>Saidi kujunduse valik</target>
+            </trans-unit>
+            <trans-unit id="zRjbN7z">
+                <source>label.menu_toggle</source>
+                <target>Ava/sulge menüü</target>
+            </trans-unit>
+            <trans-unit id="InkGFaU">
+                <source>label.menu_translation</source>
+                <target>Menüü tõlge</target>
+            </trans-unit>
+            <trans-unit id="9W45ElS">
+                <source>label.menus</source>
+                <target>Menüüd</target>
+            </trans-unit>
+            <trans-unit id="lXynwwU">
+                <source>label.model</source>
+                <target>Mall</target>
+            </trans-unit>
+            <trans-unit id="baXk6pr">
+                <source>label.modification</source>
+                <target>Muutmine</target>
+            </trans-unit>
+            <trans-unit id="HVYyEc3">
+                <source>label.monthly</source>
+                <target>Iga kuu</target>
+            </trans-unit>
+            <trans-unit id="5Cf0a.8">
+                <source>label.my_space</source>
+                <target>Minu ala</target>
+            </trans-unit>
+            <trans-unit id="p8HNnIW">
+                <source>label.navbar</source>
+                <target>Navigeerimine</target>
+            </trans-unit>
+            <trans-unit id="sQtMj4o">
+                <source>label.navbar_brand</source>
+                <target>Saidi nime all</target>
+            </trans-unit>
+            <trans-unit id="CEVLUY_">
+                <source>label.never</source>
+                <target>Mitte kunagi</target>
+            </trans-unit>
+            <trans-unit id="oyd10Po">
+                <source>label.new_password</source>
+                <target>Uus parool</target>
+            </trans-unit>
+            <trans-unit id="VZ9ErQ0">
+                <source>label.not_published</source>
+                <target>Avaldamata</target>
+            </trans-unit>
+            <trans-unit id="GJNimRX">
+                <source>label.og_image</source>
+                <target>Open Graphi pilt</target>
+            </trans-unit>
+            <trans-unit id="XvS5v.o">
+                <source>label.og_image_help</source>
+                <target>Lehe jagamisel kuvatav pilt. Tühi = saidi vaikimisi jagamispilt (og-image) või logo.</target>
+            </trans-unit>
+            <trans-unit id="IBymOD8">
+                <source>label.opening_hours</source>
+                <target>Lahtiolekuajad</target>
+            </trans-unit>
+            <trans-unit id="OmyXHwr">
+                <source>label.page</source>
+                <target>Leht</target>
+            </trans-unit>
+            <trans-unit id="GKczZ58">
+                <source>label.page_deleted</source>
+                <target>Leht on kustutatud</target>
+            </trans-unit>
+            <trans-unit id="LOKETB.">
+                <source>label.page_edit</source>
+                <target>Muuda lehte „%title%“</target>
+            </trans-unit>
+            <trans-unit id="yE_V92Z">
+                <source>label.page_social</source>
+                <target>Sotsiaalvõrgustikud</target>
+            </trans-unit>
+            <trans-unit id="G6mKlRU">
+                <source>label.page_social_date_format</source>
+                <target>d.m</target>
+            </trans-unit>
+            <trans-unit id="LaaFGZf">
+                <source>label.page_social_published</source>
+                <target>Avaldatud %date%</target>
+            </trans-unit>
+            <trans-unit id="Lawa5Fo">
+                <source>label.page_social_reserved</source>
+                <target>Broneeritud %date%</target>
+            </trans-unit>
+            <trans-unit id="lpx4e3r">
+                <source>label.page_translation_complete</source>
+                <target>Tõlgitud kõikidesse määratud keeltesse.</target>
+            </trans-unit>
+            <trans-unit id="qSqgPB2">
+                <source>label.page_translation_help</source>
+                <target>Samad väljad valitud keeles. Nurksulgudes algtekst märgib seda, mis on veel tõlkimata: muutmata kujul seda ei salvestata. Leht koostatakse algkeeles. Värvilise taustaga väljad kuuluvad lehele, mitte keelele: kui täidate need siin, kehtivad need kõigis keeltes.</target>
+            </trans-unit>
+            <trans-unit id="Nh8Y4Zo">
+                <source>label.page_translation_missing</source>
+                <target>Tõlkimata tekstid – %missing%</target>
+            </trans-unit>
+            <trans-unit id="UAU9exb">
+                <source>label.page_translation_nothing</source>
+                <target>Siin pole midagi tõlkida.</target>
+            </trans-unit>
+            <trans-unit id="BKKpXIw">
+                <source>label.page_translation_saved</source>
+                <target>Tõlge on salvestatud.</target>
+            </trans-unit>
+            <trans-unit id="dfCuHTM">
+                <source>label.pages</source>
+                <target>Lehed</target>
+            </trans-unit>
+            <trans-unit id="hz5aZk6">
+                <source>label.password_confirm</source>
+                <target>Korda parooli</target>
+            </trans-unit>
+            <trans-unit id="3pkh79k">
+                <source>label.password_help</source>
+                <target>Vähemalt 8 märki, sh väiketäht, suurtäht, number ja erimärk</target>
+            </trans-unit>
+            <trans-unit id="KXf3t5l">
+                <source>label.phone</source>
+                <target>Telefon</target>
+            </trans-unit>
+            <trans-unit id="0qUSPNu">
+                <source>label.point_error</source>
+                <target>Annan veast teada</target>
+            </trans-unit>
+            <trans-unit id="Rfi.GLm">
+                <source>label.position</source>
+                <target>Asukoht</target>
+            </trans-unit>
+            <trans-unit id="E.qyEl.">
+                <source>label.position_help</source>
+                <target>Kuvamisjärjekord (1 = esimene); ruumi jätmiseks suurendage 5 kaupa.</target>
+            </trans-unit>
+            <trans-unit id="awbUqym">
+                <source>label.powered_by</source>
+                <target>Platvorm:</target>
+            </trans-unit>
+            <trans-unit id="ljaH9fz">
+                <source>label.preview_mode</source>
+                <target>Avaldamata lehe eelvaade – avalikkusele nähtamatu.</target>
+            </trans-unit>
+            <trans-unit id="wqV.yBO">
+                <source>label.price_range</source>
+                <target>Hinnavahemik</target>
+            </trans-unit>
+            <trans-unit id="W3dIh.v">
+                <source>label.priority</source>
+                <target>Prioriteet</target>
+            </trans-unit>
+            <trans-unit id="2K4ZQpE">
+                <source>label.priority_help</source>
+                <target>Lehe prioriteet saidikaardil (0 = madal, 10 = kõrge)</target>
+            </trans-unit>
+            <trans-unit id="h3TeJLZ">
+                <source>label.privacy_policy</source>
+                <target>Privaatsuspoliitika</target>
+            </trans-unit>
+            <trans-unit id="WSsMBYX">
+                <source>label.publication_rights</source>
+                <target>Avaldamisõigused</target>
+            </trans-unit>
+            <trans-unit id="uPsqmgW">
+                <source>label.qrcode</source>
+                <target>QR-kood</target>
+            </trans-unit>
+            <trans-unit id="EtxgfyH">
+                <source>label.qrcode_help</source>
+                <target>Pildi salvestamiseks tehke paremklõps; kasutage seda, kus soovite</target>
+            </trans-unit>
+            <trans-unit id="Cn7F.4b">
+                <source>label.register</source>
+                <target>Registreeru</target>
+            </trans-unit>
+            <trans-unit id="kV6H8H2">
+                <source>label.report_tutorial_step</source>
+                <target>%number%. samm: %label%</target>
+            </trans-unit>
+            <trans-unit id="7sshO_4">
+                <source>label.route</source>
+                <target>Marsruut</target>
+            </trans-unit>
+            <trans-unit id="znwE9XF">
+                <source>label.save</source>
+                <target>Salvesta</target>
+            </trans-unit>
+            <trans-unit id="dbWhw.4">
+                <source>label.site_sample_collection_name</source>
+                <target>Meie tehtud tööd</target>
+            </trans-unit>
+            <trans-unit id="oPPgiZC">
+                <source>label.site_sample_history_cta_label</source>
+                <target>Vaata meie teenuseid</target>
+            </trans-unit>
+            <trans-unit id="oIhaco8">
+                <source>label.site_sample_history_cta_text</source>
+                <target>Eritellimusel sait, sisuhaldussüsteem või Symfony arendus: vaadake, mida me teeme.</target>
+            </trans-unit>
+            <trans-unit id="eBkNCIr">
+                <source>label.site_sample_history_cta_title</source>
+                <target>On teil projekt mõttes?</target>
+            </trans-unit>
+            <trans-unit id="l5r8x4d">
+                <source>label.site_sample_history_date_agency_text</source>
+                <target>Luuakse 975L ja esimesed Symfony moodulid.</target>
+            </trans-unit>
+            <trans-unit id="DLyHphl">
+                <source>label.site_sample_history_date_agency_title</source>
+                <target>2018</target>
+            </trans-unit>
+            <trans-unit id="RR6e7hc">
+                <source>label.site_sample_history_date_bundles_text</source>
+                <target>Moodulid koondatakse kokku ja lisandub see demo.</target>
+            </trans-unit>
+            <trans-unit id="BkSNqEx">
+                <source>label.site_sample_history_date_bundles_title</source>
+                <target>2026</target>
+            </trans-unit>
+            <trans-unit id="a0ifQW0">
+                <source>label.site_sample_history_date_itu_text</source>
+                <target>Laurent võtab ITU raadiosidesektoris kasutusele kuuekeelse sisuhaldussüsteemi.</target>
+            </trans-unit>
+            <trans-unit id="OxZt3S7">
+                <source>label.site_sample_history_date_itu_title</source>
+                <target>2005</target>
+            </trans-unit>
+            <trans-unit id="Th23iwZ">
+                <source>label.site_sample_history_date_today_text</source>
+                <target>Võrgus on üle kahekümne saidi, kõik samadel moodulitel.</target>
+            </trans-unit>
+            <trans-unit id="J0lirWT">
+                <source>label.site_sample_history_date_today_title</source>
+                <target>Täna</target>
+            </trans-unit>
+            <trans-unit id="m1IE5ib">
+                <source>label.site_sample_history_figure_languages_text</source>
+                <target>kogu sisu on tõlgitav</target>
+            </trans-unit>
+            <trans-unit id="FYTsKsW">
+                <source>label.site_sample_history_figure_languages_title</source>
+                <target>Mitmekeelne</target>
+            </trans-unit>
+            <trans-unit id="YVzFAlf">
+                <source>label.site_sample_history_figure_open_source_text</source>
+                <target>GitHubis avaldatud moodulid</target>
+            </trans-unit>
+            <trans-unit id="Ja0iye7">
+                <source>label.site_sample_history_figure_open_source_title</source>
+                <target>Avatud lähtekood</target>
+            </trans-unit>
+            <trans-unit id="I5gWT1t">
+                <source>label.site_sample_history_figure_sites_text</source>
+                <target>võrgus, meie moodulitel</target>
+            </trans-unit>
+            <trans-unit id="IzoveWi">
+                <source>label.site_sample_history_figure_sites_title</source>
+                <target>20+ saiti</target>
+            </trans-unit>
+            <trans-unit id="1ntGz3g">
+                <source>label.site_sample_history_figure_year_text</source>
+                <target>veebikogemust</target>
+            </trans-unit>
+            <trans-unit id="cY0SoL0">
+                <source>label.site_sample_history_figure_year_title</source>
+                <target>30 aastat</target>
+            </trans-unit>
+            <trans-unit id="URxxejR">
+                <source>label.site_sample_history_timeline_eyebrow</source>
+                <target>Mõned daatumid</target>
+            </trans-unit>
+            <trans-unit id="TcRhUg5">
+                <source>label.site_sample_history_timeline_title</source>
+                <target>Mitmekeelsest sisuhaldussüsteemist c975L-i mooduliteni</target>
+            </trans-unit>
+            <trans-unit id="UXG9rFi">
+                <source>label.site_sample_home_cta_label</source>
+                <target>Vaata meie tehtud töid</target>
+            </trans-unit>
+            <trans-unit id=".AVFd75">
+                <source>label.site_sample_home_cta_text</source>
+                <target>Avage halduskeskkond ja muutke selle lehe pealkirja: nii näete kõige paremini, kuidas kõik kokku sobib.</target>
+            </trans-unit>
+            <trans-unit id="mkFJPPI">
+                <source>label.site_sample_home_cta_title</source>
+                <target>Nüüd on teie kord</target>
+            </trans-unit>
+            <trans-unit id="joJvP6l">
+                <source>label.site_sample_home_faq_code_answer</source>
+                <target>Ei: kõik käib halduskeskkonnas vormide kaudu.</target>
+            </trans-unit>
+            <trans-unit id="wmRzRBg">
+                <source>label.site_sample_home_faq_code_question</source>
+                <target>Kas peab oskama programmeerida?</target>
+            </trans-unit>
+            <trans-unit id="WghJ0zO">
+                <source>label.site_sample_home_faq_install_answer</source>
+                <target>Jah: need paigaldatakse Composeriga Symfony rakendusse.</target>
+            </trans-unit>
+            <trans-unit id="QNjLmx8">
+                <source>label.site_sample_home_faq_install_question</source>
+                <target>Kas saan need moodulid oma saidile paigaldada?</target>
+            </trans-unit>
+            <trans-unit id="CZm_zGL">
+                <source>label.site_sample_home_faq_license_answer</source>
+                <target>MIT-litsentsiga: need on vabad, tasuta ja muudetavad.</target>
+            </trans-unit>
+            <trans-unit id="WSUabsY">
+                <source>label.site_sample_home_faq_license_question</source>
+                <target>Millise litsentsiga moodulid on?</target>
+            </trans-unit>
+            <trans-unit id="i.z3k4R">
+                <source>label.site_sample_home_faq_title</source>
+                <target>Korduma kippuvad küsimused</target>
+            </trans-unit>
+            <trans-unit id="q1W8lTd">
+                <source>label.site_sample_home_faq_translate_answer</source>
+                <target>Jah: iga lehte, menüüd ja plokki saab tõlkida halduskeskkonnas.</target>
+            </trans-unit>
+            <trans-unit id="UhdxsbZ">
+                <source>label.site_sample_home_faq_translate_question</source>
+                <target>Kas sisu saab tõlkida?</target>
+            </trans-unit>
+            <trans-unit id="UhP1ytg">
+                <source>label.site_sample_home_feature_bin_text</source>
+                <target>kustutatud leht läheb esmalt prügikasti</target>
+            </trans-unit>
+            <trans-unit id="qbjCJfu">
+                <source>label.site_sample_home_feature_bin_title</source>
+                <target>Midagi ei lähe kaduma</target>
+            </trans-unit>
+            <trans-unit id="TnKcayl">
+                <source>label.site_sample_home_feature_edit_text</source>
+                <target>tekstid, pildid, menüüd ja lehed</target>
+            </trans-unit>
+            <trans-unit id="myIQBow">
+                <source>label.site_sample_home_feature_edit_title</source>
+                <target>Kõike saab muuta</target>
+            </trans-unit>
+            <trans-unit id="fImiYZA">
+                <source>label.site_sample_home_feature_languages_text</source>
+                <target>prantsuse, inglise ja hispaania</target>
+            </trans-unit>
+            <trans-unit id="c6AILAS">
+                <source>label.site_sample_home_feature_languages_title</source>
+                <target>Kolm keelt</target>
+            </trans-unit>
+            <trans-unit id="sU3qPcS">
+                <source>label.site_sample_home_feature_symfony_text</source>
+                <target>vabad moodulid MIT-litsentsiga</target>
+            </trans-unit>
+            <trans-unit id="C1KYYUy">
+                <source>label.site_sample_home_feature_symfony_title</source>
+                <target>100% Symfony</target>
+            </trans-unit>
+            <trans-unit id="00hPiW0">
+                <source>label.site_sample_home_features_compose_text</source>
+                <target>Hero, ribad, sammud, korduma kippuvad küsimused: valige loendist plokk ja täitke see.</target>
+            </trans-unit>
+            <trans-unit id="eaAM2js">
+                <source>label.site_sample_home_features_compose_title</source>
+                <target>Pane jaotised kokku</target>
+            </trans-unit>
+            <trans-unit id="vNLjGSz">
+                <source>label.site_sample_home_features_edit_text</source>
+                <target>Kui olete sisse logitud, ilmub iga ploki kohale liikudes nupp, mis avab kohe selle vormi.</target>
+            </trans-unit>
+            <trans-unit id="WC6EtZL">
+                <source>label.site_sample_home_features_edit_title</source>
+                <target>Muuda kohapeal</target>
+            </trans-unit>
+            <trans-unit id="dJScM6k">
+                <source>label.site_sample_home_features_eyebrow</source>
+                <target>Halduskeskkond</target>
+            </trans-unit>
+            <trans-unit id="RFuDOgi">
+                <source>label.site_sample_home_features_intro</source>
+                <target>Iga selle lehe jaotis on plokk, mida saate muuta, teisaldada või peita.</target>
+            </trans-unit>
+            <trans-unit id="J_trxJ_">
+                <source>label.site_sample_home_features_preview_text</source>
+                <target>Avaldamata leht jääb külastajatele nähtamatuks ja eelvaade näitab seda teile täpselt sellisena, nagu see olema saab.</target>
+            </trans-unit>
+            <trans-unit id="BERyTC5">
+                <source>label.site_sample_home_features_preview_title</source>
+                <target>Avalda, kui kõik on valmis</target>
+            </trans-unit>
+            <trans-unit id="g7G3sf9">
+                <source>label.site_sample_home_features_title</source>
+                <target>Koosta lehti koodi kirjutamata</target>
+            </trans-unit>
+            <trans-unit id="oapgES0">
+                <source>label.site_sample_home_hero_primary</source>
+                <target>Tutvu meie teenustega</target>
+            </trans-unit>
+            <trans-unit id="XRpYViy">
+                <source>label.site_sample_home_hero_secondary</source>
+                <target>Meie lugu</target>
+            </trans-unit>
+            <trans-unit id="bBFoprn">
+                <source>label.site_sample_home_hero_title</source>
+                <target>Terviklik sait, &lt;em&gt;plokk ploki haaval.&lt;/em&gt;</target>
+            </trans-unit>
+            <trans-unit id="J8jDqik">
+                <source>label.site_sample_home_step_edit_text</source>
+                <target>Muutke pealkirja, pilti või jaotiste järjekorda.</target>
+            </trans-unit>
+            <trans-unit id="xZRbQtY">
+                <source>label.site_sample_home_step_edit_title</source>
+                <target>Muuda plokki</target>
+            </trans-unit>
+            <trans-unit id="fA713Gi">
+                <source>label.site_sample_home_step_login_text</source>
+                <target>Demokontod on kirjas sisselogimislehel.</target>
+            </trans-unit>
+            <trans-unit id="aNvo6dO">
+                <source>label.site_sample_home_step_login_title</source>
+                <target>Logi sisse</target>
+            </trans-unit>
+            <trans-unit id="8U3a.SP">
+                <source>label.site_sample_home_step_open_text</source>
+                <target>Klõpsake demo ribal halduskeskkonna linki.</target>
+            </trans-unit>
+            <trans-unit id="CCr6mhH">
+                <source>label.site_sample_home_step_open_title</source>
+                <target>Ava halduskeskkond</target>
+            </trans-unit>
+            <trans-unit id="wDq01pV">
+                <source>label.site_sample_home_step_save_text</source>
+                <target>Minge tagasi saidile: teie muudatus on avaldatud.</target>
+            </trans-unit>
+            <trans-unit id="KvmGs3T">
+                <source>label.site_sample_home_step_save_title</source>
+                <target>Salvesta</target>
+            </trans-unit>
+            <trans-unit id="4qT4e84">
+                <source>label.site_sample_home_steps_eyebrow</source>
+                <target>Proovi</target>
+            </trans-unit>
+            <trans-unit id="fxQppFn">
+                <source>label.site_sample_home_steps_title</source>
+                <target>Muuda seda lehte nelja sammuga</target>
+            </trans-unit>
+            <trans-unit id="mCYfhg.">
+                <source>label.site_sample_menu_history</source>
+                <target>Ajalugu</target>
+            </trans-unit>
+            <trans-unit id="cIJHT.W">
+                <source>label.site_sample_menu_home</source>
+                <target>Avaleht</target>
+            </trans-unit>
+            <trans-unit id="PLE.Y.u">
+                <source>label.site_sample_menu_services</source>
+                <target>Teenused</target>
+            </trans-unit>
+            <trans-unit id="hleAzv5">
+                <source>label.site_sample_page_former_offer_body</source>
+                <target>Seal olnud hinnad enam ei kehti. Lehte saab siin avaldamata kujul endiselt vaadata ning selle võib uuesti avaldada või jäädavalt kustutada.</target>
+            </trans-unit>
+            <trans-unit id="xqESBvL">
+                <source>label.site_sample_page_former_offer_lead</source>
+                <target>Selle lehe on asendanud uus teenuste loend. Lehte hoitakse prügikastis seni, kuni on kontrollitud, et miski sellele enam ei viita.</target>
+            </trans-unit>
+            <trans-unit id="I2FUmtZ">
+                <source>label.site_sample_page_former_offer_title</source>
+                <target>Meie pakkumine 2025</target>
+            </trans-unit>
+            <trans-unit id="sd_HyXd">
+                <source>label.site_sample_page_history_body</source>
+                <target>Kõik meie valmistatud saidid põhinevad meie enda vabadel, GitHubis avaldatud moodulitel: mis ühe jaoks paremaks tehakse, sellest võidavad ka kõik teised.</target>
+            </trans-unit>
+            <trans-unit id="wE8uhw6">
+                <source>label.site_sample_page_history_lead</source>
+                <target>975L on sõltumatu veebiagentuur, mille lõi 2018. aastal PHP ja Symfony arendaja Laurent Marquet.</target>
+            </trans-unit>
+            <trans-unit id="OLHmE2r">
+                <source>label.site_sample_page_history_title</source>
+                <target>Meie lugu</target>
+            </trans-unit>
+            <trans-unit id="aj1p_tV">
+                <source>label.site_sample_page_home_badge</source>
+                <target>Demo</target>
+            </trans-unit>
+            <trans-unit id="5_Rfe.A">
+                <source>label.site_sample_page_home_subtitle</source>
+                <target>See demo on üles ehitatud c975L-i moodulitega: selle halduskeskkonna võtmed on teie käes.</target>
+            </trans-unit>
+            <trans-unit id="kAKeEqY">
+                <source>label.site_sample_page_home_title</source>
+                <target>Terviklik sait, plokk ploki haaval</target>
+            </trans-unit>
+            <trans-unit id="FMlEreK">
+                <source>label.site_sample_page_services_lead</source>
+                <target>975L kavandab ja arendab Symfony abil eritellimusel veebisaite omaenda moodulitel: pärast haldate oma sisu ise.</target>
+            </trans-unit>
+            <trans-unit id="JRJ3j9d">
+                <source>label.site_sample_page_services_title</source>
+                <target>Meie teenused</target>
+            </trans-unit>
+            <trans-unit id="A79wx0r">
+                <source>label.site_sample_project_papa_calin_description</source>
+                <target>Lastejutud lugemiseks ja vaatamiseks.</target>
+            </trans-unit>
+            <trans-unit id="qiHMSqE">
+                <source>label.site_sample_project_papa_calin_title</source>
+                <target>Papa Câlin</target>
+            </trans-unit>
+            <trans-unit id="f6MK6y4">
+                <source>label.site_sample_project_resistance_description</source>
+                <target>Vastupanuliikumise tegevus Haute-Savoies Teise maailmasõja ajal.</target>
+            </trans-unit>
+            <trans-unit id="c.8ySFW">
+                <source>label.site_sample_project_resistance_title</source>
+                <target>Résistance Haute-Savoie</target>
+            </trans-unit>
+            <trans-unit id="zBnBRNU">
+                <source>label.site_sample_project_run_as_description</source>
+                <target>Veebiaadresside lühendamise teenus.</target>
+            </trans-unit>
+            <trans-unit id="59aP5o0">
+                <source>label.site_sample_project_run_as_title</source>
+                <target>run.as</target>
+            </trans-unit>
+            <trans-unit id="UUlEYCA">
+                <source>label.site_sample_services_cms_text</source>
+                <target>Haldate lehti, menüüsid ja meediafaile igapäevaselt ise, meist sõltumata.</target>
+            </trans-unit>
+            <trans-unit id="mtdvFcP">
+                <source>label.site_sample_services_cms_title</source>
+                <target>Meie enda sisuhaldussüsteem</target>
+            </trans-unit>
+            <trans-unit id="_ER546z">
+                <source>label.site_sample_services_cta_label</source>
+                <target>Tutvu meie looga</target>
+            </trans-unit>
+            <trans-unit id="3E.Xwuv">
+                <source>label.site_sample_services_cta_text</source>
+                <target>Sõltumatu veebiagentuur ja vabad moodulid, mida võivad kasutada kõik.</target>
+            </trans-unit>
+            <trans-unit id="f1DVUEM">
+                <source>label.site_sample_services_cta_title</source>
+                <target>Kes me oleme?</target>
+            </trans-unit>
+            <trans-unit id="vYxR3Xc">
+                <source>label.site_sample_services_custom_text</source>
+                <target>Teie tegevusalale mõeldud disain, sisu ja funktsioonid.</target>
+            </trans-unit>
+            <trans-unit id="Ha_TdU4">
+                <source>label.site_sample_services_custom_title</source>
+                <target>Saidid eritellimusel</target>
+            </trans-unit>
+            <trans-unit id="TkbSS7A">
+                <source>label.site_sample_services_offer_eyebrow</source>
+                <target>Meie teenused</target>
+            </trans-unit>
+            <trans-unit id="AKkmYWG">
+                <source>label.site_sample_services_offer_intro</source>
+                <target>Mitte ühtegi valmismalli: iga sait lähtub teie tegelikest vajadustest.</target>
+            </trans-unit>
+            <trans-unit id="9CP2q_A">
+                <source>label.site_sample_services_offer_title</source>
+                <target>Saidid, mis on loodud teie projekti järgi</target>
+            </trans-unit>
+            <trans-unit id="fWlbDON">
+                <source>label.site_sample_services_step_build_text</source>
+                <target>Sait pannakse c975L-i moodulite abil kokku plokk ploki haaval.</target>
+            </trans-unit>
+            <trans-unit id="44ydqeJ">
+                <source>label.site_sample_services_step_build_title</source>
+                <target>Arendus</target>
+            </trans-unit>
+            <trans-unit id="EziiXoo">
+                <source>label.site_sample_services_step_launch_text</source>
+                <target>Majutus Infomaniakis ja hooldus pärast üleandmist.</target>
+            </trans-unit>
+            <trans-unit id="DO9iVTe">
+                <source>label.site_sample_services_step_launch_title</source>
+                <target>Avaldamine</target>
+            </trans-unit>
+            <trans-unit id="Rzz4csS">
+                <source>label.site_sample_services_step_mockup_text</source>
+                <target>Esimene versioon, mille kinnitame koos, leht lehe haaval.</target>
+            </trans-unit>
+            <trans-unit id="rF1rjJz">
+                <source>label.site_sample_services_step_mockup_title</source>
+                <target>Makett</target>
+            </trans-unit>
+            <trans-unit id="S0flwk3">
+                <source>label.site_sample_services_step_talk_text</source>
+                <target>Mida te pakute, kellele ja mida peab sait teie heaks tegema.</target>
+            </trans-unit>
+            <trans-unit id="sEuMtc3">
+                <source>label.site_sample_services_step_talk_title</source>
+                <target>Vestlus</target>
+            </trans-unit>
+            <trans-unit id="Rx3mpT8">
+                <source>label.site_sample_services_steps_eyebrow</source>
+                <target>Meie meetod</target>
+            </trans-unit>
+            <trans-unit id="Nvw2XOj">
+                <source>label.site_sample_services_steps_title</source>
+                <target>Esimesest ideest avaldamiseni</target>
+            </trans-unit>
+            <trans-unit id="aWbgiPL">
+                <source>label.site_sample_services_symfony_text</source>
+                <target>Kindel ja kestev alus vabadel moodulitel, mida me ise hooldame.</target>
+            </trans-unit>
+            <trans-unit id="8q3GsU9">
+                <source>label.site_sample_services_symfony_title</source>
+                <target>Symfony arendus</target>
+            </trans-unit>
+            <trans-unit id="0kGqgMZ">
+                <source>label.slug</source>
+                <target>Slug</target>
+            </trans-unit>
+            <trans-unit id="dtyJZly">
+                <source>label.slug_help</source>
+                <target>Soovitatavalt pealkirjale lähedane (ilma täpitähtede, suurtähtede ja tühikuteta). Muudetav tabaluku kaudu; ümbersuunamine säilitab koha otsingutulemustes.</target>
+            </trans-unit>
+            <trans-unit id="71_aLjk">
+                <source>label.start_animation</source>
+                <target>Käivita animatsioon</target>
+            </trans-unit>
+            <trans-unit id="sIJNQm6">
+                <source>label.summary_social_network</source>
+                <target>Kokkuvõte sotsiaalvõrgustikele</target>
+            </trans-unit>
+            <trans-unit id="qGVcC.N">
+                <source>label.summary_social_network_help</source>
+                <target>Seda kasutavad sotsiaalvõrgustikud lehe jagamisel</target>
+            </trans-unit>
+            <trans-unit id="A2S1irP">
+                <source>label.tab_data</source>
+                <target>Andmed</target>
+            </trans-unit>
+            <trans-unit id="viFs8Ed">
+                <source>label.tab_health_check</source>
+                <target>Seisundikontroll</target>
+            </trans-unit>
+            <trans-unit id="1l.Hgl6">
+                <source>label.template_path</source>
+                <target>Malli tee</target>
+            </trans-unit>
+            <trans-unit id="8mjuX51">
+                <source>label.template_path_help</source>
+                <target>Selle saidi mall kaustas templates/ (näiteks blocks/my-insert.html.twig). Paigaldatud moodulite malle kaasata ei saa.</target>
+            </trans-unit>
+            <trans-unit id="iVJnxvs">
+                <source>label.template_path_refused</source>
+                <target>Seda malli ei leitud kaustast templates/ või see kuulub moodulile: kaasata saab ainult selle saidi malle.</target>
+            </trans-unit>
+            <trans-unit id="ua7HEiS">
+                <source>label.terms_of_sales</source>
+                <target>Müügitingimused</target>
+            </trans-unit>
+            <trans-unit id="yMPPhUy">
+                <source>label.terms_of_sales_filename</source>
+                <target>Muugitingimused</target>
+            </trans-unit>
+            <trans-unit id="wIPeOCe">
+                <source>label.terms_of_use</source>
+                <target>Kasutustingimused</target>
+            </trans-unit>
+            <trans-unit id="ZIbme0L">
+                <source>label.title</source>
+                <target>Pealkiri</target>
+            </trans-unit>
+            <trans-unit id="H9u7cLf">
+                <source>label.tutorial_close</source>
+                <target>Sule</target>
+            </trans-unit>
+            <trans-unit id="5wNcUgn">
+                <source>label.tutorial_films</source>
+                <target>Juhendatud projektide filmid</target>
+            </trans-unit>
+            <trans-unit id="gwZbf8E">
+                <source>label.tutorial_narrated</source>
+                <target>pealelugemisega</target>
+            </trans-unit>
+            <trans-unit id="GEDQpZS">
+                <source>label.tutorial_subtitled</source>
+                <target>subtiitritega, ilma hääleta</target>
+            </trans-unit>
+            <trans-unit id="KZhTbZ1">
+                <source>label.tutorial_try</source>
+                <target>Proovi seda ringkäiku</target>
+            </trans-unit>
+            <trans-unit id="t7AWrov">
+                <source>label.tutorial_walkthrough</source>
+                <target>Ringkäik</target>
+            </trans-unit>
+            <trans-unit id="NfwodB4">
+                <source>label.tutorial_watch_film</source>
+                <target>Vaata filmi: %label%</target>
+            </trans-unit>
+            <trans-unit id="ExAFOiH">
+                <source>label.user</source>
+                <target>Kasutaja</target>
+            </trans-unit>
+            <trans-unit id="rJFIqnF">
+                <source>label.website</source>
+                <target>Veebisait</target>
+            </trans-unit>
+            <trans-unit id="Ybi4oRo">
+                <source>label.weekly</source>
+                <target>Iga nädal</target>
+            </trans-unit>
+            <trans-unit id="Je1Jsmh">
+                <source>label.yearly</source>
+                <target>Iga aasta</target>
+            </trans-unit>
+            <trans-unit id="Gt_Gk_e">
+                <source>menu.languages</source>
+                <target>Keel</target>
+            </trans-unit>
+            <trans-unit id="UVkRqWV">
+                <source>menu.languages_submit</source>
+                <target>Vaheta keelt</target>
+            </trans-unit>
+            <trans-unit id="UFzGawd">
+                <source>menu.toggle</source>
+                <target>Ava/sulge menüü</target>
+            </trans-unit>
+            <trans-unit id="NKuTZhq">
+                <source>text.confirm_email_instructions</source>
+                <target>Palun kinnitage oma e-posti aadress, klõpsates järgmist linki:</target>
+            </trans-unit>
+            <trans-unit id="Q7GPK.2">
+                <source>text.email_layout_closing</source>
+                <target><![CDATA[Täname usalduse eest. Oleme teie käsutuses iga sooviga.<br><br>Lugupidamisega<br>Saidi <strong>{{ site }}</strong> meeskond]]></target>
+            </trans-unit>
+            <trans-unit id="EnBs72B">
+                <source>text.email_layout_hello</source>
+                <target>Tere!</target>
+            </trans-unit>
+            <trans-unit id="qUv_QU1">
+                <source>text.email_layout_no_spam</source>
+                <target>Soovitame lisada meie aadressi oma aadressiraamatusse, et meie kirjad ei satuks rämpsposti hulka.</target>
+            </trans-unit>
+            <trans-unit id="aZySD3m">
+                <source>text.email_layout_sent_by</source>
+                <target><![CDATA[Selle e-kirja saatis teile <strong>{{ site }}</strong>.]]></target>
+            </trans-unit>
+            <trans-unit id="39RTBwl">
+                <source>text.err</source>
+                <target>Tuvastasime vea :-( Palume vabandust.</target>
+            </trans-unit>
+            <trans-unit id="Wq4Nyxz">
+                <source>text.err401</source>
+                <target>Ma ei pääse sellele ressursile ligi, sest juurdepääs on piiratud ja nõuab sisselogimist.</target>
+            </trans-unit>
+            <trans-unit id="JSndLI8">
+                <source>text.err403</source>
+                <target>Ma ei pääse sellele ressursile ligi, sest juurdepääs on piiratud.</target>
+            </trans-unit>
+            <trans-unit id="y6aW1zN">
+                <source>text.err404</source>
+                <target>Leht, mida ma soovin, ei ole saadaval. Palun kontrollige linki aadressiribal.</target>
+            </trans-unit>
+            <trans-unit id="Lkwmqk9">
+                <source>text.err410</source>
+                <target>Lehte, mida ma soovin, enam ei ole.</target>
+            </trans-unit>
+            <trans-unit id="o1.55T1">
+                <source>text.err500</source>
+                <target>Tuvastasime sisemise vea :-( Palume vabandust.</target>
+            </trans-unit>
+            <trans-unit id="npvFfuM">
+                <source>text.no_articles</source>
+                <target>Ühtegi artiklit pole saadaval.</target>
+            </trans-unit>
+            <trans-unit id="QJG8nyh">
+                <source>text.no_email_received</source>
+                <target>Kui e-kiri ei saabu, kontrollige rämpsposti kausta või</target>
+            </trans-unit>
+            <trans-unit id="uZIQirh">
+                <source>text.only_french</source>
+                <target>Õiguslikult siduv on ainult prantsuskeelne tekst, teised keeled on tõlked.</target>
+            </trans-unit>
+            <trans-unit id="DSiUjmf">
+                <source>text.page_modified_elsewhere</source>
+                <target>Lehte ei salvestatud: see on pärast selle vaate avamist mujal salvestatud (teisel vahekaardil, teise inimese poolt) ja salvestamine oleks need muudatused üle kirjutanud. Kopeerige oma muudatused, laadige leht uuesti ja sisestage need siis uuesti.</target>
+            </trans-unit>
+            <trans-unit id="MlF.VJl">
+                <source>text.page_submission_truncated</source>
+                <target>Lehte ei salvestatud: brauser saatis nii palju välju, et täitus PHP piirang %limit%, millest alates ülejäänud sisu hoiatuseta ära lõigatakse. Salvestamine oleks puuduvad plokid kustutanud. Suurendage väärtust „max_input_vars“ (php.ini) või jagage see leht mitmeks.</target>
+            </trans-unit>
+            <trans-unit id="LgVtsQ.">
+                <source>text.registration_disabled</source>
+                <target>Konto loomine pole praegu avatud.</target>
+            </trans-unit>
+            <trans-unit id="GtfvB62">
+                <source>text.reset_password_instructions</source>
+                <target>Parooli lähtestamiseks avage järgmine link</target>
+            </trans-unit>
+            <trans-unit id="we221_t">
+                <source>text.too_many_attempts</source>
+                <target>Liiga palju katseid, proovige hiljem uuesti.</target>
+            </trans-unit>
+            <trans-unit id="2M5ymSs">
+                <source>text.tutorial_films_none</source>
+                <target>Teie juhendatud projektide kohta pole veel ühtegi filmi avaldatud.</target>
+            </trans-unit>
+            <trans-unit id=".HCQg7q">
+                <source>text.tutorial_shot_on</source>
+                <target>Filmitud %date%</target>
+            </trans-unit>
+            <trans-unit id=".J7f3Q7">
+                <source>text.tutorial_shot_on_version</source>
+                <target>Filmitud %date%, versioon %version%</target>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

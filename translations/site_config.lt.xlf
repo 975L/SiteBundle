@@ -1,0 +1,63 @@
+<?xml version="1.0"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+    <file source-language="en" target-language="lt" datatype="plaintext" original="site_config.fr.xlf">
+        <body>
+            <trans-unit id="o3sVBy1">
+                <source>description.email_debug</source>
+                <target>Jei įjungta, ROLE_SUPER_ADMIN vietoj tikro siuntimo mato peržiūrą</target>
+            </trans-unit>
+            <trans-unit id="ysqN9bN">
+                <source>description.healthcheck_pagespeed_api_key</source>
+                <target>Neprivaloma – padidina „Google PageSpeed Insights“ kvotą komandai c975l:health-check:run. Raktą gausite adresu https://developers.google.com/speed/docs/insights/v5/get-started</target>
+            </trans-unit>
+            <trans-unit id="Mnh5Cya">
+                <source>description.site_navbar_position</source>
+                <target>Naršymo juostos CSS pozicija: relative (numatytoji), sticky, fixed, static…</target>
+            </trans-unit>
+            <trans-unit id="sZpIxHm">
+                <source>description.site_navbar_show_name</source>
+                <target>Naršymo juostoje šalia logotipo rodyti pavadinimą (ir šūkį)</target>
+            </trans-unit>
+            <trans-unit id="Y63vkP7">
+                <source>description.site_pages_members_only</source>
+                <target>Administravimo aplinkoje sukurtame naujame puslapyje iškart pažymi „Tik nariams“: įjunkite privačioje svetainėje, kad puslapis taptų viešas tik jums jį atvėrus. Numatytieji puslapiai (prisijungimas, teisinė informacija…) ir pradžios puslapis lieka vieši.</target>
+            </trans-unit>
+            <trans-unit id="ah0x8VP">
+                <source>description.site_preconnect</source>
+                <target>Šaltiniai, prie kurių jungiamasi iš anksto (JSON masyvas), pvz., ["https://example.com"] – naudinga, kai kūrėjų ar „Matomo“ logotipai yra trečiosios šalies domene</target>
+            </trans-unit>
+            <trans-unit id="t_.BnHf">
+                <source>description.site_schema_type</source>
+                <target>Kuo svetainė prisistato savo struktūriniuose duomenyse: Organization – įmonei ar leidyklai, Person – asmeninei svetainei ar CV</target>
+            </trans-unit>
+            <trans-unit id=".HY9J1w">
+                <source>label.email_debug</source>
+                <target>El. laiškų derinimo režimas</target>
+            </trans-unit>
+            <trans-unit id="wkcUWqy">
+                <source>label.healthcheck_pagespeed_api_key</source>
+                <target>„PageSpeed Insights“ API raktas</target>
+            </trans-unit>
+            <trans-unit id="xYIFis1">
+                <source>label.site_navbar_position</source>
+                <target>Naršymo juostos pozicija</target>
+            </trans-unit>
+            <trans-unit id="GKSaIC2">
+                <source>label.site_navbar_show_name</source>
+                <target>Rodyti svetainės pavadinimą naršymo juostoje</target>
+            </trans-unit>
+            <trans-unit id="fe6CVsN">
+                <source>label.site_pages_members_only</source>
+                <target>Nauji puslapiai tik nariams</target>
+            </trans-unit>
+            <trans-unit id="MhX0IMV">
+                <source>label.site_preconnect</source>
+                <target>Išankstinio prisijungimo URL</target>
+            </trans-unit>
+            <trans-unit id="o9mIRYE">
+                <source>label.site_schema_type</source>
+                <target>Svetainę skelbiančio subjekto tipas</target>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

@@ -1,5 +1,12 @@
 # Changelog
 
+## v8.54.0
+
+Twelve more languages, default pages included
+
+- Interface in Greek, Romanian, Czech, Slovak, Hungarian, Bulgarian, Croatian, Slovenian, Estonian, Latvian, Lithuanian and Icelandic, the spoken narrations staying in English, French and Spanish (01/01/2027)
+- Default pages and contact form: created in the same languages (01/01/2027)
+
 ## v8.53.1
 
 CI actions up to date

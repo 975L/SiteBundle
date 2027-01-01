@@ -1,0 +1,2727 @@
+<?xml version="1.0"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+    <file source-language="en" target-language="el" datatype="plaintext" original="site.en.xlf">
+        <body>
+            <trans-unit id="ml8DK6j">
+                <source>action.add_collection_item</source>
+                <target>Προσθήκη στοιχείου</target>
+            </trans-unit>
+            <trans-unit id="IzBoXOt">
+                <source>action.duplicate</source>
+                <target>Δημιουργία αντιγράφου</target>
+            </trans-unit>
+            <trans-unit id="DYrEVzQ">
+                <source>action.export_selection</source>
+                <target>Εξαγωγή επιλεγμένων</target>
+            </trans-unit>
+            <trans-unit id="OVrqPFV">
+                <source>action.preview</source>
+                <target>Προεπισκόπηση</target>
+            </trans-unit>
+            <trans-unit id="jNBmJGy">
+                <source>action.publish_as_replacement</source>
+                <target>Δημοσίευση στη θέση της σελίδας...</target>
+            </trans-unit>
+            <trans-unit id="KrzhzB_">
+                <source>action.restore</source>
+                <target>Επαναφορά</target>
+            </trans-unit>
+            <trans-unit id="80bO76v">
+                <source>action.save</source>
+                <target>Αποθηκεύστε</target>
+            </trans-unit>
+            <trans-unit id="VOwL1H0">
+                <source>action.translate</source>
+                <target>Μετάφραση</target>
+            </trans-unit>
+            <trans-unit id="8w7xgsI">
+                <source>action.trash</source>
+                <target>Κάδος</target>
+            </trans-unit>
+            <trans-unit id="CTyRVpC">
+                <source>action.view_on_site</source>
+                <target>Προβολή στον ιστότοπο</target>
+            </trans-unit>
+            <trans-unit id="h_n2JrK">
+                <source>block.articles_slider</source>
+                <target>Παρουσίαση άρθρων</target>
+            </trans-unit>
+            <trans-unit id="oQH.wPQ">
+                <source>block.articles_slider_description</source>
+                <target>Παρουσίαση διαφανειών που προβάλλει μια επιλογή άρθρων</target>
+            </trans-unit>
+            <trans-unit id="L6JMx5c">
+                <source>block.menu_dropdown</source>
+                <target>Αναπτυσσόμενο μενού</target>
+            </trans-unit>
+            <trans-unit id="RPW_Whk">
+                <source>block.menu_dropdown_description</source>
+                <target>Ένας τίτλος στη γραμμή πλοήγησης, κάτω από τον οποίο αναπτύσσονται σύνδεσμοι (π.χ. «Ο λογαριασμός μου»: τα στοιχεία μου, ο λογαριασμός μου, αποσύνδεση). Στο κινητό είναι πάντα ανοιχτός</target>
+            </trans-unit>
+            <trans-unit id="32ypfjD">
+                <source>block.menu_group</source>
+                <target>Ομάδα μενού</target>
+            </trans-unit>
+            <trans-unit id="AUyz4nM">
+                <source>block.menu_group_description</source>
+                <target>Συγκεντρώνει πολλά στοιχεία ενός μενού σε δική τους γραμμή (π.χ. τους συνδέσμους κοινωνικών δικτύων πάνω από τους συνδέσμους του υποσέλιδου)</target>
+            </trans-unit>
+            <trans-unit id="PizX88K">
+                <source>block.menu_link</source>
+                <target>Σύνδεσμος μενού</target>
+            </trans-unit>
+            <trans-unit id="0unMBlV">
+                <source>block.menu_link_description</source>
+                <target>Σύνδεσμος προς μια σελίδα ή μια διαδρομή, που ταξινομείται μαζί με τα άλλα μπλοκ (γραμμή πλοήγησης, υποσέλιδο, email)</target>
+            </trans-unit>
+            <trans-unit id="bkUdInz">
+                <source>block.register</source>
+                <target>Φόρμα εγγραφής</target>
+            </trans-unit>
+            <trans-unit id="Vu6G154">
+                <source>block.register_description</source>
+                <target>Εισάγει τη φόρμα δημιουργίας λογαριασμού</target>
+            </trans-unit>
+            <trans-unit id="9qSD.K2">
+                <source>block.reset_password_request</source>
+                <target>Φόρμα ξεχασμένου κωδικού πρόσβασης</target>
+            </trans-unit>
+            <trans-unit id="U0aVf7M">
+                <source>block.reset_password_request_description</source>
+                <target>Εισάγει τη φόρμα «ξέχασα τον κωδικό πρόσβασης»</target>
+            </trans-unit>
+            <trans-unit id="mwZQzCN">
+                <source>block.twig_content</source>
+                <target>Περιεχόμενο Twig</target>
+            </trans-unit>
+            <trans-unit id="y3dxozy">
+                <source>block.twig_content_description</source>
+                <target>Συμπεριλαμβάνει ένα υπάρχον πρότυπο Twig με βάση τη διαδρομή του</target>
+            </trans-unit>
+            <trans-unit id="X4j.TeG">
+                <source>confirm.delete_permanently</source>
+                <target>Αυτή η ενέργεια δεν αναιρείται και θα διαγράψει οριστικά τη σελίδα «%title%» και το περιεχόμενό της. Συνέχεια;</target>
+            </trans-unit>
+            <trans-unit id="gtzKxeG">
+                <source>confirm.duplicate</source>
+                <target>Θα δημιουργηθεί ένα μη δημοσιευμένο αντίγραφο της σελίδας «%title%» με όλο το περιεχόμενό της (μπλοκ, πολυμέσα). Συνέχεια;</target>
+            </trans-unit>
+            <trans-unit id="dm8sVDz">
+                <source>confirm.move_to_trash</source>
+                <target>Η σελίδα «%title%» θα μετακινηθεί στον κάδο: η δημοσίευσή της θα ανακληθεί, αλλά το περιεχόμενό της διατηρείται και θα μπορείτε να την επαναφέρετε. Συνέχεια;</target>
+            </trans-unit>
+            <trans-unit id="AJcGJ1z">
+                <source>confirm.publish_as_replacement</source>
+                <target>Αυτή η σελίδα θα δημοσιευτεί στη θέση της σελίδας «%title%»: θα πάρει τη διεύθυνσή της και η αρχική θα μετακινηθεί στον κάδο (με δυνατότητα επαναφοράς). Συνέχεια;</target>
+            </trans-unit>
+            <trans-unit id="RYfKbzg">
+                <source>confirm.title_change</source>
+                <target>Η τροποποίηση του τίτλου θα αλλάξει το URL της σελίδας (slug) και θα δημιουργηθεί αυτόματα μια ανακατεύθυνση. Συνέχεια;</target>
+            </trans-unit>
+            <trans-unit id="g1ySJ94">
+                <source>description.essential_action_fonts</source>
+                <target>Τουλάχιστον μία γραμματοσειρά για τα κείμενα του ιστότοπου</target>
+            </trans-unit>
+            <trans-unit id="gHAPNMC">
+                <source>description.essential_action_menus</source>
+                <target>Οι σύνδεσμοι πλοήγησης που εμφανίζονται στο πάνω και στο κάτω μέρος κάθε σελίδας</target>
+            </trans-unit>
+            <trans-unit id="X4UVRD3">
+                <source>description.essential_action_pages</source>
+                <target>Η σελίδα στην οποία φτάνει πρώτα κάθε επισκέπτης</target>
+            </trans-unit>
+            <trans-unit id="5evvDmw">
+                <source>description.guided_project_block</source>
+                <target>Επιλέξτε τι είναι ένα μπλοκ και έπειτα ρυθμίστε όσα προσφέρει: έναν χάρτη που εμφανίζει τις τοποθεσίες του σε μενού, τους συντελεστές μίας μόνο φωτογραφίας…</target>
+            </trans-unit>
+            <trans-unit id="CU5AyIK">
+                <source>description.guided_project_collection</source>
+                <target>Συγκεντρώστε περιεχόμενα που επαναλαμβάνονται (ομάδα, έργα, εκδηλώσεις) και εμφανίστε τα σε μια σελίδα</target>
+            </trans-unit>
+            <trans-unit id="2DBltYc">
+                <source>description.guided_project_collection_translation</source>
+                <target>Κάθε στοιχείο μιας συλλογής γράφεται έπειτα στις γλώσσες του ιστότοπου, στη δική του οθόνη επεξεργασίας, ανοιγμένη σε μία από αυτές.</target>
+            </trans-unit>
+            <trans-unit id="CRY4jVY">
+                <source>description.guided_project_content_export</source>
+                <target>Πάρτε σελίδες σε ένα zip, με τα μπλοκ, τις εικόνες και τις μεταφράσεις τους, για να τις φορτώσετε σε άλλον ιστότοπο ή να τις φυλάξετε εκτός διακομιστή</target>
+            </trans-unit>
+            <trans-unit id="p7fr9hn">
+                <source>description.guided_project_email_menus</source>
+                <target>Διαμορφώστε όσα εμφανίζει στην αρχή και στο τέλος του κάθε email που στέλνει ο ιστότοπος, ξεχωριστά από τα μενού του ιστότοπου</target>
+            </trans-unit>
+            <trans-unit id="f6.RLP4">
+                <source>description.guided_project_footer</source>
+                <target>Διαμορφώστε το υποσέλιδο όλων των σελίδων: τους συνδέσμους του και τους συνδέσμους κοινωνικών δικτύων, μοιρασμένους στις γραμμές που θέλετε. Στην εγκατεστημένη εφαρμογή, αυτοί οι σύνδεσμοι εμφανίζονται και στο μενού «Σχετικά» της γραμμής πλοήγησης</target>
+            </trans-unit>
+            <trans-unit id="AfNoLl.">
+                <source>description.guided_project_menu_translation</source>
+                <target>Ένα μενού έχει τις δικές του ετικέτες σε κάθε γλώσσα, σε δική του οθόνη. Ένα στοιχείο που παίρνει την ετικέτα του από τη σελίδα στην οποία οδηγεί μεταφράζεται μαζί με εκείνη τη σελίδα.</target>
+            </trans-unit>
+            <trans-unit id="zYKbnmM">
+                <source>description.guided_project_page_creation</source>
+                <target>Δημιουργήστε μια σελίδα, βάλτε της περιεχόμενο, δημοσιεύστε την και δείτε την στον ιστότοπο</target>
+            </trans-unit>
+            <trans-unit id="txsRbuU">
+                <source>description.guided_project_page_health</source>
+                <target>Όσα προσφέρει η οθόνη μιας σελίδας για τον έλεγχό της και όχι για τη συγγραφή της: ο κωδικός QR, για να την ανοίξετε όπως είναι σε ένα τηλέφωνο, και ο έλεγχος κατάστασης, που δείχνει τι της λείπει.</target>
+            </trans-unit>
+            <trans-unit id="lRbEz1o">
+                <source>description.guided_project_page_menu</source>
+                <target>Προσθέστε έναν σύνδεσμο προς μια σελίδα στη γραμμή πλοήγησης, ώστε να τη βρίσκουν οι επισκέπτες σας</target>
+            </trans-unit>
+            <trans-unit id="wu5WCSH">
+                <source>description.guided_project_page_revision</source>
+                <target>Επεξεργαστείτε ένα αντίγραφο μιας δημοσιευμένης σελίδας και δημοσιεύστε το με μια κίνηση, χωρίς να φανεί ποτέ μια μισοτελειωμένη έκδοση</target>
+            </trans-unit>
+            <trans-unit id="2te_0ZO">
+                <source>description.guided_project_page_seo</source>
+                <target>Όσα δείχνουν για μια σελίδα μια μηχανή αναζήτησης και ένα κοινωνικό δίκτυο: η διεύθυνση, η περίληψη και η εικόνα της.</target>
+            </trans-unit>
+            <trans-unit id="xUoJWyS">
+                <source>description.guided_project_page_translation</source>
+                <target>Μια σελίδα που έχει γραφτεί και έχει τα στοιχεία της για τις μηχανές αναζήτησης γράφεται έπειτα σε καθεμία από τις γλώσσες του ιστότοπου, στη δική της οθόνη επεξεργασίας, ανοιγμένη σε μία από αυτές.</target>
+            </trans-unit>
+            <trans-unit id="HQvuvco">
+                <source>description.guided_project_trash</source>
+                <target>Αφαιρέστε μια σελίδα από τον ιστότοπο χωρίς να τη χάσετε και έπειτα επαναφέρετέ την ή διαγράψτε την οριστικά</target>
+            </trans-unit>
+            <trans-unit id="usxuvdL">
+                <source>description.guided_project_tutorials_page</source>
+                <target>Μια σελίδα του ιστότοπου που παρουσιάζει τα βίντεο των έργων βήμα προς βήμα, το καθένα με τα βήματά του, ενώ οι αναφορές περνούν από τη σελίδα επικοινωνίας.</target>
+            </trans-unit>
+            <trans-unit id="hx79f8B">
+                <source>description.guided_step_block_add</source>
+                <target>Προσθέστε ένα μπλοκ ή ανοίξτε ένα που υπάρχει ήδη στη σελίδα. Τα επόμενα βήματα δείχνουν το πρώτο μπλοκ της σελίδας: στο δικό σας, οι ρυθμίσεις βρίσκονται στο ίδιο σημείο.</target>
+            </trans-unit>
+            <trans-unit id="CIjMxdx">
+                <source>description.guided_step_block_edit</source>
+                <target>Οποιαδήποτε ήδη αποθηκευμένη σελίδα είναι κατάλληλη. Το επισημασμένο κουμπί είναι της πρώτης γραμμής: κάντε κλικ σε εκείνο της δικής σας σελίδας.</target>
+            </trans-unit>
+            <trans-unit id="3PHL1c5">
+                <source>description.guided_step_block_kind</source>
+                <target>Κάθε τύπος εξηγεί τι κάνει. Ένας τύπος που δεν προσφέρεται πλέον σε αυτή τη θέση επισημαίνεται με προειδοποίηση.</target>
+            </trans-unit>
+            <trans-unit id="rm_q3Do">
+                <source>description.guided_step_block_open</source>
+                <target>Τα μπλοκ μιας σελίδας ρυθμίζονται στη δική της οθόνη τροποποίησης.</target>
+            </trans-unit>
+            <trans-unit id="JydBHlL">
+                <source>description.guided_step_block_options</source>
+                <target>Κάθε τύπος έχει τις δικές του ρυθμίσεις, ακριβώς από κάτω: ένας χάρτης μπορεί να εμφανίζει τις τοποθεσίες του σε μενού, μια παρουσίαση διαφανειών εμφανίζει τους συντελεστές μίας μόνο φωτογραφίας.</target>
+            </trans-unit>
+            <trans-unit id="oFduWS3">
+                <source>description.guided_step_block_schedule</source>
+                <target>Οι ημερομηνίες «Εμφάνιση από» και «Εμφάνιση έως», στην ώρα του ιστότοπου, εμφανίζουν και έπειτα αποκρύπτουν το μπλοκ αυτόματα: ένα βίντεο που δημοσιεύεται στις 8 το πρωί, μια εποχική ανακοίνωση.</target>
+            </trans-unit>
+            <trans-unit id="o0zeSR4">
+                <source>description.guided_step_block_view</source>
+                <target>Ελέγξτε στον ιστότοπο πώς εμφανίζεται το μπλοκ με τις επιλογές του. Το επισημασμένο κουμπί είναι της πρώτης γραμμής: κάντε κλικ σε εκείνο της δικής σας σελίδας.</target>
+            </trans-unit>
+            <trans-unit id="QO2ehIE">
+                <source>description.guided_step_collection_add_item</source>
+                <target>Τίτλος, κείμενο, εικόνα, σύνδεσμος: συμπληρώστε όσα χρειάζεστε και αφήστε κενά τα υπόλοιπα. Σε ιστότοπο με πολλές γλώσσες, το κουμπί «Μετάφραση» της λίστας ανοίγει το ίδιο στοιχείο σε άλλη γλώσσα.</target>
+            </trans-unit>
+            <trans-unit id="zRhb8OX">
+                <source>description.guided_step_collection_display</source>
+                <target>Επιστρέψτε σε μια σελίδα, προσθέστε της ένα μπλοκ συλλογής και επιλέξτε τη συλλογή που μόλις δημιουργήσατε.</target>
+            </trans-unit>
+            <trans-unit id="3dSmc_k">
+                <source>description.guided_step_collection_item_save</source>
+                <target>Επιστρέφετε στη λίστα των στοιχείων της συλλογής.</target>
+            </trans-unit>
+            <trans-unit id="DCpQpEZ">
+                <source>description.guided_step_collection_item_title</source>
+                <target>Είναι το όνομα που εμφανίζει πρώτο η κάρτα. Το κείμενο, η εικόνα και ο σύνδεσμος συμπληρώνονται ακριβώς από κάτω.</target>
+            </trans-unit>
+            <trans-unit id="XYbqA8D">
+                <source>description.guided_step_collection_items</source>
+                <target>Η συλλογή είναι ένας περιέκτης: το περιεχόμενο βρίσκεται στα στοιχεία της.</target>
+            </trans-unit>
+            <trans-unit id="4d.y7pE">
+                <source>description.guided_step_collection_name</source>
+                <target>Με αυτό το όνομα θα τη βρίσκετε στα μπλοκ: «Ομάδα», «Έργα»…</target>
+            </trans-unit>
+            <trans-unit id="n7v3zVC">
+                <source>description.guided_step_collection_open</source>
+                <target>Μια συλλογή περιέχει μια λίστα από παρόμοια στοιχεία, αντί για ισάριθμες σελίδες φτιαγμένες με το χέρι.</target>
+            </trans-unit>
+            <trans-unit id="sESmPiI">
+                <source>description.guided_step_collection_order</source>
+                <target>Πιάστε μια γραμμή από τη λαβή της για να τη μετακινήσετε: με αυτή τη σειρά θα τα εμφανίζει η σελίδα.</target>
+            </trans-unit>
+            <trans-unit id="FjMe48o">
+                <source>description.guided_step_collection_translation_action</source>
+                <target>Στη γραμμή του στοιχείου. Το κουμπί εμφανίζεται μόνο αν ο ιστότοπος έχει περισσότερες από μία γλώσσες: αλλιώς, δεν υπάρχει τίποτα να ανοίξει. Το επισημασμένο κουμπί είναι της πρώτης γραμμής: κάντε κλικ σε εκείνο του δικού σας στοιχείου.</target>
+            </trans-unit>
+            <trans-unit id="WPgj3Nv">
+                <source>description.guided_step_collection_translation_check</source>
+                <target>Η σελίδα που εμφανίζει τη συλλογή, σε αυτή τη γλώσσα, δείχνει πλέον το μεταφρασμένο στοιχείο.</target>
+            </trans-unit>
+            <trans-unit id="Evudhcf">
+                <source>description.guided_step_collection_translation_items</source>
+                <target>Στη γραμμή της συλλογής σας: το επισημασμένο κουμπί είναι της πρώτης γραμμής.</target>
+            </trans-unit>
+            <trans-unit id="p8CoCA9">
+                <source>description.guided_step_collection_translation_locale</source>
+                <target>Η γραμμή στο πάνω μέρος της οθόνης: κάθε γλώσσα του ιστότοπου έχει εκεί την καρτέλα της, και η οθόνη επεξεργασίας ανοίγει σε αυτήν.</target>
+            </trans-unit>
+            <trans-unit id="2krCaUs">
+                <source>description.guided_step_collection_translation_open</source>
+                <target>Η λίστα των συλλογών, από όπου ξεκινά η μετάφραση των στοιχείων τους.</target>
+            </trans-unit>
+            <trans-unit id="Jb_EpLx">
+                <source>description.guided_step_collection_translation_write</source>
+                <target>Το αρχικό κείμενο εμφανίζεται μέσα σε αγκύλες: ένα πεδίο που το κρατά ως έχει θεωρείται ότι δεν έχει συμπληρωθεί.</target>
+            </trans-unit>
+            <trans-unit id="aUJzndC">
+                <source>description.guided_step_content_export_formats</source>
+                <target>SQL, CSV ή JSON, αυτή τη φορά για όλες τις σελίδες μαζί: για να τις διαβάσετε σε υπολογιστικό φύλλο ή να κρατήσετε ένα αντίγραφο, όχι για να τις βάλετε σε άλλον ιστότοπο.</target>
+            </trans-unit>
+            <trans-unit id="2iD1cWu">
+                <source>description.guided_step_content_export_import</source>
+                <target>Στον άλλο ιστότοπο, η οθόνη «Εισαγωγή περιεχομένου» των ρυθμίσεων δέχεται αυτό το zip. Τα αναγνωριστικά δεν χρειάζεται ποτέ να συμπίπτουν: οι σελίδες δημιουργούνται ξανά από όσα περιέχει το αρχείο.</target>
+            </trans-unit>
+            <trans-unit id="EY6vDYf">
+                <source>description.guided_step_content_export_open</source>
+                <target>Η εξαγωγή ξεκινά από αυτή τη λίστα, όποιες σελίδες κι αν θέλετε να κρατήσετε.</target>
+            </trans-unit>
+            <trans-unit id="NNz0Te1">
+                <source>description.guided_step_content_export_run</source>
+                <target>Γίνεται λήψη ενός zip που περιέχει κάθε σελίδα με τα μπλοκ της, τις εικόνες που αυτά χρησιμοποιούν και τις μεταφράσεις της.</target>
+            </trans-unit>
+            <trans-unit id="W6.DZUN">
+                <source>description.guided_step_content_export_select</source>
+                <target>Αυτό το πλαίσιο τις επιλέγει όλες. Μπορείτε επίσης να τις επιλέξετε μία προς μία. Το κουμπί εξαγωγής εμφανίζεται μόνο αφού επιλεγεί τουλάχιστον μία.</target>
+            </trans-unit>
+            <trans-unit id="Cldg3pr">
+                <source>description.guided_step_email_menus_footer_create</source>
+                <target>Πίσω στα μενού, το ίδιο κουμπί για το υποσέλιδο των email. Αν υπάρχει ήδη στη λίστα, περάστε στο επόμενο βήμα.</target>
+            </trans-unit>
+            <trans-unit id="k6IdFfY">
+                <source>description.guided_step_email_menus_footer_edit</source>
+                <target>Αν μόλις το δημιουργήσατε, βρίσκεστε ήδη εκεί. Διαφορετικά, είναι η γραμμή με θέση «Υποσέλιδο email».</target>
+            </trans-unit>
+            <trans-unit id="2.D2KqT">
+                <source>description.guided_step_email_menus_footer_items</source>
+                <target>Μια διακριτική σειρά συνδέσμων, στο κέντρο, με μικρά γράμματα: οι χρήσιμες σελίδες σας, ένας σύνδεσμος επικοινωνίας.</target>
+            </trans-unit>
+            <trans-unit id="Md91kp1">
+                <source>description.guided_step_email_menus_header_create</source>
+                <target>Ένα κουμπί για κάθε θέση που δεν έχει δημιουργηθεί ακόμη. Αν η κεφαλίδα των email υπάρχει ήδη στη λίστα, περάστε στο επόμενο βήμα.</target>
+            </trans-unit>
+            <trans-unit id="fVW.RC_">
+                <source>description.guided_step_email_menus_header_edit</source>
+                <target>Αν μόλις τη δημιουργήσατε, βρίσκεστε ήδη εκεί. Διαφορετικά, είναι η γραμμή με θέση «Κεφαλίδα email».</target>
+            </trans-unit>
+            <trans-unit id="IMus9xb">
+                <source>description.guided_step_email_menus_header_items</source>
+                <target>Μπλοκ, όπως σε μια σελίδα: ένα λογότυπο, ένας σύνδεσμος προς τον ιστότοπο. Ένας σύνδεσμος που προορίζεται μόνο για συνδεδεμένους ή μόνο για μη συνδεδεμένους επισκέπτες δεν εμφανίζεται εκεί: ένα email δεν έχει επισκέπτη.</target>
+            </trans-unit>
+            <trans-unit id="WYMLQdC">
+                <source>description.guided_step_email_menus_legal</source>
+                <target>Κάτω από το υποσέλιδό σας, κάθε email αναφέρει τον εκδότη του ιστότοπου και παραπέμπει στην πολιτική απορρήτου του, με βάση τις ρυθμίσεις: δεν χρειάζεται να τα γράψετε. Οι σύνδεσμοί σας οδηγούν στον ιστότοπο αν η διεύθυνσή του έχει συμπληρωθεί στις ρυθμίσεις.</target>
+            </trans-unit>
+            <trans-unit id="Yds3BBY">
+                <source>description.guided_step_email_menus_open</source>
+                <target>Η κεφαλίδα και το υποσέλιδο των email είναι δύο ξεχωριστά μενού: ό,τι βάζετε εκεί δεν επηρεάζει τον ιστότοπο, και αντίστροφα.</target>
+            </trans-unit>
+            <trans-unit id="Crku_2z">
+                <source>description.guided_step_footer_check</source>
+                <target>Ανοίξτε τον ιστότοπο σε άλλη καρτέλα: το υποσέλιδο έχει τις γραμμές σας, με τη σειρά που τους δώσατε.</target>
+            </trans-unit>
+            <trans-unit id="se8H3oF">
+                <source>description.guided_step_footer_create</source>
+                <target>Ένα κουμπί για κάθε θέση που δεν έχει δημιουργηθεί ακόμη. Αν το υποσέλιδο υπάρχει ήδη στη λίστα, περάστε στο επόμενο βήμα.</target>
+            </trans-unit>
+            <trans-unit id="tnho7ce">
+                <source>description.guided_step_footer_edit</source>
+                <target>Αν μόλις το δημιουργήσατε, βρίσκεστε ήδη εκεί. Διαφορετικά, είναι η γραμμή με θέση «Υποσέλιδο».</target>
+            </trans-unit>
+            <trans-unit id="4q9NQZY">
+                <source>description.guided_step_footer_group</source>
+                <target>Προσθέστε μία «Ομάδα μενού» για κάθε γραμμή και σύρετε μέσα της τα μπλοκ που υπάρχουν ήδη: οι σύνδεσμοι κοινωνικών δικτύων σε μια γραμμή, οι υπόλοιποι σε άλλη, χωρίς να ξαναφτιάξετε τίποτα.</target>
+            </trans-unit>
+            <trans-unit id=".D_f8F3">
+                <source>description.guided_step_footer_items</source>
+                <target>Ένα υποσέλιδο αποτελείται από μπλοκ, όπως μια σελίδα: τους συνδέσμους του, αλλά και ένα κείμενο ή μια εικόνα, αν θέλετε.</target>
+            </trans-unit>
+            <trans-unit id="TmVqMFG">
+                <source>description.guided_step_footer_open</source>
+                <target>Ένα μενού για κάθε θέση του ιστότοπου, από τη γραμμή πλοήγησης έως το υποσέλιδο των email: το καθένα δημιουργείται μία μόνο φορά.</target>
+            </trans-unit>
+            <trans-unit id="DA2Cl33">
+                <source>description.guided_step_footer_shortcuts</source>
+                <target>Στον ιστότοπο, τρία γρήγορα κλικ στο υποσέλιδο, έξω από τους συνδέσμους του, για παράδειγμα πάνω στο «©» του copyright, οδηγούν στη σύνδεση και έπειτα πίσω στη σελίδα, όπου εμφανίζονται τα κουμπιά τροποποίησης.</target>
+            </trans-unit>
+            <trans-unit id="ikDcfg4">
+                <source>description.guided_step_footer_style</source>
+                <target>Το ένα δίπλα στο άλλο, το ένα κάτω από το άλλο ή σε στήλες. Αν μείνει κενό, αποφασίζει το αρχείο θέματος του ιστότοπου.</target>
+            </trans-unit>
+            <trans-unit id="bX5tvhC">
+                <source>description.guided_step_menu_translation_action</source>
+                <target>Το κουμπί εμφανίζεται μόνο αν ο ιστότοπος έχει περισσότερες από μία γλώσσες. Το επισημασμένο κουμπί είναι της πρώτης γραμμής: κάντε κλικ σε εκείνο του δικού σας μενού.</target>
+            </trans-unit>
+            <trans-unit id="0CVNo.U">
+                <source>description.guided_step_menu_translation_locale</source>
+                <target>Μία καρτέλα για κάθε γλώσσα του ιστότοπου.</target>
+            </trans-unit>
+            <trans-unit id="hL7Z7x1">
+                <source>description.guided_step_menu_translation_open</source>
+                <target>Η λίστα των μενού του ιστότοπου.</target>
+            </trans-unit>
+            <trans-unit id="1opWYNb">
+                <source>description.guided_step_menu_translation_write</source>
+                <target>Το αρχικό κείμενο εμφανίζεται κάτω από κάθε πεδίο, ποτέ μέσα του: ένα προσυμπληρωμένο πεδίο θα αποθηκευόταν ως έχει και το μενού θα φαινόταν μεταφρασμένο χωρίς να είναι.</target>
+            </trans-unit>
+            <trans-unit id="0u_15J4">
+                <source>description.guided_step_page_creation_blocks</source>
+                <target>Το περιεχόμενο μιας σελίδας αποτελείται από μπλοκ: κείμενο, εικόνα, γκαλερί, φόρμα… Προσθέστε ένα και συμπληρώστε το.</target>
+            </trans-unit>
+            <trans-unit id="RqVhLXQ">
+                <source>description.guided_step_page_creation_members</source>
+                <target>Αν το επιλέξετε, μόνο όποιος έχει συνδεθεί μπορεί να διαβάσει τη σελίδα, και αυτή δεν περιλαμβάνεται στο sitemap όσο παραμένει περιορισμένη. Για μια δημόσια σελίδα, αφήστε το χωρίς επιλογή.</target>
+            </trans-unit>
+            <trans-unit id="ot0jQxm">
+                <source>description.guided_step_page_creation_new</source>
+                <target>Το κουμπί πάνω από τη λίστα ανοίγει τη φόρμα δημιουργίας.</target>
+            </trans-unit>
+            <trans-unit id="B.A2wZj">
+                <source>description.guided_step_page_creation_open</source>
+                <target>Όλες οι σελίδες του ιστότοπου βρίσκονται εδώ, δημοσιευμένες ή όχι.</target>
+            </trans-unit>
+            <trans-unit id="RGI0ZHq">
+                <source>description.guided_step_page_creation_publish</source>
+                <target>Όσο αυτός ο διακόπτης είναι κλειστός, τη σελίδα τη βλέπετε μόνο εσείς, σε προεπισκόπηση.</target>
+            </trans-unit>
+            <trans-unit id="ZLl62rT">
+                <source>description.guided_step_page_creation_reopen</source>
+                <target>Η μεταφορά και απόθεση των μπλοκ προϋποθέτει μια ήδη αποθηκευμένη σελίδα: ανοίξτε την ξανά για να τη συμπληρώσετε. Το επισημασμένο κουμπί είναι της πρώτης γραμμής: κάντε κλικ σε εκείνο της δικής σας σελίδας.</target>
+            </trans-unit>
+            <trans-unit id="aWU8xC0">
+                <source>description.guided_step_page_creation_report</source>
+                <target>Οι επισκέπτες μπορούν να αναφέρουν ένα πρόβλημα κάτω από τη σελίδα, αφού ενεργοποιηθούν οι αναφορές στις ρυθμίσεις του ιστότοπου. Αφήστε «Όπως η γενική ρύθμιση» για να ακολουθεί τη ρύθμιση όλων των σελίδων ή ανοίξτε και κλείστε μόνο αυτή τη σελίδα.</target>
+            </trans-unit>
+            <trans-unit id="Fu7HfYi">
+                <source>description.guided_step_page_creation_save</source>
+                <target>Επιστρέφετε στη λίστα: η σελίδα υπάρχει, ακόμη κενή και μη δημοσιευμένη.</target>
+            </trans-unit>
+            <trans-unit id="FVLV7Pr">
+                <source>description.guided_step_page_creation_title</source>
+                <target>Η διεύθυνση της σελίδας συμπληρώνεται αυτόματα από τον τίτλο και μπορεί πάντα να τροποποιηθεί.</target>
+            </trans-unit>
+            <trans-unit id="YNn0aYh">
+                <source>description.guided_step_page_creation_title_displayed</source>
+                <target>Αποεπιλέξτε το αν ένα μπλοκ κεφαλίδας («hero») περιέχει ήδη τον τίτλο, ώστε να μην εμφανίζεται δύο φορές. Η σελίδα διατηρεί τον τίτλο της παντού αλλού (καρτέλα του προγράμματος περιήγησης, κοινοποιήσεις, μενού).</target>
+            </trans-unit>
+            <trans-unit id="ZGnJv64">
+                <source>description.guided_step_page_creation_view</source>
+                <target>Η σελίδα είναι πλέον δημόσια: αυτό το κουμπί την ανοίγει όπως τη βλέπουν οι επισκέπτες σας. Το επισημασμένο κουμπί είναι της πρώτης γραμμής: κάντε κλικ σε εκείνο της δικής σας σελίδας.</target>
+            </trans-unit>
+            <trans-unit id="MRmz1hF">
+                <source>description.guided_step_page_health_edit</source>
+                <target>Κανένα από τα δύο δεν εμφανίζεται σε μια σελίδα που μόλις δημιουργείται: χρειάζονται μια αποθηκευμένη σελίδα. Το επισημασμένο κουμπί είναι της πρώτης γραμμής: κάντε κλικ σε εκείνο της δικής σας σελίδας.</target>
+            </trans-unit>
+            <trans-unit id="HfXsIEx">
+                <source>description.guided_step_page_health_open</source>
+                <target>Πάρτε μια ήδη δημοσιευμένη σελίδα: και τα δύο βασίζονται σε όσα έχουν αποθηκευτεί.</target>
+            </trans-unit>
+            <trans-unit id="fWFnc2N">
+                <source>description.guided_step_page_health_qrcode</source>
+                <target>Περιέχει τη δημόσια διεύθυνση της σελίδας. Σαρώστε τον για να τη δείτε σε ένα τηλέφωνο ή κάντε δεξί κλικ για να αποθηκεύσετε την εικόνα και να τη βάλετε σε μια αφίσα ή ένα φυλλάδιο.</target>
+            </trans-unit>
+            <trans-unit id="irINoKJ">
+                <source>description.guided_step_page_health_run</source>
+                <target>Ένας κενός πίνακας σημαίνει ότι ο έλεγχος δεν έχει γίνει ποτέ σε αυτή τη σελίδα. Ξεκινά από την οθόνη «Έλεγχος κατάστασης» των ρυθμίσεων, που ελέγχει όλο τον ιστότοπο μαζί.</target>
+            </trans-unit>
+            <trans-unit id="afZEoUx">
+                <source>description.guided_step_page_health_tab</source>
+                <target>Κάντε κλικ πάνω της: η καρτέλα περιέχει τους ελέγχους αυτής της σελίδας και εμφανίζεται μόνο σε αποθηκευμένη σελίδα. Κάθε οθόνη γλώσσας έχει τη δική της, που ελέγχει τη διεύθυνση εκείνης της γλώσσας.</target>
+            </trans-unit>
+            <trans-unit id="Fk.cUv.">
+                <source>description.guided_step_page_health_table</source>
+                <target>Μία γραμμή για κάθε έλεγχο (μια περίληψη που λείπει, μια εικόνα χωρίς εναλλακτικό κείμενο, μη έγκυρη html), η καθεμία με τη συμβουλή που ονομάζει το πεδίο προς συμπλήρωση. Μια σελίδα που δεν έχει ελεγχθεί ποτέ δεν έχει ακόμη πίνακα: κάντε πρώτα κλικ στο «Εκκίνηση ελέγχου κατάστασης», στη σελίδα «Έλεγχος κατάστασης» του πίνακα ελέγχου.</target>
+            </trans-unit>
+            <trans-unit id="vqEaHFx">
+                <source>description.guided_step_page_menu_add_link</source>
+                <target>Ένα μενού αποτελείται από μπλοκ, όπως μια σελίδα: προσθέστε ένα του τύπου «Σύνδεσμος μενού».</target>
+            </trans-unit>
+            <trans-unit id="i0tTiPz">
+                <source>description.guided_step_page_menu_brand</source>
+                <target>Πίσω στα μενού: η θέση «Κάτω από το όνομα του ιστότοπου» περιέχει ό,τι γράφει ο ιστότοπος κάτω από το όνομά του. Αν υπάρχει ήδη, δεν επισημαίνεται τίποτα.</target>
+            </trans-unit>
+            <trans-unit id="_44YT0Z">
+                <source>description.guided_step_page_menu_brand_edit</source>
+                <target>Αν μόλις το δημιουργήσατε, βρίσκεστε ήδη εκεί. Διαφορετικά, είναι η γραμμή με θέση «Κάτω από το όνομα του ιστότοπου».</target>
+            </trans-unit>
+            <trans-unit id="7bcgCUX">
+                <source>description.guided_step_page_menu_brand_write</source>
+                <target>Ένα μπλοκ όπως όλα τα άλλα, άρα γράφεται και μεταφράζεται όπως ο υπόλοιπος ιστότοπος, ενώ παλαιότερα το σύνθημα ήταν μια ρύθμιση που μιλούσε σε όλους μία μόνο γλώσσα.</target>
+            </trans-unit>
+            <trans-unit id="vYT2I9L">
+                <source>description.guided_step_page_menu_check</source>
+                <target>Ανοίξτε τον ιστότοπο σε άλλη καρτέλα: ο σύνδεσμος βρίσκεται στη γραμμή πλοήγησης, στη θέση που του δώσατε.</target>
+            </trans-unit>
+            <trans-unit id="GRaA0Fy">
+                <source>description.guided_step_page_menu_create</source>
+                <target>Ένα κουμπί για κάθε θέση που δεν έχει δημιουργηθεί ακόμη. Αν η γραμμή πλοήγησης υπάρχει ήδη στη λίστα, περάστε στο επόμενο βήμα.</target>
+            </trans-unit>
+            <trans-unit id="xxeTGY_">
+                <source>description.guided_step_page_menu_dropdown</source>
+                <target>Το μπλοκ «Αναπτυσσόμενο μενού» εμφανίζει έναν τίτλο στη γραμμή, για παράδειγμα «Οι υπηρεσίες μας», και οι σύνδεσμοί του ανοίγουν από κάτω. Προσθέστε εκεί τους συνδέσμους όπως και στο μενού.</target>
+            </trans-unit>
+            <trans-unit id=".hlSfo_">
+                <source>description.guided_step_page_menu_edit</source>
+                <target>Αν μόλις το δημιουργήσατε, βρίσκεστε ήδη εκεί. Διαφορετικά, είναι η γραμμή με θέση «Γραμμή πλοήγησης».</target>
+            </trans-unit>
+            <trans-unit id="_YVF1At">
+                <source>description.guided_step_page_menu_open</source>
+                <target>Ένα μενού για κάθε θέση του ιστότοπου, από τη γραμμή πλοήγησης έως το υποσέλιδο των email: το καθένα δημιουργείται μία μόνο φορά.</target>
+            </trans-unit>
+            <trans-unit id="TkXHcvz">
+                <source>description.guided_step_page_menu_target</source>
+                <target>Ο σύνδεσμος μπορεί να οδηγεί σε σελίδα του ιστότοπου, σε μία από τις άγκυρές της ή σε εξωτερική διεύθυνση.</target>
+            </trans-unit>
+            <trans-unit id="LgdEHnw">
+                <source>description.guided_step_page_menu_visibility</source>
+                <target>Από προεπιλογή, τον βλέπουν όλοι. Η επιλογή «Ορατό σε» τον περιορίζει στους επισκέπτες που δεν έχουν συνδεθεί, για έναν σύνδεσμο «Σύνδεση», ή στα συνδεδεμένα μέλη. Η γραμμή προσφέρει ήδη στα μέλη ένα μενού «Ο χώρος μου»: ένα αναπτυσσόμενο μενού μόνο για μέλη το αντικαθιστά και δέχεται τον σύνδεσμο «Διαχείριση». Το πλαίσιο «Απόκρυψη στην εγκατεστημένη εφαρμογή» αφαιρεί τον σύνδεσμο από την εφαρμογή, αλλά τον διατηρεί στον ιστότοπο.</target>
+            </trans-unit>
+            <trans-unit id="dr5AYYx">
+                <source>description.guided_step_page_revision_done</source>
+                <target>Η πρωτότυπη σελίδα μπορεί να ανακτηθεί από τον κάδο, όσο δεν τη διαγράφετε οριστικά.</target>
+            </trans-unit>
+            <trans-unit id="xQXwn1q">
+                <source>description.guided_step_page_revision_duplicate</source>
+                <target>Το αντίγραφο περιέχει όλο το περιεχόμενο της πρωτότυπης σελίδας, αλλά δεν είναι δημοσιευμένο: ανοίγει απευθείας. Το επισημασμένο κουμπί είναι της πρώτης γραμμής: κάντε κλικ σε εκείνο της δικής σας σελίδας.</target>
+            </trans-unit>
+            <trans-unit id="3eae6FD">
+                <source>description.guided_step_page_revision_open</source>
+                <target>Εντοπίστε τη δημοσιευμένη σελίδα που θέλετε να ξαναδουλέψετε.</target>
+            </trans-unit>
+            <trans-unit id="ltTRPzw">
+                <source>description.guided_step_page_revision_preview</source>
+                <target>Μια σελίδα που δεν έχει δημοσιευτεί είναι ορατή μόνο σε εσάς, σε αυτή τη διεύθυνση προεπισκόπησης.</target>
+            </trans-unit>
+            <trans-unit id="ZHZyEGA">
+                <source>description.guided_step_page_revision_replace</source>
+                <target>Το αντίγραφο παίρνει τη διεύθυνση της πρωτότυπης σελίδας και δημοσιεύεται· η πρωτότυπη μετακινείται στον κάδο.</target>
+            </trans-unit>
+            <trans-unit id="aYYJ_YC">
+                <source>description.guided_step_page_revision_rework</source>
+                <target>Αφιερώστε όσο χρόνο χρειάζεται: στο μεταξύ, οι επισκέπτες σας συνεχίζουν να βλέπουν την πρωτότυπη σελίδα.</target>
+            </trans-unit>
+            <trans-unit id="Z8kSvf2">
+                <source>description.guided_step_page_seo_check</source>
+                <target>Η σελίδα βρίσκεται πλέον στο sitemap.xml και, όπου επικολλήσετε τη διεύθυνσή της, εμφανίζονται ο τίτλος, η περίληψη και η εικόνα που μόλις ορίσατε. Προσοχή όμως: ένα κοινωνικό δίκτυο κρατά στη μνήμη του την πρώτη προεπισκόπηση που είδε για αυτή τη διεύθυνση. Η σημείωση κάτω από τη φόρμα δίνει τον σύνδεσμο για να του ζητήσετε να διαβάσει ξανά τη σελίδα.</target>
+            </trans-unit>
+            <trans-unit id="bfIpkLz">
+                <source>description.guided_step_page_seo_edit</source>
+                <target>Όλα αυτά τα πεδία βρίσκονται στην καρτέλα «Δεδομένα». Το επισημασμένο κουμπί είναι της πρώτης γραμμής: κάντε κλικ σε εκείνο της δικής σας σελίδας.</target>
+            </trans-unit>
+            <trans-unit id="Ve53OEd">
+                <source>description.guided_step_page_seo_frequency</source>
+                <target>Αυτή και η προτεραιότητα ακριβώς από κάτω είναι οι δύο ενδείξεις που περιέχει το sitemap, τίποτα περισσότερο: μια αρχική σελίδα δηλώνει ότι αλλάζει συχνότερα από τις νομικές πληροφορίες.</target>
+            </trans-unit>
+            <trans-unit id="bvwooY0">
+                <source>description.guided_step_page_seo_image</source>
+                <target>Η εικόνα που εμφανίζεται δίπλα στον σύνδεσμο όταν κοινοποιείται η σελίδα. Αν μείνει κενή, χρησιμοποιείται εκείνη του ιστότοπου.</target>
+            </trans-unit>
+            <trans-unit id="QlsKKaU">
+                <source>description.guided_step_page_seo_indexable</source>
+                <target>Χωρίς αυτή την επιλογή, η σελίδα αφαιρείται από το sitemap.xml και οι δύο ρυθμίσεις από κάτω κλειδώνουν. Αφήστε το πλαίσιο επιλεγμένο, εκτός αν η σελίδα δεν έχει θέση στα αποτελέσματα αναζήτησης (δημιουργία λογαριασμού, ξεχασμένος κωδικός πρόσβασης). Μια σελίδα μόνο για μέλη δεν ευρετηριάζεται όσο παραμένει τέτοια: το πλαίσιο κλειδώνει και η σελίδα επιστρέφει στο sitemap μόλις γίνει ξανά δημόσια.</target>
+            </trans-unit>
+            <trans-unit id="4R0skS1">
+                <source>description.guided_step_page_seo_open</source>
+                <target>Επιλέξτε μια ήδη δημοσιευμένη σελίδα: καμία από αυτές τις ρυθμίσεις δεν αγγίζει το περιεχόμενό της, παρά μόνο όσα φαίνονται από αυτήν αλλού.</target>
+            </trans-unit>
+            <trans-unit id="QSCJqVU">
+                <source>description.guided_step_page_seo_slug</source>
+                <target>Το slug είναι ό,τι ακολουθεί το όνομα τομέα και προκύπτει αυτόματα από τον τίτλο. Αν το αλλάξετε σε ήδη δημοσιευμένη σελίδα, δημιουργείται αυτόματα ανακατεύθυνση από την παλιά διεύθυνση: οι υπάρχοντες σύνδεσμοι συνεχίζουν να λειτουργούν.</target>
+            </trans-unit>
+            <trans-unit id="dS6xslk">
+                <source>description.guided_step_page_seo_summary</source>
+                <target>Δύο ή τρεις προτάσεις: μια μηχανή αναζήτησης τις εμφανίζει κάτω από τον τίτλο, ένα κοινωνικό δίκτυο κάτω από την προεπισκόπηση του συνδέσμου. Τις ζητά και ο έλεγχος κατάστασης.</target>
+            </trans-unit>
+            <trans-unit id="2i_xxw5">
+                <source>description.guided_step_page_translation_action</source>
+                <target>Το κουμπί εμφανίζεται μόνο αν ο ιστότοπος δηλώνει περισσότερες από μία γλώσσες: διαφορετικά, δεν υπάρχει τίποτα να ανοίξει. Το επισημασμένο κουμπί είναι της πρώτης γραμμής: κάντε κλικ σε εκείνο της δικής σας σελίδας.</target>
+            </trans-unit>
+            <trans-unit id="HNEB.MS">
+                <source>description.guided_step_page_translation_blocks</source>
+                <target>Τα ίδια μπλοκ με την πρωτότυπη σελίδα, διατυπωμένα στη νέα γλώσσα: η σύνθεση δεν αλλάζει, αλλάζουν μόνο οι λέξεις. Τα κείμενα που επαναλαμβάνει ένα μπλοκ (μια ερώτηση και η απάντησή της, μια κάρτα, ένα βήμα, ένα στοιχείο μιας γραμμής, το όνομα ενός σημείου στον χάρτη) γράφονται επίσης εκεί, καταχώριση προς καταχώριση.</target>
+            </trans-unit>
+            <trans-unit id="wvdruZT">
+                <source>description.guided_step_page_translation_check</source>
+                <target>Η μεταφρασμένη σελίδα ανοίγει στη διεύθυνση με το πρόθεμα της γλώσσας και η γραμμή πλοήγησης προτείνει πλέον αυτή τη γλώσσα στους επισκέπτες.</target>
+            </trans-unit>
+            <trans-unit id="lDGUvtG">
+                <source>description.guided_step_page_translation_common</source>
+                <target>Το τμήμα με το χρωματιστό φόντο ανήκει στη σελίδα και όχι στη γλώσσα: η διεύθυνση, η δημοσίευση, η ευρετηρίαση, η εικόνα κοινοποίησης. Όσα αλλάζετε εδώ αλλάζουν ταυτόχρονα για όλες τις γλώσσες.</target>
+            </trans-unit>
+            <trans-unit id="d7wYwPo">
+                <source>description.guided_step_page_translation_locale</source>
+                <target>Η γραμμή στο πάνω μέρος της οθόνης: κάθε γλώσσα του ιστότοπου έχει εκεί την καρτέλα της, και η οθόνη επεξεργασίας ανοίγει σε αυτήν.</target>
+            </trans-unit>
+            <trans-unit id="eG66BlX">
+                <source>description.guided_step_page_translation_media_file</source>
+                <target>Μια εικόνα που περιέχει κείμενο, όπως ένα στιγμιότυπο οθόνης ή ένα μπάνερ, ή ένα βίντεο με ομιλία μπορεί να αποκτήσει τη δική του εκδοχή: αντικαθιστά το πρωτότυπο μόνο σε αυτή τη γλώσσα. Ένα βίντεο διατηρεί τη μορφή του πρωτοτύπου.</target>
+            </trans-unit>
+            <trans-unit id="y4W.h8Y">
+                <source>description.guided_step_page_translation_medias</source>
+                <target>Μια λεζάντα, ο τίτλος και το κείμενο μιας κάρτας, το εναλλακτικό κείμενο που εκφωνεί ένας αναγνώστης οθόνης: οι λέξεις που συνοδεύουν μια εικόνα γράφονται και αυτές στη νέα γλώσσα.</target>
+            </trans-unit>
+            <trans-unit id="qnzxIvb">
+                <source>description.guided_step_page_translation_og_image</source>
+                <target>Η εικόνα που δείχνουν τα κοινωνικά δίκτυα όταν κοινοποιείται αυτή η διεύθυνση: το εναλλακτικό κείμενό της σε αυτή τη γλώσσα και μια ξεχωριστή εικόνα, όταν η πρωτότυπη περιέχει λέξεις. Δεν εμφανίζεται τίποτα όσο η σελίδα δεν έχει εικόνα κοινοποίησης.</target>
+            </trans-unit>
+            <trans-unit id="WWYrbp2">
+                <source>description.guided_step_page_translation_open</source>
+                <target>Η λίστα των σελίδων, από όπου ξεκινά κάθε μετάφραση. Μπορείτε επίσης να ξεκινήσετε από τη σελίδα όπως τη διαβάζετε στον ιστότοπο: το κουμπί «επεξεργασία αυτού του μπλοκ» ανοίγει απευθείας την οθόνη της γλώσσας στην οποία διαβάζετε.</target>
+            </trans-unit>
+            <trans-unit id="rB3x4bd">
+                <source>description.guided_step_page_translation_summary</source>
+                <target>Το κείμενο που δείχνουν το Facebook και το LinkedIn όταν κοινοποιείται αυτή η διεύθυνση: χωρίς αυτό, η αγγλική σελίδα κοινοποιείται με τη γαλλική περίληψη.</target>
+            </trans-unit>
+            <trans-unit id="ouWxTAi">
+                <source>description.guided_step_page_translation_title</source>
+                <target>Το αρχικό κείμενο εμφανίζεται μέσα σε αγκύλες: ένα πεδίο που το κρατά ως έχει θεωρείται ότι δεν έχει συμπληρωθεί. Ο τίτλος είναι αυτός που ανοίγει τη διεύθυνση με το πρόθεμα της γλώσσας: χωρίς αυτόν, η σελίδα δεν υπάρχει σε αυτή τη γλώσσα.</target>
+            </trans-unit>
+            <trans-unit id="TNnaa8j">
+                <source>description.guided_step_trash_back</source>
+                <target>Μια σελίδα στον κάδο δεν βρίσκεται ποτέ στον ιστότοπο, ποτέ σε μενού και ποτέ στο sitemap. Ο κάδος μπορεί να μείνει όπως είναι.</target>
+            </trans-unit>
+            <trans-unit id="gbOCxHj">
+                <source>description.guided_step_trash_delete</source>
+                <target>Τίποτα δεν σβήνεται: η σελίδα φεύγει από τον ιστότοπο και τα μενού του και περιμένει στον κάδο. Το επισημασμένο κουμπί είναι της πρώτης γραμμής: κάντε κλικ σε εκείνο της δικής σας σελίδας. Επιλέξτε πολλές σελίδες για ομαδική «Μετακίνηση στον κάδο».</target>
+            </trans-unit>
+            <trans-unit id="ARUi17r">
+                <source>description.guided_step_trash_delete_permanently</source>
+                <target>Αυτή η διαγραφή δεν αναιρείται και αφαιρεί και τα μπλοκ της σελίδας: σας ζητείται επιβεβαίωση. Το επισημασμένο κουμπί είναι της πρώτης γραμμής: κάντε κλικ σε εκείνο της δικής σας σελίδας. Επιλέξτε πολλές σελίδες για να αδειάσετε τον κάδο με μία κίνηση.</target>
+            </trans-unit>
+            <trans-unit id="mkzu0PB">
+                <source>description.guided_step_trash_open</source>
+                <target>Επιλέξτε μια σελίδα που μπορείτε να αποσύρετε για λίγο από τον ιστότοπο χωρίς συνέπειες.</target>
+            </trans-unit>
+            <trans-unit id="kytWD5h">
+                <source>description.guided_step_trash_open_trash</source>
+                <target>Το ίδιο κουμπί σας επιστρέφει έπειτα στις σελίδες.</target>
+            </trans-unit>
+            <trans-unit id="YPAShtT">
+                <source>description.guided_step_trash_restore</source>
+                <target>Η σελίδα επανέρχεται χωρίς να είναι δημοσιευμένη: εσείς αποφασίζετε πότε θα εμφανιστεί ξανά στον ιστότοπο. Το επισημασμένο κουμπί είναι της πρώτης γραμμής: κάντε κλικ σε εκείνο της δικής σας σελίδας.</target>
+            </trans-unit>
+            <trans-unit id="a5JigYy">
+                <source>description.guided_step_tutorials_page_blocks</source>
+                <target>Όλα τα βίντεο χωρούν σε ένα μόνο μπλοκ. Προσθέστε άλλα γύρω του, αν η σελίδα πρέπει να πει και κάτι άλλο.</target>
+            </trans-unit>
+            <trans-unit id="OWGWo7I">
+                <source>description.guided_step_tutorials_page_kind</source>
+                <target>Το μπλοκ συλλογής εμφανίζει μια λίστα στοιχείων με μορφή καρτών.</target>
+            </trans-unit>
+            <trans-unit id="wMIjCIT">
+                <source>description.guided_step_tutorials_page_new</source>
+                <target>Μια νέα σελίδα, που θα φιλοξενήσει τα βίντεο.</target>
+            </trans-unit>
+            <trans-unit id="5kSZ6Bl">
+                <source>description.guided_step_tutorials_page_open</source>
+                <target>Τα βίντεο εμφανίζονται σε μια συνηθισμένη σελίδα: η διεύθυνσή της, ο τίτλος της και όσα τα περιβάλλουν παραμένουν δική σας επιλογή.</target>
+            </trans-unit>
+            <trans-unit id="uyQWKyV">
+                <source>description.guided_step_tutorials_page_publish</source>
+                <target>Όσο αυτός ο διακόπτης είναι κλειστός, τη σελίδα τη βλέπετε μόνο εσείς, σε προεπισκόπηση.</target>
+            </trans-unit>
+            <trans-unit id="8RsU7.A">
+                <source>description.guided_step_tutorials_page_reopen</source>
+                <target>Τα μπλοκ προστίθενται αφού αποθηκευτεί η σελίδα. Το επισημασμένο κουμπί είναι της πρώτης γραμμής: κάντε κλικ σε εκείνο της δικής σας σελίδας.</target>
+            </trans-unit>
+            <trans-unit id="4dHA5eZ">
+                <source>description.guided_step_tutorials_page_report</source>
+                <target>Κάθε βήμα και κάθε βίντεο προσφέρουν τότε έναν σύνδεσμο «Αναφορά προβλήματος», εφόσον οι αναφορές είναι ενεργοποιημένες στις ρυθμίσεις του ιστότοπου: οι αναφορές που λαμβάνετε έρχονται με email και εμφανίζονται στην οθόνη «Αναφορές».</target>
+            </trans-unit>
+            <trans-unit id="otPWBas">
+                <source>description.guided_step_tutorials_page_source</source>
+                <target>Κάθε βίντεο γίνεται κάρτα, που το ανοίγει μαζί με τα βήματά του. Ένα κλικ σε ένα βήμα πηγαίνει το βίντεο σε εκείνο το σημείο. Τα βίντεο είναι όσα έχουν τοποθετηθεί στον φάκελο public/medias/films/&lt;γλώσσα&gt;/: χωρίς βίντεο, η σελίδα μένει κενή.</target>
+            </trans-unit>
+            <trans-unit id="wfdzbRF">
+                <source>description.guided_step_tutorials_page_title</source>
+                <target>Για παράδειγμα «Οδηγοί»: από αυτόν προκύπτει η διεύθυνση της σελίδας.</target>
+            </trans-unit>
+            <trans-unit id="GNe8Ekz">
+                <source>description.guided_step_tutorials_page_view</source>
+                <target>Ελέγξτε στον ιστότοπο ότι τα βίντεο εμφανίζονται, το καθένα με την κάρτα του. Το επισημασμένο κουμπί είναι της πρώτης γραμμής: κάντε κλικ σε εκείνο της δικής σας σελίδας.</target>
+            </trans-unit>
+            <trans-unit id="Cmewuhh">
+                <source>description.menu_translation</source>
+                <target>Ένα μενού έχει μία μόνο δομή: τα στοιχεία του και η σειρά τους τροποποιούνται στη γλώσσα συγγραφής. Εδώ μεταφράζονται μόνο οι ετικέτες που πληκτρολογήθηκαν με το χέρι· ένα στοιχείο που παίρνει τον τίτλο της σελίδας στην οποία οδηγεί μεταφράζεται μαζί με αυτή τη σελίδα.</target>
+            </trans-unit>
+            <trans-unit id="oTYtHKl">
+                <source>description.tutorial_guided_tour</source>
+                <target>Η περιήγηση στο περιβάλλον διαχείρισης, οθόνη προς οθόνη, πριν ανοίξετε τους οδηγούς κάθε bundle.</target>
+            </trans-unit>
+            <trans-unit id="vT9nfCC">
+                <source>flash.page_cannot_replace</source>
+                <target>Η αρχική σελίδα, μια ήδη δημοσιευμένη σελίδα ή μια σελίδα στον κάδο δεν μπορεί να αντικαταστήσει άλλη: δεν δημοσιεύτηκε τίποτα.</target>
+            </trans-unit>
+            <trans-unit id="gVKF2E6">
+                <source>flash.page_deleted_permanently</source>
+                <target>Η σελίδα διαγράφηκε οριστικά.</target>
+            </trans-unit>
+            <trans-unit id="zRezukK">
+                <source>flash.page_duplicated</source>
+                <target>Δημιουργήθηκε αντίγραφο της σελίδας.</target>
+            </trans-unit>
+            <trans-unit id="SUsKJ.K">
+                <source>flash.page_replaced</source>
+                <target>Η σελίδα δημοσιεύτηκε στη θέση της πρωτότυπης, που βρίσκεται πλέον στον κάδο.</target>
+            </trans-unit>
+            <trans-unit id="LsypGAl">
+                <source>flash.page_restored</source>
+                <target>Η σελίδα επαναφέρθηκε.</target>
+            </trans-unit>
+            <trans-unit id="pmCocef">
+                <source>flash.page_restored_slug_taken</source>
+                <target>Η σελίδα επαναφέρθηκε, αλλά η αρχική της διεύθυνση (%slug%) χρησιμοποιείται πλέον από άλλη: διατήρησε την τεχνική της διεύθυνση, την οποία μπορείτε να μετονομάσετε με το χέρι αν χρειάζεται.</target>
+            </trans-unit>
+            <trans-unit id="IAF7ZBQ">
+                <source>flash.page_to_replace_not_found</source>
+                <target>Η σελίδα προς αντικατάσταση δεν βρέθηκε (έχει ήδη διαγραφεί ή μετονομαστεί): δεν δημοσιεύτηκε τίποτα.</target>
+            </trans-unit>
+            <trans-unit id="S3TGC8U">
+                <source>help.menu_dropdown_hide_in_app</source>
+                <target>Αφαιρεί ολόκληρο το αναπτυσσόμενο μενού, μαζί με τους συνδέσμους του, από την εγκατεστημένη εφαρμογή (PWA, Play Store). Στον ιστότοπο εξακολουθεί να εμφανίζεται</target>
+            </trans-unit>
+            <trans-unit id="of9fBdv">
+                <source>help.menu_dropdown_label</source>
+                <target>Αυτό που εμφανίζεται στη γραμμή πλοήγησης, με τους συνδέσμους του μενού να ανοίγουν από κάτω</target>
+            </trans-unit>
+            <trans-unit id="wGNl2Ev">
+                <source>help.menu_dropdown_visibility</source>
+                <target>Αποκρύπτει ολόκληρο το μενού ανάλογα με το αν ο επισκέπτης έχει συνδεθεί ή όχι, π.χ. ένα μενού «Ο λογαριασμός μου» για τα μέλη</target>
+            </trans-unit>
+            <trans-unit id=".ihNdn1">
+                <source>help.menu_link_hide_in_app</source>
+                <target>Αφαιρεί την καταχώριση από τη γραμμή πλοήγησης της εγκατεστημένης εφαρμογής (PWA, Play Store), ώστε να μένουν μόνο τα βασικά. Στον ιστότοπο εξακολουθεί να εμφανίζεται. Δεν έχει αποτέλεσμα στο υποσέλιδο και στα email</target>
+            </trans-unit>
+            <trans-unit id="LABQ8NS">
+                <source>help.menu_link_label</source>
+                <target>Κενό = τίτλος της σελίδας ή της ενότητας προορισμού (ή αυτόματα υπολογισμένο copyright για τη σελίδα «Copyright»).</target>
+            </trans-unit>
+            <trans-unit id="kN7MaAu">
+                <source>help.menu_link_primary</source>
+                <target>Κουμπί γεμισμένο με το κύριο χρώμα αντί για απλό σύνδεσμο. Κρατήστε το για ένα στοιχείο που ξεχωρίζει (π.χ. «Επικοινωνία»)</target>
+            </trans-unit>
+            <trans-unit id="Almlvtp">
+                <source>help.menu_link_strong</source>
+                <target>Ετικέτα με έντονη γραφή, χωρίς άλλη αλλαγή: πιο διακριτική ανάδειξη από ένα κουμπί, με το οποίο μπορεί και να συνδυαστεί</target>
+            </trans-unit>
+            <trans-unit id="IH.Mxo0">
+                <source>help.menu_link_visibility</source>
+                <target>Αποκρύπτει τον σύνδεσμο ανάλογα με το αν ο επισκέπτης έχει συνδεθεί ή όχι, π.χ. «Σύνδεση» για τους επισκέπτες, «Ο λογαριασμός μου» για τα μέλη</target>
+            </trans-unit>
+            <trans-unit id="iR_id8.">
+                <source>label.about</source>
+                <target>Σχετικά</target>
+            </trans-unit>
+            <trans-unit id="i1lkhfp">
+                <source>label.accept_tos</source>
+                <target><![CDATA[Αποδέχομαι τους <a href="%tosUrl%" target="_blank">Γενικούς όρους πώλησης</a>]]></target>
+            </trans-unit>
+            <trans-unit id="2hxn.kN">
+                <source>label.accept_tou</source>
+                <target><![CDATA[Αποδέχομαι τους <a href="%touUrl%" target="_blank">Όρους χρήσης</a>]]></target>
+            </trans-unit>
+            <trans-unit id="CEVgeJ7">
+                <source>label.address</source>
+                <target>Διεύθυνση</target>
+            </trans-unit>
+            <trans-unit id="R9rpsVT">
+                <source>label.agree_terms</source>
+                <target>Αποδέχομαι τους όρους</target>
+            </trans-unit>
+            <trans-unit id="vbyuEEV">
+                <source>label.all_rights_reserved</source>
+                <target>© Με επιφύλαξη παντός δικαιώματος</target>
+            </trans-unit>
+            <trans-unit id="G2DcWZ.">
+                <source>label.always</source>
+                <target>Πάντα</target>
+            </trans-unit>
+            <trans-unit id="TUImAIH">
+                <source>label.article</source>
+                <target>Άρθρο</target>
+            </trans-unit>
+            <trans-unit id="g20NDI_">
+                <source>label.articles</source>
+                <target>Άρθρα</target>
+            </trans-unit>
+            <trans-unit id="1GXuSep">
+                <source>label.back_to_list</source>
+                <target>Επιστροφή στη λίστα</target>
+            </trans-unit>
+            <trans-unit id="tKFuD86">
+                <source>label.category_navigation</source>
+                <target>Πλοήγηση</target>
+            </trans-unit>
+            <trans-unit id="33y1SlL">
+                <source>label.category_twig</source>
+                <target>Twig</target>
+            </trans-unit>
+            <trans-unit id="m8zmXqC">
+                <source>label.change_frequency</source>
+                <target>Συχνότητα αλλαγών</target>
+            </trans-unit>
+            <trans-unit id="IEQFd98">
+                <source>label.change_frequency_help</source>
+                <target>Η συχνότητα με την οποία αλλάζει το περιεχόμενο της σελίδας</target>
+            </trans-unit>
+            <trans-unit id="32pJid7">
+                <source>label.choose_page</source>
+                <target>Επιλογή σελίδας</target>
+            </trans-unit>
+            <trans-unit id=".YAYndO">
+                <source>label.choose_route</source>
+                <target>Επιλογή route</target>
+            </trans-unit>
+            <trans-unit id="g4ks7W9">
+                <source>label.choose_target</source>
+                <target>Επιλογή σελίδας ή route</target>
+            </trans-unit>
+            <trans-unit id="tCnzNoT">
+                <source>label.collection</source>
+                <target>Συλλογή</target>
+            </trans-unit>
+            <trans-unit id="nFdnL3O">
+                <source>label.collection_item</source>
+                <target>Στοιχείο συλλογής</target>
+            </trans-unit>
+            <trans-unit id="5HKrWnE">
+                <source>label.collection_item_slug_help</source>
+                <target>Προσδιορίζει το στοιχείο μέσα στη συλλογή του, για το URL της σελίδας λεπτομερειών του, αν το μπλοκ «Συλλογή» ορίζει κάποιο. Χρειάζεται να είναι μοναδικό μόνο μέσα στη συλλογή.</target>
+            </trans-unit>
+            <trans-unit id=".QE11YL">
+                <source>label.collection_items</source>
+                <target>Στοιχεία</target>
+            </trans-unit>
+            <trans-unit id="6KSDh6D">
+                <source>label.collection_items_empty</source>
+                <target>Αυτή η συλλογή δεν περιέχει ακόμη κανένα στοιχείο.</target>
+            </trans-unit>
+            <trans-unit id="pCwq_a7">
+                <source>label.collection_items_truncated</source>
+                <target>Σύνολο στοιχείων: %total%. Εδώ εμφανίζονται μόνο τα πρώτα %shown%:</target>
+            </trans-unit>
+            <trans-unit id="4MUXFHW">
+                <source>label.collection_name</source>
+                <target>Όνομα</target>
+            </trans-unit>
+            <trans-unit id="ZV8rtBb">
+                <source>label.collection_name_help</source>
+                <target>Το όνομα με το οποίο εμφανίζεται η συλλογή. Από αυτό δημιουργείται αυτόματα το τεχνικό αναγνωριστικό της (παρακάτω).</target>
+            </trans-unit>
+            <trans-unit id="2TuVIUM">
+                <source>label.collection_slug_help</source>
+                <target>Το τεχνικό αναγνωριστικό της συλλογής, που δημιουργείται από το όνομά της. Αυτό εμφανίζεται στη λίστα πηγών του μπλοκ «Συλλογή» μιας σελίδας, για να προβληθεί το περιεχόμενό της.</target>
+            </trans-unit>
+            <trans-unit id="67KQhUC">
+                <source>label.collections</source>
+                <target>Συλλογές</target>
+            </trans-unit>
+            <trans-unit id="LYjyQ.S">
+                <source>label.confirm_my_email</source>
+                <target>Επιβεβαίωση του email μου</target>
+            </trans-unit>
+            <trans-unit id="f7w7ZE0">
+                <source>label.content</source>
+                <target>Περιεχόμενο</target>
+            </trans-unit>
+            <trans-unit id="kxkBPjr">
+                <source>label.content_help</source>
+                <target>Επικολλήστε εδώ το περιεχόμενο Twig του παλιού αρχείου .html.twig. Ερμηνεύεται ως Twig (config(), path() κ.λπ.).</target>
+            </trans-unit>
+            <trans-unit id="PYFcrb1">
+                <source>label.content_zone_create</source>
+                <target>Σύνταξη αυτής της ζώνης: δημιουργία της σελίδας «%slug%»</target>
+            </trans-unit>
+            <trans-unit id="oo0X1dA">
+                <source>label.cookies</source>
+                <target>Cookies</target>
+            </trans-unit>
+            <trans-unit id="eyjXZ2b">
+                <source>label.copy_suffix</source>
+                <target>αντίγραφο</target>
+            </trans-unit>
+            <trans-unit id="LBVSVcj">
+                <source>label.copyright</source>
+                <target>Copyright</target>
+            </trans-unit>
+            <trans-unit id="V.XSzNW">
+                <source>label.create_menu</source>
+                <target>Δημιουργία μενού:</target>
+            </trans-unit>
+            <trans-unit id="AvnDzC2">
+                <source>label.create_page</source>
+                <target>Δημιουργία σελίδας</target>
+            </trans-unit>
+            <trans-unit id="emPIlPf">
+                <source>label.creation</source>
+                <target>Δημιουργία</target>
+            </trans-unit>
+            <trans-unit id="TlcjSFt">
+                <source>label.daily</source>
+                <target>Κάθε ημέρα</target>
+            </trans-unit>
+            <trans-unit id="id1d4o4">
+                <source>label.dashboard</source>
+                <target>Πίνακας ελέγχου</target>
+            </trans-unit>
+            <trans-unit id="QkYrM9J">
+                <source>label.date</source>
+                <target>Ημερομηνία</target>
+            </trans-unit>
+            <trans-unit id="0.g7Tcu">
+                <source>label.detail</source>
+                <target>Λεπτομέρειες</target>
+            </trans-unit>
+            <trans-unit id="lm9YUiz">
+                <source>label.draft</source>
+                <target>πρόχειρο</target>
+            </trans-unit>
+            <trans-unit id="HeK1yap">
+                <source>label.duration</source>
+                <target>Διάρκεια</target>
+            </trans-unit>
+            <trans-unit id="3C3YrgK">
+                <source>label.email_footer</source>
+                <target>Υποσέλιδο email</target>
+            </trans-unit>
+            <trans-unit id="yODeA59">
+                <source>label.email_header</source>
+                <target>Κεφαλίδα email</target>
+            </trans-unit>
+            <trans-unit id="v4zFdy0">
+                <source>label.error</source>
+                <target>Σφάλμα</target>
+            </trans-unit>
+            <trans-unit id="RYdVt_3">
+                <source>label.error_code</source>
+                <target>Σφάλμα %code%</target>
+            </trans-unit>
+            <trans-unit id="8SGIe4o">
+                <source>label.essential_action_fonts</source>
+                <target>Γραμματοσειρές</target>
+            </trans-unit>
+            <trans-unit id="ifpHL_i">
+                <source>label.essential_action_menus</source>
+                <target>Μενού γραμμής πλοήγησης και υποσέλιδου</target>
+            </trans-unit>
+            <trans-unit id="LiL8IVW">
+                <source>label.essential_action_pages</source>
+                <target>Αρχική σελίδα</target>
+            </trans-unit>
+            <trans-unit id="J2sBc_e">
+                <source>label.export</source>
+                <target>Εξαγωγή</target>
+            </trans-unit>
+            <trans-unit id="X9dC6JM">
+                <source>label.fieldset_all_languages</source>
+                <target>Κοινά για όλες τις γλώσσες</target>
+            </trans-unit>
+            <trans-unit id="epzK18j">
+                <source>label.fieldset_all_languages_help</source>
+                <target>Αυτές οι ρυθμίσεις ισχύουν για ολόκληρη τη σελίδα: αν τις αλλάξετε, αλλάζουν ταυτόχρονα για όλες τις γλώσσες της.</target>
+            </trans-unit>
+            <trans-unit id="LHpZe.c">
+                <source>label.fieldset_this_language</source>
+                <target>Σε αυτή τη γλώσσα (%language%)</target>
+            </trans-unit>
+            <trans-unit id="p8XUdUk">
+                <source>label.fieldset_this_language_help</source>
+                <target>Αυτά τα κείμενα αφορούν μόνο αυτή τη γλώσσα. Το κουμπί «Μετάφραση» ανοίγει την ίδια οθόνη σε άλλη γλώσσα.</target>
+            </trans-unit>
+            <trans-unit id="y9I5gZL">
+                <source>label.footer</source>
+                <target>Υποσέλιδο</target>
+            </trans-unit>
+            <trans-unit id="ZPdQcNU">
+                <source>label.gallery_showcase_articles_slider</source>
+                <target>Παρουσίαση διαφανειών άρθρων</target>
+            </trans-unit>
+            <trans-unit id="_ghedtn">
+                <source>label.gallery_showcase_articles_slider_description</source>
+                <target>Παρουσίαση διαφανειών με τα άρθρα μιας επιλεγμένης σελίδας, που ανοίγουν με κλικ.</target>
+            </trans-unit>
+            <trans-unit id="ZEFmmXq">
+                <source>label.gallery_showcase_menu_link</source>
+                <target>Σύνδεσμος μενού</target>
+            </trans-unit>
+            <trans-unit id="QjQ95bW">
+                <source>label.gallery_showcase_menu_link_description</source>
+                <target>Σύνδεσμος προς σελίδα ή route, που χρησιμοποιείται στα μενού του ιστότοπου.</target>
+            </trans-unit>
+            <trans-unit id="PqyTEKO">
+                <source>label.guided_project_block</source>
+                <target>Ρύθμιση των μπλοκ μιας σελίδας</target>
+            </trans-unit>
+            <trans-unit id="K3pbZfO">
+                <source>label.guided_project_collection</source>
+                <target>Δημιουργία συλλογής</target>
+            </trans-unit>
+            <trans-unit id="s7.vGLh">
+                <source>label.guided_project_collection_translation</source>
+                <target>Μετάφραση συλλογής σε άλλη γλώσσα</target>
+            </trans-unit>
+            <trans-unit id="36ObQ1j">
+                <source>label.guided_project_content_export</source>
+                <target>Εξαγωγή σελίδων προς άλλον ιστότοπο</target>
+            </trans-unit>
+            <trans-unit id="HgIlOEk">
+                <source>label.guided_project_email_menus</source>
+                <target>Σύνθεση της κεφαλίδας και του υποσέλιδου των email</target>
+            </trans-unit>
+            <trans-unit id="XQDxvTJ">
+                <source>label.guided_project_footer</source>
+                <target>Σύνθεση του υποσέλιδου</target>
+            </trans-unit>
+            <trans-unit id="tXcN894">
+                <source>label.guided_project_menu_translation</source>
+                <target>Μετάφραση μενού σε άλλη γλώσσα</target>
+            </trans-unit>
+            <trans-unit id="PEScSjB">
+                <source>label.guided_project_page_creation</source>
+                <target>Δημιουργία σελίδας</target>
+            </trans-unit>
+            <trans-unit id="bkXLh6u">
+                <source>label.guided_project_page_health</source>
+                <target>Έλεγχος δημοσιευμένης σελίδας</target>
+            </trans-unit>
+            <trans-unit id="Zbgfe3U">
+                <source>label.guided_project_page_menu</source>
+                <target>Προσθήκη σελίδας σε μενού</target>
+            </trans-unit>
+            <trans-unit id="QQfWYAW">
+                <source>label.guided_project_page_revision</source>
+                <target>Αναθεώρηση ήδη δημοσιευμένης σελίδας</target>
+            </trans-unit>
+            <trans-unit id="GEsMVIP">
+                <source>label.guided_project_page_seo</source>
+                <target>Καλύτερη εύρεση και κοινοποίηση μιας σελίδας</target>
+            </trans-unit>
+            <trans-unit id="vsASUMQ">
+                <source>label.guided_project_page_translation</source>
+                <target>Μετάφραση σελίδας σε άλλη γλώσσα</target>
+            </trans-unit>
+            <trans-unit id=".dL2TAJ">
+                <source>label.guided_project_trash</source>
+                <target>Διαγραφή και ανάκτηση σελίδας</target>
+            </trans-unit>
+            <trans-unit id="Yy6dO9z">
+                <source>label.guided_project_tutorials_page</source>
+                <target>Προβολή των βίντεο των έργων βήμα προς βήμα</target>
+            </trans-unit>
+            <trans-unit id="q567t7C">
+                <source>label.guided_step_block_add</source>
+                <target>Προσθέστε ένα μπλοκ</target>
+            </trans-unit>
+            <trans-unit id="lm1sLE1">
+                <source>label.guided_step_block_edit</source>
+                <target>Τροποποιήστε μια σελίδα</target>
+            </trans-unit>
+            <trans-unit id="xjFy9b5">
+                <source>label.guided_step_block_kind</source>
+                <target>Επιλέξτε τον τύπο του</target>
+            </trans-unit>
+            <trans-unit id="1BxwT6l">
+                <source>label.guided_step_block_open</source>
+                <target>Ανοίξτε τις σελίδες</target>
+            </trans-unit>
+            <trans-unit id="iObgPTQ">
+                <source>label.guided_step_block_options</source>
+                <target>Ρυθμίστε τις επιλογές του</target>
+            </trans-unit>
+            <trans-unit id="X1Cyh1L">
+                <source>label.guided_step_block_save</source>
+                <target>Αποθηκεύστε</target>
+            </trans-unit>
+            <trans-unit id="YHNw41x">
+                <source>label.guided_step_block_schedule</source>
+                <target>Προγραμματίστε την εμφάνισή του</target>
+            </trans-unit>
+            <trans-unit id="YshBIxS">
+                <source>label.guided_step_block_view</source>
+                <target>Δείτε το αποτέλεσμα</target>
+            </trans-unit>
+            <trans-unit id="0WfyPjZ">
+                <source>label.guided_step_collection_add_item</source>
+                <target>Προσθήκη στοιχείου</target>
+            </trans-unit>
+            <trans-unit id="GmMutwN">
+                <source>label.guided_step_collection_display</source>
+                <target>Εμφανίστε τη συλλογή σε μια σελίδα</target>
+            </trans-unit>
+            <trans-unit id="AYEAYeU">
+                <source>label.guided_step_collection_item_save</source>
+                <target>Αποθηκεύστε το στοιχείο</target>
+            </trans-unit>
+            <trans-unit id="S6Oh_26">
+                <source>label.guided_step_collection_item_title</source>
+                <target>Δώστε έναν τίτλο</target>
+            </trans-unit>
+            <trans-unit id="A9QBctX">
+                <source>label.guided_step_collection_items</source>
+                <target>Ανοίξτε τα στοιχεία της</target>
+            </trans-unit>
+            <trans-unit id="8aNSnE1">
+                <source>label.guided_step_collection_name</source>
+                <target>Ονομάστε τη συλλογή</target>
+            </trans-unit>
+            <trans-unit id="e3FGDx.">
+                <source>label.guided_step_collection_new</source>
+                <target>Δημιουργία συλλογής</target>
+            </trans-unit>
+            <trans-unit id="sVeCvtb">
+                <source>label.guided_step_collection_open</source>
+                <target>Ανοίξτε τις συλλογές</target>
+            </trans-unit>
+            <trans-unit id="GxZdscJ">
+                <source>label.guided_step_collection_order</source>
+                <target>Βάλτε τα στοιχεία στη σειρά</target>
+            </trans-unit>
+            <trans-unit id="V5C4S.y">
+                <source>label.guided_step_collection_save</source>
+                <target>Αποθηκεύστε τη συλλογή</target>
+            </trans-unit>
+            <trans-unit id="vb8kunb">
+                <source>label.guided_step_collection_translation_action</source>
+                <target>Ανοίξτε τη μετάφραση</target>
+            </trans-unit>
+            <trans-unit id="BSSwaBx">
+                <source>label.guided_step_collection_translation_check</source>
+                <target>Ελέγξτε στον ιστότοπο</target>
+            </trans-unit>
+            <trans-unit id="xg3O8hY">
+                <source>label.guided_step_collection_translation_items</source>
+                <target>Ανοίξτε τα στοιχεία της</target>
+            </trans-unit>
+            <trans-unit id="jUWeSNT">
+                <source>label.guided_step_collection_translation_locale</source>
+                <target>Επιλέξτε τη γλώσσα</target>
+            </trans-unit>
+            <trans-unit id="tgZ4JAZ">
+                <source>label.guided_step_collection_translation_open</source>
+                <target>Ανοίξτε τις συλλογές</target>
+            </trans-unit>
+            <trans-unit id="HWx6O.o">
+                <source>label.guided_step_collection_translation_save</source>
+                <target>Αποθηκεύστε</target>
+            </trans-unit>
+            <trans-unit id="pPeXVf4">
+                <source>label.guided_step_collection_translation_write</source>
+                <target>Γράψτε τον τίτλο και το κείμενο</target>
+            </trans-unit>
+            <trans-unit id="yjf91vT">
+                <source>label.guided_step_content_export_formats</source>
+                <target>Εξαγάγετε τη λίστα σε άλλη μορφή</target>
+            </trans-unit>
+            <trans-unit id="lttrx4w">
+                <source>label.guided_step_content_export_import</source>
+                <target>Φορτώστε το στον άλλο ιστότοπο</target>
+            </trans-unit>
+            <trans-unit id="lhU1x.J">
+                <source>label.guided_step_content_export_open</source>
+                <target>Ανοίξτε τις σελίδες</target>
+            </trans-unit>
+            <trans-unit id="lnVPSLh">
+                <source>label.guided_step_content_export_run</source>
+                <target>Εξαγάγετε την επιλογή</target>
+            </trans-unit>
+            <trans-unit id="6p0T_aK">
+                <source>label.guided_step_content_export_select</source>
+                <target>Επιλέξτε τις σελίδες προς εξαγωγή</target>
+            </trans-unit>
+            <trans-unit id="jov85ge">
+                <source>label.guided_step_email_menus_footer_create</source>
+                <target>Δημιουργήστε το υποσέλιδο των email, αν λείπει</target>
+            </trans-unit>
+            <trans-unit id="eTjbj89">
+                <source>label.guided_step_email_menus_footer_edit</source>
+                <target>Ανοίξτε το υποσέλιδο των email</target>
+            </trans-unit>
+            <trans-unit id="222.vlU">
+                <source>label.guided_step_email_menus_footer_items</source>
+                <target>Προσθέστε τους συνδέσμους του υποσέλιδου</target>
+            </trans-unit>
+            <trans-unit id="N8FFGd8">
+                <source>label.guided_step_email_menus_footer_save</source>
+                <target>Αποθηκεύστε το υποσέλιδο των email</target>
+            </trans-unit>
+            <trans-unit id="s_Yxute">
+                <source>label.guided_step_email_menus_header_create</source>
+                <target>Δημιουργήστε την κεφαλίδα των email, αν λείπει</target>
+            </trans-unit>
+            <trans-unit id="4cbBkKy">
+                <source>label.guided_step_email_menus_header_edit</source>
+                <target>Ανοίξτε την κεφαλίδα των email</target>
+            </trans-unit>
+            <trans-unit id="MxzNaVS">
+                <source>label.guided_step_email_menus_header_items</source>
+                <target>Προσθέστε τα στοιχεία της κεφαλίδας</target>
+            </trans-unit>
+            <trans-unit id="3_8QHZB">
+                <source>label.guided_step_email_menus_header_save</source>
+                <target>Αποθηκεύστε την κεφαλίδα</target>
+            </trans-unit>
+            <trans-unit id="UG9c_cH">
+                <source>label.guided_step_email_menus_legal</source>
+                <target>Όσα προστίθενται αυτόματα</target>
+            </trans-unit>
+            <trans-unit id="bgV0aFk">
+                <source>label.guided_step_email_menus_open</source>
+                <target>Ανοίξτε τα μενού</target>
+            </trans-unit>
+            <trans-unit id="DXo980X">
+                <source>label.guided_step_footer_check</source>
+                <target>Ελέγξτε στον ιστότοπο</target>
+            </trans-unit>
+            <trans-unit id="_7omRWh">
+                <source>label.guided_step_footer_create</source>
+                <target>Δημιουργήστε το υποσέλιδο, αν λείπει</target>
+            </trans-unit>
+            <trans-unit id="9ltYkot">
+                <source>label.guided_step_footer_edit</source>
+                <target>Ανοίξτε το υποσέλιδο</target>
+            </trans-unit>
+            <trans-unit id="SzEM9BT">
+                <source>label.guided_step_footer_group</source>
+                <target>Μοιράστε τους σε πολλές γραμμές</target>
+            </trans-unit>
+            <trans-unit id="byiyTzs">
+                <source>label.guided_step_footer_items</source>
+                <target>Προσθέστε τα στοιχεία του υποσέλιδου</target>
+            </trans-unit>
+            <trans-unit id="KUS4LAs">
+                <source>label.guided_step_footer_open</source>
+                <target>Ανοίξτε τα μενού</target>
+            </trans-unit>
+            <trans-unit id="BElmr7I">
+                <source>label.guided_step_footer_save</source>
+                <target>Αποθηκεύστε το υποσέλιδο</target>
+            </trans-unit>
+            <trans-unit id="hLIx6RD">
+                <source>label.guided_step_footer_shortcuts</source>
+                <target>Επιστρέψτε από τον ιστότοπο</target>
+            </trans-unit>
+            <trans-unit id="m0CcfXV">
+                <source>label.guided_step_footer_style</source>
+                <target>Επιλέξτε τη διάταξη των γραμμών</target>
+            </trans-unit>
+            <trans-unit id="qg4jejB">
+                <source>label.guided_step_menu_translation_action</source>
+                <target>Ανοίξτε τη μετάφραση</target>
+            </trans-unit>
+            <trans-unit id="8zJZCC1">
+                <source>label.guided_step_menu_translation_locale</source>
+                <target>Επιλέξτε τη γλώσσα</target>
+            </trans-unit>
+            <trans-unit id="Lsnb.sJ">
+                <source>label.guided_step_menu_translation_open</source>
+                <target>Ανοίξτε τα μενού</target>
+            </trans-unit>
+            <trans-unit id="viwQY8A">
+                <source>label.guided_step_menu_translation_save</source>
+                <target>Αποθηκεύστε</target>
+            </trans-unit>
+            <trans-unit id="YCl05E3">
+                <source>label.guided_step_menu_translation_write</source>
+                <target>Γράψτε τις ετικέτες</target>
+            </trans-unit>
+            <trans-unit id="coxrX3D">
+                <source>label.guided_step_page_creation_blocks</source>
+                <target>Προσθέστε ένα μπλοκ</target>
+            </trans-unit>
+            <trans-unit id="9G8ZHjn">
+                <source>label.guided_step_page_creation_members</source>
+                <target>Περιορίστε την πρόσβαση στα μέλη</target>
+            </trans-unit>
+            <trans-unit id="qKcJkhs">
+                <source>label.guided_step_page_creation_new</source>
+                <target>Δημιουργία σελίδας</target>
+            </trans-unit>
+            <trans-unit id="mLgw2mX">
+                <source>label.guided_step_page_creation_open</source>
+                <target>Ανοίξτε τη λίστα των σελίδων</target>
+            </trans-unit>
+            <trans-unit id="CdaJzTk">
+                <source>label.guided_step_page_creation_publish</source>
+                <target>Δημοσιεύστε τη σελίδα</target>
+            </trans-unit>
+            <trans-unit id="dUy7BIv">
+                <source>label.guided_step_page_creation_reopen</source>
+                <target>Ανοίξτε ξανά τη σελίδα</target>
+            </trans-unit>
+            <trans-unit id="c5FT9WR">
+                <source>label.guided_step_page_creation_report</source>
+                <target>Επιτρέψτε τις αναφορές</target>
+            </trans-unit>
+            <trans-unit id="i7dHQN_">
+                <source>label.guided_step_page_creation_save</source>
+                <target>Αποθηκεύστε τη σελίδα</target>
+            </trans-unit>
+            <trans-unit id="k78x8gw">
+                <source>label.guided_step_page_creation_save_again</source>
+                <target>Αποθηκεύστε ξανά</target>
+            </trans-unit>
+            <trans-unit id="He2ILVu">
+                <source>label.guided_step_page_creation_title</source>
+                <target>Δώστε τίτλο στη σελίδα</target>
+            </trans-unit>
+            <trans-unit id="YzBd6GB">
+                <source>label.guided_step_page_creation_title_displayed</source>
+                <target>Εμφανίστε ή αποκρύψτε τον τίτλο</target>
+            </trans-unit>
+            <trans-unit id="BO9Oiu9">
+                <source>label.guided_step_page_creation_view</source>
+                <target>Δείτε τη σελίδα στον ιστότοπο</target>
+            </trans-unit>
+            <trans-unit id="hHmF60u">
+                <source>label.guided_step_page_health_edit</source>
+                <target>Ανοίξτε τη σελίδα προς έλεγχο</target>
+            </trans-unit>
+            <trans-unit id="61oqppv">
+                <source>label.guided_step_page_health_open</source>
+                <target>Ανοίξτε τις σελίδες</target>
+            </trans-unit>
+            <trans-unit id="p.o3xjn">
+                <source>label.guided_step_page_health_qrcode</source>
+                <target>Λάβετε το QR code της</target>
+            </trans-unit>
+            <trans-unit id="4.RIH.n">
+                <source>label.guided_step_page_health_run</source>
+                <target>Επαναλάβετε τον έλεγχο, αν ο πίνακας είναι κενός</target>
+            </trans-unit>
+            <trans-unit id="MXY0lNy">
+                <source>label.guided_step_page_health_tab</source>
+                <target>Ανοίξτε την καρτέλα «Έλεγχος κατάστασης»</target>
+            </trans-unit>
+            <trans-unit id="0xMBgoY">
+                <source>label.guided_step_page_health_table</source>
+                <target>Διαβάστε τον πίνακα</target>
+            </trans-unit>
+            <trans-unit id="of6P8Dq">
+                <source>label.guided_step_page_menu_add_link</source>
+                <target>Προσθέστε έναν σύνδεσμο μενού</target>
+            </trans-unit>
+            <trans-unit id="v5h6c_t">
+                <source>label.guided_step_page_menu_brand</source>
+                <target>Προσθέστε το σύνθημα κάτω από το όνομα του ιστότοπου</target>
+            </trans-unit>
+            <trans-unit id="F6jkvLn">
+                <source>label.guided_step_page_menu_brand_edit</source>
+                <target>Ανοίξτε τη γραμμή «Κάτω από το όνομα του ιστότοπου»</target>
+            </trans-unit>
+            <trans-unit id="eCNQa1t">
+                <source>label.guided_step_page_menu_brand_save</source>
+                <target>Αποθηκεύστε το σύνθημα</target>
+            </trans-unit>
+            <trans-unit id="RFGEX.0">
+                <source>label.guided_step_page_menu_brand_write</source>
+                <target>Γράψτε το ως μπλοκ</target>
+            </trans-unit>
+            <trans-unit id="mMM6W5A">
+                <source>label.guided_step_page_menu_check</source>
+                <target>Ελέγξτε στον ιστότοπο</target>
+            </trans-unit>
+            <trans-unit id="YbQc98q">
+                <source>label.guided_step_page_menu_create</source>
+                <target>Δημιουργήστε το μενού, αν λείπει</target>
+            </trans-unit>
+            <trans-unit id="aH4bcDR">
+                <source>label.guided_step_page_menu_dropdown</source>
+                <target>Ομαδοποιήστε συνδέσμους κάτω από έναν τίτλο</target>
+            </trans-unit>
+            <trans-unit id="SR9HxrC">
+                <source>label.guided_step_page_menu_edit</source>
+                <target>Ανοίξτε τη γραμμή πλοήγησης</target>
+            </trans-unit>
+            <trans-unit id="g82q6ta">
+                <source>label.guided_step_page_menu_open</source>
+                <target>Ανοίξτε τα μενού</target>
+            </trans-unit>
+            <trans-unit id="uBH6im.">
+                <source>label.guided_step_page_menu_save</source>
+                <target>Αποθηκεύστε το μενού</target>
+            </trans-unit>
+            <trans-unit id="16VguCs">
+                <source>label.guided_step_page_menu_target</source>
+                <target>Επιλέξτε τη σελίδα προορισμού</target>
+            </trans-unit>
+            <trans-unit id="He1UgIP">
+                <source>label.guided_step_page_menu_visibility</source>
+                <target>Επιλέξτε ποιος βλέπει τον σύνδεσμο</target>
+            </trans-unit>
+            <trans-unit id="qPXN0Se">
+                <source>label.guided_step_page_revision_done</source>
+                <target>Η σελίδα δημοσιεύτηκε</target>
+            </trans-unit>
+            <trans-unit id="ISaD9Ql">
+                <source>label.guided_step_page_revision_duplicate</source>
+                <target>Δημιουργήστε αντίγραφο της σελίδας</target>
+            </trans-unit>
+            <trans-unit id="znrv.g1">
+                <source>label.guided_step_page_revision_open</source>
+                <target>Ανοίξτε τη λίστα των σελίδων</target>
+            </trans-unit>
+            <trans-unit id="CYq1ne1">
+                <source>label.guided_step_page_revision_preview</source>
+                <target>Κάντε προεπισκόπηση του αντιγράφου</target>
+            </trans-unit>
+            <trans-unit id="DjVVd.1">
+                <source>label.guided_step_page_revision_replace</source>
+                <target>Δημοσιεύστε στη θέση της πρωτότυπης</target>
+            </trans-unit>
+            <trans-unit id="is2PIcW">
+                <source>label.guided_step_page_revision_rework</source>
+                <target>Επεξεργαστείτε το αντίγραφο</target>
+            </trans-unit>
+            <trans-unit id="c.7lmfz">
+                <source>label.guided_step_page_revision_save</source>
+                <target>Αποθηκεύστε χωρίς να φύγετε από τη σελίδα</target>
+            </trans-unit>
+            <trans-unit id="B0RNOF3">
+                <source>label.guided_step_page_seo_check</source>
+                <target>Ελέγξτε το αποτέλεσμα</target>
+            </trans-unit>
+            <trans-unit id="kCjjMKT">
+                <source>label.guided_step_page_seo_edit</source>
+                <target>Ανοίξτε τη σελίδα προς τροποποίηση</target>
+            </trans-unit>
+            <trans-unit id="rUJ_7hT">
+                <source>label.guided_step_page_seo_frequency</source>
+                <target>Δηλώστε πόσο συχνά αλλάζει</target>
+            </trans-unit>
+            <trans-unit id="qZ7UCGr">
+                <source>label.guided_step_page_seo_image</source>
+                <target>Επιλέξτε την εικόνα κοινοποίησής της</target>
+            </trans-unit>
+            <trans-unit id="OkP1frN">
+                <source>label.guided_step_page_seo_indexable</source>
+                <target>Αφήστε τη στο sitemap</target>
+            </trans-unit>
+            <trans-unit id="9kozDtQ">
+                <source>label.guided_step_page_seo_open</source>
+                <target>Ανοίξτε τις σελίδες</target>
+            </trans-unit>
+            <trans-unit id="22wJjCh">
+                <source>label.guided_step_page_seo_save</source>
+                <target>Αποθηκεύστε τη σελίδα</target>
+            </trans-unit>
+            <trans-unit id="MXzizeA">
+                <source>label.guided_step_page_seo_slug</source>
+                <target>Ελέγξτε τη διεύθυνσή της</target>
+            </trans-unit>
+            <trans-unit id="nFcZCYg">
+                <source>label.guided_step_page_seo_summary</source>
+                <target>Γράψτε την περίληψή της</target>
+            </trans-unit>
+            <trans-unit id="0yl7omC">
+                <source>label.guided_step_page_translation_action</source>
+                <target>Ανοίξτε τη μετάφραση</target>
+            </trans-unit>
+            <trans-unit id=".gWgNor">
+                <source>label.guided_step_page_translation_blocks</source>
+                <target>Περάστε ένα προς ένα τα μπλοκ</target>
+            </trans-unit>
+            <trans-unit id=".3jOopF">
+                <source>label.guided_step_page_translation_check</source>
+                <target>Ελέγξτε στον ιστότοπο</target>
+            </trans-unit>
+            <trans-unit id="RQqwbsm">
+                <source>label.guided_step_page_translation_common</source>
+                <target>Εντοπίστε όσα ισχύουν για όλες τις γλώσσες</target>
+            </trans-unit>
+            <trans-unit id="iQfmEA7">
+                <source>label.guided_step_page_translation_locale</source>
+                <target>Επιλέξτε τη γλώσσα</target>
+            </trans-unit>
+            <trans-unit id="D4M3W54">
+                <source>label.guided_step_page_translation_media_file</source>
+                <target>Ανεβάστε την εικόνα ή το βίντεο αυτής της γλώσσας</target>
+            </trans-unit>
+            <trans-unit id="IRlJAsj">
+                <source>label.guided_step_page_translation_medias</source>
+                <target>Μεταφράστε τα κείμενα των εικόνων</target>
+            </trans-unit>
+            <trans-unit id=".DNUlkZ">
+                <source>label.guided_step_page_translation_og_image</source>
+                <target>Προσαρμόστε την εικόνα κοινοποίησης</target>
+            </trans-unit>
+            <trans-unit id="1eGYN.t">
+                <source>label.guided_step_page_translation_open</source>
+                <target>Ανοίξτε τις σελίδες</target>
+            </trans-unit>
+            <trans-unit id="t0Ib67I">
+                <source>label.guided_step_page_translation_save</source>
+                <target>Αποθηκεύστε</target>
+            </trans-unit>
+            <trans-unit id="WJw7EX5">
+                <source>label.guided_step_page_translation_summary</source>
+                <target>Γράψτε την περίληψη κοινοποίησης</target>
+            </trans-unit>
+            <trans-unit id="QgL.JcP">
+                <source>label.guided_step_page_translation_title</source>
+                <target>Γράψτε τον τίτλο</target>
+            </trans-unit>
+            <trans-unit id="ngP0HHK">
+                <source>label.guided_step_trash_back</source>
+                <target>Επιστρέψτε στις σελίδες</target>
+            </trans-unit>
+            <trans-unit id="OC2Mqdb">
+                <source>label.guided_step_trash_delete</source>
+                <target>Μετακινήστε τη στον κάδο</target>
+            </trans-unit>
+            <trans-unit id="cm77sWG">
+                <source>label.guided_step_trash_delete_permanently</source>
+                <target>Ή διαγράψτε την οριστικά</target>
+            </trans-unit>
+            <trans-unit id="3UAH_zy">
+                <source>label.guided_step_trash_open</source>
+                <target>Ανοίξτε τις σελίδες</target>
+            </trans-unit>
+            <trans-unit id="Voko3Ut">
+                <source>label.guided_step_trash_open_trash</source>
+                <target>Ανοίξτε τον κάδο</target>
+            </trans-unit>
+            <trans-unit id="A4bO5YW">
+                <source>label.guided_step_trash_restore</source>
+                <target>Επαναφέρετε τη σελίδα στη θέση της</target>
+            </trans-unit>
+            <trans-unit id="UZZvetx">
+                <source>label.guided_step_tutorials_page_blocks</source>
+                <target>Προσθέστε ένα μπλοκ</target>
+            </trans-unit>
+            <trans-unit id="vRutMu7">
+                <source>label.guided_step_tutorials_page_kind</source>
+                <target>Επιλέξτε «συλλογή»</target>
+            </trans-unit>
+            <trans-unit id="ihcpMsi">
+                <source>label.guided_step_tutorials_page_new</source>
+                <target>Δημιουργία σελίδας</target>
+            </trans-unit>
+            <trans-unit id="bwubqN9">
+                <source>label.guided_step_tutorials_page_open</source>
+                <target>Ανοίξτε τις σελίδες</target>
+            </trans-unit>
+            <trans-unit id="5cRMGAj">
+                <source>label.guided_step_tutorials_page_publish</source>
+                <target>Δημοσιεύστε τη σελίδα</target>
+            </trans-unit>
+            <trans-unit id="fWm6O3b">
+                <source>label.guided_step_tutorials_page_reopen</source>
+                <target>Ανοίξτε την ξανά</target>
+            </trans-unit>
+            <trans-unit id="Lbqmc_e">
+                <source>label.guided_step_tutorials_page_report</source>
+                <target>Επιτρέψτε τις αναφορές</target>
+            </trans-unit>
+            <trans-unit id="1ROI1gv">
+                <source>label.guided_step_tutorials_page_save</source>
+                <target>Αποθηκεύστε</target>
+            </trans-unit>
+            <trans-unit id="anKjiMs">
+                <source>label.guided_step_tutorials_page_save_again</source>
+                <target>Αποθηκεύστε ξανά</target>
+            </trans-unit>
+            <trans-unit id="6Cz9._7">
+                <source>label.guided_step_tutorials_page_source</source>
+                <target>Επιλέξτε την πηγή «Οδηγοί»</target>
+            </trans-unit>
+            <trans-unit id="efyDOMz">
+                <source>label.guided_step_tutorials_page_title</source>
+                <target>Δώστε της έναν τίτλο</target>
+            </trans-unit>
+            <trans-unit id="KWJrYqG">
+                <source>label.guided_step_tutorials_page_view</source>
+                <target>Δείτε το αποτέλεσμα</target>
+            </trans-unit>
+            <trans-unit id="ioq2qzc">
+                <source>label.health_check_advice_broken_external_links</source>
+                <target>Ελέγξτε τους εξωτερικούς συνδέσμους χωρίς έγκυρη απάντηση (πλήθος: %count%)</target>
+            </trans-unit>
+            <trans-unit id="BHCr5BP">
+                <source>label.health_check_advice_broken_links</source>
+                <target>Διορθώστε ή αφαιρέστε τους μη λειτουργικούς εσωτερικούς συνδέσμους (πλήθος: %count%)</target>
+            </trans-unit>
+            <trans-unit id="eUyCpWs">
+                <source>label.health_check_advice_description_length</source>
+                <target>Προσαρμόστε το πεδίο «%field%»: χαρακτήρες %length%, συνιστώνται από %min% έως %max%</target>
+            </trans-unit>
+            <trans-unit id="n3afLC_">
+                <source>label.health_check_advice_edit_block</source>
+                <target>Μπλοκ «%block%»</target>
+            </trans-unit>
+            <trans-unit id="iSotDsO">
+                <source>label.health_check_advice_https_redirect</source>
+                <target>Ρυθμίστε την ανακατεύθυνση από http σε https στον διακομιστή (vhost/proxy)</target>
+            </trans-unit>
+            <trans-unit id="0AdFwDK">
+                <source>label.health_check_advice_https_redirect_insecure</source>
+                <target>Κατευθύνετε την ανακατεύθυνση http απευθείας στο url https</target>
+            </trans-unit>
+            <trans-unit id="MM9oA4.">
+                <source>label.health_check_advice_images_without_alt</source>
+                <target>Προσθέστε περιγραφικό εναλλακτικό κείμενο (εικόνες: %count%)</target>
+            </trans-unit>
+            <trans-unit id="xK35Cvz">
+                <source>label.health_check_advice_mixed_content</source>
+                <target>Διαθέστε μέσω https:// αντί για http:// τους πόρους αυτούς (πλήθος: %count%)</target>
+            </trans-unit>
+            <trans-unit id="eaPaHXh">
+                <source>label.health_check_advice_no_description</source>
+                <target>Συμπληρώστε το πεδίο «%field%» (περίπου 50 έως 160 χαρακτήρες)</target>
+            </trans-unit>
+            <trans-unit id="u_vJVOo">
+                <source>label.health_check_advice_no_h1</source>
+                <target>Προσθέστε έναν μοναδικό κύριο τίτλο (&lt;h1&gt;)</target>
+            </trans-unit>
+            <trans-unit id="84WbPxk">
+                <source>label.health_check_advice_no_title</source>
+                <target>Προσθέστε τίτλο σελίδας (ετικέτα &lt;title&gt;)</target>
+            </trans-unit>
+            <trans-unit id="gijMDev">
+                <source>label.health_check_advice_not_found_default_page</source>
+                <target>Δημιουργήστε το templates/bundles/TwigBundle/Exception/error404.html.twig με την εμφάνιση του ιστότοπου</target>
+            </trans-unit>
+            <trans-unit id="66.X63v">
+                <source>label.health_check_advice_not_found_status</source>
+                <target>Επιστρέψτε πραγματικό κωδικό 404 σε ανύπαρκτο url (προς το παρόν HTTP %status%)</target>
+            </trans-unit>
+            <trans-unit id="AbhQf9h">
+                <source>label.health_check_advice_pagespeed</source>
+                <target>Βελτιώστε την κατηγορία «%category%» (βαθμολογία: %score%). Εκτελέστε το Lighthouse τοπικά για την πλήρη ανάλυση</target>
+            </trans-unit>
+            <trans-unit id="tl8GXFT">
+                <source>label.health_check_advice_redirects</source>
+                <target>Αυτό το url ανακατευθύνει προς το %url%: δηλώστε απευθείας το τελικό url, καθώς ένα url του sitemap πρέπει να απαντά 200 χωρίς ενδιάμεσο βήμα</target>
+            </trans-unit>
+            <trans-unit id="j1gAV_O">
+                <source>label.health_check_advice_security_headers</source>
+                <target>Ρυθμίστε τις κεφαλίδες ασφαλείας που λείπουν: %headers%</target>
+            </trans-unit>
+            <trans-unit id="FAR3dT8">
+                <source>label.health_check_advice_security_headers_cors</source>
+                <target>Περιορίστε το CORS αντί να επιτρέπετε οποιαδήποτε προέλευση (*)</target>
+            </trans-unit>
+            <trans-unit id="DC1f945">
+                <source>label.health_check_advice_several_h1</source>
+                <target>Κρατήστε μόνο έναν κύριο τίτλο (&lt;h1&gt;) ανά σελίδα</target>
+            </trans-unit>
+            <trans-unit id="mAndfIm">
+                <source>label.health_check_advice_social_tags</source>
+                <target>Προσθέστε τις ετικέτες κοινοποίησης που λείπουν: %tags%</target>
+            </trans-unit>
+            <trans-unit id="LLcDIA3">
+                <source>label.health_check_advice_ssl_certificate</source>
+                <target>Ανανεώστε το πιστοποιητικό TLS πριν λήξει</target>
+            </trans-unit>
+            <trans-unit id="9PkM4lV">
+                <source>label.health_check_advice_title_length</source>
+                <target>Προσαρμόστε τον τίτλο: χαρακτήρες %length%, συνιστώνται από %min% έως %max%</target>
+            </trans-unit>
+            <trans-unit id="XVKksRK">
+                <source>label.health_check_advice_w3c_css_errors</source>
+                <target>Διορθώστε τα σφάλματα επικύρωσης CSS (πλήθος: %count%)</target>
+            </trans-unit>
+            <trans-unit id="3XoIz3R">
+                <source>label.health_check_advice_w3c_css_warnings</source>
+                <target>Ελέγξτε τις προειδοποιήσεις επικύρωσης CSS (πλήθος: %count%)</target>
+            </trans-unit>
+            <trans-unit id="Mu0Vk6Z">
+                <source>label.health_check_advice_w3c_html_errors</source>
+                <target>Διορθώστε τα σφάλματα επικύρωσης HTML (πλήθος: %count%)</target>
+            </trans-unit>
+            <trans-unit id="TDWdHCO">
+                <source>label.health_check_advice_w3c_html_warnings</source>
+                <target>Ελέγξτε τις προειδοποιήσεις επικύρωσης HTML (πλήθος: %count%)</target>
+            </trans-unit>
+            <trans-unit id="lVL06z_">
+                <source>label.health_check_console_errors</source>
+                <target>Σφάλματα κονσόλας: %count%</target>
+            </trans-unit>
+            <trans-unit id="4HIWk23">
+                <source>label.health_check_mixed_content_call_failed</source>
+                <target>Δεν ήταν δυνατός ο έλεγχος μεικτού περιεχομένου: %message%</target>
+            </trans-unit>
+            <trans-unit id=".505zhu">
+                <source>label.health_check_mixed_content_found</source>
+                <target>Μη ασφαλείς πόροι (http://) που βρέθηκαν: %count%</target>
+            </trans-unit>
+            <trans-unit id="2_4UG6U">
+                <source>label.health_check_mixed_content_ok</source>
+                <target>Δεν βρέθηκε κανένας μη ασφαλής πόρος</target>
+            </trans-unit>
+            <trans-unit id="mmRyN6V">
+                <source>label.health_check_page_not_found</source>
+                <target>Η σελίδα δεν βρέθηκε (δεν ελέγχθηκε)</target>
+            </trans-unit>
+            <trans-unit id="so2JtYT">
+                <source>label.health_check_pagespeed_api_key_missing</source>
+                <target>Δεν έχει ρυθμιστεί κλειδί API για το PageSpeed Insights. Το ανώνυμο όριο της Google μοιράζεται σε όλο τον κόσμο και εξαντλείται εύκολα (HTTP 429)</target>
+            </trans-unit>
+            <trans-unit id="ikg.ejR">
+                <source>label.health_check_pagespeed_call_failed</source>
+                <target>Η κλήση στο PageSpeed Insights απέτυχε: %message%</target>
+            </trans-unit>
+            <trans-unit id="ISNTlJW">
+                <source>label.health_check_pagespeed_page_unavailable</source>
+                <target>Η σελίδα απαντούσε HTTP %status% κατά την ανάλυση: η μέτρηση αγνοήθηκε</target>
+            </trans-unit>
+            <trans-unit id="vsnyc60">
+                <source>label.health_check_panel_empty</source>
+                <target>Δεν υπάρχει προς το παρόν κανένα αποτέλεσμα ελέγχου κατάστασης για αυτή τη σελίδα.</target>
+            </trans-unit>
+            <trans-unit id="hXo9hSM">
+                <source>label.health_check_summary_pagespeed</source>
+                <target>Απόδοση %performance% · Προσβασιμότητα %accessibility% · Βέλτιστες πρακτικές %bestPractices% · SEO %seo%</target>
+            </trans-unit>
+            <trans-unit id="IQOS79g">
+                <source>label.health_check_summary_w3c_css</source>
+                <target>Σφάλματα: %errors%, προειδοποιήσεις: %warnings%</target>
+            </trans-unit>
+            <trans-unit id="mbz6Kqg">
+                <source>label.health_check_summary_w3c_html</source>
+                <target>Σφάλματα: %errors%, προειδοποιήσεις: %warnings%</target>
+            </trans-unit>
+            <trans-unit id="PQlYy3n">
+                <source>label.health_check_w3c_benign_errors</source>
+                <target>από τα οποία προς διόρθωση: %actionable% (ακίνδυνα: %benign%, δηλαδή ιδιότητες CSS πολύ πρόσφατες για το εργαλείο επικύρωσης ή τιμές με μεταβλητές που δεν μπορεί να επιλύσει)</target>
+            </trans-unit>
+            <trans-unit id="Ag5xH55">
+                <source>label.health_check_w3c_benign_warnings</source>
+                <target>από τις οποίες προς διόρθωση: %actionable% (ακίνδυνες: %benign%, δηλαδή μεταβλητές CSS και προθέματα κατασκευαστών, που το εργαλείο επικύρωσης δεν μπορεί να ελέγξει)</target>
+            </trans-unit>
+            <trans-unit id="qYfmk2.">
+                <source>label.health_check_w3c_css_call_failed</source>
+                <target>Η επικύρωση CSS του W3C απέτυχε: %message%</target>
+            </trans-unit>
+            <trans-unit id="ryHcoYa">
+                <source>label.health_check_w3c_html_call_failed</source>
+                <target>Η επικύρωση HTML του W3C απέτυχε: %message%</target>
+            </trans-unit>
+            <trans-unit id="iOcmQFR">
+                <source>label.health_check_w3c_rate_limited</source>
+                <target>Το εργαλείο επικύρωσης του W3C είναι υπερφορτωμένο (HTTP 429). Η σελίδα δεν ελέγχθηκε, θα ελεγχθεί την επόμενη φορά</target>
+            </trans-unit>
+            <trans-unit id=".S35vbK">
+                <source>label.home_page</source>
+                <target>Αρχική σελίδα</target>
+            </trans-unit>
+            <trans-unit id="S3_JJk0">
+                <source>label.home_page_unpublished</source>
+                <target>Η αρχική σελίδα υπάρχει αλλά δεν έχει δημοσιευτεί, ο ιστότοπος απαντά 404 στο /</target>
+            </trans-unit>
+            <trans-unit id="rdukMJh">
+                <source>label.hosted_by</source>
+                <target>Φιλοξενία από</target>
+            </trans-unit>
+            <trans-unit id="LrcwcAH">
+                <source>label.hourly</source>
+                <target>Κάθε ώρα</target>
+            </trans-unit>
+            <trans-unit id="O_0K8EM">
+                <source>label.image</source>
+                <target>Εικόνα</target>
+            </trans-unit>
+            <trans-unit id="TR5bI5b">
+                <source>label.info_collection_item_list</source>
+                <target>Στοιχεία αυτής της συλλογής (τίτλος, περιγραφή, εικόνα, σύνδεσμος), που εμφανίζονται σε μια σελίδα μέσω του μπλοκ «Συλλογή». Σύρετε για αλλαγή σειράς ή δημιουργήστε, τροποποιήστε και διαγράψτε στοιχεία από αυτή τη λίστα.</target>
+            </trans-unit>
+            <trans-unit id="TatvdGm">
+                <source>label.info_collections</source>
+                <target>Δημιουργήστε μια συλλογή και έπειτα κάντε κλικ στα «Στοιχεία» για να της προσθέσετε περιεχόμενο. Μόλις δημιουργηθεί, μια συλλογή είναι διαθέσιμη ως πηγή στο μπλοκ «Συλλογή» οποιασδήποτε σελίδας.</target>
+            </trans-unit>
+            <trans-unit id="6ENBv5f">
+                <source>label.info_menu</source>
+                <target>Λίστα των μενού του ιστότοπου, ένα ανά θέση (πλοήγηση, υποσέλιδο, email…). Τροποποιήστε ένα μενού για να προσθέσετε, να αφαιρέσετε ή να αναδιατάξετε τους συνδέσμους του. Κάθε θέση μπορεί να χρησιμοποιηθεί μόνο μία φορά.</target>
+            </trans-unit>
+            <trans-unit id="0ov1m.g">
+                <source>label.info_page</source>
+                <target>Λίστα όλων των σελίδων του ιστότοπου. Μπορείτε να δημιουργήσετε, να τροποποιήσετε, να αντιγράψετε, να δημοσιεύσετε, να δείτε σε προεπισκόπηση, να μετακινήσετε στον κάδο ή να διαγράψετε οριστικά μια σελίδα. Μια διαγραμμένη σελίδα μπορεί να ανακτηθεί μόνο από τον κάδο, όσο δεν έχει διαγραφεί οριστικά.</target>
+            </trans-unit>
+            <trans-unit id="adUxXLL">
+                <source>label.info_tutorial_films</source>
+                <target>Τα βίντεο των έργων βήμα προς βήμα που μπορείτε να ακολουθήσετε. Το καθένα ανοίγει και με το κουμπί «Προβολή βίντεο» του έργου του.</target>
+            </trans-unit>
+            <trans-unit id="yaIYAj2">
+                <source>label.install</source>
+                <target>Εγκατάσταση</target>
+            </trans-unit>
+            <trans-unit id="b9RDhCs">
+                <source>label.install_app</source>
+                <target>Εγκατάσταση της εφαρμογής</target>
+            </trans-unit>
+            <trans-unit id="p2lI9Fi">
+                <source>label.is_deleted</source>
+                <target>Διαγράφηκε</target>
+            </trans-unit>
+            <trans-unit id=".5H7HVy">
+                <source>label.is_indexable</source>
+                <target>Ευρετηρίαση της σελίδας</target>
+            </trans-unit>
+            <trans-unit id="uHgxjl3">
+                <source>label.is_indexable_help</source>
+                <target>Αποεπιλέξτε για να αφαιρεθεί η σελίδα από το sitemap και να ζητηθεί από τις μηχανές αναζήτησης να μην την ευρετηριάσουν (π.χ. δημιουργία λογαριασμού, ξεχασμένος κωδικός πρόσβασης). Η ανάκληση της δημοσίευσης αναιρεί αυτόματα την ευρετηρίαση: αν δημοσιεύσετε ξανά τη σελίδα, επιλέξτε πάλι αυτό το πλαίσιο</target>
+            </trans-unit>
+            <trans-unit id="4O2Frbe">
+                <source>label.is_members_only</source>
+                <target>Μόνο για μέλη</target>
+            </trans-unit>
+            <trans-unit id="Y9G_eVH">
+                <source>label.is_members_only_help</source>
+                <target>Επιλέξτε το για να περιορίσετε τη σελίδα στους συνδεδεμένους επισκέπτες: ένας ανώνυμος επισκέπτης οδηγείται στη σύνδεση και, όσο ισχύει αυτό, η σελίδα δεν ευρετηριάζεται (sitemap, μηχανές αναζήτησης). Αν το αποεπιλέξετε, η σελίδα επιστρέφει εκεί αυτόματα. Η αρχική σελίδα παραμένει πάντα δημόσια.</target>
+            </trans-unit>
+            <trans-unit id="f7EAy._">
+                <source>label.is_published</source>
+                <target>Δημοσιεύτηκε</target>
+            </trans-unit>
+            <trans-unit id="2NSCORF">
+                <source>label.is_title_displayed</source>
+                <target>Εμφάνιση του τίτλου της σελίδας</target>
+            </trans-unit>
+            <trans-unit id="gl0DNHA">
+                <source>label.is_title_displayed_help</source>
+                <target>Αποεπιλέξτε αν κάποιο μπλοκ εμφανίζει ήδη αυτόν τον τίτλο (π.χ. ένα «hero» ρυθμισμένο σε h1): η σελίδα τον διατηρεί παντού αλλού (καρτέλα του προγράμματος περιήγησης, κοινοποίηση, μενού), απλώς παύει να εμφανίζεται δύο φορές</target>
+            </trans-unit>
+            <trans-unit id="eALZin6">
+                <source>label.item_of</source>
+                <target>Στοιχείο %current% από %total%</target>
+            </trans-unit>
+            <trans-unit id="RzBZ4z7">
+                <source>label.latest_update</source>
+                <target>Τελευταία ενημέρωση</target>
+            </trans-unit>
+            <trans-unit id="7BkQCei">
+                <source>label.legal_notice</source>
+                <target>Νομικές πληροφορίες</target>
+            </trans-unit>
+            <trans-unit id="wT4QwCK">
+                <source>label.legal_page_missing</source>
+                <target>Καμία δημοσιευμένη σελίδα δεν περιέχει αυτό το νομικό πρότυπο</target>
+            </trans-unit>
+            <trans-unit id="hJQ49yK">
+                <source>label.legal_page_unpublished</source>
+                <target>Η σελίδα με αυτό το νομικό πρότυπο υπάρχει αλλά δεν έχει δημοσιευτεί</target>
+            </trans-unit>
+            <trans-unit id="QgJjQWe">
+                <source>label.location</source>
+                <target>Θέση</target>
+            </trans-unit>
+            <trans-unit id="vLldAk9">
+                <source>label.login</source>
+                <target>Σύνδεση</target>
+            </trans-unit>
+            <trans-unit id="3hZO6SI">
+                <source>label.logout</source>
+                <target>Αποσύνδεση</target>
+            </trans-unit>
+            <trans-unit id="wnOXjkT">
+                <source>label.made_by</source>
+                <target>Κατασκευή από</target>
+            </trans-unit>
+            <trans-unit id="_0OT.Rv">
+                <source>label.management</source>
+                <target>Διαχείριση</target>
+            </trans-unit>
+            <trans-unit id="MsDN5Sv">
+                <source>label.mandatory_field</source>
+                <target>* Υποχρεωτικό πεδίο</target>
+            </trans-unit>
+            <trans-unit id="K8BhvNS">
+                <source>label.media_used_as_og_image</source>
+                <target>Εικόνα OG της σελίδας «%page%»</target>
+            </trans-unit>
+            <trans-unit id="NTFHsDG">
+                <source>label.media_used_in_page_block</source>
+                <target>Μπλοκ «%block%» της σελίδας «%page%»</target>
+            </trans-unit>
+            <trans-unit id="lvuwXKG">
+                <source>label.menu</source>
+                <target>Μενού</target>
+            </trans-unit>
+            <trans-unit id="uyfOh9Y">
+                <source>label.menu_dropdown_label</source>
+                <target>Τίτλος</target>
+            </trans-unit>
+            <trans-unit id="C_qZ.4z">
+                <source>label.menu_item_target</source>
+                <target>Προορισμός</target>
+            </trans-unit>
+            <trans-unit id="ZgxTmjD">
+                <source>label.menu_link_hide_in_app</source>
+                <target>Απόκρυψη στην εγκατεστημένη εφαρμογή</target>
+            </trans-unit>
+            <trans-unit id="sa_931Z">
+                <source>label.menu_link_label</source>
+                <target>Ετικέτα (προαιρετικά)</target>
+            </trans-unit>
+            <trans-unit id="OprTwDC">
+                <source>label.menu_link_primary</source>
+                <target>Ανάδειξη ως κουμπί</target>
+            </trans-unit>
+            <trans-unit id="6DTbRQd">
+                <source>label.menu_link_strong</source>
+                <target>Έντονη γραφή της ετικέτας</target>
+            </trans-unit>
+            <trans-unit id="ARpRDJc">
+                <source>label.menu_link_visibility</source>
+                <target>Ορατό σε</target>
+            </trans-unit>
+            <trans-unit id="uIhYy17">
+                <source>label.menu_link_visibility_all</source>
+                <target>Όλοι</target>
+            </trans-unit>
+            <trans-unit id="feUMdgC">
+                <source>label.menu_link_visibility_guests</source>
+                <target>Μη συνδεδεμένοι επισκέπτες</target>
+            </trans-unit>
+            <trans-unit id="wf63Z8J">
+                <source>label.menu_link_visibility_members</source>
+                <target>Συνδεδεμένα μέλη</target>
+            </trans-unit>
+            <trans-unit id="Bb8KPHq">
+                <source>label.menu_style</source>
+                <target>Τρόπος εμφάνισης</target>
+            </trans-unit>
+            <trans-unit id="vMqQILz">
+                <source>label.menu_style_block</source>
+                <target>Σε στοίβα (το ένα κάτω από το άλλο)</target>
+            </trans-unit>
+            <trans-unit id="D83YuwC">
+                <source>label.menu_style_columns</source>
+                <target>Σε στήλες (μία στήλη ανά ομάδα συνδέσμων)</target>
+            </trans-unit>
+            <trans-unit id="yF.KBLV">
+                <source>label.menu_style_help</source>
+                <target>Διάταξη των στοιχείων του υποσέλιδου. Αν μείνει στην επιλογή του θέματος, αποφασίζει το αρχείο θέματος του ιστότοπου</target>
+            </trans-unit>
+            <trans-unit id="yCP4n5f">
+                <source>label.menu_style_inline</source>
+                <target>Σε σειρά (το ένα δίπλα στο άλλο)</target>
+            </trans-unit>
+            <trans-unit id="Y_aqCAH">
+                <source>label.menu_style_theme</source>
+                <target>Επιλογή του θέματος του ιστότοπου</target>
+            </trans-unit>
+            <trans-unit id="zRjbN7z">
+                <source>label.menu_toggle</source>
+                <target>Άνοιγμα/Κλείσιμο του μενού</target>
+            </trans-unit>
+            <trans-unit id="InkGFaU">
+                <source>label.menu_translation</source>
+                <target>Μετάφραση του μενού</target>
+            </trans-unit>
+            <trans-unit id="9W45ElS">
+                <source>label.menus</source>
+                <target>Μενού</target>
+            </trans-unit>
+            <trans-unit id="lXynwwU">
+                <source>label.model</source>
+                <target>Πρότυπο</target>
+            </trans-unit>
+            <trans-unit id="baXk6pr">
+                <source>label.modification</source>
+                <target>Τροποποίηση</target>
+            </trans-unit>
+            <trans-unit id="HVYyEc3">
+                <source>label.monthly</source>
+                <target>Κάθε μήνα</target>
+            </trans-unit>
+            <trans-unit id="5Cf0a.8">
+                <source>label.my_space</source>
+                <target>Ο χώρος μου</target>
+            </trans-unit>
+            <trans-unit id="p8HNnIW">
+                <source>label.navbar</source>
+                <target>Πλοήγηση</target>
+            </trans-unit>
+            <trans-unit id="sQtMj4o">
+                <source>label.navbar_brand</source>
+                <target>Κάτω από το όνομα του ιστότοπου</target>
+            </trans-unit>
+            <trans-unit id="CEVLUY_">
+                <source>label.never</source>
+                <target>Ποτέ</target>
+            </trans-unit>
+            <trans-unit id="oyd10Po">
+                <source>label.new_password</source>
+                <target>Νέος κωδικός πρόσβασης</target>
+            </trans-unit>
+            <trans-unit id="VZ9ErQ0">
+                <source>label.not_published</source>
+                <target>Δεν έχει δημοσιευτεί</target>
+            </trans-unit>
+            <trans-unit id="GJNimRX">
+                <source>label.og_image</source>
+                <target>Εικόνα Open Graph</target>
+            </trans-unit>
+            <trans-unit id="XvS5v.o">
+                <source>label.og_image_help</source>
+                <target>Η εικόνα που εμφανίζεται όταν κοινοποιείται η σελίδα. Κενό = προεπιλεγμένη og-image ή λογότυπο του ιστότοπου.</target>
+            </trans-unit>
+            <trans-unit id="IBymOD8">
+                <source>label.opening_hours</source>
+                <target>Ωράριο λειτουργίας</target>
+            </trans-unit>
+            <trans-unit id="OmyXHwr">
+                <source>label.page</source>
+                <target>Σελίδα</target>
+            </trans-unit>
+            <trans-unit id="GKczZ58">
+                <source>label.page_deleted</source>
+                <target>Η σελίδα διαγράφηκε</target>
+            </trans-unit>
+            <trans-unit id="LOKETB.">
+                <source>label.page_edit</source>
+                <target>Τροποποίηση: «%title%»</target>
+            </trans-unit>
+            <trans-unit id="yE_V92Z">
+                <source>label.page_social</source>
+                <target>Κοινωνικά δίκτυα</target>
+            </trans-unit>
+            <trans-unit id="G6mKlRU">
+                <source>label.page_social_date_format</source>
+                <target>d/m</target>
+            </trans-unit>
+            <trans-unit id="LaaFGZf">
+                <source>label.page_social_published</source>
+                <target>Δημοσιεύτηκε: %date%</target>
+            </trans-unit>
+            <trans-unit id="Lawa5Fo">
+                <source>label.page_social_reserved</source>
+                <target>Δεσμεύτηκε: %date%</target>
+            </trans-unit>
+            <trans-unit id="lpx4e3r">
+                <source>label.page_translation_complete</source>
+                <target>Μεταφράστηκε σε όλες τις δηλωμένες γλώσσες.</target>
+            </trans-unit>
+            <trans-unit id="qSqgPB2">
+                <source>label.page_translation_help</source>
+                <target>Τα ίδια πεδία, στην επιλεγμένη γλώσσα. Το αρχικό κείμενο μέσα σε αγκύλες δείχνει τι μένει να μεταφραστεί: αν μείνει ως έχει, δεν αποθηκεύεται. Η σύνθεση της σελίδας γίνεται στην αρχική γλώσσα. Τα πεδία με χρωματιστό φόντο ανήκουν στη σελίδα και όχι στη γλώσσα: ό,τι γράφετε εκεί ισχύει για όλες τις γλώσσες.</target>
+            </trans-unit>
+            <trans-unit id="Nh8Y4Zo">
+                <source>label.page_translation_missing</source>
+                <target>Αμετάφραστα κείμενα: %missing%</target>
+            </trans-unit>
+            <trans-unit id="UAU9exb">
+                <source>label.page_translation_nothing</source>
+                <target>Δεν υπάρχει τίποτα προς μετάφραση εδώ.</target>
+            </trans-unit>
+            <trans-unit id="BKKpXIw">
+                <source>label.page_translation_saved</source>
+                <target>Η μετάφραση αποθηκεύτηκε.</target>
+            </trans-unit>
+            <trans-unit id="dfCuHTM">
+                <source>label.pages</source>
+                <target>Σελίδες</target>
+            </trans-unit>
+            <trans-unit id="hz5aZk6">
+                <source>label.password_confirm</source>
+                <target>Επανάληψη κωδικού πρόσβασης</target>
+            </trans-unit>
+            <trans-unit id="3pkh79k">
+                <source>label.password_help</source>
+                <target>Τουλάχιστον 8 χαρακτήρες, με πεζό, κεφαλαίο, ψηφίο και ειδικό χαρακτήρα</target>
+            </trans-unit>
+            <trans-unit id="KXf3t5l">
+                <source>label.phone</source>
+                <target>Τηλέφωνο</target>
+            </trans-unit>
+            <trans-unit id="0qUSPNu">
+                <source>label.point_error</source>
+                <target>Αναφορά του σφάλματος</target>
+            </trans-unit>
+            <trans-unit id="Rfi.GLm">
+                <source>label.position</source>
+                <target>Θέση</target>
+            </trans-unit>
+            <trans-unit id="E.qyEl.">
+                <source>label.position_help</source>
+                <target>Σειρά εμφάνισης (1 = πρώτο). Αυξάνετε ανά 5 για να αφήνετε περιθώριο.</target>
+            </trans-unit>
+            <trans-unit id="awbUqym">
+                <source>label.powered_by</source>
+                <target>Λειτουργεί με</target>
+            </trans-unit>
+            <trans-unit id="ljaH9fz">
+                <source>label.preview_mode</source>
+                <target>Μη δημοσιευμένη προεπισκόπηση, δεν είναι ορατή στο κοινό.</target>
+            </trans-unit>
+            <trans-unit id="wqV.yBO">
+                <source>label.price_range</source>
+                <target>Εύρος τιμών</target>
+            </trans-unit>
+            <trans-unit id="W3dIh.v">
+                <source>label.priority</source>
+                <target>Προτεραιότητα</target>
+            </trans-unit>
+            <trans-unit id="2K4ZQpE">
+                <source>label.priority_help</source>
+                <target>Προτεραιότητα της σελίδας στο sitemap (0 = χαμηλή, 10 = υψηλή)</target>
+            </trans-unit>
+            <trans-unit id="h3TeJLZ">
+                <source>label.privacy_policy</source>
+                <target>Πολιτική απορρήτου</target>
+            </trans-unit>
+            <trans-unit id="WSsMBYX">
+                <source>label.publication_rights</source>
+                <target>Δικαιώματα δημοσίευσης</target>
+            </trans-unit>
+            <trans-unit id="uPsqmgW">
+                <source>label.qrcode</source>
+                <target>QR Code</target>
+            </trans-unit>
+            <trans-unit id="EtxgfyH">
+                <source>label.qrcode_help</source>
+                <target>Κάντε δεξί κλικ για να αποθηκεύσετε την εικόνα και χρησιμοποιήστε την όπου θέλετε</target>
+            </trans-unit>
+            <trans-unit id="Cn7F.4b">
+                <source>label.register</source>
+                <target>Εγγραφή</target>
+            </trans-unit>
+            <trans-unit id="kV6H8H2">
+                <source>label.report_tutorial_step</source>
+                <target>Βήμα %number%: %label%</target>
+            </trans-unit>
+            <trans-unit id="7sshO_4">
+                <source>label.route</source>
+                <target>Route</target>
+            </trans-unit>
+            <trans-unit id="znwE9XF">
+                <source>label.save</source>
+                <target>Αποθηκεύστε</target>
+            </trans-unit>
+            <trans-unit id="dbWhw.4">
+                <source>label.site_sample_collection_name</source>
+                <target>Τα έργα μας</target>
+            </trans-unit>
+            <trans-unit id="oPPgiZC">
+                <source>label.site_sample_history_cta_label</source>
+                <target>Δείτε τις υπηρεσίες μας</target>
+            </trans-unit>
+            <trans-unit id="oIhaco8">
+                <source>label.site_sample_history_cta_text</source>
+                <target>Ιστότοπος στα μέτρα σας, CMS ή ανάπτυξη με Symfony: δείτε τι κάνουμε.</target>
+            </trans-unit>
+            <trans-unit id="eBkNCIr">
+                <source>label.site_sample_history_cta_title</source>
+                <target>Έχετε κάποιο έργο στο μυαλό σας;</target>
+            </trans-unit>
+            <trans-unit id="l5r8x4d">
+                <source>label.site_sample_history_date_agency_text</source>
+                <target>Ίδρυση της 975L και δημιουργία των πρώτων bundles Symfony.</target>
+            </trans-unit>
+            <trans-unit id="DLyHphl">
+                <source>label.site_sample_history_date_agency_title</source>
+                <target>2018</target>
+            </trans-unit>
+            <trans-unit id="RR6e7hc">
+                <source>label.site_sample_history_date_bundles_text</source>
+                <target>Τα bundles συγκεντρώνονται, μαζί με αυτή την επίδειξη.</target>
+            </trans-unit>
+            <trans-unit id="BkSNqEx">
+                <source>label.site_sample_history_date_bundles_title</source>
+                <target>2026</target>
+            </trans-unit>
+            <trans-unit id="a0ifQW0">
+                <source>label.site_sample_history_date_itu_text</source>
+                <target>Ο Laurent υλοποιεί το CMS του Τομέα Ραδιοεπικοινωνιών της Διεθνούς Ένωσης Τηλεπικοινωνιών (ITU), σε έξι γλώσσες.</target>
+            </trans-unit>
+            <trans-unit id="OxZt3S7">
+                <source>label.site_sample_history_date_itu_title</source>
+                <target>2005</target>
+            </trans-unit>
+            <trans-unit id="Th23iwZ">
+                <source>label.site_sample_history_date_today_text</source>
+                <target>Περισσότεροι από είκοσι ιστότοποι σε λειτουργία, όλοι με τα ίδια bundles.</target>
+            </trans-unit>
+            <trans-unit id="J0lirWT">
+                <source>label.site_sample_history_date_today_title</source>
+                <target>Σήμερα</target>
+            </trans-unit>
+            <trans-unit id="m1IE5ib">
+                <source>label.site_sample_history_figure_languages_text</source>
+                <target>κάθε περιεχόμενο μεταφράζεται</target>
+            </trans-unit>
+            <trans-unit id="FYTsKsW">
+                <source>label.site_sample_history_figure_languages_title</source>
+                <target>Πολύγλωσσο</target>
+            </trans-unit>
+            <trans-unit id="YVzFAlf">
+                <source>label.site_sample_history_figure_open_source_text</source>
+                <target>bundles δημοσιευμένα στο GitHub</target>
+            </trans-unit>
+            <trans-unit id="Ja0iye7">
+                <source>label.site_sample_history_figure_open_source_title</source>
+                <target>Open source</target>
+            </trans-unit>
+            <trans-unit id="I5gWT1t">
+                <source>label.site_sample_history_figure_sites_text</source>
+                <target>σε λειτουργία με τα bundles</target>
+            </trans-unit>
+            <trans-unit id="IzoveWi">
+                <source>label.site_sample_history_figure_sites_title</source>
+                <target>20+ ιστότοποι</target>
+            </trans-unit>
+            <trans-unit id="1ntGz3g">
+                <source>label.site_sample_history_figure_year_text</source>
+                <target>εμπειρίας στον ιστό</target>
+            </trans-unit>
+            <trans-unit id="cY0SoL0">
+                <source>label.site_sample_history_figure_year_title</source>
+                <target>30 χρόνια</target>
+            </trans-unit>
+            <trans-unit id="URxxejR">
+                <source>label.site_sample_history_timeline_eyebrow</source>
+                <target>Μερικές ημερομηνίες</target>
+            </trans-unit>
+            <trans-unit id="TcRhUg5">
+                <source>label.site_sample_history_timeline_title</source>
+                <target>Από ένα πολύγλωσσο CMS στα bundles c975L</target>
+            </trans-unit>
+            <trans-unit id="UXG9rFi">
+                <source>label.site_sample_home_cta_label</source>
+                <target>Δείτε τα έργα μας</target>
+            </trans-unit>
+            <trans-unit id=".AVFd75">
+                <source>label.site_sample_home_cta_text</source>
+                <target>Ανοίξτε το περιβάλλον διαχείρισης και αλλάξτε τον τίτλο αυτής της σελίδας: είναι ο καλύτερος τρόπος για να δείτε πώς συνδυάζονται όλα.</target>
+            </trans-unit>
+            <trans-unit id="mkFJPPI">
+                <source>label.site_sample_home_cta_title</source>
+                <target>Σειρά σας</target>
+            </trans-unit>
+            <trans-unit id="joJvP6l">
+                <source>label.site_sample_home_faq_code_answer</source>
+                <target>Όχι: όλα γίνονται μέσα από φόρμες, στο περιβάλλον διαχείρισης.</target>
+            </trans-unit>
+            <trans-unit id="wmRzRBg">
+                <source>label.site_sample_home_faq_code_question</source>
+                <target>Χρειάζονται γνώσεις προγραμματισμού;</target>
+            </trans-unit>
+            <trans-unit id="WghJ0zO">
+                <source>label.site_sample_home_faq_install_answer</source>
+                <target>Ναι: εγκαθίστανται με το Composer σε μια εφαρμογή Symfony.</target>
+            </trans-unit>
+            <trans-unit id="QNjLmx8">
+                <source>label.site_sample_home_faq_install_question</source>
+                <target>Μπορώ να εγκαταστήσω αυτά τα bundles στον ιστότοπό μου;</target>
+            </trans-unit>
+            <trans-unit id="CZm_zGL">
+                <source>label.site_sample_home_faq_license_answer</source>
+                <target>Η άδεια MIT: ελεύθερα, δωρεάν και τροποποιήσιμα.</target>
+            </trans-unit>
+            <trans-unit id="WSUabsY">
+                <source>label.site_sample_home_faq_license_question</source>
+                <target>Με ποια άδεια διατίθενται τα bundles;</target>
+            </trans-unit>
+            <trans-unit id="i.z3k4R">
+                <source>label.site_sample_home_faq_title</source>
+                <target>Συχνές ερωτήσεις</target>
+            </trans-unit>
+            <trans-unit id="q1W8lTd">
+                <source>label.site_sample_home_faq_translate_answer</source>
+                <target>Ναι: κάθε σελίδα, μενού και μπλοκ μεταφράζεται από το περιβάλλον διαχείρισης.</target>
+            </trans-unit>
+            <trans-unit id="UhdxsbZ">
+                <source>label.site_sample_home_faq_translate_question</source>
+                <target>Μεταφράζεται το περιεχόμενο;</target>
+            </trans-unit>
+            <trans-unit id="UhP1ytg">
+                <source>label.site_sample_home_feature_bin_text</source>
+                <target>μια διαγραμμένη σελίδα περνά πρώτα από τον κάδο</target>
+            </trans-unit>
+            <trans-unit id="qbjCJfu">
+                <source>label.site_sample_home_feature_bin_title</source>
+                <target>Τίποτα δεν χάνεται</target>
+            </trans-unit>
+            <trans-unit id="TnKcayl">
+                <source>label.site_sample_home_feature_edit_text</source>
+                <target>κείμενα, εικόνες, μενού και σελίδες</target>
+            </trans-unit>
+            <trans-unit id="myIQBow">
+                <source>label.site_sample_home_feature_edit_title</source>
+                <target>Όλα τροποποιούνται</target>
+            </trans-unit>
+            <trans-unit id="fImiYZA">
+                <source>label.site_sample_home_feature_languages_text</source>
+                <target>γαλλικά, αγγλικά και ισπανικά</target>
+            </trans-unit>
+            <trans-unit id="c6AILAS">
+                <source>label.site_sample_home_feature_languages_title</source>
+                <target>Τρεις γλώσσες</target>
+            </trans-unit>
+            <trans-unit id="sU3qPcS">
+                <source>label.site_sample_home_feature_symfony_text</source>
+                <target>ελεύθερα bundles, με άδεια MIT</target>
+            </trans-unit>
+            <trans-unit id="C1KYYUy">
+                <source>label.site_sample_home_feature_symfony_title</source>
+                <target>100% Symfony</target>
+            </trans-unit>
+            <trans-unit id="00hPiW0">
+                <source>label.site_sample_home_features_compose_text</source>
+                <target>Hero, μπάνερ, βήματα, συχνές ερωτήσεις: επιλέξτε ένα μπλοκ από τη λίστα και συμπληρώστε το.</target>
+            </trans-unit>
+            <trans-unit id="eaAM2js">
+                <source>label.site_sample_home_features_compose_title</source>
+                <target>Συνδυάστε ενότητες</target>
+            </trans-unit>
+            <trans-unit id="vNLjGSz">
+                <source>label.site_sample_home_features_edit_text</source>
+                <target>Μόλις συνδεθείτε, ένα κουμπί εμφανίζεται όταν περνάτε τον δείκτη πάνω από κάθε μπλοκ και ανοίγει απευθείας τη φόρμα του.</target>
+            </trans-unit>
+            <trans-unit id="WC6EtZL">
+                <source>label.site_sample_home_features_edit_title</source>
+                <target>Τροποποιήστε επιτόπου</target>
+            </trans-unit>
+            <trans-unit id="dJScM6k">
+                <source>label.site_sample_home_features_eyebrow</source>
+                <target>Το περιβάλλον διαχείρισης</target>
+            </trans-unit>
+            <trans-unit id="RFuDOgi">
+                <source>label.site_sample_home_features_intro</source>
+                <target>Κάθε ενότητα αυτής της σελίδας είναι ένα μπλοκ, που μπορείτε να τροποποιήσετε, να μετακινήσετε ή να αποκρύψετε.</target>
+            </trans-unit>
+            <trans-unit id="J_trxJ_">
+                <source>label.site_sample_home_features_preview_text</source>
+                <target>Μια μη δημοσιευμένη σελίδα παραμένει αόρατη για τους επισκέπτες και η προεπισκόπηση σας τη δείχνει όπως θα είναι.</target>
+            </trans-unit>
+            <trans-unit id="BERyTC5">
+                <source>label.site_sample_home_features_preview_title</source>
+                <target>Δημοσιεύστε όταν είναι έτοιμη</target>
+            </trans-unit>
+            <trans-unit id="g7G3sf9">
+                <source>label.site_sample_home_features_title</source>
+                <target>Συνθέστε τις σελίδες σας χωρίς να γράψετε κώδικα</target>
+            </trans-unit>
+            <trans-unit id="oapgES0">
+                <source>label.site_sample_home_hero_primary</source>
+                <target>Ανακαλύψτε τις υπηρεσίες μας</target>
+            </trans-unit>
+            <trans-unit id="XRpYViy">
+                <source>label.site_sample_home_hero_secondary</source>
+                <target>Η ιστορία μας</target>
+            </trans-unit>
+            <trans-unit id="bBFoprn">
+                <source>label.site_sample_home_hero_title</source>
+                <target>Ένας ολοκληρωμένος ιστότοπος, &lt;em&gt;μπλοκ προς μπλοκ.&lt;/em&gt;</target>
+            </trans-unit>
+            <trans-unit id="J8jDqik">
+                <source>label.site_sample_home_step_edit_text</source>
+                <target>Αλλάξτε έναν τίτλο, μια εικόνα ή τη σειρά των ενοτήτων.</target>
+            </trans-unit>
+            <trans-unit id="xZRbQtY">
+                <source>label.site_sample_home_step_edit_title</source>
+                <target>Τροποποιήστε ένα μπλοκ</target>
+            </trans-unit>
+            <trans-unit id="fA713Gi">
+                <source>label.site_sample_home_step_login_text</source>
+                <target>Οι δοκιμαστικοί λογαριασμοί αναφέρονται στη σελίδα σύνδεσης.</target>
+            </trans-unit>
+            <trans-unit id="aNvo6dO">
+                <source>label.site_sample_home_step_login_title</source>
+                <target>Συνδεθείτε</target>
+            </trans-unit>
+            <trans-unit id="8U3a.SP">
+                <source>label.site_sample_home_step_open_text</source>
+                <target>Κάντε κλικ στον σύνδεσμο του περιβάλλοντος διαχείρισης, στο μπάνερ της επίδειξης.</target>
+            </trans-unit>
+            <trans-unit id="CCr6mhH">
+                <source>label.site_sample_home_step_open_title</source>
+                <target>Ανοίξτε το περιβάλλον διαχείρισης</target>
+            </trans-unit>
+            <trans-unit id="wDq01pV">
+                <source>label.site_sample_home_step_save_text</source>
+                <target>Επιστρέψτε στον ιστότοπο: η αλλαγή σας έχει δημοσιευτεί.</target>
+            </trans-unit>
+            <trans-unit id="KvmGs3T">
+                <source>label.site_sample_home_step_save_title</source>
+                <target>Αποθηκεύστε</target>
+            </trans-unit>
+            <trans-unit id="4qT4e84">
+                <source>label.site_sample_home_steps_eyebrow</source>
+                <target>Δοκιμάστε</target>
+            </trans-unit>
+            <trans-unit id="fxQppFn">
+                <source>label.site_sample_home_steps_title</source>
+                <target>Τροποποιήστε αυτή τη σελίδα σε τέσσερα βήματα</target>
+            </trans-unit>
+            <trans-unit id="mCYfhg.">
+                <source>label.site_sample_menu_history</source>
+                <target>Ιστορία</target>
+            </trans-unit>
+            <trans-unit id="cIJHT.W">
+                <source>label.site_sample_menu_home</source>
+                <target>Αρχική</target>
+            </trans-unit>
+            <trans-unit id="PLE.Y.u">
+                <source>label.site_sample_menu_services</source>
+                <target>Υπηρεσίες</target>
+            </trans-unit>
+            <trans-unit id="hleAzv5">
+                <source>label.site_sample_page_former_offer_body</source>
+                <target>Οι τιμές που αναγράφονταν δεν ισχύουν πλέον. Η σελίδα παραμένει διαθέσιμη εδώ, χωρίς να είναι δημοσιευμένη, και μπορεί να δημοσιευτεί ξανά ή να διαγραφεί οριστικά.</target>
+            </trans-unit>
+            <trans-unit id="xqESBvL">
+                <source>label.site_sample_page_former_offer_lead</source>
+                <target>Αυτή η σελίδα αντικαταστάθηκε από τον νέο πίνακα υπηρεσιών. Διατηρείται στον κάδο μέχρι να βεβαιωθούμε ότι κανένας σύνδεσμος δεν οδηγεί πλέον σε αυτήν.</target>
+            </trans-unit>
+            <trans-unit id="I2FUmtZ">
+                <source>label.site_sample_page_former_offer_title</source>
+                <target>Η προσφορά μας για το 2025</target>
+            </trans-unit>
+            <trans-unit id="sd_HyXd">
+                <source>label.site_sample_page_history_body</source>
+                <target>Όλοι οι ιστότοποι που παραδίδουμε βασίζονται στα δικά μας bundles, ελεύθερα και δημοσιευμένα στο GitHub: ό,τι βελτιώνεται για έναν ωφελεί όλους τους άλλους.</target>
+            </trans-unit>
+            <trans-unit id="wE8uhw6">
+                <source>label.site_sample_page_history_lead</source>
+                <target>Η 975L είναι μια ανεξάρτητη εταιρεία κατασκευής ιστοτόπων, που ιδρύθηκε το 2018 από τον Laurent Marquet, προγραμματιστή PHP και Symfony.</target>
+            </trans-unit>
+            <trans-unit id="OLHmE2r">
+                <source>label.site_sample_page_history_title</source>
+                <target>Η ιστορία μας</target>
+            </trans-unit>
+            <trans-unit id="aj1p_tV">
+                <source>label.site_sample_page_home_badge</source>
+                <target>Επίδειξη</target>
+            </trans-unit>
+            <trans-unit id="5_Rfe.A">
+                <source>label.site_sample_page_home_subtitle</source>
+                <target>Αυτή η επίδειξη έχει στηθεί με τα bundles c975L: έχετε τα κλειδιά του περιβάλλοντος διαχείρισής της.</target>
+            </trans-unit>
+            <trans-unit id="kAKeEqY">
+                <source>label.site_sample_page_home_title</source>
+                <target>Ένας ολοκληρωμένος ιστότοπος, μπλοκ προς μπλοκ</target>
+            </trans-unit>
+            <trans-unit id="FMlEreK">
+                <source>label.site_sample_page_services_lead</source>
+                <target>Η 975L σχεδιάζει και αναπτύσσει ιστοτόπους στα μέτρα σας με Symfony, πάνω στα δικά της bundles. Έπειτα διαχειρίζεστε το περιεχόμενό σας χωρίς βοήθεια.</target>
+            </trans-unit>
+            <trans-unit id="JRJ3j9d">
+                <source>label.site_sample_page_services_title</source>
+                <target>Οι υπηρεσίες μας</target>
+            </trans-unit>
+            <trans-unit id="A79wx0r">
+                <source>label.site_sample_project_papa_calin_description</source>
+                <target>Ιστορίες για παιδιά, για ανάγνωση και για παρακολούθηση.</target>
+            </trans-unit>
+            <trans-unit id="qiHMSqE">
+                <source>label.site_sample_project_papa_calin_title</source>
+                <target>Papa Câlin</target>
+            </trans-unit>
+            <trans-unit id="f6MK6y4">
+                <source>label.site_sample_project_resistance_description</source>
+                <target>Τα γεγονότα της Αντίστασης στην Άνω Σαβοΐα κατά τον Β΄ Παγκόσμιο Πόλεμο.</target>
+            </trans-unit>
+            <trans-unit id="c.8ySFW">
+                <source>label.site_sample_project_resistance_title</source>
+                <target>Résistance Haute-Savoie</target>
+            </trans-unit>
+            <trans-unit id="zBnBRNU">
+                <source>label.site_sample_project_run_as_description</source>
+                <target>Μια υπηρεσία σύντμησης διευθύνσεων ιστού.</target>
+            </trans-unit>
+            <trans-unit id="59aP5o0">
+                <source>label.site_sample_project_run_as_title</source>
+                <target>run.as</target>
+            </trans-unit>
+            <trans-unit id="UUlEYCA">
+                <source>label.site_sample_services_cms_text</source>
+                <target>Διαχειρίζεστε καθημερινά σελίδες, μενού και πολυμέσα, χωρίς να εξαρτάστε από εμάς.</target>
+            </trans-unit>
+            <trans-unit id="mtdvFcP">
+                <source>label.site_sample_services_cms_title</source>
+                <target>Το δικό μας CMS</target>
+            </trans-unit>
+            <trans-unit id="_ER546z">
+                <source>label.site_sample_services_cta_label</source>
+                <target>Ανακαλύψτε την ιστορία μας</target>
+            </trans-unit>
+            <trans-unit id="3E.Xwuv">
+                <source>label.site_sample_services_cta_text</source>
+                <target>Μια ανεξάρτητη εταιρεία κατασκευής ιστοτόπων και ελεύθερα bundles που μπορεί να χρησιμοποιήσει οποιοσδήποτε.</target>
+            </trans-unit>
+            <trans-unit id="f1DVUEM">
+                <source>label.site_sample_services_cta_title</source>
+                <target>Ποιοι είμαστε;</target>
+            </trans-unit>
+            <trans-unit id="vYxR3Xc">
+                <source>label.site_sample_services_custom_text</source>
+                <target>Σχεδίαση, περιεχόμενο και λειτουργίες προσαρμοσμένα στη δραστηριότητά σας.</target>
+            </trans-unit>
+            <trans-unit id="Ha_TdU4">
+                <source>label.site_sample_services_custom_title</source>
+                <target>Ιστότοποι στα μέτρα σας</target>
+            </trans-unit>
+            <trans-unit id="TkbSS7A">
+                <source>label.site_sample_services_offer_eyebrow</source>
+                <target>Οι υπηρεσίες μας</target>
+            </trans-unit>
+            <trans-unit id="AKkmYWG">
+                <source>label.site_sample_services_offer_intro</source>
+                <target>Χωρίς έτοιμα πρότυπα: κάθε ιστότοπος ξεκινά από τις πραγματικές σας ανάγκες.</target>
+            </trans-unit>
+            <trans-unit id="9CP2q_A">
+                <source>label.site_sample_services_offer_title</source>
+                <target>Ιστότοποι κομμένοι και ραμμένοι στο έργο σας</target>
+            </trans-unit>
+            <trans-unit id="fWlbDON">
+                <source>label.site_sample_services_step_build_text</source>
+                <target>Ο ιστότοπος στήνεται μπλοκ προς μπλοκ, με τα bundles c975L.</target>
+            </trans-unit>
+            <trans-unit id="44ydqeJ">
+                <source>label.site_sample_services_step_build_title</source>
+                <target>Η ανάπτυξη</target>
+            </trans-unit>
+            <trans-unit id="EziiXoo">
+                <source>label.site_sample_services_step_launch_text</source>
+                <target>Φιλοξενία στην Infomaniak και υποστήριξη μετά την παράδοση.</target>
+            </trans-unit>
+            <trans-unit id="DO9iVTe">
+                <source>label.site_sample_services_step_launch_title</source>
+                <target>Η δημοσίευση</target>
+            </trans-unit>
+            <trans-unit id="Rzz4csS">
+                <source>label.site_sample_services_step_mockup_text</source>
+                <target>Μια πρώτη εκδοχή που εγκρίνουμε μαζί, σελίδα προς σελίδα.</target>
+            </trans-unit>
+            <trans-unit id="rF1rjJz">
+                <source>label.site_sample_services_step_mockup_title</source>
+                <target>Η μακέτα</target>
+            </trans-unit>
+            <trans-unit id="S0flwk3">
+                <source>label.site_sample_services_step_talk_text</source>
+                <target>Τι προσφέρετε, σε ποιους, και τι πρέπει να κάνει ο ιστότοπος για εσάς.</target>
+            </trans-unit>
+            <trans-unit id="sEuMtc3">
+                <source>label.site_sample_services_step_talk_title</source>
+                <target>Η συζήτηση</target>
+            </trans-unit>
+            <trans-unit id="Rx3mpT8">
+                <source>label.site_sample_services_steps_eyebrow</source>
+                <target>Η μέθοδός μας</target>
+            </trans-unit>
+            <trans-unit id="Nvw2XOj">
+                <source>label.site_sample_services_steps_title</source>
+                <target>Από την πρώτη ιδέα έως τη δημοσίευση</target>
+            </trans-unit>
+            <trans-unit id="aWbgiPL">
+                <source>label.site_sample_services_symfony_text</source>
+                <target>Μια στέρεη βάση με διάρκεια, πάνω σε ελεύθερα bundles που συντηρούμε οι ίδιοι.</target>
+            </trans-unit>
+            <trans-unit id="8q3GsU9">
+                <source>label.site_sample_services_symfony_title</source>
+                <target>Ανάπτυξη με Symfony</target>
+            </trans-unit>
+            <trans-unit id="0kGqgMZ">
+                <source>label.slug</source>
+                <target>Slug</target>
+            </trans-unit>
+            <trans-unit id="dtyJZly">
+                <source>label.slug_help</source>
+                <target>Ιδανικά, κοντά στον τίτλο (χωρίς τόνους, κεφαλαία ή κενά). Τροποποιείται μέσω του λουκέτου. Μια ανακατεύθυνση διατηρεί τη θέση στις μηχανές αναζήτησης.</target>
+            </trans-unit>
+            <trans-unit id="71_aLjk">
+                <source>label.start_animation</source>
+                <target>Έναρξη της κίνησης</target>
+            </trans-unit>
+            <trans-unit id="sIJNQm6">
+                <source>label.summary_social_network</source>
+                <target>Περίληψη για κοινωνικά δίκτυα</target>
+            </trans-unit>
+            <trans-unit id="qGVcC.N">
+                <source>label.summary_social_network_help</source>
+                <target>Χρησιμοποιείται από τα κοινωνικά δίκτυα όταν κοινοποιείται η σελίδα</target>
+            </trans-unit>
+            <trans-unit id="A2S1irP">
+                <source>label.tab_data</source>
+                <target>Δεδομένα</target>
+            </trans-unit>
+            <trans-unit id="viFs8Ed">
+                <source>label.tab_health_check</source>
+                <target>Έλεγχος κατάστασης</target>
+            </trans-unit>
+            <trans-unit id="1l.Hgl6">
+                <source>label.template_path</source>
+                <target>Διαδρομή του template</target>
+            </trans-unit>
+            <trans-unit id="8mjuX51">
+                <source>label.template_path_help</source>
+                <target>Ένα template αυτού του ιστότοπου, μέσα στο templates/ (για παράδειγμα blocks/my-insert.html.twig). Τα templates των εγκατεστημένων bundles δεν περιλαμβάνονται.</target>
+            </trans-unit>
+            <trans-unit id="iVJnxvs">
+                <source>label.template_path_refused</source>
+                <target>Αυτό το template δεν βρέθηκε μέσα στο templates/ ή ανήκει σε bundle: μπορούν να συμπεριληφθούν μόνο τα templates αυτού του ιστότοπου.</target>
+            </trans-unit>
+            <trans-unit id="ua7HEiS">
+                <source>label.terms_of_sales</source>
+                <target>Γενικοί όροι πώλησης</target>
+            </trans-unit>
+            <trans-unit id="yMPPhUy">
+                <source>label.terms_of_sales_filename</source>
+                <target>GenikoiOroiPolisis</target>
+            </trans-unit>
+            <trans-unit id="wIPeOCe">
+                <source>label.terms_of_use</source>
+                <target>Όροι χρήσης</target>
+            </trans-unit>
+            <trans-unit id="ZIbme0L">
+                <source>label.title</source>
+                <target>Τίτλος</target>
+            </trans-unit>
+            <trans-unit id="H9u7cLf">
+                <source>label.tutorial_close</source>
+                <target>Κλείσιμο</target>
+            </trans-unit>
+            <trans-unit id="5wNcUgn">
+                <source>label.tutorial_films</source>
+                <target>Βίντεο των έργων βήμα προς βήμα</target>
+            </trans-unit>
+            <trans-unit id="gwZbf8E">
+                <source>label.tutorial_narrated</source>
+                <target>με αφήγηση</target>
+            </trans-unit>
+            <trans-unit id="GEDQpZS">
+                <source>label.tutorial_subtitled</source>
+                <target>με υπότιτλους, χωρίς αφήγηση</target>
+            </trans-unit>
+            <trans-unit id="KZhTbZ1">
+                <source>label.tutorial_try</source>
+                <target>Δοκιμή αυτής της διαδρομής</target>
+            </trans-unit>
+            <trans-unit id="t7AWrov">
+                <source>label.tutorial_walkthrough</source>
+                <target>Διαδρομή</target>
+            </trans-unit>
+            <trans-unit id="NfwodB4">
+                <source>label.tutorial_watch_film</source>
+                <target>Προβολή βίντεο: %label%</target>
+            </trans-unit>
+            <trans-unit id="ExAFOiH">
+                <source>label.user</source>
+                <target>Χρήστης</target>
+            </trans-unit>
+            <trans-unit id="rJFIqnF">
+                <source>label.website</source>
+                <target>Ιστότοπος</target>
+            </trans-unit>
+            <trans-unit id="Ybi4oRo">
+                <source>label.weekly</source>
+                <target>Κάθε εβδομάδα</target>
+            </trans-unit>
+            <trans-unit id="Je1Jsmh">
+                <source>label.yearly</source>
+                <target>Κάθε έτος</target>
+            </trans-unit>
+            <trans-unit id="Gt_Gk_e">
+                <source>menu.languages</source>
+                <target>Γλώσσα</target>
+            </trans-unit>
+            <trans-unit id="UVkRqWV">
+                <source>menu.languages_submit</source>
+                <target>Αλλαγή γλώσσας</target>
+            </trans-unit>
+            <trans-unit id="UFzGawd">
+                <source>menu.toggle</source>
+                <target>Άνοιγμα/Κλείσιμο του μενού</target>
+            </trans-unit>
+            <trans-unit id="NKuTZhq">
+                <source>text.confirm_email_instructions</source>
+                <target>Επιβεβαιώστε τη διεύθυνση email σας κάνοντας κλικ στον παρακάτω σύνδεσμο:</target>
+            </trans-unit>
+            <trans-unit id="Q7GPK.2">
+                <source>text.email_layout_closing</source>
+                <target><![CDATA[Σας ευχαριστούμε για την εμπιστοσύνη σας. Παραμένουμε στη διάθεσή σας για οποιοδήποτε αίτημα.<br><br>Με εκτίμηση,<br>Η ομάδα του ιστότοπου <strong>{{ site }}</strong>]]></target>
+            </trans-unit>
+            <trans-unit id="EnBs72B">
+                <source>text.email_layout_hello</source>
+                <target>Γεια σας,</target>
+            </trans-unit>
+            <trans-unit id="qUv_QU1">
+                <source>text.email_layout_no_spam</source>
+                <target>Σας συνιστούμε να αποθηκεύσετε τη διεύθυνσή μας στις επαφές σας, ώστε τα μηνύματά μας να μην καταλήγουν στα ανεπιθύμητα.</target>
+            </trans-unit>
+            <trans-unit id="aZySD3m">
+                <source>text.email_layout_sent_by</source>
+                <target><![CDATA[Αυτό το email σας στάλθηκε από τον ιστότοπο <strong>{{ site }}</strong>.]]></target>
+            </trans-unit>
+            <trans-unit id="39RTBwl">
+                <source>text.err</source>
+                <target>Εντοπίσαμε ένα σφάλμα :-( Σας ζητάμε συγγνώμη.</target>
+            </trans-unit>
+            <trans-unit id="Wq4Nyxz">
+                <source>text.err401</source>
+                <target>Δεν έχετε πρόσβαση σε αυτόν τον πόρο, γιατί η πρόσβαση είναι περιορισμένη και απαιτεί ταυτοποίηση.</target>
+            </trans-unit>
+            <trans-unit id="JSndLI8">
+                <source>text.err403</source>
+                <target>Δεν έχετε πρόσβαση σε αυτόν τον πόρο, γιατί η πρόσβαση είναι περιορισμένη.</target>
+            </trans-unit>
+            <trans-unit id="y6aW1zN">
+                <source>text.err404</source>
+                <target>Η σελίδα που ζητάτε δεν είναι διαθέσιμη. Ελέγξτε τον σύνδεσμο στη γραμμή διευθύνσεων.</target>
+            </trans-unit>
+            <trans-unit id="Lkwmqk9">
+                <source>text.err410</source>
+                <target>Η σελίδα που ζητάτε δεν υπάρχει πλέον.</target>
+            </trans-unit>
+            <trans-unit id="o1.55T1">
+                <source>text.err500</source>
+                <target>Εντοπίσαμε ένα εσωτερικό σφάλμα :-( Σας ζητάμε συγγνώμη.</target>
+            </trans-unit>
+            <trans-unit id="npvFfuM">
+                <source>text.no_articles</source>
+                <target>Δεν υπάρχει διαθέσιμο άρθρο.</target>
+            </trans-unit>
+            <trans-unit id="QJG8nyh">
+                <source>text.no_email_received</source>
+                <target>Αν δεν λάβετε email, ελέγξτε τον φάκελο ανεπιθύμητων ή</target>
+            </trans-unit>
+            <trans-unit id="uZIQirh">
+                <source>text.only_french</source>
+                <target>Αυθεντικό είναι μόνο το γαλλικό κείμενο, καθώς οι υπόλοιπες γλώσσες είναι μεταφράσεις.</target>
+            </trans-unit>
+            <trans-unit id="DSiUjmf">
+                <source>text.page_modified_elsewhere</source>
+                <target>Η σελίδα δεν αποθηκεύτηκε: έχει αποθηκευτεί αλλού (σε άλλη καρτέλα, από άλλο άτομο) αφότου άνοιξε αυτή η οθόνη, και η αποθήκευση θα είχε αντικαταστήσει εκείνες τις αλλαγές. Αντιγράψτε όσα αλλάξατε, φορτώστε ξανά τη σελίδα και έπειτα καταχωρίστε τα πάλι.</target>
+            </trans-unit>
+            <trans-unit id="MlF.VJl">
+                <source>text.page_submission_truncated</source>
+                <target>Η σελίδα δεν αποθηκεύτηκε: το πρόγραμμα περιήγησης έστειλε τόσα πεδία ώστε συμπληρώθηκε το όριο της PHP (%limit%), πέρα από το οποίο το υπόλοιπο περιεχόμενο κόβεται χωρίς προειδοποίηση. Η αποθήκευση θα είχε διαγράψει τα μπλοκ που έλειπαν. Ορίστε μεγαλύτερη τιμή στο «max_input_vars» (php.ini) ή χωρίστε αυτή τη σελίδα σε περισσότερες.</target>
+            </trans-unit>
+            <trans-unit id="LgVtsQ.">
+                <source>text.registration_disabled</source>
+                <target>Η δημιουργία λογαριασμού δεν είναι διαθέσιμη προς το παρόν.</target>
+            </trans-unit>
+            <trans-unit id="GtfvB62">
+                <source>text.reset_password_instructions</source>
+                <target>Για να επαναφέρετε τον κωδικό πρόσβασής σας, ακολουθήστε τον παρακάτω σύνδεσμο</target>
+            </trans-unit>
+            <trans-unit id="we221_t">
+                <source>text.too_many_attempts</source>
+                <target>Έγιναν υπερβολικά πολλές προσπάθειες, δοκιμάστε ξανά αργότερα.</target>
+            </trans-unit>
+            <trans-unit id="2M5ymSs">
+                <source>text.tutorial_films_none</source>
+                <target>Δεν έχει δημοσιευτεί ακόμη κανένα βίντεο για τα δικά σας έργα βήμα προς βήμα.</target>
+            </trans-unit>
+            <trans-unit id=".HCQg7q">
+                <source>text.tutorial_shot_on</source>
+                <target>Ημερομηνία εγγραφής: %date%</target>
+            </trans-unit>
+            <trans-unit id=".J7f3Q7">
+                <source>text.tutorial_shot_on_version</source>
+                <target>Ημερομηνία εγγραφής: %date%, έκδοση: %version%</target>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

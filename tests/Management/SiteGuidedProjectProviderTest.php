@@ -174,7 +174,7 @@ class SiteGuidedProjectProviderTest extends TestCase
     // A text with no translation shows or is read aloud as its own key; the narrations are spoken in French, English and Spanish only
     public function testEveryLabelDescriptionAndNarrationIsTranslatedInEveryLocale(): void
     {
-        foreach (['fr', 'en', 'es', 'it', 'no', 'pt', 'sv', 'nl', 'de', 'fi', 'da', 'pl'] as $locale) {
+        foreach (['fr', 'en', 'es', 'it', 'no', 'pt', 'sv', 'nl', 'de', 'fi', 'da', 'pl', 'el', 'cs', 'hu', 'ro', 'sk', 'bg', 'hr', 'sl', 'et', 'lv', 'lt', 'is'] as $locale) {
             $translated = $this->translatedKeys('site', $locale);
             $narrated = \in_array($locale, ['fr', 'en', 'es'], true) ? $this->translatedKeys('site_narration', $locale) : null;
 

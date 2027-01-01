@@ -1,0 +1,63 @@
+<?xml version="1.0"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+    <file source-language="en" target-language="is" datatype="plaintext" original="site_config.fr.xlf">
+        <body>
+            <trans-unit id="o3sVBy1">
+                <source>description.email_debug</source>
+                <target>Ef kveikt er á þessu sér ROLE_SUPER_ADMIN forskoðun í stað þess að tölvupóstur sé sendur í raun</target>
+            </trans-unit>
+            <trans-unit id="ysqN9bN">
+                <source>description.healthcheck_pagespeed_api_key</source>
+                <target>Valfrjálst – hækkar kvóta Google PageSpeed Insights fyrir skipunina c975l:health-check:run. Fæst á https://developers.google.com/speed/docs/insights/v5/get-started</target>
+            </trans-unit>
+            <trans-unit id="Mnh5Cya">
+                <source>description.site_navbar_position</source>
+                <target>CSS-staða leiðsagnarstikunnar: relative (sjálfgefið), sticky, fixed, static...</target>
+            </trans-unit>
+            <trans-unit id="sZpIxHm">
+                <source>description.site_navbar_show_name</source>
+                <target>Birta nafn vefsins (og slagorðið) við hliðina á merkinu í leiðsagnarstikunni</target>
+            </trans-unit>
+            <trans-unit id="Y63vkP7">
+                <source>description.site_pages_members_only</source>
+                <target>Hakar sjálfgefið við „Aðeins fyrir félaga“ á nýrri síðu sem er búin til í umsjónarkerfinu: kveiktu á þessu á lokuðum vef svo að síða verði aðeins opin almenningi ef hún er opnuð viljandi. Sjálfgefnu síðurnar (innskráning, lagalegar upplýsingar…) og forsíðan eru áfram opnar öllum.</target>
+            </trans-unit>
+            <trans-unit id="ah0x8VP">
+                <source>description.site_preconnect</source>
+                <target>Upprunar til að tengjast fyrirfram (JSON-fylki), t.d. ["https://example.com"] – gagnlegt ef merki samstarfsaðila/Matomo eru á öðru léni</target>
+            </trans-unit>
+            <trans-unit id="t_.BnHf">
+                <source>description.site_schema_type</source>
+                <target>Það sem vefurinn segist vera í skipulögðum gögnum sínum: Organization fyrir fyrirtæki eða bókaútgáfu, Person fyrir persónulegan vef eða ferilskrá</target>
+            </trans-unit>
+            <trans-unit id=".HY9J1w">
+                <source>label.email_debug</source>
+                <target>Villuleitarhamur tölvupósts</target>
+            </trans-unit>
+            <trans-unit id="wkcUWqy">
+                <source>label.healthcheck_pagespeed_api_key</source>
+                <target>API-lykill fyrir PageSpeed Insights</target>
+            </trans-unit>
+            <trans-unit id="xYIFis1">
+                <source>label.site_navbar_position</source>
+                <target>Staða leiðsagnarstiku</target>
+            </trans-unit>
+            <trans-unit id="GKSaIC2">
+                <source>label.site_navbar_show_name</source>
+                <target>Birta nafn vefsins í leiðsagnarstikunni</target>
+            </trans-unit>
+            <trans-unit id="fe6CVsN">
+                <source>label.site_pages_members_only</source>
+                <target>Nýjar síður aðeins fyrir félaga</target>
+            </trans-unit>
+            <trans-unit id="MhX0IMV">
+                <source>label.site_preconnect</source>
+                <target>Vefslóðir fyrirframtenginga</target>
+            </trans-unit>
+            <trans-unit id="o9mIRYE">
+                <source>label.site_schema_type</source>
+                <target>Gerð aðilans sem gefur vefinn út</target>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

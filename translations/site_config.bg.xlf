@@ -1,0 +1,63 @@
+<?xml version="1.0"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+    <file source-language="en" target-language="bg" datatype="plaintext" original="site_config.fr.xlf">
+        <body>
+            <trans-unit id="o3sVBy1">
+                <source>description.email_debug</source>
+                <target>Ако е включено, ROLE_SUPER_ADMIN вижда преглед вместо реално изпращане</target>
+            </trans-unit>
+            <trans-unit id="ysqN9bN">
+                <source>description.healthcheck_pagespeed_api_key</source>
+                <target>По избор – увеличава квотата на Google PageSpeed Insights за командата c975l:health-check:run. Получава се на https://developers.google.com/speed/docs/insights/v5/get-started</target>
+            </trans-unit>
+            <trans-unit id="Mnh5Cya">
+                <source>description.site_navbar_position</source>
+                <target>CSS позиция на навигационната лента: relative (по подразбиране), sticky, fixed, static...</target>
+            </trans-unit>
+            <trans-unit id="sZpIxHm">
+                <source>description.site_navbar_show_name</source>
+                <target>Показване на името (и слогана) до логото в навигационната лента</target>
+            </trans-unit>
+            <trans-unit id="Y63vkP7">
+                <source>description.site_pages_members_only</source>
+                <target>Отмята по подразбиране „Само за членове“ за всяка нова страница, създадена в административния панел: включете го на частен сайт, за да стане една страница публична само ако вие я отворите. Страниците по подразбиране (вход, правна информация…) и началната страница остават публични.</target>
+            </trans-unit>
+            <trans-unit id="ah0x8VP">
+                <source>description.site_preconnect</source>
+                <target>Източници за предварително свързване (JSON масив), напр. ["https://example.com"] – полезно, ако логата на авторите или Matomo са на чужд домейн</target>
+            </trans-unit>
+            <trans-unit id="t_.BnHf">
+                <source>description.site_schema_type</source>
+                <target>Като какво се представя сайтът в структурираните си данни: Organization за фирма или издателство, Person за личен сайт или автобиография</target>
+            </trans-unit>
+            <trans-unit id=".HY9J1w">
+                <source>label.email_debug</source>
+                <target>Режим за отстраняване на грешки в имейлите</target>
+            </trans-unit>
+            <trans-unit id="wkcUWqy">
+                <source>label.healthcheck_pagespeed_api_key</source>
+                <target>API ключ за PageSpeed Insights</target>
+            </trans-unit>
+            <trans-unit id="xYIFis1">
+                <source>label.site_navbar_position</source>
+                <target>Позиция на навигационната лента</target>
+            </trans-unit>
+            <trans-unit id="GKSaIC2">
+                <source>label.site_navbar_show_name</source>
+                <target>Показване на името на сайта в навигационната лента</target>
+            </trans-unit>
+            <trans-unit id="fe6CVsN">
+                <source>label.site_pages_members_only</source>
+                <target>Нови страници само за членове</target>
+            </trans-unit>
+            <trans-unit id="MhX0IMV">
+                <source>label.site_preconnect</source>
+                <target>URL адреси за предварително свързване</target>
+            </trans-unit>
+            <trans-unit id="o9mIRYE">
+                <source>label.site_schema_type</source>
+                <target>Вид на субекта, който публикува сайта</target>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

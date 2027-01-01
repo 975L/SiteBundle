@@ -1,0 +1,63 @@
+<?xml version="1.0"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+    <file source-language="en" target-language="hu" datatype="plaintext" original="site_config.fr.xlf">
+        <body>
+            <trans-unit id="o3sVBy1">
+                <source>description.email_debug</source>
+                <target>Ha be van kapcsolva, a ROLE_SUPER_ADMIN szerepkörrel rendelkező felhasználó a tényleges küldés helyett előnézetet lát</target>
+            </trans-unit>
+            <trans-unit id="ysqN9bN">
+                <source>description.healthcheck_pagespeed_api_key</source>
+                <target>Nem kötelező – megemeli a Google PageSpeed Insights kvótáját a c975l:health-check:run parancshoz. Itt szerezhető be: https://developers.google.com/speed/docs/insights/v5/get-started</target>
+            </trans-unit>
+            <trans-unit id="Mnh5Cya">
+                <source>description.site_navbar_position</source>
+                <target>A navigációs sáv CSS-pozíciója: relative (alapértelmezett), sticky, fixed, static…</target>
+            </trans-unit>
+            <trans-unit id="sZpIxHm">
+                <source>description.site_navbar_show_name</source>
+                <target>A név (és a szlogen) megjelenítése a logó mellett a navigációs sávban</target>
+            </trans-unit>
+            <trans-unit id="Y63vkP7">
+                <source>description.site_pages_members_only</source>
+                <target>Alapértelmezés szerint bejelöli a „Csak tagoknak” négyzetet az adminisztrációs felületen létrehozott új oldalakon: zárt webhelyen érdemes bekapcsolni, hogy egy oldal csak akkor legyen nyilvános, ha külön megnyitják. Az alapértelmezett oldalak (bejelentkezés, Impresszum…) és a kezdőlap nyilvánosak maradnak.</target>
+            </trans-unit>
+            <trans-unit id="ah0x8VP">
+                <source>description.site_preconnect</source>
+                <target>Az előzetesen csatlakoztatandó eredetek (JSON-tömb), pl. ["https://example.com"] – akkor hasznos, ha a készítői logók vagy a Matomo külső domainen vannak</target>
+            </trans-unit>
+            <trans-unit id="t_.BnHf">
+                <source>description.site_schema_type</source>
+                <target>Minek vallja magát a webhely a strukturált adataiban: Organization egy cég vagy könyvkiadó, Person egy személyes webhely vagy önéletrajz esetén</target>
+            </trans-unit>
+            <trans-unit id=".HY9J1w">
+                <source>label.email_debug</source>
+                <target>E-mailek hibakeresési módja</target>
+            </trans-unit>
+            <trans-unit id="wkcUWqy">
+                <source>label.healthcheck_pagespeed_api_key</source>
+                <target>PageSpeed Insights API-kulcs</target>
+            </trans-unit>
+            <trans-unit id="xYIFis1">
+                <source>label.site_navbar_position</source>
+                <target>A navigációs sáv pozíciója</target>
+            </trans-unit>
+            <trans-unit id="GKSaIC2">
+                <source>label.site_navbar_show_name</source>
+                <target>A webhely nevének megjelenítése a navigációs sávban</target>
+            </trans-unit>
+            <trans-unit id="fe6CVsN">
+                <source>label.site_pages_members_only</source>
+                <target>Az új oldalak csak tagoknak</target>
+            </trans-unit>
+            <trans-unit id="MhX0IMV">
+                <source>label.site_preconnect</source>
+                <target>Előcsatlakozási URL-címek</target>
+            </trans-unit>
+            <trans-unit id="o9mIRYE">
+                <source>label.site_schema_type</source>
+                <target>A webhelyet közzétevő entitás típusa</target>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

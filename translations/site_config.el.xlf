@@ -1,0 +1,63 @@
+<?xml version="1.0"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+    <file source-language="en" target-language="el" datatype="plaintext" original="site_config.fr.xlf">
+        <body>
+            <trans-unit id="o3sVBy1">
+                <source>description.email_debug</source>
+                <target>Αν ενεργοποιηθεί, ένας ROLE_SUPER_ADMIN βλέπει μια προεπισκόπηση αντί να γίνει πραγματική αποστολή</target>
+            </trans-unit>
+            <trans-unit id="ysqN9bN">
+                <source>description.healthcheck_pagespeed_api_key</source>
+                <target>Προαιρετικό: αυξάνει το όριο του Google PageSpeed Insights για την εντολή c975l:health-check:run. Διατίθεται στη διεύθυνση https://developers.google.com/speed/docs/insights/v5/get-started</target>
+            </trans-unit>
+            <trans-unit id="Mnh5Cya">
+                <source>description.site_navbar_position</source>
+                <target>Θέση CSS της γραμμής πλοήγησης: relative (προεπιλογή), sticky, fixed, static...</target>
+            </trans-unit>
+            <trans-unit id="sZpIxHm">
+                <source>description.site_navbar_show_name</source>
+                <target>Εμφάνιση του ονόματος (και του συνθήματος) δίπλα στο λογότυπο, στη γραμμή πλοήγησης</target>
+            </trans-unit>
+            <trans-unit id="Y63vkP7">
+                <source>description.site_pages_members_only</source>
+                <target>Επιλέγει από προεπιλογή το «Μόνο για μέλη» σε κάθε νέα σελίδα που δημιουργείται στο περιβάλλον διαχείρισης. Ενεργοποιήστε το σε έναν ιδιωτικό ιστότοπο, ώστε μια σελίδα να γίνεται δημόσια μόνο αν την ανοίξετε εσείς. Οι προεπιλεγμένες σελίδες (σύνδεση, νομικές πληροφορίες…) και η αρχική σελίδα παραμένουν δημόσιες.</target>
+            </trans-unit>
+            <trans-unit id="ah0x8VP">
+                <source>description.site_preconnect</source>
+                <target>Προελεύσεις για προκαταρκτική σύνδεση (πίνακας JSON), π.χ. ["https://example.com"]. Χρήσιμο αν τα λογότυπα συντελεστών ή το Matomo βρίσκονται σε τομέα τρίτου</target>
+            </trans-unit>
+            <trans-unit id="t_.BnHf">
+                <source>description.site_schema_type</source>
+                <target>Τι δηλώνει ότι είναι ο ιστότοπος στα δομημένα δεδομένα του: Organization για επιχείρηση ή εκδοτικό οίκο, Person για προσωπικό ιστότοπο ή βιογραφικό</target>
+            </trans-unit>
+            <trans-unit id=".HY9J1w">
+                <source>label.email_debug</source>
+                <target>Λειτουργία αποσφαλμάτωσης των email</target>
+            </trans-unit>
+            <trans-unit id="wkcUWqy">
+                <source>label.healthcheck_pagespeed_api_key</source>
+                <target>Κλειδί API του PageSpeed Insights</target>
+            </trans-unit>
+            <trans-unit id="xYIFis1">
+                <source>label.site_navbar_position</source>
+                <target>Θέση της γραμμής πλοήγησης</target>
+            </trans-unit>
+            <trans-unit id="GKSaIC2">
+                <source>label.site_navbar_show_name</source>
+                <target>Εμφάνιση του ονόματος του ιστότοπου στη γραμμή πλοήγησης</target>
+            </trans-unit>
+            <trans-unit id="fe6CVsN">
+                <source>label.site_pages_members_only</source>
+                <target>Νέες σελίδες μόνο για μέλη</target>
+            </trans-unit>
+            <trans-unit id="MhX0IMV">
+                <source>label.site_preconnect</source>
+                <target>URL προκαταρκτικής σύνδεσης</target>
+            </trans-unit>
+            <trans-unit id="o9mIRYE">
+                <source>label.site_schema_type</source>
+                <target>Τύπος της οντότητας που εκδίδει τον ιστότοπο</target>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

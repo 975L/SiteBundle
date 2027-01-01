@@ -93,7 +93,7 @@ class CreditsModeTest extends TestCase
     // Both wordings the config offers must be translated in every locale the bundle ships
     public function testBothWordingLabelsAreTranslatedEverywhere(): void
     {
-        foreach (['fr', 'en', 'es', 'it', 'no', 'pt', 'sv', 'nl', 'de', 'fi', 'da', 'pl'] as $locale) {
+        foreach (['fr', 'en', 'es', 'it', 'no', 'pt', 'sv', 'nl', 'de', 'fi', 'da', 'pl', 'el', 'cs', 'hu', 'ro', 'sk', 'bg', 'hr', 'sl', 'et', 'lv', 'lt', 'is'] as $locale) {
             $translations = (string) file_get_contents(\dirname(__DIR__) . '/translations/site.' . $locale . '.xlf');
 
             foreach (['label.made_by', 'label.powered_by'] as $key) {

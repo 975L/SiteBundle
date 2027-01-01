@@ -1,0 +1,63 @@
+<?xml version="1.0"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+    <file source-language="en" target-language="ro" datatype="plaintext" original="site_config.fr.xlf">
+        <body>
+            <trans-unit id="o3sVBy1">
+                <source>description.email_debug</source>
+                <target>Dacă este activat, un ROLE_SUPER_ADMIN vede o previzualizare în locul trimiterii reale</target>
+            </trans-unit>
+            <trans-unit id="ysqN9bN">
+                <source>description.healthcheck_pagespeed_api_key</source>
+                <target>Opțional – mărește cota Google PageSpeed Insights pentru comanda c975l:health-check:run. Se obține de la https://developers.google.com/speed/docs/insights/v5/get-started</target>
+            </trans-unit>
+            <trans-unit id="Mnh5Cya">
+                <source>description.site_navbar_position</source>
+                <target>Poziția CSS a barei de navigare: relative (implicit), sticky, fixed, static...</target>
+            </trans-unit>
+            <trans-unit id="sZpIxHm">
+                <source>description.site_navbar_show_name</source>
+                <target>Afișează numele (și sloganul) lângă logo în bara de navigare</target>
+            </trans-unit>
+            <trans-unit id="Y63vkP7">
+                <source>description.site_pages_members_only</source>
+                <target>Bifează implicit „Rezervată membrilor” la o pagină nouă creată în zona de administrare: de activat pe un site privat, pentru ca o pagină să devină publică doar dacă este deschisă intenționat. Paginile implicite (conectare, mențiuni legale…) și pagina principală rămân publice.</target>
+            </trans-unit>
+            <trans-unit id="ah0x8VP">
+                <source>description.site_preconnect</source>
+                <target>Origini de preconectat (tablou JSON), de ex. ["https://example.com"] – util dacă logourile din credite/Matomo sunt pe un domeniu terț</target>
+            </trans-unit>
+            <trans-unit id="t_.BnHf">
+                <source>description.site_schema_type</source>
+                <target>Ce declară site-ul că este în datele sale structurate: Organization pentru o companie sau o editură, Person pentru un site personal sau un CV</target>
+            </trans-unit>
+            <trans-unit id=".HY9J1w">
+                <source>label.email_debug</source>
+                <target>Mod debug pentru e-mailuri</target>
+            </trans-unit>
+            <trans-unit id="wkcUWqy">
+                <source>label.healthcheck_pagespeed_api_key</source>
+                <target>Cheie API PageSpeed Insights</target>
+            </trans-unit>
+            <trans-unit id="xYIFis1">
+                <source>label.site_navbar_position</source>
+                <target>Poziția barei de navigare</target>
+            </trans-unit>
+            <trans-unit id="GKSaIC2">
+                <source>label.site_navbar_show_name</source>
+                <target>Afișează numele site-ului în bara de navigare</target>
+            </trans-unit>
+            <trans-unit id="fe6CVsN">
+                <source>label.site_pages_members_only</source>
+                <target>Pagini noi rezervate membrilor</target>
+            </trans-unit>
+            <trans-unit id="MhX0IMV">
+                <source>label.site_preconnect</source>
+                <target>URL-uri de preconectare</target>
+            </trans-unit>
+            <trans-unit id="o9mIRYE">
+                <source>label.site_schema_type</source>
+                <target>Tipul entității care publică site-ul</target>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

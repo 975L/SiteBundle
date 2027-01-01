@@ -1,0 +1,63 @@
+<?xml version="1.0"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+    <file source-language="en" target-language="sl" datatype="plaintext" original="site_config.fr.xlf">
+        <body>
+            <trans-unit id="o3sVBy1">
+                <source>description.email_debug</source>
+                <target>Če je vklopljeno, ROLE_SUPER_ADMIN namesto dejanskega pošiljanja vidi predogled</target>
+            </trans-unit>
+            <trans-unit id="ysqN9bN">
+                <source>description.healthcheck_pagespeed_api_key</source>
+                <target>Neobvezno – poveča kvoto storitve Google PageSpeed Insights za ukaz c975l:health-check:run. Dobite ga na https://developers.google.com/speed/docs/insights/v5/get-started</target>
+            </trans-unit>
+            <trans-unit id="Mnh5Cya">
+                <source>description.site_navbar_position</source>
+                <target>Položaj CSS vrstice za krmarjenje: relative (privzeto), sticky, fixed, static ...</target>
+            </trans-unit>
+            <trans-unit id="sZpIxHm">
+                <source>description.site_navbar_show_name</source>
+                <target>Prikaži ime (in slogan) ob logotipu v vrstici za krmarjenje</target>
+            </trans-unit>
+            <trans-unit id="Y63vkP7">
+                <source>description.site_pages_members_only</source>
+                <target>Na novi strani, ustvarjeni v skrbništvu, privzeto potrdi polje „Samo za člane“: vklopite na zasebnem spletnem mestu, da stran postane javna šele, ko jo namenoma odprete. Privzete strani (prijava, pravno obvestilo …) in domača stran ostanejo javne.</target>
+            </trans-unit>
+            <trans-unit id="ah0x8VP">
+                <source>description.site_preconnect</source>
+                <target>Izvori za vnaprejšnjo povezavo (tabela JSON), npr. ["https://example.com"] – uporabno, če so logotipi avtorjev/Matomo na tuji domeni</target>
+            </trans-unit>
+            <trans-unit id="t_.BnHf">
+                <source>description.site_schema_type</source>
+                <target>Kot kaj se spletno mesto predstavi v svojih strukturiranih podatkih: Organization za podjetje ali založbo, Person za osebno spletno mesto ali življenjepis</target>
+            </trans-unit>
+            <trans-unit id=".HY9J1w">
+                <source>label.email_debug</source>
+                <target>Način za odpravljanje napak pri e-sporočilih</target>
+            </trans-unit>
+            <trans-unit id="wkcUWqy">
+                <source>label.healthcheck_pagespeed_api_key</source>
+                <target>Ključ API za PageSpeed Insights</target>
+            </trans-unit>
+            <trans-unit id="xYIFis1">
+                <source>label.site_navbar_position</source>
+                <target>Položaj vrstice za krmarjenje</target>
+            </trans-unit>
+            <trans-unit id="GKSaIC2">
+                <source>label.site_navbar_show_name</source>
+                <target>Prikaži ime spletnega mesta v vrstici za krmarjenje</target>
+            </trans-unit>
+            <trans-unit id="fe6CVsN">
+                <source>label.site_pages_members_only</source>
+                <target>Nove strani samo za člane</target>
+            </trans-unit>
+            <trans-unit id="MhX0IMV">
+                <source>label.site_preconnect</source>
+                <target>URL-ji za vnaprejšnjo povezavo</target>
+            </trans-unit>
+            <trans-unit id="o9mIRYE">
+                <source>label.site_schema_type</source>
+                <target>Vrsta subjekta, ki objavlja spletno mesto</target>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>
