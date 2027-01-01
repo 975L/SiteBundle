@@ -1,5 +1,11 @@
 # Changelog
 
+## v8.53.1
+
+CI actions up to date
+
+- CI actions bumped: setup-php 2.41.0, codeql-action v4.39.7 (01/01/2027)
+
 ## v8.53.0
 
 Danish and Polish, default pages included
